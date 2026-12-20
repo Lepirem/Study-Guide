@@ -10,6 +10,7 @@
 <header class="topbar">
 <a href="../../index.html">Studijní hub</a> › <a href="../index.html">4SA313</a> › <span>Otázka 5</span> · <a href="../pruvodce.html#otazka-5">v celém průvodci</a>
 <span class="spacer"></span>
+<a class="btn fb" href="https://github.com/Lepirem/Study-Guide/issues/new?template=zpetna-vazba.yml&amp;title=%5B5.+VPN+%E2%80%93+4SA313+%284BIS%29%5D+&amp;stranka=https%3A%2F%2Flepirem.github.io%2FStudy-Guide%2F4sa313%2Fotazky%2F05-vpn.html" target="_blank" rel="noopener" title="Nahlásit chybu, navrhnout zlepšení nebo poslat materiál k revizi (otevře GitHub)">💬 Zpětná vazba</a>
 <button class="pdf" type="button" onclick="window.print()" title="Otevře tisk – jako tiskárnu zvolte „Uložit jako PDF“">⤓ Uložit jako PDF</button>
 </header>
 <main>
@@ -45,7 +46,7 @@
 <li><strong>Mesh</strong> – úplný (každý s každým) nebo částečný.</li>
 <li><strong>Overlay networks</strong> – virtuální logická topologie (SD-WAN, DMVPN, VXLAN, 6to4) – „pokročilý kurz sítí“.</li>
 </ol>
-<p><strong>Jak funguje remote access VPN (přednáška):</strong> VPN server má svou IP (např. 192.0.2.1) a skupinu adres, které <strong>pronajímá klientům</strong> (192.0.2.100–200); v internetu se provoz na tyto adresy směruje na VPN server. Klient (veřejná IP 203.0.113.10) se připojí (tcp/443, UDP, ESP, GRE…), dostane dočasnou IP (192.0.2.101), přiřadí ji <strong>novému virtuálnímu síťovému rozhraní</strong> a <strong>upraví směrování</strong> – provoz do chráněné sítě (např. na 198.51.100.1) jde z pronajaté adresy tunelem na VPN server a odtud dál. Aplikace se nemusí upravovat, cílový server vidí pronajatou adresu, často se změní i DNS resolver. Mezi VPN serverem a internetem může být NAT – pak server přiděluje privátní adresy.</p>
+<p><strong>Jak funguje remote access VPN<sup class="src"><a href="#zdroj-1" title="Přednáška">1</a></sup>:</strong> VPN server má svou IP (např. 192.0.2.1) a skupinu adres, které <strong>pronajímá klientům</strong> (192.0.2.100–200); v internetu se provoz na tyto adresy směruje na VPN server. Klient (veřejná IP 203.0.113.10) se připojí (tcp/443, UDP, ESP, GRE…), dostane dočasnou IP (192.0.2.101), přiřadí ji <strong>novému virtuálnímu síťovému rozhraní</strong> a <strong>upraví směrování</strong> – provoz do chráněné sítě (např. na 198.51.100.1) jde z pronajaté adresy tunelem na VPN server a odtud dál. Aplikace se nemusí upravovat, cílový server vidí pronajatou adresu, často se změní i DNS resolver. Mezi VPN serverem a internetem může být NAT – pak server přiděluje privátní adresy.</p>
 <p><strong>vpn.vse.cz</strong> (146.102.41.131): získáte školní IP (např. 146.102.75.11), změní se směrování – přes tunel jde jen část provozu (<em>Secured Routes</em>), provoz do internetu tunelem nejde (<strong>split tunnel</strong>; slide používá výraz „split horizont“), nastaví se školní DNS resolvery (lze překládat interní jména). VPN na VŠE používají i dodavatelé (InSIS, kotelny, EPS, kamerový systém).</p>
 <p><strong>Proč remote access VPN:</strong> ochrana podnikové sítě (služby jen pro zaměstnance – např. výplatní pásky – nejsou dostupné z internetu), <strong>další úroveň/překážka</strong> při autentizaci a autorizaci (lektor upozorňuje: označovat to jako „faktor“ je zavádějící!), ochrana notebooků (po zapnutí se samy připojí do firemní sítě, provoz jde přes firemní firewally, IDS/IPS, proxy). Alternativy: SSH tunel, forward proxy s <code>CONNECT</code>.</p>
 <p><strong>Site to Site na VŠE:</strong> rekreační areály (Dobronice…) – tunelem jde i veškerý provoz do internetu; některé dodavatele – tunelem jde jen přístup ke spravovaným IS.</p>
@@ -116,7 +117,7 @@
 <li><strong>Nechrání</strong> proti: sledování pomocí cookies, fingerprintingu prohlížeče, přihlášeným účtům (Google ví, že jste to vy), malwaru, phishingu; únikům DNS/WebRTC/IPv6 při chybné konfiguraci; samotnému poskytovateli VPN. <strong>VPN ≠ anonymita.</strong></li>
 <li>Při všudypřítomném HTTPS je přidaná hodnota VPN na veřejné Wi-Fi menší (jen metadata/DNS).</li>
 <li><strong>Public VPN podle přednášky:</strong> zvýšení bezpečnosti <strong>jen částečně</strong> (jen na trase k poskytovateli); ochrana soukromí <strong>sporná</strong> (poskytovatel může logovat vše, má údaje o platbě, reklamní systémy vás trasují cookies a dalšími technikami, s trochou úsilí může sledovat provoz i serverhousing poskytovatele); obcházení firemních pravidel (veřejnou VPN lze snadno zablokovat); <strong>změna lokality</strong> pro audiovizuální služby (musí to být v obchodním zájmu poskytovatele služby, jinak to snadno detekuje podle cookies, platby, účtu). Odkazy: článek „Don’t use VPN services“, EFF <strong>Surveillance Self-Defense</strong> (ssd.eff.org).</li>
-<li><strong>Anonymita</strong> (přednáška) = situace, kdy není známá identita osoby, osoba je nedostupná či nedohledatelná; střet ochrany soukromí a svobody vs. ochrany před porušováním zákonů. Internet není navržen pro anonymitu – IP adresa je identifikátor. Anonymní sítě: Tor, <strong>I2P</strong>, <strong>Freenet</strong>; anonymní služby: remailery; ochrana oznamovatelů (whistleblowers).</li>
+<li><strong>Anonymita</strong><sup class="src"><a href="#zdroj-1" title="Přednáška">1</a></sup> = situace, kdy není známá identita osoby, osoba je nedostupná či nedohledatelná; střet ochrany soukromí a svobody vs. ochrany před porušováním zákonů. Internet není navržen pro anonymitu – IP adresa je identifikátor. Anonymní sítě: Tor, <strong>I2P</strong>, <strong>Freenet</strong>; anonymní služby: remailery; ochrana oznamovatelů (whistleblowers).</li>
 </ul>
 <h3 id="5-5-tor-the-onion-router">5.5 Tor (The Onion Router)</h3>
 <ul>
@@ -143,6 +144,14 @@
 <li><em>Co je split tunnel a jak je nastavená vpn.vse.cz?</em></li>
 <li><em>Co musí řešit mesh VPN pro Alici a Boba?</em> NAT, roaming, jména, aby provozovatel neviděl obsah a nepodvrhl uzel.</li>
 </ul>
+
+<section class="sources" id="zdroje">
+<h2>Zdroje</h2>
+<p>Čísla v textu odkazují na tento seznam. Přednášky a cvičení: <a href="https://4bis.vse.cz/" rel="noopener">4bis.vse.cz</a>.</p>
+<ol>
+<li id="zdroj-1">Přednáška</li>
+</ol>
+</section>
 <nav class="pager"><a class="prev" href="04-proxy-servery-ids-a-ips.html"><small>← Předchozí</small>4. Proxy servery, IDS a IPS</a><a class="next" href="06-bezpecnost-informaci-analyza-rizik.html"><small>Další →</small>6. Bezpečnost informací, analýza rizik</a></nav>
 </main>
 <script>

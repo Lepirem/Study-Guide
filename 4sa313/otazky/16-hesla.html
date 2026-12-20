@@ -10,6 +10,7 @@
 <header class="topbar">
 <a href="../../index.html">Studijní hub</a> › <a href="../index.html">4SA313</a> › <span>Otázka 16</span> · <a href="../pruvodce.html#otazka-16">v celém průvodci</a>
 <span class="spacer"></span>
+<a class="btn fb" href="https://github.com/Lepirem/Study-Guide/issues/new?template=zpetna-vazba.yml&amp;title=%5B16.+Hesla+%E2%80%93+4SA313+%284BIS%29%5D+&amp;stranka=https%3A%2F%2Flepirem.github.io%2FStudy-Guide%2F4sa313%2Fotazky%2F16-hesla.html" target="_blank" rel="noopener" title="Nahlásit chybu, navrhnout zlepšení nebo poslat materiál k revizi (otevře GitHub)">💬 Zpětná vazba</a>
 <button class="pdf" type="button" onclick="window.print()" title="Otevře tisk – jako tiskárnu zvolte „Uložit jako PDF“">⤓ Uložit jako PDF</button>
 </header>
 <main>
@@ -38,7 +39,7 @@
 <p><strong>Nevýhody:</strong> lidé volí <strong>slabá, předvídatelná hesla</strong> (123456, Leto2024!); <strong>opakovaně je používají</strong> napříč službami (jeden únik → <strong>credential stuffing</strong> jinde); <strong>phishing</strong> – tajemství se zadá do jakékoli stránky, která si o něj řekne (není svázané s webem); lze ho sdílet, odpozorovat (shoulder surfing), zachytit keyloggerem; server musí ukládat verifikátor → úniky databází; <strong>zapomenutá hesla</strong> → procesy resetu (často nejslabší místo), náklady na helpdesk; heslo se při každém přihlášení <strong>přenáší na server</strong> (server ho vidí v otevřené podobě); jediný faktor.</p>
 <ul>
 <li><strong>Podle přednášky:</strong> heslo je nejčastější, nejjednodušší, všem známé – a nejméně bezpečné. <strong>Případ VPN heslem:</strong> útočník zkouší hesla, odposlouchává/upravuje provoz, získá uložená hesla, napadne VPN/RADIUS server, použije malware, ovlivní uživatele (phishing, kamera) – <strong>za 12 měsíců kompromitováno 13 VPN účtů na VŠE</strong> (1. pol. 2026 zneužito 17 účtů přes SMTP a 5 VPN). VPN certifikátem omezí jen některé útoky – heslo zůstává pro změnu hesla / vydání nového certifikátu → bezpečnější jen málo, ale pohodlnější.</li>
-<li><strong>Druhy hesel podle použití (cvičení):</strong> zapamatovatelné (školní heslo), opsatelné (počáteční heslo), zkopírovatelné (e-shop ve správci hesel). Paměť: 7 ± 2 prvků (znak, slabika, slovo, smysluplné číslo); člověk si pamatuje 5–10 hesel včetně PINů.</li>
+<li><strong>Druhy hesel podle použití<sup class="src"><a href="#zdroj-1" title="Cvičení">1</a></sup>:</strong> zapamatovatelné (školní heslo), opsatelné (počáteční heslo), zkopírovatelné (e-shop ve správci hesel). Paměť: 7 ± 2 prvků (znak, slabika, slovo, smysluplné číslo); člověk si pamatuje 5–10 hesel včetně PINů.</li>
 </ul>
 <h3 id="16-2-jak-ukladat-hesla-strana-serveru">16.2 Jak ukládat hesla (strana serveru)</h3>
 <ul>
@@ -52,9 +53,9 @@
 </li>
 <li>Příklad uloženého formátu: <code>$argon2id$v=19$m=65536,t=3,p=4$&lt;sůl&gt;$&lt;hash&gt;</code>.</li>
 <li><strong>Přednáška 2:</strong> sůl (kvůli nízké entropii hesel), pomalé (iterace), paměťově náročné (proti GPU/FPGA). Algoritmy: Argon2 (vítěz), bcrypt, scrypt, yescrypt, sha256crypt, sha512crypt, <strong>PBKDF2 s HMAC-SHA-512 min. 210 000 iterací</strong> (OWASP: HMAC-SHA256 600 000). Stejné funkce slouží jako KDF – např. <strong>KeePass</strong>: trezor šifrován AES, klíč z hlavního hesla přes Argon2d, parametry nastavené na ≈ 1 s zpoždění.</li>
-<li><strong>Možnosti uložení (cvičení):</strong> v čitelné podobě (v databázi vzácně, ale ve zdrojácích, konfiguracích a skriptech běžně!); verifikátor (hash); prostý hash → rainbow tables → sůl (jedna pro celou DB, nebo pro každé heslo?); sůl nezpomalí zkoušení jednoho hesla → zesložitit časově (PBKDF2) nebo časově i paměťově (Argon2, scrypt, bcrypt); <strong>pepř</strong> = zašifrování databáze hesel / tajný klíč.</li>
+<li><strong>Možnosti uložení<sup class="src"><a href="#zdroj-1" title="Cvičení">1</a></sup>:</strong> v čitelné podobě (v databázi vzácně, ale ve zdrojácích, konfiguracích a skriptech běžně!); verifikátor (hash); prostý hash → rainbow tables → sůl (jedna pro celou DB, nebo pro každé heslo?); sůl nezpomalí zkoušení jednoho hesla → zesložitit časově (PBKDF2) nebo časově i paměťově (Argon2, scrypt, bcrypt); <strong>pepř</strong> = zašifrování databáze hesel / tajný klíč.</li>
 </ul>
-<p><strong>Tabulka KDF / formátů v <code>/etc/shadow</code> (cvičení):</strong></p>
+<p><strong>Tabulka KDF / formátů v <code>/etc/shadow</code><sup class="src"><a href="#zdroj-1" title="Cvičení">1</a></sup>:</strong></p>
 <table>
 <thead>
 <tr>
@@ -119,7 +120,7 @@
 <li>Ověření: přepočítat s uloženou solí/parametry, porovnat v konstantním čase. Staré hashe při příštím přihlášení přehashovat novějším algoritmem.</li>
 <li>Ještě lépe: neukládat vůbec nic, co je ekvivalentem hesla (PAKE jako OPAQUE/SRP; passkeys).</li>
 </ul>
-<h3 id="16-3a-entropie-a-jak-utocnici-hadaji-cviceni-1">16.3a Entropie a jak útočníci hádají (cvičení 1)</h3>
+<h3 id="16-3a-entropie-a-jak-utocnici-hadaji">16.3a Entropie a jak útočníci hádají<sup class="src"><a href="#zdroj-2" title="Cvičení 1">2</a></sup></h3>
 <ul>
 <li><strong>H = log₂ Nᴸ = L·log₂ N</strong> (náhodně generované heslo); PIN 4 číslice = 13,29 b.</li>
 <li><strong>Generovaná hesla s entropií 48 b:</strong> malá písmena 11 znaků (4,7 b/znak); alfanumerické 9 znaků (5,95 b); tisknutelné ASCII 8 znaků (6,6 b); krátký seznam diceware – 5 slov; diceware 7776 slov – 4 slova (12,9 b/slovo); slabiky 5 (≈ 9,6 b).</li>
@@ -154,7 +155,7 @@
 <li><strong>Pomáhat tvořit</strong> – nevyžadovat zbytečnosti, slovníky slabých hesel (zxcvbn, HIBP), podporovat generovaná hesla, neomezovat znaky ani délku.</li>
 <li><strong>Nepřetěžovat uživatele</strong> – správci hesel, expirovat při incidentu (ne preventivně), delegovat práva místo sdílení hesel.</li>
 </ol>
-<p><strong>NIST SP 800-63B (podle cvičení):</strong> min. 8 znaků, povolit 64+, neomezovat znaky, žádná pravidla skupin znaků, kontrola proti slovníku (min. 100 000 nejčastějších), nevyžadovat pravidelnou změnu, umožnit zobrazit heslo při zadávání. Principy: přívětivost, realistická očekávání, nároky na provozovatele (ne na uživatele), nevnucovat neúčinná pravidla.</p>
+<p><strong>NIST SP 800-63B<sup class="src"><a href="#zdroj-1" title="Cvičení">1</a></sup>:</strong> min. 8 znaků, povolit 64+, neomezovat znaky, žádná pravidla skupin znaků, kontrola proti slovníku (min. 100 000 nejčastějších), nevyžadovat pravidelnou změnu, umožnit zobrazit heslo při zadávání. Principy: přívětivost, realistická očekávání, nároky na provozovatele (ne na uživatele), nevnucovat neúčinná pravidla.</p>
 <p><strong>Pro uživatele:</strong></p>
 <ul>
 <li><strong>Pro každou službu jedinečné heslo</strong> (nejdůležitější!) → reálně proveditelné jen se <strong>správcem hesel</strong>.</li>
@@ -218,7 +219,7 @@
 <li>Udržujte ho aktualizovaný; při odchodu ho zamkněte; chraňte zařízení (aktualizace OS, šifrování disku, žádný malware).</li>
 <li>Zálohujte trezor / nouzovou sadu; naplánujte obnovu (při zapomenutí hlavního hesla jsou data v návrhu zero-knowledge ztracena).</li>
 <li>Neukládejte do něj hlavní heslo ;) Zvažte, zda MFA/TOTP pro nejdůležitější účty nemít mimo něj.</li>
-<li><strong>KeePass (přednáška):</strong> AES, klíč z hlavního hesla přes Argon2d, parametry nastavené na zpoždění ≈ 1 s → offline útok na ukradený soubor je drahý.</li>
+<li><strong>KeePass<sup class="src"><a href="#zdroj-3" title="Přednáška">3</a></sup>:</strong> AES, klíč z hlavního hesla přes Argon2d, parametry nastavené na zpoždění ≈ 1 s → offline útok na ukradený soubor je drahý.</li>
 </ul>
 <p><strong>Chrání proti:</strong> <strong>opakovanému používání hesel → credential stuffing</strong>, <strong>slabým heslům → hádání / hrubá síla / offline lámání</strong>, <strong>phishingu</strong> (vyplňování vázané na doménu), shoulder surfingu / keyloggingu (částečně – automatické vyplnění místo psaní), zapomínání hesel, zapisování hesel na papír.
 <strong>NECHRÁNÍ proti:</strong> malwaru v zařízení (může číst odemčený trezor/paměť/schránku), kompromitovanému hlavnímu heslu, únikům na straně cílového webu (ale omezí škodu na jeden web), AiTM phishingu přes proxy v reálném čase, pokud uživatel heslo zkopíruje ručně, únosu relace. Vytváří <strong>jediný bod selhání</strong> (trezor + hlavní heslo) – proto MFA a silné hlavní heslo.</p>
@@ -233,6 +234,16 @@
 <li><em>Jak dlouho trvá prolomit počáteční heslo InSIS?</em> Viz Řešené příklady (≈ 38 b → dny na jedné GPU).</li>
 <li><em>Proti kterým útokům správce hesel nepomůže?</em> Malware, AiTM proxy, únik session.</li>
 </ul>
+
+<section class="sources" id="zdroje">
+<h2>Zdroje</h2>
+<p>Čísla v textu odkazují na tento seznam. Přednášky a cvičení: <a href="https://4bis.vse.cz/" rel="noopener">4bis.vse.cz</a>.</p>
+<ol>
+<li id="zdroj-1">Cvičení</li>
+<li id="zdroj-2">Cvičení 1</li>
+<li id="zdroj-3">Přednáška</li>
+</ol>
+</section>
 <nav class="pager"><a class="prev" href="15-identita-a-identifikace.html"><small>← Předchozí</small>15. Identita a identifikace</a><a class="next" href="17-vicefaktorova-autentizace.html"><small>Další →</small>17. Vícefaktorová autentizace</a></nav>
 </main>
 <script>

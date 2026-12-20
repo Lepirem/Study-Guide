@@ -10,6 +10,7 @@
 <header class="topbar">
 <a href="../../index.html">Studijní hub</a> › <a href="../index.html">4SA313</a> › <span>Otázka 13</span> · <a href="../pruvodce.html#otazka-13">v celém průvodci</a>
 <span class="spacer"></span>
+<a class="btn fb" href="https://github.com/Lepirem/Study-Guide/issues/new?template=zpetna-vazba.yml&amp;title=%5B13.+Certifik%C3%A1ty%2C+infrastruktura+ve%C5%99ejn%C3%BDch+kl%C3%AD%C4%8D%C5%AF+%28PKI%29+%E2%80%93+4SA313+%284BIS%29%5D+&amp;stranka=https%3A%2F%2Flepirem.github.io%2FStudy-Guide%2F4sa313%2Fotazky%2F13-certifikaty-infrastruktura-verejnych-klicu-pki.html" target="_blank" rel="noopener" title="Nahlásit chybu, navrhnout zlepšení nebo poslat materiál k revizi (otevře GitHub)">💬 Zpětná vazba</a>
 <button class="pdf" type="button" onclick="window.print()" title="Otevře tisk – jako tiskárnu zvolte „Uložit jako PDF“">⤓ Uložit jako PDF</button>
 </header>
 <main>
@@ -39,7 +40,7 @@
 <li><strong>Certifikát veřejného klíče</strong> = datová struktura <strong>svazující veřejný klíč s identitou</strong> (doménové jméno, osoba, organizace), <strong>digitálně podepsaná certifikační autoritou (CA)</strong>. Řeší problém distribuce/autenticity veřejných klíčů (<a href="02-distribuce-klicu.html">otázka 2</a>) – důvěřujete CA a CA ručí za klíč.</li>
 <li>Standard: <strong>X.509 v3</strong> (ITU-T, profil pro internet v <strong>RFC 5280</strong>), kódovaný v <strong>ASN.1 / DER</strong> (binárně) nebo <strong>PEM</strong> (Base64 mezi <code>-----BEGIN CERTIFICATE-----</code>). Kontejnery: PKCS#12 (.pfx/.p12 – certifikát + soukromý klíč, chráněno heslem), PKCS#7 (.p7b – řetězec).</li>
 <li>Certifikát je <strong>veřejný</strong>; <strong>soukromý klíč v certifikátu nikdy není</strong>.</li>
-<li><strong>Formáty souborů (cvičení):</strong> <strong>DER</strong> – binární ASN.1 (.cer/.der); <strong>PEM</strong> – Base64 DER s hlavičkami <code>-----BEGIN …-----</code> (certifikát, klíč, CSR); <strong>PKCS#7</strong> (.p7b) – kontejner pro certifikáty/řetězec bez klíče; <strong>PKCS#8</strong> – formát soukromého klíče (volitelně šifrovaný heslem); <strong>PKCS#12</strong> (.p12/.pfx) – certifikát + soukromý klíč (+ řetězec), chráněný heslem – pro přenos/import do prohlížeče.</li>
+<li><strong>Formáty souborů<sup class="src"><a href="#zdroj-1" title="Cvičení">1</a></sup>:</strong> <strong>DER</strong> – binární ASN.1 (.cer/.der); <strong>PEM</strong> – Base64 DER s hlavičkami <code>-----BEGIN …-----</code> (certifikát, klíč, CSR); <strong>PKCS#7</strong> (.p7b) – kontejner pro certifikáty/řetězec bez klíče; <strong>PKCS#8</strong> – formát soukromého klíče (volitelně šifrovaný heslem); <strong>PKCS#12</strong> (.p12/.pfx) – certifikát + soukromý klíč (+ řetězec), chráněný heslem – pro přenos/import do prohlížeče.</li>
 <li><strong>Definice přednášky:</strong> certifikát = identifikační údaje + doba platnosti + veřejný klíč + rozšiřující údaje včetně užití + <strong>podpis CA</strong>. CA podpisem garantuje správnost identifikace a přiřazení k veřejnému klíči; <strong>platnost se odvozuje od důvěry v CA</strong> (různé CA → různá důvěra a užití). Příklady DN: <code>CN=4bis.vse.cz</code>; <code>C=US, O=Let&#39;s Encrypt, CN=R3</code>; <code>C=CZ, O=Vysoka skola ekonomicka v Praze, OU=Oddeleni sitove infrastruktury, CN=pavlicek@vse.cz</code>.</li>
 <li><strong>Self-signed certifikát:</strong> platnost nelze odvodit od CA. Použití: kořenové CA (Issuer == Subject, mělo by mít jedinečné jméno), pošta mezi servery (DANE – důvěra z DNSSEC), BitLocker, autentizace uživatelů/API (obdoba SSH klíčů), síťové prvky, IoT.</li>
 </ul>
@@ -68,7 +69,7 @@
 </ul>
 </li>
 </ul>
-<p><strong>Příklad insis.vse.cz (přednáška):</strong> AIA → CA Issuers <code>http://GEANT.crt.sectigo.com/GEANTOVECCCA4.crt</code>, OCSP <code>http://GEANT.ocsp.sectigo.com</code>. Nadřízený certifikát se hledá přes <strong>AKI/SKI</strong> (preferováno), jinak podle jmen → CA potřebuje jedinečné jméno. Rozšíření se liší podle účelu (CA, web server, S/MIME, kvalifikovaný osobní, podepisování kódu, šifrování disku); pravidla pro weby stanoví CA/B Forum, pro kvalifikované certifikáty eIDAS. Chyby certifikátů si můžete vyzkoušet na <strong>badssl.com</strong>.</p>
+<p><strong>Příklad insis.vse.cz<sup class="src"><a href="#zdroj-2" title="Přednáška">2</a></sup>:</strong> AIA → CA Issuers <code>http://GEANT.crt.sectigo.com/GEANTOVECCCA4.crt</code>, OCSP <code>http://GEANT.ocsp.sectigo.com</code>. Nadřízený certifikát se hledá přes <strong>AKI/SKI</strong> (preferováno), jinak podle jmen → CA potřebuje jedinečné jméno. Rozšíření se liší podle účelu (CA, web server, S/MIME, kvalifikovaný osobní, podepisování kódu, šifrování disku); pravidla pro weby stanoví CA/B Forum, pro kvalifikované certifikáty eIDAS. Chyby certifikátů si můžete vyzkoušet na <strong>badssl.com</strong>.</p>
 <p>Jak si ho prohlédnout: zámek v prohlížeči → certifikát; <code>openssl x509 -in cert.pem -text -noout</code>; <code>openssl s_client -connect host:443 -showcerts</code>.</p>
 <h3 id="13-3-soucasti-pki">13.3 Součásti PKI</h3>
 <ul>
@@ -79,7 +80,7 @@
 <li><strong>Certifikační politika (CP)</strong> a <strong>Certifikační prováděcí směrnice (CPS)</strong> – dokumenty popisující pravidla.</li>
 <li>Úložiště důvěry (<em>trust store</em>) – seznam důvěryhodných kořenových CA v OS (Windows, macOS), prohlížeči (<strong>Mozilla NSS</strong>), Javě; řídí se Baseline Requirements <strong>CA/Browser Fora</strong> a kořenovými programy (Mozilla, Apple, Microsoft, Google Chrome Root Program).</li>
 </ul>
-<p><strong>Certifikáty na VŠE (přednáška 5):</strong></p>
+<p><strong>Certifikáty na VŠE<sup class="src"><a href="#zdroj-3" title="Přednáška 5">3</a></sup>:</strong></p>
 <ul>
 <li><strong>Hierarchie insis.vse.cz:</strong> leaf <code>insis.vse.cz</code> ← <code>GEANT TLS ECC 1</code> ← <code>HARICA TLS ECC Root CA 2021</code> ← <code>HARICA ECC RootCA 2015</code> (self-signed) – dvě cesty díky <strong>křížovému podpisu</strong>.</li>
 <li>Veřejné CA pro servery: UserTrust (Sectigo, GEANT) OV včetně wildcard, <strong>HARICA</strong> (nová CA sdružení GEANT), Let&#39;s Encrypt DV; nastavený <strong>CAA</strong> záznam.</li>
@@ -88,7 +89,7 @@
 <li>Autentizace služeb (skripty M365, ISIC, eduroam, základní registry, NIA): self-signed (jen nahraný certifikát – obdoba SSH klíčů) nebo od CA.</li>
 </ul>
 <h3 id="13-4-vydavani">13.4 Vydávání</h3>
-<p><strong>Obecný postup (obrázek přednášky):</strong> žadatel připraví identifikační údaje + veřejný klíč a <strong>žádost podepíše soukromým klíčem</strong> (→ žádá vlastník klíče a žádost se cestou nezměnila) → <strong>RA</strong> ověří → <strong>CA</strong> doplní údaje (platnost, rozšíření) a podepíše svým soukromým klíčem → předá certifikát. Ověření žadatele: osobně (kvalifikované podle eIDAS, podepisování kódu), servery automaticky (ACME), smlouva/objednávka + validace domény, webové rozhraní, API; ve firmách <strong>SCEP</strong>. ACME CA: Let&#39;s Encrypt, ZeroSSL, BuyPass, SSL.com.</p>
+<p><strong>Obecný postup<sup class="src"><a href="#zdroj-4" title="Přednáška – obrázek">4</a></sup>:</strong> žadatel připraví identifikační údaje + veřejný klíč a <strong>žádost podepíše soukromým klíčem</strong> (→ žádá vlastník klíče a žádost se cestou nezměnila) → <strong>RA</strong> ověří → <strong>CA</strong> doplní údaje (platnost, rozšíření) a podepíše svým soukromým klíčem → předá certifikát. Ověření žadatele: osobně (kvalifikované podle eIDAS, podepisování kódu), servery automaticky (ACME), smlouva/objednávka + validace domény, webové rozhraní, API; ve firmách <strong>SCEP</strong>. ACME CA: Let&#39;s Encrypt, ZeroSSL, BuyPass, SSL.com.</p>
 <p>Podrobněji: žadatel vygeneruje <strong>pár klíčů</strong> (soukromý klíč zůstává u něj) → vytvoří <strong>CSR (Certificate Signing Request, PKCS#10)</strong> obsahující veřejný klíč + požadovanou identitu, <strong>podepsaný soukromým klíčem</strong> (důkaz držení) → CA/RA <strong>ověří identitu / kontrolu nad doménou</strong> → CA podepíše a vydá certifikát.</p>
 <p><strong>Serverové (TLS) certifikáty – úrovně ověření:</strong></p>
 <ul>
@@ -112,8 +113,8 @@
 <li><strong>CRL – Certificate Revocation List</strong> – seznam <strong>sériových čísel</strong> revokovaných certifikátů + datum revokace + důvod, <strong>podepsaný CA</strong>, zveřejňovaný pravidelně (nextUpdate). Nevýhody: velké soubory, zpoždění mezi revokací a zveřejněním, klienti je musí stahovat. Delta CRL. Prohlížeče používají agregované seznamy (<strong>CRLite</strong> ve Firefoxu, CRLSets v Chrome).</li>
 <li><strong>OCSP – Online Certificate Status Protocol</strong> (RFC 6960) – klient se ptá OCSP respondéru CA na jeden certifikát; odpověď <em>good/revoked/unknown</em>, podepsaná. Nevýhody: <strong>soukromí</strong> (CA se dozví, které weby navštěvujete), latence, dostupnost – prohlížeče dělají <strong>soft-fail</strong> (když odpověď nepřijde, certifikát přijmou) → útočník, který OCSP zablokuje, ochranu obejde.</li>
 <li><strong>OCSP stapling</strong> – <strong>server</strong> pravidelně stahuje podepsanou OCSP odpověď a posílá ji v TLS handshaku → žádný únik soukromí, rychlejší. Rozšíření <strong>Must-Staple</strong>.</li>
-<li><strong>Postup revokace (přednáška):</strong> co když je soukromý klíč zcizen nebo certifikát vydán neoprávněné osobě? Držitel požádá CA (žádost lze podepsat i kompromitovaným klíčem); CA může revokovat i z vlastní iniciativy; CRL podepsaný CA se vydává obvykle <strong>jednou týdně (platnost 7 dní)</strong>. Osobní certifikáty kontroluje VPN server (stahuje CRL), e-mailový klient, Acrobat. <strong>Po skončení platnosti certifikátu CA obvykle informace o revokaci nedává</strong> → příklad: maturitní vysvědčení podepsané v červnu, v lednu přiložené k přihlášce – jak ověřit? → do podpisu se vloží CRL/OCSP z doby podpisu + časové razítko (<a href="14-eidas-a-elektronicke-podpisy-casove-znacky.html">otázka 14</a>).</li>
-<li><strong>Srovnání v prohlížečích (přednáška):</strong> CRL – URL je ve webových certifikátech povinné, 7 dní; OCSP – volitelné, problém soukromí; stapling – podpora na serverech není garantována; zkrácení platnosti – provozní problémy.</li>
+<li><strong>Postup revokace<sup class="src"><a href="#zdroj-2" title="Přednáška">2</a></sup>:</strong> co když je soukromý klíč zcizen nebo certifikát vydán neoprávněné osobě? Držitel požádá CA (žádost lze podepsat i kompromitovaným klíčem); CA může revokovat i z vlastní iniciativy; CRL podepsaný CA se vydává obvykle <strong>jednou týdně (platnost 7 dní)</strong>. Osobní certifikáty kontroluje VPN server (stahuje CRL), e-mailový klient, Acrobat. <strong>Po skončení platnosti certifikátu CA obvykle informace o revokaci nedává</strong> → příklad: maturitní vysvědčení podepsané v červnu, v lednu přiložené k přihlášce – jak ověřit? → do podpisu se vloží CRL/OCSP z doby podpisu + časové razítko (<a href="14-eidas-a-elektronicke-podpisy-casove-znacky.html">otázka 14</a>).</li>
+<li><strong>Srovnání v prohlížečích<sup class="src"><a href="#zdroj-2" title="Přednáška">2</a></sup>:</strong> CRL – URL je ve webových certifikátech povinné, 7 dní; OCSP – volitelné, problém soukromí; stapling – podpora na serverech není garantována; zkrácení platnosti – provozní problémy.</li>
 <li><strong>Trend:</strong> <strong>Let&#39;s Encrypt ukončil podporu OCSP (2025)</strong> a vrátil se k CRL; CA/B Forum učinilo OCSP volitelným; <strong>krátkodobé certifikáty</strong> (dny) snižují potřebu revokace.</li>
 <li>Revokace je nejslabší částí PKI.</li>
 </ul>
@@ -140,9 +141,9 @@
 <li>Zmírnění: <strong>Certificate Transparency</strong>, <strong>CAA</strong>, odebrání důvěry kořenovými programy, HPKP (zastaralé), DANE/TLSA s DNSSEC, krátká platnost.</li>
 <li><strong>Privátní/firemní CA</strong> – interní CA firmy (AD CS); kořeny nainstalované na firemních zařízeních (používá se i pro TLS interception).</li>
 <li>Certifikáty podepsané sami sebou (<em>self-signed</em>) – žádná důvěra třetí strany; je nutné je ověřit ručně (TOFU).</li>
-<li><strong>Důvěryhodná CA (přednáška)</strong> = důvěřujeme, že nevydá certifikát pro Alici Mallorymu a že sama nebude útočit. Otázky lektora: <em>Kterým CA důvěřujete? Potvrzovali jste někdy důvěru? Jak zjistit, jak CA ověřuje? Používá se stejná CA pro více účelů?</em></li>
+<li><strong>Důvěryhodná CA<sup class="src"><a href="#zdroj-2" title="Přednáška">2</a></sup></strong> = důvěřujeme, že nevydá certifikát pro Alici Mallorymu a že sama nebude útočit. Otázky lektora: <em>Kterým CA důvěřujete? Potvrzovali jste někdy důvěru? Jak zjistit, jak CA ověřuje? Používá se stejná CA pro více účelů?</em></li>
 <li><strong>Distribuce kořenů:</strong> každý si ověří sám (nepraktické) → <strong>Certificate Trust List</strong> (důvěřuji Microsoftu/Mozille/Googlu/Applu/Adobe, že CA ověřili); <strong>CCADB</strong> (Linux Foundation; Mozilla, Microsoft, Google, Cisco) – cca <strong>152 kořenových CA</strong>; <strong>EU seznam kvalifikovaných CA</strong> pro dokumenty (stahuje Acrobat); křížová certifikace; zvláštní seznamy pro e-mail a code signing. <strong>Aplikace nesmí důvěřovat kořenům získaným z webu, e-mailu či dokumentu.</strong></li>
-<li><strong>Útoky na PKI (přednáška):</strong> I. vydání certifikátu někomu jinému – chyba CA (vzácné, spíš u interních CA; obrana CAA, CT), podvržení žadatele (útočník na serveru požádá o certifikát; úprava DNS; přesměrování IP). II. MitM – <strong>podvržení CA na počítači uživatele</strong> (interní CA – neplatí pro ni CT ani max. platnost; sociální inženýrství; uživateli se nic nezobrazí); podvržení certifikátu na stejné jméno (varování, uživatel klikne „pokračovat“) → HSTS, HPKP (zrušeno), DANE (otisky v DNS, hlavně pro e-mail).</li>
+<li><strong>Útoky na PKI<sup class="src"><a href="#zdroj-2" title="Přednáška">2</a></sup>:</strong> I. vydání certifikátu někomu jinému – chyba CA (vzácné, spíš u interních CA; obrana CAA, CT), podvržení žadatele (útočník na serveru požádá o certifikát; úprava DNS; přesměrování IP). II. MitM – <strong>podvržení CA na počítači uživatele</strong> (interní CA – neplatí pro ni CT ani max. platnost; sociální inženýrství; uživateli se nic nezobrazí); podvržení certifikátu na stejné jméno (varování, uživatel klikne „pokračovat“) → HSTS, HPKP (zrušeno), DANE (otisky v DNS, hlavně pro e-mail).</li>
 </ul>
 <h3 id="osnova-odpovedi">Osnova odpovědi</h3>
 <p>Definice (svázání klíč↔identita, CA podepisuje) → pole X.509 (nakreslit) a rozšíření (SAN, KU/EKU, BasicConstraints, CRL DP, AIA) → hierarchie PKI (kořen offline, zprostředkující, koncový, RA) → vydávání: CSR, DV/OV/EV, ACME/Let&#39;s Encrypt, zkracování platnosti, CT, CAA; osobní certifikáty s osobním ověřením totožnosti → revokace: důvody, CRL, OCSP, stapling, soft-fail, trend → kroky validace → problém důvěryhodných CA (DigiNotar) a jeho zmírnění.</p>
@@ -158,6 +159,17 @@
 <li><em>Co je v souboru .p12?</em> Certifikát + soukromý klíč (+ řetězec) chráněný heslem.</li>
 <li><em>Proč je nebezpečné, že VŠE nemá interní CA pro zařízení?</em> Uživatelé si zvyknou odklikávat self-signed → snadný MitM uvnitř sítě.</li>
 </ul>
+
+<section class="sources" id="zdroje">
+<h2>Zdroje</h2>
+<p>Čísla v textu odkazují na tento seznam. Přednášky a cvičení: <a href="https://4bis.vse.cz/" rel="noopener">4bis.vse.cz</a>.</p>
+<ol>
+<li id="zdroj-1">Cvičení</li>
+<li id="zdroj-2">Přednáška</li>
+<li id="zdroj-3">Přednáška 5</li>
+<li id="zdroj-4">Přednáška – obrázek</li>
+</ol>
+</section>
 <nav class="pager"><a class="prev" href="12-asymetricka-kryptografie.html"><small>← Předchozí</small>12. Asymetrická kryptografie</a><a class="next" href="14-eidas-a-elektronicke-podpisy-casove-znacky.html"><small>Další →</small>14. eIDAS a elektronické podpisy, časové značky</a></nav>
 </main>
 <script>

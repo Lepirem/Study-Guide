@@ -10,6 +10,7 @@
 <header class="topbar">
 <a href="../../index.html">Studijní hub</a> › <a href="../index.html">4SA313</a> › <span>Otázka 15</span> · <a href="../pruvodce.html#otazka-15">v celém průvodci</a>
 <span class="spacer"></span>
+<a class="btn fb" href="https://github.com/Lepirem/Study-Guide/issues/new?template=zpetna-vazba.yml&amp;title=%5B15.+Identita+a+identifikace+%E2%80%93+4SA313+%284BIS%29%5D+&amp;stranka=https%3A%2F%2Flepirem.github.io%2FStudy-Guide%2F4sa313%2Fotazky%2F15-identita-a-identifikace.html" target="_blank" rel="noopener" title="Nahlásit chybu, navrhnout zlepšení nebo poslat materiál k revizi (otevře GitHub)">💬 Zpětná vazba</a>
 <button class="pdf" type="button" onclick="window.print()" title="Otevře tisk – jako tiskárnu zvolte „Uložit jako PDF“">⤓ Uložit jako PDF</button>
 </header>
 <main>
@@ -63,7 +64,7 @@
 <li><strong>Vydání a svázání verifikátoru</strong> – počáteční heslo (doručené bezpečně, např. na VŠE: počáteční heslo převzaté osobně / dopisem; na vašem serveru bisXXX počáteční heslo v <code>/var/heslo</code>, které jste pak změnili a nastavili SSH klíče), aktivace TOTP (QR kód se sdíleným tajemstvím), registrace veřejného klíče / passkey, vydání čipové karty s certifikátem.</li>
 </ol>
 <ul>
-<li><strong>Přiřazení identity podle NIST (přednáška):</strong> <strong>rozlišení</strong> (<em>resolution</em> – shromáždit údaje, odlišit zájemce od ostatních) → <strong>validace</strong> (ověřit údaje: e-mail – heslo/URL, telefon – SMS, jméno/adresa proti dokladu či registrům, adresa dopisem – na domácí adresu, ne P.O. Box) → <strong>verifikace</strong> (je živý a fyzicky odpovídá – fyzická přítomnost, fotka, kamera). Výsledek: ověřené údaje, přiřazený identifikátor, přiřazené verifikátory. Dále: odvozené přihlašovací údaje (eduroam), změna identifikátoru, změna údajů, ukončení identity.</li>
+<li><strong>Přiřazení identity podle NIST<sup class="src"><a href="#zdroj-1" title="Přednáška">1</a></sup>:</strong> <strong>rozlišení</strong> (<em>resolution</em> – shromáždit údaje, odlišit zájemce od ostatních) → <strong>validace</strong> (ověřit údaje: e-mail – heslo/URL, telefon – SMS, jméno/adresa proti dokladu či registrům, adresa dopisem – na domácí adresu, ne P.O. Box) → <strong>verifikace</strong> (je živý a fyzicky odpovídá – fyzická přítomnost, fotka, kamera). Výsledek: ověřené údaje, přiřazený identifikátor, přiřazené verifikátory. Dále: odvozené přihlašovací údaje (eduroam), změna identifikátoru, změna údajů, ukončení identity.</li>
 <li><strong>Síla dokladů (NIST):</strong> <em>weak</em> (vydavatel neověřuje; ID/fotka), <em>fair</em> (vydavatel ověřuje, ID/fotka, neexpiroval), <em>strong</em> (písemná procedura, garantuje jméno, ID, fotka nebo AAL2), <em>superior</em> (+ vydává stát, fotka, biometrie).</li>
 <li><strong>IAL:</strong> <strong>IAL1</strong> – bez validace a verifikace; <strong>IAL2</strong> – 1 strong + 2 fair / 2 strong / 1 strong či superior + ověření u vydavatele, prezenčně i vzdáleně; <strong>IAL3</strong> – 2 superior / 2 strong + 1 fair / 1 superior + 1 strong s ověřením; fyzická přítomnost, fotozáznam. <em>Kam patří školní karta, platební karta, e-mail?</em> Poskytovatel služby volí IAL a AAL podle analýzy rizik (finanční ztráty, nedostupnost, reputace, osobní údaje, neautorizovaný přístup, zájem kriminálních struktur).</li>
 <li><strong>Síla identity = nejslabší z (kvalita ověření identity, síla autentizátoru, proces vydání/obnovy)</strong>. Slabá <strong>obnova účtu</strong> (bezpečnostní otázky, reset přes SMS) podkopává silnou autentizaci – útočníci míří právě na obnovu (SIM swap).</li>
@@ -87,13 +88,13 @@
 <li><strong>Značná</strong> (<em>substantial</em>) – značná míra důvěry; <strong>podstatně snižuje</strong> riziko zneužití. Identita ověřená proti autoritativním zdrojům/dokladům (nebo přes existující prostředek úrovně značné), <strong>dvoufaktorová autentizace</strong> (alespoň dva faktory z různých kategorií), dynamická autentizace. Např. <strong>Bank iD</strong>, <strong>Mobilní klíč eGovernmentu</strong>, NIA ID (jméno + heslo + SMS), mojeID s bezpečnostním klíčem / ověřené.</li>
 <li><strong>Vysoká</strong> (<em>high</em>) – vyšší míra důvěry; <strong>zabraňuje</strong> zneužití. Ověření identity osobně nebo rovnocenným způsobem s dokladem s fotografií/biometrií, MFA s <strong>hardwarem chráněným proti klonování a manipulaci</strong> (čipová karta), ochrana proti útočníkům s vysokým potenciálem útoku. Např. <strong>eObčanka (občanský průkaz s čipem) + čtečka + PIN</strong>, Mobilní klíč (vysoká v závislosti na způsobu aktivace), některé kvalifikované karty.</li>
 <li>Posuzuje se: <strong>registrace</strong> (žádost, ověření identity, ověření, svázání), <strong>správa prostředků elektronické identifikace</strong> (vlastnosti, vydání, pozastavení/zneplatnění, obnova), <strong>autentizace</strong> (mechanismus, odolnost proti útokům), <strong>řízení a organizace</strong> (audity, bezpečnost).</li>
-<li><strong>Vydávání (enrolment) podle eIDAS (přednáška):</strong> nízká – existuje důkaz totožnosti uznávaný státem, pravý a platný; značná – navíc ošetřeno riziko ztráty, zcizení, vypršení; vysoká – navíc fotka/biometrie a kontrola fyzických vlastností, nebo stejný postup jako vydání státních dokladů. Zvláštní pravidla pro právnické osoby.</li>
+<li><strong>Vydávání (enrolment) podle eIDAS<sup class="src"><a href="#zdroj-1" title="Přednáška">1</a></sup>:</strong> nízká – existuje důkaz totožnosti uznávaný státem, pravý a platný; značná – navíc ošetřeno riziko ztráty, zcizení, vypršení; vysoká – navíc fotka/biometrie a kontrola fyzických vlastností, nebo stejný postup jako vydání státních dokladů. Zvláštní pravidla pro právnické osoby.</li>
 <li><strong>Správa prostředků:</strong> nízká – 1 faktor, může ho převzít určená osoba, obnova se stejnou zárukou; značná – 2 faktory, převezme pouze vlastník; vysoká – nelze vytvořit duplikát, ověřit, že převzal pouze vlastník. Vždy: pozastavení/zrušení, ochrana proti hádání/odposlechu/manipulaci, záznamy.</li>
 <li>Cíl eIDAS: uznávání autentizace mezi státy a pro služby státu; <strong>kvalifikovaní poskytovatelé identit</strong> (NIA – Mobilní klíč, eObčanka; MojeID, banky, zahraniční) vs. <strong>kvalifikovaní poskytovatelé služeb</strong> (Portál občana, daňová správa, InSIS); každá služba deklaruje požadovanou úroveň. eIDAS a NIST jsou podobné; minimální požadavky i na nejnižší úroveň: ověření jména proti dokladu, požadavky na hesla.</li>
 <li><strong>Český zákon 250/2017 Sb.</strong> – online služby veřejné správy, které vyžadují identifikaci, musí přijímat prostředky eID na úrovni <strong>značné nebo vysoké</strong> přes <strong>NIA (Národní identitní autorita, „Identita občana“)</strong>; systém eID musí být pro přeshraniční použití <strong>notifikován</strong> EU (český systém s eObčankou je notifikován na úrovni „vysoká“).</li>
 <li>Srovnání: <strong>NIST SP 800-63-3/4</strong>: IAL (záruka identity – ověření), AAL (záruka autentizátoru), FAL (federace); ISO/IEC 29115 úrovně 1–4 (nízká ≈ 2, značná ≈ 3, vysoká ≈ 4) – viz schéma na stránce přednášek; <strong>ITU X.1254</strong> (2020, obecnější).</li>
 </ul>
-<h3 id="15-6-decentralizovana-identita-prednaska-6">15.6 Decentralizovaná identita (přednáška 6)</h3>
+<h3 id="15-6-decentralizovana-identita">15.6 Decentralizovaná identita<sup class="src"><a href="#zdroj-2" title="Přednáška 6">2</a></sup></h3>
 <ul>
 <li>Vývoj: <strong>centralizovaný</strong> model (account-based – účet ve škole, v bance) → <strong>federovaný</strong> (eduroam přes školní účet, Google/Facebook, NIA → daňové přiznání) → <strong>decentralizovaný / self-sovereign</strong> (jako reálné doklady: vydavatel vydá potvrzení, uživatel si ho uloží, ověřovatel ho ověří – např. přes blockchain/registr vydavatelů, vydavatel se o použití nedozví).</li>
 <li>Příklady: přihlášení osobním certifikátem (CA neví, kde jste se přihlásili); elektronické potvrzení o studiu (VŠE neví, komu jste ho dali; příjemce musí důvěřovat pečeti); <strong>občanka v aplikaci eDoklady</strong> (ověření offline i online, platnost elektronického dokladu 2 dny).</li>
@@ -109,6 +110,15 @@
 <li><em>Co je decentralizovaná identita a EUDI Wallet?</em> Doklady v peněžence uživatele, vydavatel se nedozví o použití; povinnost do 24. 12. 2026.</li>
 <li><em>Proč směrové identifikátory?</em> Ochrana soukromí – služby nemohou identity propojit.</li>
 </ul>
+
+<section class="sources" id="zdroje">
+<h2>Zdroje</h2>
+<p>Čísla v textu odkazují na tento seznam. Přednášky a cvičení: <a href="https://4bis.vse.cz/" rel="noopener">4bis.vse.cz</a>.</p>
+<ol>
+<li id="zdroj-1">Přednáška</li>
+<li id="zdroj-2">Přednáška 6</li>
+</ol>
+</section>
 <nav class="pager"><a class="prev" href="14-eidas-a-elektronicke-podpisy-casove-znacky.html"><small>← Předchozí</small>14. eIDAS a elektronické podpisy, časové značky</a><a class="next" href="16-hesla.html"><small>Další →</small>16. Hesla</a></nav>
 </main>
 <script>

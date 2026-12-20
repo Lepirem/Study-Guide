@@ -6,7 +6,9 @@ The owner works from two computers (a laptop and a desktop) and syncs through gi
 
 ## Conventions
 - Study material is **in Czech only**, unless the owner asks for English. Keep established technical terms in their original form (hash, frame, cookie…). Don't write "haš".
-- The teacher of 4SA313 is strict, so keep the detail level high. Mark lecture-specific facts with "přednáška" or "cvičení". Where the lecture and the standards disagree, mention both.
+- Notes are for a ~15-minute oral exam: be correct, not exhaustive. Aim for at most ~50 A4 PDF pages per subject (≈ 600–800 words per question), bullets instead of text blocks, few examples, and explain in plain words what each thing is, what it does and why it matters. Put extra depth in a collapsible block or leave it out. Where the lecture and the standards disagree, mention both briefly.
+- **Sources go outside the study text.** Don't write "(přednáška)" / "(cvičení)" into sentences; put a source mark right after the claim instead (see below). The build turns it into a small superscript number and lists the sources at the end of the page.
+- **No change logs on the pages.** The build writes "Poslední aktualizace: DD.MM.YYYY" on the hub and subject pages (date of the last commit touching `<subject>/src`, or today if uncommitted) and links to the commit history. The commit history is the public changelog.
 - **Never publish** lecture slides, assignments or other students' notes. Link to the course site (https://4bis.vse.cz) instead.
 - Don't put personal data (e-mail, local paths, names) in published files.
 - Commit and push only when the owner asks. Commit messages end with a `Co-Authored-By` line for Claude.
@@ -43,6 +45,8 @@ Markdown conventions that the build relies on:
   </details>
   ```
 - The text "otázka 16" (and its declined forms) becomes a link automatically.
+- Source marks: `[[P5]]` = lecture 5, `[[C1]]` = seminar 1, `[[P]]` / `[[C]]` = unnumbered (prefer a number), `[[P5: slide 12]]` = with a note, `[[https://…]]` = a URL, `[[any text]]` = free text. Identical marks share one number. On question pages the list is at the end of the page; in the full guide it is at the very end of the file.
+- Every page has a "💬 Zpětná vazba" button that opens a pre-filled GitHub issue (form: `.github/ISSUE_TEMPLATE/zpetna-vazba.yml`, field `stranka` gets the page URL). The root `index.html` is hand-written; the build only fills the `<!--updated:…-->` markers in it.
 
 ## Adding a subject
 Create a folder named after the course code (e.g. `4it101/`) with the same structure. Extend `tools/build.js` or add a similar generator, and add a card to the root `index.html`. Use relative links only.

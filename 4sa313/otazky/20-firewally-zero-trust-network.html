@@ -10,6 +10,7 @@
 <header class="topbar">
 <a href="../../index.html">Studijní hub</a> › <a href="../index.html">4SA313</a> › <span>Otázka 20</span> · <a href="../pruvodce.html#otazka-20">v celém průvodci</a>
 <span class="spacer"></span>
+<a class="btn fb" href="https://github.com/Lepirem/Study-Guide/issues/new?template=zpetna-vazba.yml&amp;title=%5B20.+Firewally%2C+zero+trust+network+%E2%80%93+4SA313+%284BIS%29%5D+&amp;stranka=https%3A%2F%2Flepirem.github.io%2FStudy-Guide%2F4sa313%2Fotazky%2F20-firewally-zero-trust-network.html" target="_blank" rel="noopener" title="Nahlásit chybu, navrhnout zlepšení nebo poslat materiál k revizi (otevře GitHub)">💬 Zpětná vazba</a>
 <button class="pdf" type="button" onclick="window.print()" title="Otevře tisk – jako tiskárnu zvolte „Uložit jako PDF“">⤓ Uložit jako PDF</button>
 </header>
 <main>
@@ -92,7 +93,7 @@
 </li>
 <li><p>Výhody: přehled o aplikacích/uživatelích a jejich řízení, konsolidace. Nevýhody: drahé, pokles výkonu při zapnutí všech funkcí + TLS inspekce, složitost, jediný bod selhání, otázky soukromí.</p>
 </li>
-<li><p><strong>Hraniční NGFW na VŠE (přednáška – praktický příklad):</strong> <em>příchozí</em> – detekce anomálií/DoS (2–5 tis. případů denně), analýza TLS handshake, blokování skenování portů, blokování Toru, IPS (200–500 zdrojových IP denně, 20–40 typů útoků); <em>odchozí</em> – analýza TLS handshake, blokování závadných stránek (stahovaný seznam), P2P, těžby kryptoměn, IPS (2–10 podezřelých IP denně – botnety; eduroam, koleje). Pravidla: VŠE blocklist ~29 tis. IP → DENY; kategorie malicious/phishing/botnet/scanner (Shodan, Censys) → porty 1024–65535 a SMB, TELNET, FTP, IMAP, POP3 DENY; na stanice a management DENY; nepoužité subnety vše kromě 80/443/ping DENY; InSIS s ochranou proti DoS. Architektura: internet – hraniční FW – interní FW – ~30 segmentů; logy → nerd.cesnet.cz, AbuseIPDB.</p>
+<li><p><strong>Hraniční NGFW na VŠE<sup class="src"><a href="#zdroj-1" title="Přednáška – praktický příklad">1</a></sup>:</strong> <em>příchozí</em> – detekce anomálií/DoS (2–5 tis. případů denně), analýza TLS handshake, blokování skenování portů, blokování Toru, IPS (200–500 zdrojových IP denně, 20–40 typů útoků); <em>odchozí</em> – analýza TLS handshake, blokování závadných stránek (stahovaný seznam), P2P, těžby kryptoměn, IPS (2–10 podezřelých IP denně – botnety; eduroam, koleje). Pravidla: VŠE blocklist ~29 tis. IP → DENY; kategorie malicious/phishing/botnet/scanner (Shodan, Censys) → porty 1024–65535 a SMB, TELNET, FTP, IMAP, POP3 DENY; na stanice a management DENY; nepoužité subnety vše kromě 80/443/ping DENY; InSIS s ochranou proti DoS. Architektura: internet – hraniční FW – interní FW – ~30 segmentů; logy → nerd.cesnet.cz, AbuseIPDB.</p>
 </li>
 </ul>
 <h3 id="20-3-podle-umisteni">20.3 Podle umístění</h3>
@@ -108,9 +109,9 @@
 </ul>
 <p><strong>Cloudové firewally / Firewall-as-a-Service</strong> – security groups v cloudu (AWS SG, Azure NSG), FWaaS jako součást <strong>SASE/SSE</strong> (Zscaler, Cloudflare); <strong>síťové politiky kontejnerů/Kubernetes</strong>.</p>
 <p>Rozlišujte i podle formy: <strong>hardwarová appliance vs. software vs. virtuální</strong>.</p>
-<p><strong>Segmentace (přednáška):</strong> firewall/router odděluje VLAN. Cíle: omezit útoky na linkové vrstvě, kompromitace jednoho prvku ≠ kompromitace celé sítě, jednodušší pravidla. Techniky: uživatelé podle oprávnění (zaměstnanci, učebny, eduroam, koleje), servery podle služeb (studijní, knihovní), <strong>IoT zvlášť</strong> (IP telefony, kamery, ústředny, switche, sondy, kotelny), pravidla podle oprávnění (Wi-Fi, VPN, proxy a firewally s autentizací). <strong>VŠE: ~120 subnetů, ~30–40 segmentů</strong> (segmentů je méně – např. 6 kancelářských subnetů má stejná pravidla).</p>
-<p><strong>Problém perimetru (přednáška):</strong> Je M365 tenant součástí sítě? Studenti jiných škol na eduroamu? Zařízení studentů na kolejích? Učitelé s administrátorskými právy? Mají mít všichni přístup ke kamerám a IP telefonům? Pravidla VŠE jsou téměř stejná od pol. 90. let: na stanice nelze otevírat spojení zvenku; na servery jen povolené služby; SMTP ven jen z poštovních serverů; blokování MS Network a P2P; stavový firewall; nově blokování phishing/malware webů.</p>
-<p><strong>Firewall v Linuxu (přednáška):</strong> historie 2.0 IP masquerading → 2.2 ipchains → 2.4/2.6 iptables (+ ebtables, arptables) → <strong>nftables</strong> (sloučení, přehlednější syntaxe; Docker ho zatím nepodporuje); nadstavby firewalld, ufw; distribuce IPFire, OPNsense, OpenWrt. Netfilter hooky: <strong>prerouting/postrouting</strong> (NAT, Docker), <strong>forward</strong> (router), <strong>input</strong> (k lokálním procesům), <strong>output</strong>. Příklad <code>/etc/nftables.conf</code> (Debian, chain input):</p>
+<p><strong>Segmentace<sup class="src"><a href="#zdroj-2" title="Přednáška">2</a></sup>:</strong> firewall/router odděluje VLAN. Cíle: omezit útoky na linkové vrstvě, kompromitace jednoho prvku ≠ kompromitace celé sítě, jednodušší pravidla. Techniky: uživatelé podle oprávnění (zaměstnanci, učebny, eduroam, koleje), servery podle služeb (studijní, knihovní), <strong>IoT zvlášť</strong> (IP telefony, kamery, ústředny, switche, sondy, kotelny), pravidla podle oprávnění (Wi-Fi, VPN, proxy a firewally s autentizací). <strong>VŠE: ~120 subnetů, ~30–40 segmentů</strong> (segmentů je méně – např. 6 kancelářských subnetů má stejná pravidla).</p>
+<p><strong>Problém perimetru<sup class="src"><a href="#zdroj-2" title="Přednáška">2</a></sup>:</strong> Je M365 tenant součástí sítě? Studenti jiných škol na eduroamu? Zařízení studentů na kolejích? Učitelé s administrátorskými právy? Mají mít všichni přístup ke kamerám a IP telefonům? Pravidla VŠE jsou téměř stejná od pol. 90. let: na stanice nelze otevírat spojení zvenku; na servery jen povolené služby; SMTP ven jen z poštovních serverů; blokování MS Network a P2P; stavový firewall; nově blokování phishing/malware webů.</p>
+<p><strong>Firewall v Linuxu<sup class="src"><a href="#zdroj-2" title="Přednáška">2</a></sup>:</strong> historie 2.0 IP masquerading → 2.2 ipchains → 2.4/2.6 iptables (+ ebtables, arptables) → <strong>nftables</strong> (sloučení, přehlednější syntaxe; Docker ho zatím nepodporuje); nadstavby firewalld, ufw; distribuce IPFire, OPNsense, OpenWrt. Netfilter hooky: <strong>prerouting/postrouting</strong> (NAT, Docker), <strong>forward</strong> (router), <strong>input</strong> (k lokálním procesům), <strong>output</strong>. Příklad <code>/etc/nftables.conf</code> (Debian, chain input):</p>
 <pre><code>iif lo accept
 ct state established,related accept
 ct state invalid drop
@@ -156,6 +157,15 @@ reject with icmp type admin-prohibited
 <li><em>Proč segmentovat síť a kolik segmentů má VŠE?</em> Omezení šíření útoku; ~120 subnetů, ~30–40 segmentů.</li>
 <li><em>Je zero trust produkt?</em> Ne – přístup/architektura; předpokládá narušení, ověřuje každý požadavek.</li>
 </ul>
+
+<section class="sources" id="zdroje">
+<h2>Zdroje</h2>
+<p>Čísla v textu odkazují na tento seznam. Přednášky a cvičení: <a href="https://4bis.vse.cz/" rel="noopener">4bis.vse.cz</a>.</p>
+<ol>
+<li id="zdroj-1">Přednáška – praktický příklad</li>
+<li id="zdroj-2">Přednáška</li>
+</ol>
+</section>
 <nav class="pager"><a class="prev" href="19-ldap-centralizovana-autentizace.html"><small>← Předchozí</small>19. LDAP, centralizovaná autentizace</a><a class="next" href="21-tls.html"><small>Další →</small>21. TLS</a></nav>
 </main>
 <script>

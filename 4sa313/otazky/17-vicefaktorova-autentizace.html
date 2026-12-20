@@ -10,6 +10,7 @@
 <header class="topbar">
 <a href="../../index.html">Studijní hub</a> › <a href="../index.html">4SA313</a> › <span>Otázka 17</span> · <a href="../pruvodce.html#otazka-17">v celém průvodci</a>
 <span class="spacer"></span>
+<a class="btn fb" href="https://github.com/Lepirem/Study-Guide/issues/new?template=zpetna-vazba.yml&amp;title=%5B17.+V%C3%ADcefaktorov%C3%A1+autentizace+%E2%80%93+4SA313+%284BIS%29%5D+&amp;stranka=https%3A%2F%2Flepirem.github.io%2FStudy-Guide%2F4sa313%2Fotazky%2F17-vicefaktorova-autentizace.html" target="_blank" rel="noopener" title="Nahlásit chybu, navrhnout zlepšení nebo poslat materiál k revizi (otevře GitHub)">💬 Zpětná vazba</a>
 <button class="pdf" type="button" onclick="window.print()" title="Otevře tisk – jako tiskárnu zvolte „Uložit jako PDF“">⤓ Uložit jako PDF</button>
 </header>
 <main>
@@ -48,7 +49,7 @@
 </ul>
 <p><strong>MFA (vícefaktorová autentizace)</strong> = kombinace <strong>alespoň dvou faktorů z různých kategorií</strong>. Dvě hesla = jeden faktor (dvoukroková, ale ne dvoufaktorová autentizace). Logika: útočník by musel kompromitovat nezávislé věci (ukrást telefon + znát PIN). <strong>2FA</strong>.</p>
 <ul>
-<li><strong>2FA vs. 2SV (přednáška):</strong> 2FA = dva různé faktory (např. klíč chráněný heslem); 2SV = postupně (heslo, pak kód z mobilu – OTP/SMS); <em>passwordless</em> = heslo není prvním faktorem. Práva lze odstupňovat podle úrovně autentizace (jen heslo – číst; 2FA – zapisovat). V praxi nemá smysl rozlišování přehánět – udělejte <strong>model hrozeb</strong>.</li>
+<li><strong>2FA vs. 2SV<sup class="src"><a href="#zdroj-1" title="Přednáška">1</a></sup>:</strong> 2FA = dva různé faktory (např. klíč chráněný heslem); 2SV = postupně (heslo, pak kód z mobilu – OTP/SMS); <em>passwordless</em> = heslo není prvním faktorem. Práva lze odstupňovat podle úrovně autentizace (jen heslo – číst; 2FA – zapisovat). V praxi nemá smysl rozlišování přehánět – udělejte <strong>model hrozeb</strong>.</li>
 </ul>
 <h3 id="17-1a-typy-verifikatoru-podle-nist-sp-800-63b-prednaska-znat">17.1a Typy verifikátorů podle NIST SP 800-63B (přednáška – znát)</h3>
 <table>
@@ -191,7 +192,7 @@
 <li>Kombinuje vlastnictví (zařízení) + biometrii/znalost (lokálně biometrie/PIN) → MFA jedním gestem.</li>
 <li><strong>FIDO podle přednášky:</strong> <strong>FIDO UAF</strong> = passkey (PIN/otisk; pro každou aplikaci/identitu vlastní klíč + identita; při přihlášení se nezadává username); <strong>device-bound</strong> (klíč nelze získat – FIDO2 klíč, TPM, mobil) vs. <strong>syncable</strong> (synchronizovaný). <strong>FIDO U2F</strong> = druhý faktor (dotyk – potvrzení přítomnosti). Vždy nejdřív <strong>registrace</strong>; párování = bezpečné doručení veřejného klíče na server. Autentizátor: externí přes <strong>CTAP</strong> (USB token, mobil, hodinky), mobil se Secure Enclave / Android TrustZone, Windows s TPM 2.0. Vyzkoušejte webauthn.me, webauthn.io.</li>
 <li>Otázky lektora: <em>Čemu zabrání TOTP jako 2. faktor (MS Authenticator)? Čemu U2F? Rozdíl mezi SSH klíčem a FIDO UAF? Jak zálohovat TOTP tajemství? Jak zálohovat FIDO UAF na USB tokenu?</em> (SSH klíč – server ověří jen klíč, bez vazby na origin a bez atestace; FIDO – klíč pro každý origin. Záloha – druhý registrovaný token.)</li>
-<li><strong>Certifikát (přednáška):</strong> není potřeba registrace na serveru – stačí certifikát od správné CA; soukromý klíč v OS nebo v HW.</li>
+<li><strong>Certifikát<sup class="src"><a href="#zdroj-1" title="Přednáška">1</a></sup>:</strong> není potřeba registrace na serveru – stačí certifikát od správné CA; soukromý klíč v OS nebo v HW.</li>
 </ul>
 <h3 id="17-5-autentizace-bez-hesla-password-less">17.5 Autentizace bez hesla (<em>password-less</em>)</h3>
 <ul>
@@ -222,6 +223,14 @@
 <li><em>Jakou AAL má heslo + TOTP?</em> AAL2.</li>
 <li><em>Jaké verifikátory používají státy EU pro úroveň vysokou?</em> Hlavně čipové karty (18 z 26).</li>
 </ul>
+
+<section class="sources" id="zdroje">
+<h2>Zdroje</h2>
+<p>Čísla v textu odkazují na tento seznam. Přednášky a cvičení: <a href="https://4bis.vse.cz/" rel="noopener">4bis.vse.cz</a>.</p>
+<ol>
+<li id="zdroj-1">Přednáška</li>
+</ol>
+</section>
 <nav class="pager"><a class="prev" href="16-hesla.html"><small>← Předchozí</small>16. Hesla</a><a class="next" href="18-autorizace-modely-pristupu-acl.html"><small>Další →</small>18. Autorizace, modely přístupu, ACL</a></nav>
 </main>
 <script>

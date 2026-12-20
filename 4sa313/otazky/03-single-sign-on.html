@@ -10,6 +10,7 @@
 <header class="topbar">
 <a href="../../index.html">Studijní hub</a> › <a href="../index.html">4SA313</a> › <span>Otázka 3</span> · <a href="../pruvodce.html#otazka-3">v celém průvodci</a>
 <span class="spacer"></span>
+<a class="btn fb" href="https://github.com/Lepirem/Study-Guide/issues/new?template=zpetna-vazba.yml&amp;title=%5B3.+Single+sign-on+%E2%80%93+4SA313+%284BIS%29%5D+&amp;stranka=https%3A%2F%2Flepirem.github.io%2FStudy-Guide%2F4sa313%2Fotazky%2F03-single-sign-on.html" target="_blank" rel="noopener" title="Nahlásit chybu, navrhnout zlepšení nebo poslat materiál k revizi (otevře GitHub)">💬 Zpětná vazba</a>
 <button class="pdf" type="button" onclick="window.print()" title="Otevře tisk – jako tiskárnu zvolte „Uložit jako PDF“">⤓ Uložit jako PDF</button>
 </header>
 <main>
@@ -33,7 +34,7 @@
 </details>
 
 <blockquote>
-<p><strong>Pozor – „InSIS NENÍ SSO !!!“</strong> (slide přednášky). InSIS je aplikace (SP) s vlastní relací v cookies. SSO je až přihlášení do InSIS přes jiného poskytovatele identity (M365, NIA).</p>
+<p><strong>Pozor – „InSIS NENÍ SSO !!!“</strong><sup class="src"><a href="#zdroj-1" title="Přednáška – slide">1</a></sup>. InSIS je aplikace (SP) s vlastní relací v cookies. SSO je až přihlášení do InSIS přes jiného poskytovatele identity (M365, NIA).</p>
 </blockquote>
 <h3 id="3-1-zakladni-vlastnosti">3.1 Základní vlastnosti</h3>
 <ul>
@@ -44,7 +45,7 @@
 <p><strong>Výhody:</strong> jedno silné přihlášení (MFA lze vynutit centrálně), méně hesel → méně jejich opakovaného používání, heslo vidí jen IdP (menší plocha pro phishing, aplikace ho nemohou vyzradit), centrální správa účtů a jejich rušení (odcházejícímu zaměstnanci se účet zablokuje na jednom místě), audit, pohodlí uživatele.</p>
 <p><strong>Nevýhody / rizika:</strong> <strong>jediný bod selhání</strong> (výpadek IdP = nic nefunguje), <strong>jediný bod kompromitace</strong> („klíče od království“ – ukradená relace nebo účet u IdP dává přístup ke všemu), phishing přihlašovací stránky IdP, soukromí (IdP ví, kam se přihlašujete – sledování; zmírňují párové pseudonymní identifikátory), složitost implementace (chyby ve validaci podpisů, XML signature wrapping), jednotné odhlášení (<em>single logout</em>) je obtížné.</p>
 <p><strong>Výhody podle přednášky:</strong> oddělení provozu aplikace od správy autentizace; útok na jednu aplikaci neprozradí hesla; méně jmen a hesel; úspora času; méně podpory (reset hesel); v některých řešeních i cloud a autorizace API.</p>
-<h3 id="3-1a-tri-urovne-autentizace-v-aplikacich-prednaska-7">3.1a Tři úrovně autentizace v aplikacích (přednáška 7)</h3>
+<h3 id="3-1a-tri-urovne-autentizace-v-aplikacich">3.1a Tři úrovně autentizace v aplikacích<sup class="src"><a href="#zdroj-2" title="Přednáška 7">2</a></sup></h3>
 <ol>
 <li><strong>Každá aplikace má vlastní účty</strong> – snadno se programuje a instaluje; ale mnoho jmen/hesel, rušení účtů (na kterém serveru všude?), obtížně se doplňuje MFA nebo certifikáty.</li>
 <li><strong>Centralizovaná autentizace</strong> (LDAP, viz <a href="19-ldap-centralizovana-autentizace.html">otázka 19</a>) – stejná identita i verifikátor, jednodušší zakládání a rušení; ale uživatel musí <strong>důvěřovat tvůrcům všech aplikací</strong> (vidí heslo), útok na jednu aplikaci kompromituje údaje pro všechny, obtížně použitelné mimo organizaci, <strong>nepoužitelné pro cloud a API</strong> ani pro služby pro veřejnost (e-shopy).</li>
@@ -54,7 +55,7 @@
 <li>Jak aplikace drží přihlášení: IMAP – login po navázání spojení, odhlášení koncem TCP/TLS spojení (problémy: rozhraní pro automatizované hádání hesel, jak přidat MFA?, aplikace má uložené heslo → řeší OAuth2). Web: spojení po celou dobu relace neexistuje → HTTP autentizace (jméno + heslo s každým požadavkem) nebo <strong>session cookie</strong> (InSIS).</li>
 <li><strong>Typy SSO:</strong> (a) „webové“ přes cookies v rámci domény – LemonLDAP::NG, CAS (handler zachytí požadavek → přesměruje na portál → autentizace → SSO cookie s klíčem relace → handler ji ověří a předá aplikaci údaje v HTTP hlavičkách); výhody: heslo neunikne v aplikacích, snadno MFA; nevýhody: nefunguje mimo organizaci (cookies jsou vázané na doménu), ne pro API, ne pro veřejnost, není standardizované. (b) <strong>federované protokoly</strong> – SAML, OpenID Connect. (c) <strong>Kerberos</strong> – lokální sítě (Unix, Active Directory).</li>
 </ul>
-<p><strong>Historie (tabulka přednášky):</strong></p>
+<p><strong>Historie<sup class="src"><a href="#zdroj-3" title="Přednáška – tabulka">3</a></sup>:</strong></p>
 <table>
 <thead>
 <tr>
@@ -137,7 +138,7 @@
 <li>Struktura JWT: <code>base64url(header).base64url(payload).base64url(signature)</code> – podepsaný, <strong>nešifrovaný</strong> (přečíst ho může kdokoli!).</li>
 <li>Tok podle přednášky: klient (RP) → OP; OP uživatele autentizuje; vrátí <strong>ID token</strong> a obvykle i <strong>access token</strong>; klient s access tokenem požádá o další údaje (UserInfo). Konfigurace VŠE: <code>https://login.microsoftonline.com/vse.onmicrosoft.com/.well-known/openid-configuration</code>.</li>
 </ul>
-<h3 id="3-4a-saml-a-federace-na-vse-priklady-z-prednasky">3.4a SAML a federace na VŠE (příklady z přednášky)</h3>
+<h3 id="3-4a-saml-a-federace-na-vse">3.4a SAML a federace na VŠE<sup class="src"><a href="#zdroj-4" title="Přednáška – příklady">4</a></sup></h3>
 <ul>
 <li>SAML přes HTTP POST, XML, předává atributy (e-mail, skupiny), podnikové prostředí; volba IdP – Shibboleth (CESNET), M365, NIA; souhlas s předáním údajů. SP musí mít certifikát IdP a IdP certifikát SP; podepisují (a mohou šifrovat) požadavky i odpovědi. Nevýhoda: <strong>neřeší API</strong>.</li>
 <li><strong>Shibboleth</strong> = SAML 2.0 + definované atributy + výběr IdP (discovery service); akademická federace <strong>eduID.cz</strong>; mezi každým IdP a SP se domlouvá autentizace a atributy; <strong>eduGAIN</strong> – nadstavba mezi federacemi, základní atributy se nemusí domlouvat. <strong>ADFS</strong> = SAML od Microsoftu (cvičení: přihlášení na adobe.com školním účtem a sledování přesměrování v DevTools).</li>
@@ -192,6 +193,17 @@
 <li><em>Proč nestačí SSO přes cookies (LemonLDAP, CAS) pro cloud?</em> Cookies jsou vázané na doménu, nefunguje mimo organizaci ani pro API.</li>
 <li><em>Proč Thunderbird po přihlášení k O365 nepotřebuje heslo?</em> Má uložený OAuth 2 refresh token.</li>
 </ul>
+
+<section class="sources" id="zdroje">
+<h2>Zdroje</h2>
+<p>Čísla v textu odkazují na tento seznam. Přednášky a cvičení: <a href="https://4bis.vse.cz/" rel="noopener">4bis.vse.cz</a>.</p>
+<ol>
+<li id="zdroj-1">Přednáška – slide</li>
+<li id="zdroj-2">Přednáška 7</li>
+<li id="zdroj-3">Přednáška – tabulka</li>
+<li id="zdroj-4">Přednáška – příklady</li>
+</ol>
+</section>
 <nav class="pager"><a class="prev" href="02-distribuce-klicu.html"><small>← Předchozí</small>2. Distribuce klíčů</a><a class="next" href="04-proxy-servery-ids-a-ips.html"><small>Další →</small>4. Proxy servery, IDS a IPS</a></nav>
 </main>
 <script>

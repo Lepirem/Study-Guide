@@ -9,6 +9,51 @@ const { Marked } = require('marked');
 const ROOT = path.join(__dirname, '..');
 const SUBJ = path.join(ROOT, '4sa313');
 const OUT_Q = path.join(SUBJ, 'otazky');
+const { execSync } = require('child_process');
+
+// GitHub repo a web (pro tlačítko Zpětná vazba a historii změn)
+const REPO = 'https://github.com/Lepirem/Study-Guide';
+const SITE = 'https://lepirem.github.io/Study-Guide/';
+const HISTORY = REPO + '/commits/main';
+
+// ---------- datum poslední aktualizace ----------
+// Datum posledního commitu, který změnil dané cesty; necommitnuté změny = dnešek.
+function lastUpdated(paths) {
+  const git = cmd => execSync(cmd, { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+  let d = null;
+  try {
+    if (!git('git status --porcelain -- ' + paths.join(' '))) d = git('git log -1 --format=%cs -- ' + paths.join(' '));
+  } catch (e) { /* bez gitu → dnešek */ }
+  const [y, m, day] = (d || new Date().toISOString().slice(0, 10)).split('-');
+  return `${day}.${m}.${y}`;
+}
+
+// ---------- zdroje: [[P5]], [[C1]], [[P]], [[C]], [[P5: poznámka]], [[https://…]], [[libovolný text]] ----------
+// V textu se z nich stane malé horní číslo, seznam zdrojů je na konci stránky.
+const SRC_RE = /\[\[([^\[\]\n]+?)\]\]/g;
+const COURSE = 'https://4bis.vse.cz/';
+function srcLabel(key) {
+  let m = key.match(/^([PC])(\d*)\s*(?::\s*(.+))?$/);
+  if (m) return esc((m[1] === 'P' ? 'Přednáška' : 'Cvičení') + (m[2] ? ' ' + m[2] : '') + (m[3] ? ' – ' + m[3] : ''));
+  if (/^https?:\/\//.test(key)) return `<a href="${esc(key)}" rel="noopener">${esc(key)}</a>`;
+  return esc(key);
+}
+const newSources = () => ({ map: new Map(), list: [] });
+function applySources(html, st) {
+  return html.split(/(<pre[\s\S]*?<\/pre>|<code>[\s\S]*?<\/code>)/).map((part, i) => i % 2 ? part :
+    part.replace(SRC_RE, (all, raw) => {
+      const key = raw.trim().replace(/&quot;/g, '"').replace(/&amp;/g, '&');
+      let n = st.map.get(key);
+      if (!n) { n = st.list.length + 1; st.map.set(key, n); st.list.push(key); }
+      return `<sup class="src"><a href="#zdroj-${n}" title="${stripTags(srcLabel(key))}">${n}</a></sup>`;
+    })).join('');
+}
+function sourcesHtml(st) {
+  if (!st.list.length) return '';
+  return `\n<section class="sources" id="zdroje">\n<h2>Zdroje</h2>\n<p>Čísla v textu odkazují na tento seznam. Přednášky a cvičení: <a href="${COURSE}" rel="noopener">4bis.vse.cz</a>.</p>\n<ol>\n` +
+    st.list.map((k, i) => `<li id="zdroj-${i + 1}">${srcLabel(k)}</li>`).join('\n') + '\n</ol>\n</section>\n';
+}
+const stripSrc = s => String(s).replace(SRC_RE, '');
 
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const stripTags = s => String(s).replace(/<[^>]+>/g, '');
@@ -73,7 +118,7 @@ function makeMarked(opts) {
         if (!opts.h2Back || (sec && sec.id === 'obsah')) return `<h2 id="${id}">${text}</h2>\n`;
         return `<h2 id="${id}"><a class="toc-back" href="${opts.h2Back}" title="${esc(opts.h2BackTitle)}">${text}</a></h2>\n`;
       }
-      const id = uniq(slugify(raw) || 'sekce');
+      const id = uniq(slugify(stripSrc(raw)) || 'sekce');
       return `<h${level} id="${id}">${text}</h${level}>\n`;
     }
   };
@@ -86,7 +131,12 @@ addEventListener('beforeprint',function(){document.querySelectorAll('details').f
 addEventListener('afterprint',function(){document.querySelectorAll('details[data-was-closed]').forEach(function(d){d.open=false;d.removeAttribute('data-was-closed')})});
 </script>`;
 
-function page({ title, depth, nav, body, desc }) {
+function feedbackUrl(title, rel) {
+  const q = new URLSearchParams({ template: 'zpetna-vazba.yml', title: '[' + title + '] ', stranka: SITE + rel });
+  return REPO + '/issues/new?' + q.toString();
+}
+
+function page({ title, depth, nav, body, desc, rel }) {
   const up = '../'.repeat(depth);
   return `<!DOCTYPE html>
 <html lang="cs">
@@ -100,6 +150,7 @@ ${desc ? `<meta name="description" content="${esc(desc)}">\n` : ''}<link rel="st
 <header class="topbar">
 ${nav}
 <span class="spacer"></span>
+<a class="btn fb" href="${esc(feedbackUrl(title, rel))}" target="_blank" rel="noopener" title="Nahlásit chybu, navrhnout zlepšení nebo poslat materiál k revizi (otevře GitHub)">💬 Zpětná vazba</a>
 <button class="pdf" type="button" onclick="window.print()" title="Otevře tisk – jako tiskárnu zvolte „Uložit jako PDF“">⤓ Uložit jako PDF</button>
 </header>
 <main>
@@ -114,6 +165,7 @@ ${PRINT_JS}
 const write = (file, html) => { fs.mkdirSync(path.dirname(file), { recursive: true }); fs.writeFileSync(file, html); console.log('  ' + path.relative(ROOT, file)); };
 
 console.log('Generuji stránky:');
+const SUBJ_UPDATED = lastUpdated(['4sa313/src']);
 
 // ---------- 1) celý průvodce ----------
 {
@@ -128,8 +180,10 @@ console.log('Generuji stránky:');
   }).join('\n');
   md = lines.slice(0, ob.start).join('\n') + '\n' + obMd + '\n---\n\n' + lines.slice(ob.end).join('\n');
   md = linkRefs(md, p => '#' + p.id);
-  const body = makeMarked({ h2Back: '#obsah', h2BackTitle: 'Zpět na obsah' }).parse(md);
+  const st = newSources();
+  const body = applySources(makeMarked({ h2Back: '#obsah', h2BackTitle: 'Zpět na obsah' }).parse(md), st) + sourcesHtml(st);
   write(path.join(SUBJ, 'pruvodce.html'), page({
+    rel: '4sa313/pruvodce.html',
     title: '4SA313 (4BIS) – kompletní průvodce ke zkoušce',
     desc: 'Studijní průvodce k ústní zkoušce z předmětu 4SA313 Bezpečnost informačních systémů.',
     depth: 1,
@@ -143,11 +197,13 @@ const label = p => p.num ? `${p.num}. ${p.short}` : `Příloha ${p.letter}: ${p.
 pages.forEach((p, i) => {
   const prev = pages[i - 1], next = pages[i + 1];
   const md = linkRefs(p.md, q => q.file);
-  const body = makeMarked({ h2Back: '../index.html#otazky', h2BackTitle: 'Zpět na seznam otázek' }).parse(md) +
+  const st = newSources();
+  const body = applySources(makeMarked({ h2Back: '../index.html#otazky', h2BackTitle: 'Zpět na seznam otázek' }).parse(md), st) + sourcesHtml(st) +
     `<nav class="pager">${prev ? `<a class="prev" href="${prev.file}"><small>← Předchozí</small>${esc(label(prev))}</a>` : ''}` +
     `${next ? `<a class="next" href="${next.file}"><small>Další →</small>${esc(label(next))}</a>` : ''}</nav>`;
   write(path.join(OUT_Q, p.file), page({
     title: `${label(p)} – 4SA313 (4BIS)`,
+    rel: '4sa313/otazky/' + p.file,
     depth: 2,
     nav: `<a href="../../index.html">Studijní hub</a> › <a href="../index.html">4SA313</a> › <span>${p.num ? 'Otázka ' + p.num : 'Příloha ' + p.letter}</span> · <a href="../pruvodce.html#${p.id}">v celém průvodci</a>`,
     body
@@ -157,8 +213,10 @@ pages.forEach((p, i) => {
 // ---------- 3) řešené příklady ----------
 {
   const md = linkRefs(fs.readFileSync(path.join(SUBJ, 'src', 'priklady.md'), 'utf8').replace(/\r\n/g, '\n'), q => 'otazky/' + q.file);
-  const body = makeMarked({}).parse(md);
+  const st = newSources();
+  const body = applySources(makeMarked({}).parse(md), st) + sourcesHtml(st);
   write(path.join(SUBJ, 'priklady.html'), page({
+    rel: '4sa313/priklady.html',
     title: 'Řešené příklady ze cvičení – 4SA313 (4BIS)',
     depth: 1,
     nav: `<a href="../index.html">Studijní hub</a> › <a href="index.html">4SA313</a> › <span>Řešené příklady</span>`,
@@ -186,14 +244,25 @@ pages.forEach((p, i) => {
 ${qCards}
 </div>
 
-<p class="note">Neoficiální studentský materiál – nejde o oficiální podklady předmětu. V případě rozporu mají přednost přednášky a materiály vyučujících.</p>`;
+<p class="note">Neoficiální studentský materiál – nejde o oficiální podklady předmětu. V případě rozporu mají přednost přednášky a materiály vyučujících.</p>
+<p class="updated">Poslední aktualizace: ${SUBJ_UPDATED} · <a href="${REPO}/commits/main/4sa313" rel="noopener">historie změn</a> · <a href="${REPO}/issues" rel="noopener">hlášení a návrhy</a></p>`;
   write(path.join(SUBJ, 'index.html'), page({
+    rel: '4sa313/index.html',
     title: '4SA313 (4BIS) – Bezpečnost informačních systémů',
     desc: 'Studijní materiály k předmětu 4SA313 Bezpečnost informačních systémů (4BIS).',
     depth: 1,
     nav: `<a href="../index.html">Studijní hub</a> › <span>4SA313</span>`,
     body
-  }).replace(/<span class="spacer"><\/span>\n<button[^\n]*\n/, ''));
+  }).replace(/<button class="pdf"[^\n]*\n/, ''));
+}
+
+// ---------- 5) hlavní stránka hubu: data aktualizace (ručně psaný index.html, značky <!--updated:…-->) ----------
+{
+  const f = path.join(ROOT, 'index.html');
+  let html = fs.readFileSync(f, 'utf8');
+  html = html.replace(/<!--updated:4sa313-->[\s\S]*?<!--\/updated-->/, `<!--updated:4sa313-->${SUBJ_UPDATED}<!--/updated-->`)
+             .replace(/<!--updated:hub-->[\s\S]*?<!--\/updated-->/, `<!--updated:hub-->${lastUpdated(['4sa313/src', 'assets'])}<!--/updated-->`);
+  write(f, html);
 }
 
 console.log('Hotovo.');

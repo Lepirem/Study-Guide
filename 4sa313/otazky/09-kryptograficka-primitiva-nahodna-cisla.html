@@ -10,6 +10,7 @@
 <header class="topbar">
 <a href="../../index.html">Studijní hub</a> › <a href="../index.html">4SA313</a> › <span>Otázka 9</span> · <a href="../pruvodce.html#otazka-9">v celém průvodci</a>
 <span class="spacer"></span>
+<a class="btn fb" href="https://github.com/Lepirem/Study-Guide/issues/new?template=zpetna-vazba.yml&amp;title=%5B9.+Kryptografick%C3%A1+primitiva%2C+n%C3%A1hodn%C3%A1+%C4%8D%C3%ADsla+%E2%80%93+4SA313+%284BIS%29%5D+&amp;stranka=https%3A%2F%2Flepirem.github.io%2FStudy-Guide%2F4sa313%2Fotazky%2F09-kryptograficka-primitiva-nahodna-cisla.html" target="_blank" rel="noopener" title="Nahlásit chybu, navrhnout zlepšení nebo poslat materiál k revizi (otevře GitHub)">💬 Zpětná vazba</a>
 <button class="pdf" type="button" onclick="window.print()" title="Otevře tisk – jako tiskárnu zvolte „Uložit jako PDF“">⤓ Uložit jako PDF</button>
 </header>
 <main>
@@ -58,7 +59,7 @@
 <li><strong>Kryptografická agilita</strong> – schopnost měnit algoritmy (verze, vyjednávání šifrovacích sad) – vyjednávání ale umožňuje downgrade útoky.</li>
 <li>Přednáška: protokoly řeší složitější / reálné problémy, skládají se z více primitiv („kryptosystém“); příklady: <strong>TLS, SSH, Kerberos, blockchain, PKI, časová razítka</strong>.</li>
 </ul>
-<h3 id="9-2a-dukaz-s-nulovou-znalosti-schnorruv-protokol-prednaska-4">9.2a Důkaz s nulovou znalostí – Schnorrův protokol (přednáška 4)</h3>
+<h3 id="9-2a-dukaz-s-nulovou-znalosti-schnorruv-protokol">9.2a Důkaz s nulovou znalostí – Schnorrův protokol<sup class="src"><a href="#zdroj-1" title="Přednáška 4">1</a></sup></h3>
 <p>Peggy (<em>prover</em>) chce Victorovi (<em>verifier</em>) dokázat, že zná tajné <strong>x</strong>, kde veřejný klíč <strong>Y = gˣ mod p</strong>, aniž by x prozradila.</p>
 <ul>
 <li><strong>Naivně:</strong> pošle x → Victor ověří, ale x se dozví (jen <em>proof of knowledge</em>).</li>
@@ -109,7 +110,7 @@
 <li><strong>TRNG příklady:</strong> kostka, ruleta, losování Sazky, radioaktivní rozpad, tepelný šum, lavinová dioda, atmosférický šum, RDRAND; výstup je nutné upravovat (čistit) a monitorovat.</li>
 <li><strong>PRNG zevnitř:</strong> seed → interní stav → výstupní funkce (např. modulo). <strong>Interní stav musí být větší než výstup</strong> (stav 256 b → výstup 128 b → 2¹²⁸ možností). <code>java.util.Random</code> má stav 48 b a výstup 32 b; LCG v jazyce C používá konstanty 1 103 515 245 a 12 345, seed 2³²; periodicita – obrázek „Random vs. SecureRandom“ ukazuje viditelné vzory.</li>
 <li><strong>CSPRNG:</strong> bezpečné zdroje entropie pro seed + <strong>průběžné doplňování</strong> náhody; NIST SP 800-90A definuje 4 algoritmy, z toho 2 se nedoporučují (Dual_EC); Linux používá ChaCha20; <em>forward secrecy u PRNG</em> = ze stavu nelze spočítat dřívější čísla. <strong>CTR_DRBG:</strong> z klíče a seedu se šifrováním bloků a XORem s entropií vytvoří klíč a nonce → v CTR módu se šifrují nonce+1, nonce+2… → výstupem jsou náhodná čísla (max. 2⁴⁸ bloků na jedno naseedování).</li>
-<li><strong>Chyby z praxe (přednáška):</strong> 1978 <code>crypt()</code> – počáteční hesla studentů z generátoru s vnitřním stavem jen 2¹⁶; <strong>Kaspersky Password Manager</strong> – seed = čas v sekundách (<del>2²⁵ s za rok; při znalosti času založení stačí ~100 pokusů; opraveno 2019/20); <strong>Debian 2006–2008</strong> – jako entropie zůstal jen PID (1–32 768); <strong>UUID v4</strong> duplicity (</del>1 milion denně, po roce provozu) kvůli špatnému generátoru.</li>
+<li><strong>Chyby z praxe<sup class="src"><a href="#zdroj-2" title="Přednáška">2</a></sup>:</strong> 1978 <code>crypt()</code> – počáteční hesla studentů z generátoru s vnitřním stavem jen 2¹⁶; <strong>Kaspersky Password Manager</strong> – seed = čas v sekundách (<del>2²⁵ s za rok; při znalosti času založení stačí ~100 pokusů; opraveno 2019/20); <strong>Debian 2006–2008</strong> – jako entropie zůstal jen PID (1–32 768); <strong>UUID v4</strong> duplicity (</del>1 milion denně, po roce provozu) kvůli špatnému generátoru.</li>
 </ul>
 <h3 id="osnova-odpovedi">Osnova odpovědi</h3>
 <p>Definice primitiva + výčet podle kategorií → definice protokolu, příklady, útoky na protokoly (MITM, replay, downgrade), bezpečná primitiva ≠ bezpečný protokol → proč na náhodnosti záleží (klíče, nonce, IV, sůl, k v ECDSA) → TRNG vs. PRNG vs. CSPRNG (vlastnosti) → implementace v OS (/dev/urandom) → selhání (Debian, Dual_EC, PS3).</p>
@@ -121,6 +122,15 @@
 <li><em>Jak funguje důkaz s nulovou znalostí?</em> Schnorr – závazek, výzva, odpověď.</li>
 <li><em>Proč selhal Kaspersky Password Manager?</em> Seed z času.</li>
 </ul>
+
+<section class="sources" id="zdroje">
+<h2>Zdroje</h2>
+<p>Čísla v textu odkazují na tento seznam. Přednášky a cvičení: <a href="https://4bis.vse.cz/" rel="noopener">4bis.vse.cz</a>.</p>
+<ol>
+<li id="zdroj-1">Přednáška 4</li>
+<li id="zdroj-2">Přednáška</li>
+</ol>
+</section>
 <nav class="pager"><a class="prev" href="08-cile-kryptografie-steganografie.html"><small>← Předchozí</small>8. Cíle kryptografie, steganografie</a><a class="next" href="10-sifrovani-se-sdilenym-klicem.html"><small>Další →</small>10. Šifrování se sdíleným klíčem</a></nav>
 </main>
 <script>

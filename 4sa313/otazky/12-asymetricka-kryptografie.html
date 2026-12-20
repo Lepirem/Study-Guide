@@ -10,6 +10,7 @@
 <header class="topbar">
 <a href="../../index.html">Studijní hub</a> › <a href="../index.html">4SA313</a> › <span>Otázka 12</span> · <a href="../pruvodce.html#otazka-12">v celém průvodci</a>
 <span class="spacer"></span>
+<a class="btn fb" href="https://github.com/Lepirem/Study-Guide/issues/new?template=zpetna-vazba.yml&amp;title=%5B12.+Asymetrick%C3%A1+kryptografie+%E2%80%93+4SA313+%284BIS%29%5D+&amp;stranka=https%3A%2F%2Flepirem.github.io%2FStudy-Guide%2F4sa313%2Fotazky%2F12-asymetricka-kryptografie.html" target="_blank" rel="noopener" title="Nahlásit chybu, navrhnout zlepšení nebo poslat materiál k revizi (otevře GitHub)">💬 Zpětná vazba</a>
 <button class="pdf" type="button" onclick="window.print()" title="Otevře tisk – jako tiskárnu zvolte „Uložit jako PDF“">⤓ Uložit jako PDF</button>
 </header>
 <main>
@@ -70,7 +71,7 @@
 <li>Křivky: <strong>NIST P-256, P-384, P-521</strong> (secp256r1…), <strong>Curve25519 / X25519</strong> (výměna klíčů), <strong>Ed25519 / Ed448</strong> (podpisy EdDSA – deterministická nonce, rychlé, odolné proti chybnému použití), secp256k1 (Bitcoin), Brainpool (EU).</li>
 <li><strong>Křivky podle přednášky:</strong> EC navrženy 1985, standard 2005. P-256 (secp256r1 = prime256v1) – 128 b síly, P-384 – 192, P-521 – 256 (NIST, návrh NSA); <strong>Curve25519</strong> – 128 b, Bernstein 2005, NIST 2019, „bezpečnostní prvky návrhu“ (minimalizace chyb implementace); <strong>Curve448</strong> – 224 b, M. Hamburg 2015, NIST 2019. Užití: ECDH/ECDHE, X25519, X448; ECDSA (hash volitelný, potřebuje nonce); <strong>Ed25519</strong> (2011, SHA-512 + Curve25519, nonce odvozen z hashe zprávy a části klíče); Ed448 (SHAKE256 + Curve448); ECIES – minimální užití.</li>
 <li><strong>Výkon EC (podpisů/s / ověření/s):</strong> nistp256 30 506 / 10 207; ed25519 18 194 / 6 679; nistp384 842 / 1 032; ed448 2 476 / 1 331; nistp521 356 / 459. Podpis ≈ stejně rychlý jako ověření; podpis výrazně rychlejší než u RSA, ověření pomalejší.</li>
-<li><strong>RSA vs. ECC (přednáška):</strong> RSA – jednoduchý, standardy PKCS, zpomaluje se s délkou klíče, rychlé šifrování/ověření, pomalé dešifrování/podpis, bez efemérní výměny klíčů. ECC – náročnější implementace (EdDSA proti chybám), kratší klíče i podpisy, rychlejší generování klíče, asi zranitelnější kvantovými počítači (menší klíč). Všechny 3 skupiny jsou vůči kvantům málo odolné. V PGP se používají zvláštní páry pro podpis a šifrování.</li>
+<li><strong>RSA vs. ECC<sup class="src"><a href="#zdroj-1" title="Přednáška">1</a></sup>:</strong> RSA – jednoduchý, standardy PKCS, zpomaluje se s délkou klíče, rychlé šifrování/ověření, pomalé dešifrování/podpis, bez efemérní výměny klíčů. ECC – náročnější implementace (EdDSA proti chybám), kratší klíče i podpisy, rychlejší generování klíče, asi zranitelnější kvantovými počítači (menší klíč). Všechny 3 skupiny jsou vůči kvantům málo odolné. V PGP se používají zvláštní páry pro podpis a šifrování.</li>
 <li>Výhody: kratší klíče i podpisy, rychlejší, menší nároky na přenos/energii (čipové karty, mobily). Úskalí ECDSA: nonce k musí být tajné a unikátní (hack PS3); EdDSA ho odvozuje deterministicky.</li>
 </ul>
 <p><strong>Kvantová hrozba:</strong> <strong>Shorův algoritmus</strong> na velkém kvantovém počítači řeší faktorizaci i oba diskrétní logaritmy v polynomiálním čase → RSA, DH i ECC jsou prolomené. <strong>Groverův algoritmus</strong> symetrickou bezpečnost jen půlí (AES-256 → 128 bitů) → symetrická kryptografie s delšími klíči přežije. <strong>Postkvantová kryptografie (PQC)</strong>, standardy NIST ze srpna 2024: <strong>ML-KEM</strong> (Kyber, FIPS 203 – zapouzdření klíče, mřížky), <strong>ML-DSA</strong> (Dilithium, FIPS 204 – podpisy, mřížky), <strong>SLH-DSA</strong> (SPHINCS+, FIPS 205 – podpisy založené na hashování), připravuje se FN-DSA (Falcon); HQC vybrán v roce 2025 jako záložní KEM. <strong>„Harvest now, decrypt later“</strong> → hybridní výměna klíčů se nasazuje už nyní (X25519MLKEM768 v TLS, mlkem768x25519 jako výchozí v OpenSSH 10).</p>
@@ -146,8 +147,8 @@
 </ul>
 <h3 id="12-5-sila-zabezpeceni-security-strength">12.5 Síla zabezpečení (<em>security strength</em>)</h3>
 <ul>
-<li><strong>Entropie vs. síla zabezpečení (přednáška):</strong> entropie (Shannon) = log₂ počtu stejně pravděpodobných možností (náhodný 4místný PIN = log₂ 10⁴ ≈ 13,3 b); síla = log₂ počtu operací/pokusů nutných k prolomení. AES-128 má reálně <strong>126,1 b</strong> (slabiny algoritmu), kvantově ~64 b; sílu dále snižuje klíč odvozený z hesla, kvalita generátoru a postranní kanály (nešifrovaná kopie na disku, uložený klíč, podvržený RNG).</li>
-<li><strong>Kolik dokáže útočník – hrubá síla (odhad přednášky, 2020):</strong> jednotlivec CPU/týden <strong>42 b</strong>; GPU/měsíc <strong>52 b</strong>; firma, půl roku, 20 000 USD <strong>59 b</strong>; NSA, rok, 1 mil. USD <strong>74 b</strong>; NSA, rok, 1 mld. USD <strong>85 b</strong>; bitcoinová síť hodina <strong>78 b</strong>, rok <strong>91 b</strong> (tyto hodnoty se používají i v řešených příkladech ze cvičení).</li>
+<li><strong>Entropie vs. síla zabezpečení<sup class="src"><a href="#zdroj-1" title="Přednáška">1</a></sup>:</strong> entropie (Shannon) = log₂ počtu stejně pravděpodobných možností (náhodný 4místný PIN = log₂ 10⁴ ≈ 13,3 b); síla = log₂ počtu operací/pokusů nutných k prolomení. AES-128 má reálně <strong>126,1 b</strong> (slabiny algoritmu), kvantově ~64 b; sílu dále snižuje klíč odvozený z hesla, kvalita generátoru a postranní kanály (nešifrovaná kopie na disku, uložený klíč, podvržený RNG).</li>
+<li><strong>Kolik dokáže útočník – hrubá síla<sup class="src"><a href="#zdroj-2" title="Přednáška – odhad 2020">2</a></sup>:</strong> jednotlivec CPU/týden <strong>42 b</strong>; GPU/měsíc <strong>52 b</strong>; firma, půl roku, 20 000 USD <strong>59 b</strong>; NSA, rok, 1 mil. USD <strong>74 b</strong>; NSA, rok, 1 mld. USD <strong>85 b</strong>; bitcoinová síť hodina <strong>78 b</strong>, rok <strong>91 b</strong> (tyto hodnoty se používají i v řešených příkladech ze cvičení).</li>
 <li><strong>Fyzikální mez:</strong> termodynamická mez ≈ 4,4·10⁻¹⁶ J na změnu bitu; veškerá energie ČR za rok 2019 (62 TWh) by teoreticky stačila na ~2¹⁹² operací; pro 128bitový klíč (kvantově 64 b) stačí ~10 kWh. Narozeninové útoky kvantovým počítačem → cca třetina bitů.</li>
 <li><strong>Počet operací (jako mocnina dvou) potřebný k prolomení algoritmu nejlepším známým útokem</strong>: „síla zabezpečení <em>n</em> bitů“ = cca <strong>2ⁿ</strong> operací. Definováno v NIST SP 800-57.</li>
 <li>U ideální symetrické šifry je síla = délka klíče (hrubá síla přes 2ᵏ klíčů). U asymetrických je kvůli struktuře mnohem nižší než délka klíče (faktorizace je subexponenciální) → RSA 3072 ≈ 128 bitů. U ECC ≈ polovina velikosti klíče (Pollardova rho, √). U hashů: kolize n/2, vzor n.</li>
@@ -169,6 +170,15 @@
 <li><em>Proč se nedoporučuje RSA 15360?</em> Extrémně pomalé (2,5 podpisu/s) → DoS; pro takovou sílu použít EC.</li>
 <li><em>Je 112 bitů v pořádku?</em> NIST do 2030 ano, lektor: legacy, servery 128.</li>
 </ul>
+
+<section class="sources" id="zdroje">
+<h2>Zdroje</h2>
+<p>Čísla v textu odkazují na tento seznam. Přednášky a cvičení: <a href="https://4bis.vse.cz/" rel="noopener">4bis.vse.cz</a>.</p>
+<ol>
+<li id="zdroj-1">Přednáška</li>
+<li id="zdroj-2">Přednáška – odhad 2020</li>
+</ol>
+</section>
 <nav class="pager"><a class="prev" href="11-hasovaci-funkce-overovani-integrity-zprav.html"><small>← Předchozí</small>11. Hašovací funkce, ověřování integrity zpráv</a><a class="next" href="13-certifikaty-infrastruktura-verejnych-klicu-pki.html"><small>Další →</small>13. Certifikáty, infrastruktura veřejných klíčů (PKI)</a></nav>
 </main>
 <script>

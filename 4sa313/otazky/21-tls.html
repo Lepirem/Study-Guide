@@ -10,6 +10,7 @@
 <header class="topbar">
 <a href="../../index.html">Studijní hub</a> › <a href="../index.html">4SA313</a> › <span>Otázka 21</span> · <a href="../pruvodce.html#otazka-21">v celém průvodci</a>
 <span class="spacer"></span>
+<a class="btn fb" href="https://github.com/Lepirem/Study-Guide/issues/new?template=zpetna-vazba.yml&amp;title=%5B21.+TLS+%E2%80%93+4SA313+%284BIS%29%5D+&amp;stranka=https%3A%2F%2Flepirem.github.io%2FStudy-Guide%2F4sa313%2Fotazky%2F21-tls.html" target="_blank" rel="noopener" title="Nahlásit chybu, navrhnout zlepšení nebo poslat materiál k revizi (otevře GitHub)">💬 Zpětná vazba</a>
 <button class="pdf" type="button" onclick="window.print()" title="Otevře tisk – jako tiskárnu zvolte „Uložit jako PDF“">⤓ Uložit jako PDF</button>
 </header>
 <main>
@@ -81,7 +82,7 @@
 </tbody></table>
 <p>Útoky, které je dobré znát (jménem): BEAST, CRIME/BREACH (komprese), Lucky13, POODLE, <strong>Heartbleed</strong> (2014 – chyba v OpenSSL vyzrazující paměť včetně soukromých klíčů – chyba implementace, ne protokolu), FREAK/Logjam (downgrade na exportní šifry), DROWN, ROBOT (RSA padding), Sweet32 (64bitové bloky).</p>
 <ul>
-<li>Podle slidu dále: 1999 TLS 1.0, 2006 1.1, 2008 1.2, 2018 1.3, <strong>2021 QUIC (HTTP/3)</strong>. Souhrn útoků na SSL 2/3 a TLS: <strong>RFC 7457</strong>. Statistiky nasazení – Cloudflare Radar; <strong>na VŠE žádný server nepodporuje QUIC, www a InSIS ani HTTP/2</strong> (stav podle přednášky).</li>
+<li>Podle slidu dále: 1999 TLS 1.0, 2006 1.1, 2008 1.2, 2018 1.3, <strong>2021 QUIC (HTTP/3)</strong>. Souhrn útoků na SSL 2/3 a TLS: <strong>RFC 7457</strong>. Statistiky nasazení – Cloudflare Radar; <strong>na VŠE žádný server nepodporuje QUIC, www a InSIS ani HTTP/2</strong><sup class="src"><a href="#zdroj-1" title="Přednáška">1</a></sup>.</li>
 </ul>
 <h3 id="21-2-pouziti">21.2 Použití</h3>
 <ul>
@@ -103,7 +104,7 @@
 <li>Vrstva: mezi transportní (TCP) a aplikační – podprotokoly: <strong>Handshake protocol</strong>, <strong>Record protocol</strong> (fragmentuje, šifruje a autentizuje aplikační data), Alert protocol, (ChangeCipherSpec v ≤ 1.2).</li>
 </ul>
 <h3 id="21-3-handshake-protokol">21.3 Handshake protokol</h3>
-<p><strong>Cíle handshaku (přednáška):</strong> domluvit parametry; autentizovat server (+ klienta); dohodnout master secret; detekovat změny třetí stranou; umožnit obnovu spojení.</p>
+<p><strong>Cíle handshaku<sup class="src"><a href="#zdroj-1" title="Přednáška">1</a></sup>:</strong> domluvit parametry; autentizovat server (+ klienta); dohodnout master secret; detekovat změny třetí stranou; umožnit obnovu spojení.</p>
 <p><strong>Diagram z přednášky (TLS 1.3 nad TCP):</strong></p>
 <pre><code>Klient                                        Server
   |--- TCP SYN -------------------------------&gt;|
@@ -189,6 +190,14 @@
 <li><em>Jak otestujete STARTTLS na poštovním serveru?</em> <code>openssl s_client -starttls smtp -connect vse.vse.cz:25</code> nebo <code>testssl --starttls smtp</code>.</li>
 <li><em>Kdy byla SSL 2.0 / 3.0?</em> Podle přednášky 1994 / 1995 (veřejně 1995 / 1996).</li>
 </ul>
+
+<section class="sources" id="zdroje">
+<h2>Zdroje</h2>
+<p>Čísla v textu odkazují na tento seznam. Přednášky a cvičení: <a href="https://4bis.vse.cz/" rel="noopener">4bis.vse.cz</a>.</p>
+<ol>
+<li id="zdroj-1">Přednáška</li>
+</ol>
+</section>
 <nav class="pager"><a class="prev" href="20-firewally-zero-trust-network.html"><small>← Předchozí</small>20. Firewally, zero trust network</a><a class="next" href="22-ssh.html"><small>Další →</small>22. SSH</a></nav>
 </main>
 <script>

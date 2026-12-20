@@ -10,6 +10,7 @@
 <header class="topbar">
 <a href="../../index.html">Studijní hub</a> › <a href="../index.html">4SA313</a> › <span>Otázka 2</span> · <a href="../pruvodce.html#otazka-2">v celém průvodci</a>
 <span class="spacer"></span>
+<a class="btn fb" href="https://github.com/Lepirem/Study-Guide/issues/new?template=zpetna-vazba.yml&amp;title=%5B2.+Distribuce+kl%C3%AD%C4%8D%C5%AF+%E2%80%93+4SA313+%284BIS%29%5D+&amp;stranka=https%3A%2F%2Flepirem.github.io%2FStudy-Guide%2F4sa313%2Fotazky%2F02-distribuce-klicu.html" target="_blank" rel="noopener" title="Nahlásit chybu, navrhnout zlepšení nebo poslat materiál k revizi (otevře GitHub)">💬 Zpětná vazba</a>
 <button class="pdf" type="button" onclick="window.print()" title="Otevře tisk – jako tiskárnu zvolte „Uložit jako PDF“">⤓ Uložit jako PDF</button>
 </header>
 <main>
@@ -81,7 +82,7 @@
 </ul>
 <h3 id="2-5-distribuce-verejnych-klicu-problem">2.5 Distribuce veřejných klíčů – problém</h3>
 <p>Veřejné klíče jsou veřejné, ale <strong>příjemce si musí být jistý, že klíč patří deklarovanému vlastníkovi</strong> – jinak hrozí MITM: Mallory vám dá svůj klíč označený jako „Alice“. Důvěrnost není potřeba, potřeba je <strong>autenticita a integrita</strong>.</p>
-<p><strong>Příklady útoků na distribuci veřejných klíčů (přednáška 4):</strong></p>
+<p><strong>Příklady útoků na distribuci veřejných klíčů<sup class="src"><a href="#zdroj-1" title="Přednáška 4">1</a></sup>:</strong></p>
 <ol>
 <li><strong>S/MIME:</strong> Mallory si založí soukromou CA, vydá certifikát s <code>alice@example.com</code>, upraví e-mail a podepíše ho. Jednodušší varianta: pošle e-mail bez podpisu – Bob si nemůže nastavit „vše od Alice musí být podepsané“ a Alice nemůže nikde zveřejnit, že podepisuje vše.</li>
 <li><strong>HTTPS:</strong> MitM (podvržená brána, DNS, falešná Wi-Fi) + vlastní CA a certifikát pro <code>insis.vse.cz</code> – podpisy sedí, ale prohlížeč CA nezná → varování; downgrade na HTTP dnes většinou nefunguje (HSTS); platný certifikát pro jiné jméno; obrana CT logy.</li>
@@ -94,11 +95,11 @@
 <li><strong>Přímá důvěra / ruční ověření</strong> – otisk ověříte osobně. Neškáluje.</li>
 <li><strong>TOFU – Trust On First Use</strong> – klíč přijmete napoprvé, zapamatujete si ho a při změně dostanete varování. <strong>SSH</strong> <code>known_hosts</code>, bezpečnostní čísla v Signalu. Slabé při prvním kontaktu. Přednáška: problémy TOFU – jak ověřit klíč při 1. přihlášení? a na změnu klíče uživatelé obvykle reagují tak, že ji bez ověření přijmou. TOFU v OpenPGP e-mailu: uloží se pár klíč–e-mail (zatím neplatný), s počtem vyměněných e-mailů roste důvěra; jiný klíč pro stejnou adresu → budovat od začátku nebo odmítnout jako MitM. Analogie: seznámíte se s Alicí – který účet na Facebooku je ten její?</li>
 </ol>
-<p><em>Model důvěry</em> (definice z přednášky) = skupina pravidel pro rozhodnutí, zda veřejný klíč je platný a patří uvedenému subjektu. Přednáška uvádí tři: TOFU (SSH), Web of Trust (PGP), certifikáty a PKI.
+<p><em>Model důvěry</em><sup class="src"><a href="#zdroj-2" title="Přednáška – definice">2</a></sup> = skupina pravidel pro rozhodnutí, zda veřejný klíč je platný a patří uvedenému subjektu. Přednáška uvádí tři: TOFU (SSH), Web of Trust (PGP), certifikáty a PKI.
 3. <strong>Hierarchický model – PKI s certifikačními autoritami</strong> – důvěryhodná třetí strana (CA) podepíše <strong>certifikát</strong> svazující identitu ↔ veřejný klíč; kotvy důvěry (<em>trust anchors</em>) = kořenové CA předinstalované v OS/prohlížeči. Škáluje, ale důvěřujete <em>každé</em> CA (kterákoli CA může vydat certifikát pro jakoukoli doménu → zmírňuje <strong>Certificate Transparency</strong>, DNS záznamy CAA). X.509, TLS, eIDAS.
 4. <strong>Síť důvěry</strong> (<em>Web of Trust</em>) – <strong>PGP</strong>: uživatelé si navzájem podepisují klíče (key signing parties); důvěra je tranzitivní a má úrovně (owner trust: full/marginal; klíč je platný, je-li podepsán 1 plně nebo 3 částečně důvěryhodnými). Decentralizované, bez jediné autority, ale pro běžné uživatele obtížné, prozrazuje sociální graf, špatná revokace.</p>
 <ul>
-<li><strong>Detail OpenPGP (cvičení 10):</strong> u každého klíče se rozlišuje <strong>trust</strong> (důvěra ve vlastníka při ověřování dalších klíčů): unknown / never / marginal / full / ultimate (ultimate jen vlastní klíč) a <strong>validity</strong> (platnost klíče): klíč je platný, pokud ho podepíšete sami, nebo je podepsán <strong>1 plně</strong> nebo <strong>≥ 3 částečně</strong> důvěryhodnými klíči a cesta není delší než <strong>5 kroků</strong> (výchozí trust-model, lze měnit). <code>gpg --check-trustdb</code> vypíše úrovně depth 0, 1, 2… Podpis klíče má úroveň ověření 0–3 (jen podpůrný význam) a varianty <code>lsign</code> (lokální, neexportovatelný) a <code>nrsign</code> (neodvolatelný).</li>
+<li><strong>Detail OpenPGP<sup class="src"><a href="#zdroj-3" title="Cvičení 10">3</a></sup>:</strong> u každého klíče se rozlišuje <strong>trust</strong> (důvěra ve vlastníka při ověřování dalších klíčů): unknown / never / marginal / full / ultimate (ultimate jen vlastní klíč) a <strong>validity</strong> (platnost klíče): klíč je platný, pokud ho podepíšete sami, nebo je podepsán <strong>1 plně</strong> nebo <strong>≥ 3 částečně</strong> důvěryhodnými klíči a cesta není delší než <strong>5 kroků</strong> (výchozí trust-model, lze měnit). <code>gpg --check-trustdb</code> vypíše úrovně depth 0, 1, 2… Podpis klíče má úroveň ověření 0–3 (jen podpůrný význam) a varianty <code>lsign</code> (lokální, neexportovatelný) a <code>nrsign</code> (neodvolatelný).</li>
 <li><strong>Kontaktní ověření (key signing) v 8 krocích:</strong> Bob vytiskne štítek s údaji klíče (fingerprint) → setkání, Alice převezme štítek → ověří jméno proti úřednímu dokladu → doma získá Bobův klíč (e-mail, keyserver) a porovná ho se štítkem → klíč podepíše, podpis <strong>zašifruje Bobovým klíčem</strong> a pošle na e-mail uvedený v klíči → Bob podpis dešifruje (dokáže, že má e-mail i privátní klíč), uloží ho do klíčenky a pošle Alici / na keyserver → Alice ho uloží. Ověří se tak jméno, e-mailová adresa i držení privátního klíče.</li>
 <li>Útok z poznámek lektora: uživatel si nechá podepsat klíč a pak k němu přidá další uid <code>president@whitehouse.gov</code> → podpisy se vztahují <strong>ke konkrétnímu uid</strong>, nové uid podepsané není.</li>
 <li>Model WoT podle lektora „vede k CA“ – v praxi lidé důvěřují několika uzlům, které ověřují mnoho klíčů.</li>
@@ -118,6 +119,16 @@
 <li><em>Jak se do PGP klíče podepsaného jinými dá podvrhnout nová e-mailová adresa?</em> Přidá se nové uid – to ale podepsané není.</li>
 <li><em>Zašifruji e-mail PGP pro <a href="mailto:abc@vse.cz">abc@vse.cz</a>, příjemce si ho přepošle na gmail – půjde dešifrovat?</em> Ano, šifruje se pro klíč, ne pro adresu.</li>
 </ul>
+
+<section class="sources" id="zdroje">
+<h2>Zdroje</h2>
+<p>Čísla v textu odkazují na tento seznam. Přednášky a cvičení: <a href="https://4bis.vse.cz/" rel="noopener">4bis.vse.cz</a>.</p>
+<ol>
+<li id="zdroj-1">Přednáška 4</li>
+<li id="zdroj-2">Přednáška – definice</li>
+<li id="zdroj-3">Cvičení 10</li>
+</ol>
+</section>
 <nav class="pager"><a class="prev" href="01-utoky-na-weby-a-bezpecnostni-hlavicky-http.html"><small>← Předchozí</small>1. Útoky na weby a bezpečnostní hlavičky HTTP</a><a class="next" href="03-single-sign-on.html"><small>Další →</small>3. Single sign-on</a></nav>
 </main>
 <script>

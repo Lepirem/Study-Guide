@@ -10,6 +10,7 @@
 <header class="topbar">
 <a href="../../index.html">Studijní hub</a> › <a href="../index.html">4SA313</a> › <span>Otázka 14</span> · <a href="../pruvodce.html#otazka-14">v celém průvodci</a>
 <span class="spacer"></span>
+<a class="btn fb" href="https://github.com/Lepirem/Study-Guide/issues/new?template=zpetna-vazba.yml&amp;title=%5B14.+eIDAS+a+elektronick%C3%A9+podpisy%2C+%C4%8Dasov%C3%A9+zna%C4%8Dky+%E2%80%93+4SA313+%284BIS%29%5D+&amp;stranka=https%3A%2F%2Flepirem.github.io%2FStudy-Guide%2F4sa313%2Fotazky%2F14-eidas-a-elektronicke-podpisy-casove-znacky.html" target="_blank" rel="noopener" title="Nahlásit chybu, navrhnout zlepšení nebo poslat materiál k revizi (otevře GitHub)">💬 Zpětná vazba</a>
 <button class="pdf" type="button" onclick="window.print()" title="Otevře tisk – jako tiskárnu zvolte „Uložit jako PDF“">⤓ Uložit jako PDF</button>
 </header>
 <main>
@@ -39,7 +40,7 @@
 <li>Dva pilíře: (1) <strong>vzájemné uznávání elektronické identifikace (eID)</strong> mezi členskými státy (notifikované systémy eID, úrovně záruky – <a href="15-identita-a-identifikace.html">otázky 15</a>/17); (2) <strong>služby vytvářející důvěru</strong> (<em>trust services</em>): elektronické podpisy, pečetě, časová razítka, služby elektronického doporučeného doručování, certifikáty pro autentizaci internetových stránek (QWAC), a jejich <strong>kvalifikované</strong> verze poskytované <strong>kvalifikovanými poskytovateli služeb vytvářejících důvěru (QTSP)</strong> uvedenými na <strong>důvěryhodném seznamu EU</strong> (<em>EU Trusted List</em>; dozor – v ČR <strong>Digitální a informační agentura (DIA)</strong>, dříve Ministerstvo vnitra).</li>
 <li>Český adaptační zákon: <strong>zákon č. 297/2016 Sb., o službách vytvářejících důvěru pro elektronické transakce</strong>; elektronická identifikace: <strong>zákon 250/2017 Sb., o elektronické identifikaci</strong>.</li>
 <li><strong>Oblasti podle přednášky:</strong> e-Signature (kvalifikované certifikáty a pečetě, podepisování včetně časových razítek, validační služby), e-ID, e-Delivery, webové certifikáty (QWAC – lektor se zdráhavým „?“), EUDI Wallet, elektronická archivace, elektronické knihy záznamů (ledgers). Služby: CA, TSA, vytváření podpisů a pečetí, validace, <strong>dlouhodobé uchování</strong> (preservation), elektronické doručování.</li>
-<li><strong>Kvalifikovaní poskytovatelé v ČR (přednáška):</strong> kvalifikované CA a TSA – <strong>Česká pošta (PostSignum), I.CA, eIdentity, Komerční banka, Správa státních služeb vytvářejících důvěru (DIA)</strong> – poslední dvě neposkytují služby veřejnosti. Další eIDAS služby: Software602 (validace, uchování), SEFIRA, Techniserv, Seyfor (validace). EU trust list stahuje např. Adobe Acrobat.</li>
+<li><strong>Kvalifikovaní poskytovatelé v ČR<sup class="src"><a href="#zdroj-1" title="Přednáška">1</a></sup>:</strong> kvalifikované CA a TSA – <strong>Česká pošta (PostSignum), I.CA, eIdentity, Komerční banka, Správa státních služeb vytvářejících důvěru (DIA)</strong> – poslední dvě neposkytují služby veřejnosti. Další eIDAS služby: Software602 (validace, uchování), SEFIRA, Techniserv, Seyfor (validace). EU trust list stahuje např. Adobe Acrobat.</li>
 <li><strong>eIDAS 2.0 – nařízení (EU) 2024/1183</strong> (v platnosti od května 2024): <strong>evropská peněženka digitální identity (EUDI Wallet)</strong>, kterou musí každý členský stát nabídnout (zhruba do konce roku 2026), nové služby vytvářející důvěru – elektronické ověřování atributů, elektronická archivace, elektronické knihy záznamů, vzdálená správa QSCD; uznávání QWAC prohlížeči.</li>
 </ul>
 <h3 id="14-2-typy-elektronickych-podpisu">14.2 Typy elektronických podpisů</h3>
@@ -96,7 +97,7 @@
 <li>Otázka lektora: <em>Jaký podpis vytvoříte osobním certifikátem od CESNET?</em> <strong>Zaručený.</strong> <em>Kdo ho musí uznávat?</em> <strong>Nikdo automaticky.</strong> (Srovnání: komerční certifikát PostSignum vs. osobní přes CESNET vs. interní CA.)</li>
 <li><strong>Terminologie:</strong> <em>digital signature</em> = „počítaný“ (kryptografický) podpis; <em>electronic signature</em> = i „nepočítaný“ (sken, biometrický, vložený text); „digitální vlastnoruční podpis“ = biometrický podpis na tabletu.</li>
 </ul>
-<p><strong>Zaručený elektronický vs. vlastnoruční podpis (přednáška):</strong></p>
+<p><strong>Zaručený elektronický vs. vlastnoruční podpis<sup class="src"><a href="#zdroj-1" title="Přednáška">1</a></sup>:</strong></p>
 <table>
 <thead>
 <tr>
@@ -141,7 +142,7 @@
 <li><strong>Elektronická pečeť</strong> (<em>electronic seal</em>) – jako podpis, ale pro <strong>právnickou osobu</strong> (organizaci) – zaručuje <strong>původ a integritu</strong> dokumentů (faktury, úřední rozhodnutí, automatizované výstupy z IS), aniž by podepisoval konkrétní člověk. Úrovně: pečeť, <strong>zaručená pečeť</strong>, <strong>kvalifikovaná elektronická pečeť</strong> = zaručená pečeť vytvořená <strong>kvalifikovaným prostředkem pro vytváření pečetí (QSCD)</strong> s <strong>kvalifikovaným certifikátem pro elektronickou pečeť</strong> → domněnka integrity a správnosti původu. V ČR: <em>uznávaná elektronická pečeť</em> pro orgány veřejné moci (např. dokumenty vydávané úřady, výstupy z datových schránek).</li>
 <li><strong>QWAC</strong> – kvalifikovaný certifikát pro autentizaci internetových stránek.</li>
 </ul>
-<p><strong>Podpis vs. pečeť (přednáška):</strong> technicky shodné; úrovně kvalifikovaná, uznávaná, zaručená, elektronická; certifikát obsahuje jméno organizace; pečeť ≈ fyzické razítko.</p>
+<p><strong>Podpis vs. pečeť<sup class="src"><a href="#zdroj-1" title="Přednáška">1</a></sup>:</strong> technicky shodné; úrovně kvalifikovaná, uznávaná, zaručená, elektronická; certifikát obsahuje jméno organizace; pečeť ≈ fyzické razítko.</p>
 <table>
 <thead>
 <tr>
@@ -189,7 +190,7 @@
 <ul>
 <li>Alternativy: ukotvení v blockchainu (OpenTimestamps), propojené razítkování (<em>linked timestamping</em>).</li>
 </ul>
-<h3 id="14-5-digitalni-kontinuita-a-urovne-pades-prednaska-5">14.5 Digitální kontinuita a úrovně PAdES (přednáška 5)</h3>
+<h3 id="14-5-digitalni-kontinuita-a-urovne-pades">14.5 Digitální kontinuita a úrovně PAdES<sup class="src"><a href="#zdroj-2" title="Přednáška 5">2</a></sup></h3>
 <ul>
 <li><strong>Problém 1:</strong> PDF podepsané v červnu 2024 certifikátem platným do 30. 9. 2024; v listopadu chcete ověřit, zda nebyl certifikát revokován – CA ale po konci platnosti certifikát do CRL nedává. Řešení: validovat jinak (rozporuje podepsaný podpis? choval se podle dokumentu? svědek?), validační služba uchovávající CRL, nebo <strong>vložit CRL/OCSP z doby podpisu do podpisu</strong>.</li>
 <li><strong>Úrovně PAdES:</strong> <strong>B</strong> (basic) → <strong>T</strong> (+ časové razítko) → <strong>LT</strong> (+ certifikáty a CRL/OCSP; vše podepsáno včetně razítka) → <strong>LTA</strong> (LT + <strong>dokumentové časové razítko</strong>); stejně XAdES, JAdES (JSON). U více podpisů má každý vlastní razítko a revokační údaje, nakonec dokumentové razítko (pak už se nepodepisuje). Dokumentových razítek může být více (proti technologickému pokroku). Acrobat Reader vytváří B-B / B-T; doplněním ověřovacích informací a dokumentového razítka vznikne B-LTA.</li>
@@ -211,6 +212,15 @@
 <li><em>Jak poznáte, že je podpis kvalifikovaný?</em> Certificate Policies odkazuje na nařízení EU a v certifikátu jsou <strong>qcStatements</strong> (cvičení – rozbor certifikátů z potvrzení o studiu, docx a PDF; nástroj lapo.it/asn1js).</li>
 </ul>
 <p><strong>Typy certifikátů podle cvičení:</strong> server – EKU TLS Web Server Authentication (+ volitelně Client), DNS jména v SAN, validace DV/OV/EV (OID 2.23.140.1.2.1 / 2.23.140.1.2.2 / 2.23.140.1.1), CT logy; S/MIME – Email Protection + e-mail v certifikátu; podepisování dokumentů – KU Digital Signature (podpis osoba / pečeť organizace); autentizační – TLS Web Client Authentication; root CA – Basic Constraints CA:TRUE, KU Certificate Sign + CRL Sign, self-signed; intermediate – totéž, podepsán jinou CA, odkazy na CRL/OCSP; Code/Driver Signing (klíč na HW); Time Stamping.</p>
+
+<section class="sources" id="zdroje">
+<h2>Zdroje</h2>
+<p>Čísla v textu odkazují na tento seznam. Přednášky a cvičení: <a href="https://4bis.vse.cz/" rel="noopener">4bis.vse.cz</a>.</p>
+<ol>
+<li id="zdroj-1">Přednáška</li>
+<li id="zdroj-2">Přednáška 5</li>
+</ol>
+</section>
 <nav class="pager"><a class="prev" href="13-certifikaty-infrastruktura-verejnych-klicu-pki.html"><small>← Předchozí</small>13. Certifikáty, infrastruktura veřejných klíčů (PKI)</a><a class="next" href="15-identita-a-identifikace.html"><small>Další →</small>15. Identita a identifikace</a></nav>
 </main>
 <script>

@@ -10,6 +10,7 @@
 <header class="topbar">
 <a href="../../index.html">Studijní hub</a> › <a href="../index.html">4SA313</a> › <span>Otázka 4</span> · <a href="../pruvodce.html#otazka-4">v celém průvodci</a>
 <span class="spacer"></span>
+<a class="btn fb" href="https://github.com/Lepirem/Study-Guide/issues/new?template=zpetna-vazba.yml&amp;title=%5B4.+Proxy+servery%2C+IDS+a+IPS+%E2%80%93+4SA313+%284BIS%29%5D+&amp;stranka=https%3A%2F%2Flepirem.github.io%2FStudy-Guide%2F4sa313%2Fotazky%2F04-proxy-servery-ids-a-ips.html" target="_blank" rel="noopener" title="Nahlásit chybu, navrhnout zlepšení nebo poslat materiál k revizi (otevře GitHub)">💬 Zpětná vazba</a>
 <button class="pdf" type="button" onclick="window.print()" title="Otevře tisk – jako tiskárnu zvolte „Uložit jako PDF“">⤓ Uložit jako PDF</button>
 </header>
 <main>
@@ -44,7 +45,7 @@
 <li><strong>Podle přednášky:</strong> požadavek na forward proxy obsahuje <strong>celé URL</strong> (ne jen cestu), proxy otevře <strong>nové TCP spojení ze své IP adresy</strong>. Klient musí mít nastavený protokol a adresu proxy – ručně (aplikace, OS) nebo přes <strong>WPAD</strong> (stáhne JavaScript s pravidly → lze zneužít k MitM: kdo podvrhne WPAD, směruje provoz přes sebe).</li>
 <li><strong>HTTP proxy protokol</strong> (porty 3128/8080, odvozený z HTTP; pro HTTP i HTTPS) vs. <strong>SOCKS</strong> (obecný, nerozlišuje protokoly, aplikace ho musí podporovat; <code>ssh -D</code> vytvoří SOCKS proxy; <strong>Tor</strong> poskytuje SOCKS rozhraní).</li>
 <li>HTTPS přes forward proxy: <strong>TCP tunel</strong> (<code>CONNECT</code> – TLS spojení je mezi prohlížečem a cílem, proxy do obsahu nevidí) nebo <strong>inspekce obsahu</strong> (MitM s firemní CA).</li>
-<li>Kdy forward proxy (přednáška): filtrování přístupu, filtrování obsahu (reklamy – Privoxy, sociální sítě), urychlení (někdy), prokázání souladu, skrytí interní sítě (částečně, obvykle to dělá NAT), anonymizace (vhodnější je VPN). <strong>Na VŠE</strong> forward proxy pro některé servery a IoT – povolené jen aktualizace, zbytek blokován.</li>
+<li>Kdy forward proxy<sup class="src"><a href="#zdroj-1" title="Přednáška">1</a></sup>: filtrování přístupu, filtrování obsahu (reklamy – Privoxy, sociální sítě), urychlení (někdy), prokázání souladu, skrytí interní sítě (částečně, obvykle to dělá NAT), anonymizace (vhodnější je VPN). <strong>Na VŠE</strong> forward proxy pro některé servery a IoT – povolené jen aktualizace, zbytek blokován.</li>
 <li><strong>Webové proxy</strong> (proxyium, croxyproxy, kproxy…) – anonymní procházení, test přístupu „ze světa“; stránky se mohou rozbít; <strong>provozovatel vidí vše včetně hesel</strong> – „kdo provozuje free proxy a z čeho to financuje?“</li>
 </ul>
 <p><strong>Reverzní proxy</strong> (<em>reverse proxy</em>) – stojí před <strong>servery</strong>, klienti z internetu si myslí, že komunikují přímo se serverem.</p>
@@ -102,8 +103,8 @@
 <li><strong>IPS – Intrusion Prevention System</strong>: <strong>inline</strong>, může <strong>blokovat/zahazovat</strong> pakety, resetovat spojení, blokovat IP. Riziko: falešné poplachy blokují legitimní provoz, latence, musí být vysoce dostupný (fail-open vs. fail-closed).</li>
 <li>Přednáška: IDS = detekce a notifikace („alarm“, sonda, obvykle nezpomaluje provoz); IPS = detekce + <strong>automatická reakce</strong> (zahodí pakety, ukončí komunikaci, zablokuje IP, restartuje proces), trochu zvyšuje latenci, může blokovat legitimní provoz. <strong>Čisté IDS je dnes vzácné – obvykle kombinace.</strong></li>
 </ul>
-<p><strong>Co se detekuje (výčet z přednášky):</strong> skenování portů, DDoS / neobvyklé množství požadavků, zneužití známé zranitelnosti, komunikace s podezřelým serverem (malware, phishing, <strong>C2</strong>), neobvyklý odliv dat (exfiltrace), hromadné šifrování souborů (ransomware), spuštění příkazového řádku z aplikace, vkládání kódu do jiného procesu, neoprávněná úprava systémových souborů, krádež přihlašovacích údajů z paměti, eskalace oprávnění, XSS, SQL injection, hádání hesel.</p>
-<p><strong>Umístění (tabulka přednášky):</strong></p>
+<p><strong>Co se detekuje<sup class="src"><a href="#zdroj-2" title="Přednáška – výčet">2</a></sup>:</strong> skenování portů, DDoS / neobvyklé množství požadavků, zneužití známé zranitelnosti, komunikace s podezřelým serverem (malware, phishing, <strong>C2</strong>), neobvyklý odliv dat (exfiltrace), hromadné šifrování souborů (ransomware), spuštění příkazového řádku z aplikace, vkládání kódu do jiného procesu, neoprávněná úprava systémových souborů, krádež přihlašovacích údajů z paměti, eskalace oprávnění, XSS, SQL injection, hádání hesel.</p>
+<p><strong>Umístění<sup class="src"><a href="#zdroj-3" title="Přednáška – tabulka">3</a></sup>:</strong></p>
 <table>
 <thead>
 <tr>
@@ -149,7 +150,7 @@
 <ul>
 <li>Chyby: <strong>false positive</strong> (poplach bez útoku), <strong>false negative</strong> (přehlédnutý útok – horší). Obcházení detekce: fragmentace, šifrování, obfuskace, „low-and-slow“.</li>
 </ul>
-<p><strong>Metody detekce podle typu (přednáška):</strong></p>
+<p><strong>Metody detekce podle typu<sup class="src"><a href="#zdroj-1" title="Přednáška">1</a></sup>:</strong></p>
 <ul>
 <li><strong>Síťové (NIDS/NIPS):</strong> signatury (pattern matching – sekvence bajtů, hlavičky, řetězce), stavová analýza protokolů (soulad s RFC, nesmyslné kombinace TCP příznaků, chyby HTTP/DNS/SMB), statistická detekce anomálií (baseline → DDoS, skeny, exfiltrace), threat intelligence (reputace IP, známé C2).</li>
 <li><strong>HIDS/HIPS:</strong> signatury, <strong>FIM</strong> (hashe kritických souborů, konfigurací, registrů), analýza systémových volání a procesů (Word spustí PowerShell), heuristika a chování v paměti (fileless malware, process injection), analýza logů (korelační pravidla).</li>
@@ -188,6 +189,16 @@
 <li><em>Co dělá fail2ban a jaké parametry má jail?</em> Viz 4.3.</li>
 <li><em>Proč provozovatel webové proxy zdarma?</em> Vidí veškerý provoz včetně hesel – data jsou platidlem.</li>
 </ul>
+
+<section class="sources" id="zdroje">
+<h2>Zdroje</h2>
+<p>Čísla v textu odkazují na tento seznam. Přednášky a cvičení: <a href="https://4bis.vse.cz/" rel="noopener">4bis.vse.cz</a>.</p>
+<ol>
+<li id="zdroj-1">Přednáška</li>
+<li id="zdroj-2">Přednáška – výčet</li>
+<li id="zdroj-3">Přednáška – tabulka</li>
+</ol>
+</section>
 <nav class="pager"><a class="prev" href="03-single-sign-on.html"><small>← Předchozí</small>3. Single sign-on</a><a class="next" href="05-vpn.html"><small>Další →</small>5. VPN</a></nav>
 </main>
 <script>

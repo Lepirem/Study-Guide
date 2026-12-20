@@ -10,6 +10,7 @@
 <header class="topbar">
 <a href="../../index.html">Studijní hub</a> › <a href="../index.html">4SA313</a> › <span>Otázka 19</span> · <a href="../pruvodce.html#otazka-19">v celém průvodci</a>
 <span class="spacer"></span>
+<a class="btn fb" href="https://github.com/Lepirem/Study-Guide/issues/new?template=zpetna-vazba.yml&amp;title=%5B19.+LDAP%2C+centralizovan%C3%A1+autentizace+%E2%80%93+4SA313+%284BIS%29%5D+&amp;stranka=https%3A%2F%2Flepirem.github.io%2FStudy-Guide%2F4sa313%2Fotazky%2F19-ldap-centralizovana-autentizace.html" target="_blank" rel="noopener" title="Nahlásit chybu, navrhnout zlepšení nebo poslat materiál k revizi (otevře GitHub)">💬 Zpětná vazba</a>
 <button class="pdf" type="button" onclick="window.print()" title="Otevře tisk – jako tiskárnu zvolte „Uložit jako PDF“">⤓ Uložit jako PDF</button>
 </header>
 <main>
@@ -80,7 +81,7 @@ homeDirectory: /home/novj00
 <ul>
 <li><strong>Bind</strong> – autentizace k adresáři: <strong>anonymní</strong>, <strong>simple bind</strong> (DN + heslo – <strong>bez TLS se posílá v otevřené podobě!</strong>), <strong>SASL</strong> (GSSAPI/Kerberos, EXTERNAL = klientský certifikát, DIGEST-MD5 zastaralé). <strong>Unbind</strong> – ukončení relace.</li>
 <li><strong>Search</strong> – parametry: <strong>base DN</strong> (kde začít), <strong>scope</strong> (base – jen daný záznam; one – jedna úroveň; sub – celý podstrom), <strong>filtr</strong> (prefixová notace, RFC 4515: <code>(&amp;(objectClass=person)(|(uid=novj00)(mail=jan*)))</code>, operátory <code>&amp; | ! = ~= &gt;= &lt;= *</code> přítomnost/podřetězec), atributy, které se mají vrátit, limity velikosti/času.</li>
-<li><strong>Filtry (cvičení):</strong> <code>(givenName=John)</code>, <code>(&amp;(…)(…))</code> – a zároveň, <code>(|(…)(…))</code> – nebo, <code>(!(…))</code> – negace, wildcard <code>*</code> (<code>(cn=Jan*)</code>).</li>
+<li><strong>Filtry<sup class="src"><a href="#zdroj-1" title="Cvičení">1</a></sup>:</strong> <code>(givenName=John)</code>, <code>(&amp;(…)(…))</code> – a zároveň, <code>(|(…)(…))</code> – nebo, <code>(!(…))</code> – negace, wildcard <code>*</code> (<code>(cn=Jan*)</code>).</li>
 <li><strong>Compare</strong> – ověří, zda má záznam atribut = hodnota (např. kontrola hesla bez jeho čtení).</li>
 <li><strong>Add</strong>, <strong>Delete</strong>, <strong>Modify</strong> (přidání/odebrání/nahrazení hodnot atributů), <strong>ModifyDN / ModRDN</strong> (přejmenování/přesun záznamu).</li>
 <li><strong>Abandon</strong> (zrušení požadavku), <strong>Extended operations</strong> – <strong>StartTLS</strong>, Password Modify, WhoAmI.</li>
@@ -99,7 +100,7 @@ homeDirectory: /home/novj00
 <li><strong>Přímý bind</strong> s DN sestaveným z username (<code>uid=&lt;jméno&gt;,ou=People,dc=vse,dc=cz</code>) – funguje jen, když jsou všichni uživatelé ve stejné OU.</li>
 </ol>
 </li>
-<li><strong>Apache mod_authnz_ldap (cvičení):</strong></li>
+<li><strong>Apache mod_authnz_ldap<sup class="src"><a href="#zdroj-1" title="Cvičení">1</a></sup>:</strong></li>
 </ul>
 <pre><code>AuthType Basic
 AuthBasicProvider ldap
@@ -147,6 +148,14 @@ Require valid-user
 <li><em>Co je DN a RDN?</em> Úplná cesta ke kořeni / komponenta nejvíce vlevo.</li>
 <li><em>Jak omezit přístup do adresáře Apache jen pro učitele?</em> <code>Require ldap-group cn=ucitele,…</code>.</li>
 </ul>
+
+<section class="sources" id="zdroje">
+<h2>Zdroje</h2>
+<p>Čísla v textu odkazují na tento seznam. Přednášky a cvičení: <a href="https://4bis.vse.cz/" rel="noopener">4bis.vse.cz</a>.</p>
+<ol>
+<li id="zdroj-1">Cvičení</li>
+</ol>
+</section>
 <nav class="pager"><a class="prev" href="18-autorizace-modely-pristupu-acl.html"><small>← Předchozí</small>18. Autorizace, modely přístupu, ACL</a><a class="next" href="20-firewally-zero-trust-network.html"><small>Další →</small>20. Firewally, zero trust network</a></nav>
 </main>
 <script>

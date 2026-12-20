@@ -1,0 +1,39 @@
+name: Zpětná vazba
+description: Chyba, nesrozumitelné místo, návrh na zlepšení nebo materiál k revizi
+title: "[Zpětná vazba] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Díky za zpětnou vazbu! Hlášení jsou **veřejná** – nevkládejte sem osobní údaje ani materiály, které nesmí být veřejně (slidy, zadání, cizí zápisky). Stačí odkaz nebo popis, kde to najít.
+  - type: input
+    id: stranka
+    attributes:
+      label: Stránka
+      description: Odkaz na stránku (vyplní se sám, když kliknete na tlačítko na webu).
+      placeholder: https://lepirem.github.io/Study-Guide/…
+  - type: dropdown
+    id: typ
+    attributes:
+      label: Typ
+      options:
+        - Chyba ve faktech
+        - Nesrozumitelné / příliš dlouhé
+        - Chybí něco důležitého
+        - Materiál k revizi (odkaz na zdroj)
+        - Návrh na novou funkci
+        - Jiné
+    validations:
+      required: true
+  - type: textarea
+    id: popis
+    attributes:
+      label: Popis
+      description: Co je špatně nebo co navrhujete? U chyby prosím uveďte, jak to má být správně.
+    validations:
+      required: true
+  - type: input
+    id: zdroj
+    attributes:
+      label: Zdroj (nepovinné)
+      description: Např. „přednáška 5, slide 12“ nebo odkaz.

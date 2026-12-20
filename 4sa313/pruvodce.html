@@ -11,6 +11,7 @@
 <header class="topbar">
 <a href="../index.html">Studijní hub</a> › <a href="index.html">4SA313</a> › <span>Kompletní průvodce</span> · <a href="#obsah">Obsah</a>
 <span class="spacer"></span>
+<a class="btn fb" href="https://github.com/Lepirem/Study-Guide/issues/new?template=zpetna-vazba.yml&amp;title=%5B4SA313+%284BIS%29+%E2%80%93+kompletn%C3%AD+pr%C5%AFvodce+ke+zkou%C5%A1ce%5D+&amp;stranka=https%3A%2F%2Flepirem.github.io%2FStudy-Guide%2F4sa313%2Fpruvodce.html" target="_blank" rel="noopener" title="Nahlásit chybu, navrhnout zlepšení nebo poslat materiál k revizi (otevře GitHub)">💬 Zpětná vazba</a>
 <button class="pdf" type="button" onclick="window.print()" title="Otevře tisk – jako tiskárnu zvolte „Uložit jako PDF“">⤓ Uložit jako PDF</button>
 </header>
 <main>
@@ -21,7 +22,7 @@
 <p><strong>Upozornění:</strong> jde o neoficiální studijní materiál sestavený studentem, nikoli vyučujícími. Může obsahovat chyby nebo zastaralé informace – v případě rozporu mají vždy přednost přednášky a oficiální materiály předmětu.</p>
 </blockquote>
 <p><strong>Jak tento materiál používat:</strong> každá otázka obsahuje (1) oficiální znění, (2) podrobné vysvětlení, (3) krátkou „osnovu odpovědi“, kterou si můžete napsat během 15 minut přípravy, a (4) pravděpodobné doplňující otázky. Anglické termíny jsou uvedeny <em>kurzívou / v závorkách</em>, protože se s nimi setkáte v literatuře i v praxi.</p>
-<p><strong>Novinky (prosinec 2026):</strong> na začátku každé otázky je rozbalovací blok <strong>Vysvětlivky</strong> se zkratkami a pojmy; obsah je doplněn podle všech přednášek, zadání a řešení cvičení (místa označená „přednáška“ / „cvičení“); zavedené odborné termíny ponechávám v původní podobě (<em>hash</em>, <em>frame</em>, <em>cookie</em>…). Kliknutím na nadpis otázky se vrátíte na obsah. Výpočty ze cvičení najdete na samostatné stránce <strong>Řešené příklady ze cvičení</strong>.</p>
+<p><strong>Orientace:</strong> na začátku každé otázky je rozbalovací blok <strong>Vysvětlivky</strong> se zkratkami a pojmy. Malá čísla v textu (např.¹) odkazují na <strong>Zdroje</strong> na konci stránky. Kliknutím na nadpis otázky se vrátíte na obsah. Výpočty ze cvičení najdete na samostatné stránce <strong>Řešené příklady ze cvičení</strong>. Chybu nebo návrh nahlásíte tlačítkem <strong>💬 Zpětná vazba</strong> nahoře.</p>
 <p><strong>Obecné tipy pro přísného zkoušejícího</strong></p>
 <ul>
 <li>Začněte <em>definicemi</em>, pak <em>jak to funguje</em>, pak <em>proč / proti jakému útoku to chrání</em>, nakonec <em>praktický příklad</em> (ideálně ze cvičení).</li>
@@ -80,7 +81,7 @@
 </ul>
 </details>
 
-<h3 id="1-0-http-vs-https-a-utoky-mitm-prednaska-8">1.0 HTTP vs. HTTPS a útoky MitM (přednáška 8)</h3>
+<h3 id="1-0-http-vs-https-a-utoky-mitm">1.0 HTTP vs. HTTPS a útoky MitM<sup class="src"><a href="#zdroj-1" title="Přednáška 8">1</a></sup></h3>
 <ul>
 <li><strong>HTTP</strong> – vše v čitelné podobě: kdokoli na trase (Wi-Fi, LAN, ISP) čte hesla i cookies a může obsah měnit. <strong>HTTPS</strong> = HTTP nad <strong>TLS</strong> → důvěrnost, integrita a autentizace serveru certifikátem (<a href="#otazka-21">otázka 21</a>). Dnes je šifrováno cca 95 % webového provozu.</li>
 <li>Lektorův úvod: útočník neláme kryptografii, nemá ukradené údaje ani malware – a přesto se k účtům dostane přes <strong>MitM</strong>. Skutečný případ z VŠE: falešná Wi-Fi + doména <strong>webinsis.cz</strong>.</li>
@@ -303,7 +304,7 @@
 </ul>
 <h3 id="2-5-distribuce-verejnych-klicu-problem">2.5 Distribuce veřejných klíčů – problém</h3>
 <p>Veřejné klíče jsou veřejné, ale <strong>příjemce si musí být jistý, že klíč patří deklarovanému vlastníkovi</strong> – jinak hrozí MITM: Mallory vám dá svůj klíč označený jako „Alice“. Důvěrnost není potřeba, potřeba je <strong>autenticita a integrita</strong>.</p>
-<p><strong>Příklady útoků na distribuci veřejných klíčů (přednáška 4):</strong></p>
+<p><strong>Příklady útoků na distribuci veřejných klíčů<sup class="src"><a href="#zdroj-2" title="Přednáška 4">2</a></sup>:</strong></p>
 <ol>
 <li><strong>S/MIME:</strong> Mallory si založí soukromou CA, vydá certifikát s <code>alice@example.com</code>, upraví e-mail a podepíše ho. Jednodušší varianta: pošle e-mail bez podpisu – Bob si nemůže nastavit „vše od Alice musí být podepsané“ a Alice nemůže nikde zveřejnit, že podepisuje vše.</li>
 <li><strong>HTTPS:</strong> MitM (podvržená brána, DNS, falešná Wi-Fi) + vlastní CA a certifikát pro <code>insis.vse.cz</code> – podpisy sedí, ale prohlížeč CA nezná → varování; downgrade na HTTP dnes většinou nefunguje (HSTS); platný certifikát pro jiné jméno; obrana CT logy.</li>
@@ -316,11 +317,11 @@
 <li><strong>Přímá důvěra / ruční ověření</strong> – otisk ověříte osobně. Neškáluje.</li>
 <li><strong>TOFU – Trust On First Use</strong> – klíč přijmete napoprvé, zapamatujete si ho a při změně dostanete varování. <strong>SSH</strong> <code>known_hosts</code>, bezpečnostní čísla v Signalu. Slabé při prvním kontaktu. Přednáška: problémy TOFU – jak ověřit klíč při 1. přihlášení? a na změnu klíče uživatelé obvykle reagují tak, že ji bez ověření přijmou. TOFU v OpenPGP e-mailu: uloží se pár klíč–e-mail (zatím neplatný), s počtem vyměněných e-mailů roste důvěra; jiný klíč pro stejnou adresu → budovat od začátku nebo odmítnout jako MitM. Analogie: seznámíte se s Alicí – který účet na Facebooku je ten její?</li>
 </ol>
-<p><em>Model důvěry</em> (definice z přednášky) = skupina pravidel pro rozhodnutí, zda veřejný klíč je platný a patří uvedenému subjektu. Přednáška uvádí tři: TOFU (SSH), Web of Trust (PGP), certifikáty a PKI.
+<p><em>Model důvěry</em><sup class="src"><a href="#zdroj-3" title="Přednáška – definice">3</a></sup> = skupina pravidel pro rozhodnutí, zda veřejný klíč je platný a patří uvedenému subjektu. Přednáška uvádí tři: TOFU (SSH), Web of Trust (PGP), certifikáty a PKI.
 3. <strong>Hierarchický model – PKI s certifikačními autoritami</strong> – důvěryhodná třetí strana (CA) podepíše <strong>certifikát</strong> svazující identitu ↔ veřejný klíč; kotvy důvěry (<em>trust anchors</em>) = kořenové CA předinstalované v OS/prohlížeči. Škáluje, ale důvěřujete <em>každé</em> CA (kterákoli CA může vydat certifikát pro jakoukoli doménu → zmírňuje <strong>Certificate Transparency</strong>, DNS záznamy CAA). X.509, TLS, eIDAS.
 4. <strong>Síť důvěry</strong> (<em>Web of Trust</em>) – <strong>PGP</strong>: uživatelé si navzájem podepisují klíče (key signing parties); důvěra je tranzitivní a má úrovně (owner trust: full/marginal; klíč je platný, je-li podepsán 1 plně nebo 3 částečně důvěryhodnými). Decentralizované, bez jediné autority, ale pro běžné uživatele obtížné, prozrazuje sociální graf, špatná revokace.</p>
 <ul>
-<li><strong>Detail OpenPGP (cvičení 10):</strong> u každého klíče se rozlišuje <strong>trust</strong> (důvěra ve vlastníka při ověřování dalších klíčů): unknown / never / marginal / full / ultimate (ultimate jen vlastní klíč) a <strong>validity</strong> (platnost klíče): klíč je platný, pokud ho podepíšete sami, nebo je podepsán <strong>1 plně</strong> nebo <strong>≥ 3 částečně</strong> důvěryhodnými klíči a cesta není delší než <strong>5 kroků</strong> (výchozí trust-model, lze měnit). <code>gpg --check-trustdb</code> vypíše úrovně depth 0, 1, 2… Podpis klíče má úroveň ověření 0–3 (jen podpůrný význam) a varianty <code>lsign</code> (lokální, neexportovatelný) a <code>nrsign</code> (neodvolatelný).</li>
+<li><strong>Detail OpenPGP<sup class="src"><a href="#zdroj-4" title="Cvičení 10">4</a></sup>:</strong> u každého klíče se rozlišuje <strong>trust</strong> (důvěra ve vlastníka při ověřování dalších klíčů): unknown / never / marginal / full / ultimate (ultimate jen vlastní klíč) a <strong>validity</strong> (platnost klíče): klíč je platný, pokud ho podepíšete sami, nebo je podepsán <strong>1 plně</strong> nebo <strong>≥ 3 částečně</strong> důvěryhodnými klíči a cesta není delší než <strong>5 kroků</strong> (výchozí trust-model, lze měnit). <code>gpg --check-trustdb</code> vypíše úrovně depth 0, 1, 2… Podpis klíče má úroveň ověření 0–3 (jen podpůrný význam) a varianty <code>lsign</code> (lokální, neexportovatelný) a <code>nrsign</code> (neodvolatelný).</li>
 <li><strong>Kontaktní ověření (key signing) v 8 krocích:</strong> Bob vytiskne štítek s údaji klíče (fingerprint) → setkání, Alice převezme štítek → ověří jméno proti úřednímu dokladu → doma získá Bobův klíč (e-mail, keyserver) a porovná ho se štítkem → klíč podepíše, podpis <strong>zašifruje Bobovým klíčem</strong> a pošle na e-mail uvedený v klíči → Bob podpis dešifruje (dokáže, že má e-mail i privátní klíč), uloží ho do klíčenky a pošle Alici / na keyserver → Alice ho uloží. Ověří se tak jméno, e-mailová adresa i držení privátního klíče.</li>
 <li>Útok z poznámek lektora: uživatel si nechá podepsat klíč a pak k němu přidá další uid <code>president@whitehouse.gov</code> → podpisy se vztahují <strong>ke konkrétnímu uid</strong>, nové uid podepsané není.</li>
 <li>Model WoT podle lektora „vede k CA“ – v praxi lidé důvěřují několika uzlům, které ověřují mnoho klíčů.</li>
@@ -361,7 +362,7 @@
 </details>
 
 <blockquote>
-<p><strong>Pozor – „InSIS NENÍ SSO !!!“</strong> (slide přednášky). InSIS je aplikace (SP) s vlastní relací v cookies. SSO je až přihlášení do InSIS přes jiného poskytovatele identity (M365, NIA).</p>
+<p><strong>Pozor – „InSIS NENÍ SSO !!!“</strong><sup class="src"><a href="#zdroj-5" title="Přednáška – slide">5</a></sup>. InSIS je aplikace (SP) s vlastní relací v cookies. SSO je až přihlášení do InSIS přes jiného poskytovatele identity (M365, NIA).</p>
 </blockquote>
 <h3 id="3-1-zakladni-vlastnosti">3.1 Základní vlastnosti</h3>
 <ul>
@@ -372,7 +373,7 @@
 <p><strong>Výhody:</strong> jedno silné přihlášení (MFA lze vynutit centrálně), méně hesel → méně jejich opakovaného používání, heslo vidí jen IdP (menší plocha pro phishing, aplikace ho nemohou vyzradit), centrální správa účtů a jejich rušení (odcházejícímu zaměstnanci se účet zablokuje na jednom místě), audit, pohodlí uživatele.</p>
 <p><strong>Nevýhody / rizika:</strong> <strong>jediný bod selhání</strong> (výpadek IdP = nic nefunguje), <strong>jediný bod kompromitace</strong> („klíče od království“ – ukradená relace nebo účet u IdP dává přístup ke všemu), phishing přihlašovací stránky IdP, soukromí (IdP ví, kam se přihlašujete – sledování; zmírňují párové pseudonymní identifikátory), složitost implementace (chyby ve validaci podpisů, XML signature wrapping), jednotné odhlášení (<em>single logout</em>) je obtížné.</p>
 <p><strong>Výhody podle přednášky:</strong> oddělení provozu aplikace od správy autentizace; útok na jednu aplikaci neprozradí hesla; méně jmen a hesel; úspora času; méně podpory (reset hesel); v některých řešeních i cloud a autorizace API.</p>
-<h3 id="3-1a-tri-urovne-autentizace-v-aplikacich-prednaska-7">3.1a Tři úrovně autentizace v aplikacích (přednáška 7)</h3>
+<h3 id="3-1a-tri-urovne-autentizace-v-aplikacich">3.1a Tři úrovně autentizace v aplikacích<sup class="src"><a href="#zdroj-6" title="Přednáška 7">6</a></sup></h3>
 <ol>
 <li><strong>Každá aplikace má vlastní účty</strong> – snadno se programuje a instaluje; ale mnoho jmen/hesel, rušení účtů (na kterém serveru všude?), obtížně se doplňuje MFA nebo certifikáty.</li>
 <li><strong>Centralizovaná autentizace</strong> (LDAP, viz <a href="#otazka-19">otázka 19</a>) – stejná identita i verifikátor, jednodušší zakládání a rušení; ale uživatel musí <strong>důvěřovat tvůrcům všech aplikací</strong> (vidí heslo), útok na jednu aplikaci kompromituje údaje pro všechny, obtížně použitelné mimo organizaci, <strong>nepoužitelné pro cloud a API</strong> ani pro služby pro veřejnost (e-shopy).</li>
@@ -382,7 +383,7 @@
 <li>Jak aplikace drží přihlášení: IMAP – login po navázání spojení, odhlášení koncem TCP/TLS spojení (problémy: rozhraní pro automatizované hádání hesel, jak přidat MFA?, aplikace má uložené heslo → řeší OAuth2). Web: spojení po celou dobu relace neexistuje → HTTP autentizace (jméno + heslo s každým požadavkem) nebo <strong>session cookie</strong> (InSIS).</li>
 <li><strong>Typy SSO:</strong> (a) „webové“ přes cookies v rámci domény – LemonLDAP::NG, CAS (handler zachytí požadavek → přesměruje na portál → autentizace → SSO cookie s klíčem relace → handler ji ověří a předá aplikaci údaje v HTTP hlavičkách); výhody: heslo neunikne v aplikacích, snadno MFA; nevýhody: nefunguje mimo organizaci (cookies jsou vázané na doménu), ne pro API, ne pro veřejnost, není standardizované. (b) <strong>federované protokoly</strong> – SAML, OpenID Connect. (c) <strong>Kerberos</strong> – lokální sítě (Unix, Active Directory).</li>
 </ul>
-<p><strong>Historie (tabulka přednášky):</strong></p>
+<p><strong>Historie<sup class="src"><a href="#zdroj-7" title="Přednáška – tabulka">7</a></sup>:</strong></p>
 <table>
 <thead>
 <tr>
@@ -465,7 +466,7 @@
 <li>Struktura JWT: <code>base64url(header).base64url(payload).base64url(signature)</code> – podepsaný, <strong>nešifrovaný</strong> (přečíst ho může kdokoli!).</li>
 <li>Tok podle přednášky: klient (RP) → OP; OP uživatele autentizuje; vrátí <strong>ID token</strong> a obvykle i <strong>access token</strong>; klient s access tokenem požádá o další údaje (UserInfo). Konfigurace VŠE: <code>https://login.microsoftonline.com/vse.onmicrosoft.com/.well-known/openid-configuration</code>.</li>
 </ul>
-<h3 id="3-4a-saml-a-federace-na-vse-priklady-z-prednasky">3.4a SAML a federace na VŠE (příklady z přednášky)</h3>
+<h3 id="3-4a-saml-a-federace-na-vse">3.4a SAML a federace na VŠE<sup class="src"><a href="#zdroj-8" title="Přednáška – příklady">8</a></sup></h3>
 <ul>
 <li>SAML přes HTTP POST, XML, předává atributy (e-mail, skupiny), podnikové prostředí; volba IdP – Shibboleth (CESNET), M365, NIA; souhlas s předáním údajů. SP musí mít certifikát IdP a IdP certifikát SP; podepisují (a mohou šifrovat) požadavky i odpovědi. Nevýhoda: <strong>neřeší API</strong>.</li>
 <li><strong>Shibboleth</strong> = SAML 2.0 + definované atributy + výběr IdP (discovery service); akademická federace <strong>eduID.cz</strong>; mezi každým IdP a SP se domlouvá autentizace a atributy; <strong>eduGAIN</strong> – nadstavba mezi federacemi, základní atributy se nemusí domlouvat. <strong>ADFS</strong> = SAML od Microsoftu (cvičení: přihlášení na adobe.com školním účtem a sledování přesměrování v DevTools).</li>
@@ -552,7 +553,7 @@
 <li><strong>Podle přednášky:</strong> požadavek na forward proxy obsahuje <strong>celé URL</strong> (ne jen cestu), proxy otevře <strong>nové TCP spojení ze své IP adresy</strong>. Klient musí mít nastavený protokol a adresu proxy – ručně (aplikace, OS) nebo přes <strong>WPAD</strong> (stáhne JavaScript s pravidly → lze zneužít k MitM: kdo podvrhne WPAD, směruje provoz přes sebe).</li>
 <li><strong>HTTP proxy protokol</strong> (porty 3128/8080, odvozený z HTTP; pro HTTP i HTTPS) vs. <strong>SOCKS</strong> (obecný, nerozlišuje protokoly, aplikace ho musí podporovat; <code>ssh -D</code> vytvoří SOCKS proxy; <strong>Tor</strong> poskytuje SOCKS rozhraní).</li>
 <li>HTTPS přes forward proxy: <strong>TCP tunel</strong> (<code>CONNECT</code> – TLS spojení je mezi prohlížečem a cílem, proxy do obsahu nevidí) nebo <strong>inspekce obsahu</strong> (MitM s firemní CA).</li>
-<li>Kdy forward proxy (přednáška): filtrování přístupu, filtrování obsahu (reklamy – Privoxy, sociální sítě), urychlení (někdy), prokázání souladu, skrytí interní sítě (částečně, obvykle to dělá NAT), anonymizace (vhodnější je VPN). <strong>Na VŠE</strong> forward proxy pro některé servery a IoT – povolené jen aktualizace, zbytek blokován.</li>
+<li>Kdy forward proxy<sup class="src"><a href="#zdroj-9" title="Přednáška">9</a></sup>: filtrování přístupu, filtrování obsahu (reklamy – Privoxy, sociální sítě), urychlení (někdy), prokázání souladu, skrytí interní sítě (částečně, obvykle to dělá NAT), anonymizace (vhodnější je VPN). <strong>Na VŠE</strong> forward proxy pro některé servery a IoT – povolené jen aktualizace, zbytek blokován.</li>
 <li><strong>Webové proxy</strong> (proxyium, croxyproxy, kproxy…) – anonymní procházení, test přístupu „ze světa“; stránky se mohou rozbít; <strong>provozovatel vidí vše včetně hesel</strong> – „kdo provozuje free proxy a z čeho to financuje?“</li>
 </ul>
 <p><strong>Reverzní proxy</strong> (<em>reverse proxy</em>) – stojí před <strong>servery</strong>, klienti z internetu si myslí, že komunikují přímo se serverem.</p>
@@ -610,8 +611,8 @@
 <li><strong>IPS – Intrusion Prevention System</strong>: <strong>inline</strong>, může <strong>blokovat/zahazovat</strong> pakety, resetovat spojení, blokovat IP. Riziko: falešné poplachy blokují legitimní provoz, latence, musí být vysoce dostupný (fail-open vs. fail-closed).</li>
 <li>Přednáška: IDS = detekce a notifikace („alarm“, sonda, obvykle nezpomaluje provoz); IPS = detekce + <strong>automatická reakce</strong> (zahodí pakety, ukončí komunikaci, zablokuje IP, restartuje proces), trochu zvyšuje latenci, může blokovat legitimní provoz. <strong>Čisté IDS je dnes vzácné – obvykle kombinace.</strong></li>
 </ul>
-<p><strong>Co se detekuje (výčet z přednášky):</strong> skenování portů, DDoS / neobvyklé množství požadavků, zneužití známé zranitelnosti, komunikace s podezřelým serverem (malware, phishing, <strong>C2</strong>), neobvyklý odliv dat (exfiltrace), hromadné šifrování souborů (ransomware), spuštění příkazového řádku z aplikace, vkládání kódu do jiného procesu, neoprávněná úprava systémových souborů, krádež přihlašovacích údajů z paměti, eskalace oprávnění, XSS, SQL injection, hádání hesel.</p>
-<p><strong>Umístění (tabulka přednášky):</strong></p>
+<p><strong>Co se detekuje<sup class="src"><a href="#zdroj-10" title="Přednáška – výčet">10</a></sup>:</strong> skenování portů, DDoS / neobvyklé množství požadavků, zneužití známé zranitelnosti, komunikace s podezřelým serverem (malware, phishing, <strong>C2</strong>), neobvyklý odliv dat (exfiltrace), hromadné šifrování souborů (ransomware), spuštění příkazového řádku z aplikace, vkládání kódu do jiného procesu, neoprávněná úprava systémových souborů, krádež přihlašovacích údajů z paměti, eskalace oprávnění, XSS, SQL injection, hádání hesel.</p>
+<p><strong>Umístění<sup class="src"><a href="#zdroj-7" title="Přednáška – tabulka">7</a></sup>:</strong></p>
 <table>
 <thead>
 <tr>
@@ -657,7 +658,7 @@
 <ul>
 <li>Chyby: <strong>false positive</strong> (poplach bez útoku), <strong>false negative</strong> (přehlédnutý útok – horší). Obcházení detekce: fragmentace, šifrování, obfuskace, „low-and-slow“.</li>
 </ul>
-<p><strong>Metody detekce podle typu (přednáška):</strong></p>
+<p><strong>Metody detekce podle typu<sup class="src"><a href="#zdroj-9" title="Přednáška">9</a></sup>:</strong></p>
 <ul>
 <li><strong>Síťové (NIDS/NIPS):</strong> signatury (pattern matching – sekvence bajtů, hlavičky, řetězce), stavová analýza protokolů (soulad s RFC, nesmyslné kombinace TCP příznaků, chyby HTTP/DNS/SMB), statistická detekce anomálií (baseline → DDoS, skeny, exfiltrace), threat intelligence (reputace IP, známé C2).</li>
 <li><strong>HIDS/HIPS:</strong> signatury, <strong>FIM</strong> (hashe kritických souborů, konfigurací, registrů), analýza systémových volání a procesů (Word spustí PowerShell), heuristika a chování v paměti (fileless malware, process injection), analýza logů (korelační pravidla).</li>
@@ -729,7 +730,7 @@
 <li><strong>Mesh</strong> – úplný (každý s každým) nebo částečný.</li>
 <li><strong>Overlay networks</strong> – virtuální logická topologie (SD-WAN, DMVPN, VXLAN, 6to4) – „pokročilý kurz sítí“.</li>
 </ol>
-<p><strong>Jak funguje remote access VPN (přednáška):</strong> VPN server má svou IP (např. 192.0.2.1) a skupinu adres, které <strong>pronajímá klientům</strong> (192.0.2.100–200); v internetu se provoz na tyto adresy směruje na VPN server. Klient (veřejná IP 203.0.113.10) se připojí (tcp/443, UDP, ESP, GRE…), dostane dočasnou IP (192.0.2.101), přiřadí ji <strong>novému virtuálnímu síťovému rozhraní</strong> a <strong>upraví směrování</strong> – provoz do chráněné sítě (např. na 198.51.100.1) jde z pronajaté adresy tunelem na VPN server a odtud dál. Aplikace se nemusí upravovat, cílový server vidí pronajatou adresu, často se změní i DNS resolver. Mezi VPN serverem a internetem může být NAT – pak server přiděluje privátní adresy.</p>
+<p><strong>Jak funguje remote access VPN<sup class="src"><a href="#zdroj-9" title="Přednáška">9</a></sup>:</strong> VPN server má svou IP (např. 192.0.2.1) a skupinu adres, které <strong>pronajímá klientům</strong> (192.0.2.100–200); v internetu se provoz na tyto adresy směruje na VPN server. Klient (veřejná IP 203.0.113.10) se připojí (tcp/443, UDP, ESP, GRE…), dostane dočasnou IP (192.0.2.101), přiřadí ji <strong>novému virtuálnímu síťovému rozhraní</strong> a <strong>upraví směrování</strong> – provoz do chráněné sítě (např. na 198.51.100.1) jde z pronajaté adresy tunelem na VPN server a odtud dál. Aplikace se nemusí upravovat, cílový server vidí pronajatou adresu, často se změní i DNS resolver. Mezi VPN serverem a internetem může být NAT – pak server přiděluje privátní adresy.</p>
 <p><strong>vpn.vse.cz</strong> (146.102.41.131): získáte školní IP (např. 146.102.75.11), změní se směrování – přes tunel jde jen část provozu (<em>Secured Routes</em>), provoz do internetu tunelem nejde (<strong>split tunnel</strong>; slide používá výraz „split horizont“), nastaví se školní DNS resolvery (lze překládat interní jména). VPN na VŠE používají i dodavatelé (InSIS, kotelny, EPS, kamerový systém).</p>
 <p><strong>Proč remote access VPN:</strong> ochrana podnikové sítě (služby jen pro zaměstnance – např. výplatní pásky – nejsou dostupné z internetu), <strong>další úroveň/překážka</strong> při autentizaci a autorizaci (lektor upozorňuje: označovat to jako „faktor“ je zavádějící!), ochrana notebooků (po zapnutí se samy připojí do firemní sítě, provoz jde přes firemní firewally, IDS/IPS, proxy). Alternativy: SSH tunel, forward proxy s <code>CONNECT</code>.</p>
 <p><strong>Site to Site na VŠE:</strong> rekreační areály (Dobronice…) – tunelem jde i veškerý provoz do internetu; některé dodavatele – tunelem jde jen přístup ke spravovaným IS.</p>
@@ -800,7 +801,7 @@
 <li><strong>Nechrání</strong> proti: sledování pomocí cookies, fingerprintingu prohlížeče, přihlášeným účtům (Google ví, že jste to vy), malwaru, phishingu; únikům DNS/WebRTC/IPv6 při chybné konfiguraci; samotnému poskytovateli VPN. <strong>VPN ≠ anonymita.</strong></li>
 <li>Při všudypřítomném HTTPS je přidaná hodnota VPN na veřejné Wi-Fi menší (jen metadata/DNS).</li>
 <li><strong>Public VPN podle přednášky:</strong> zvýšení bezpečnosti <strong>jen částečně</strong> (jen na trase k poskytovateli); ochrana soukromí <strong>sporná</strong> (poskytovatel může logovat vše, má údaje o platbě, reklamní systémy vás trasují cookies a dalšími technikami, s trochou úsilí může sledovat provoz i serverhousing poskytovatele); obcházení firemních pravidel (veřejnou VPN lze snadno zablokovat); <strong>změna lokality</strong> pro audiovizuální služby (musí to být v obchodním zájmu poskytovatele služby, jinak to snadno detekuje podle cookies, platby, účtu). Odkazy: článek „Don’t use VPN services“, EFF <strong>Surveillance Self-Defense</strong> (ssd.eff.org).</li>
-<li><strong>Anonymita</strong> (přednáška) = situace, kdy není známá identita osoby, osoba je nedostupná či nedohledatelná; střet ochrany soukromí a svobody vs. ochrany před porušováním zákonů. Internet není navržen pro anonymitu – IP adresa je identifikátor. Anonymní sítě: Tor, <strong>I2P</strong>, <strong>Freenet</strong>; anonymní služby: remailery; ochrana oznamovatelů (whistleblowers).</li>
+<li><strong>Anonymita</strong><sup class="src"><a href="#zdroj-9" title="Přednáška">9</a></sup> = situace, kdy není známá identita osoby, osoba je nedostupná či nedohledatelná; střet ochrany soukromí a svobody vs. ochrany před porušováním zákonů. Internet není navržen pro anonymitu – IP adresa je identifikátor. Anonymní sítě: Tor, <strong>I2P</strong>, <strong>Freenet</strong>; anonymní služby: remailery; ochrana oznamovatelů (whistleblowers).</li>
 </ul>
 <h3 id="5-5-tor-the-onion-router">5.5 Tor (The Onion Router)</h3>
 <ul>
@@ -902,7 +903,7 @@
 <li>Metody/nástroje: CRAMM, OCTAVE, FMEA, ISO 27005, NIST RMF, FAIR, metodika NÚKIB.</li>
 </ul>
 <p><strong>Česká vyhláška (vyhláška o bezpečnostních opatřeních)</strong> používá stupnice pro hodnotu aktiv (<em>nízká, střední, vysoká, kritická</em>), hrozby a zranitelnosti (<em>nízká, střední, vysoká, kritická</em>) a riziko = dopad × hrozba × zranitelnost.</p>
-<h3 id="6-4-souvisejici-kontext-z-prednasky-bezpecnost-informaci">6.4 Související kontext (z přednášky „Bezpečnost informací“)</h3>
+<h3 id="6-4-souvisejici-kontext">6.4 Související kontext<sup class="src"><a href="#zdroj-11" title="Přednáška – Bezpečnost informací">11</a></sup></h3>
 <ul>
 <li><strong>Normy</strong>: ISO/IEC 27001 (požadavky na ISMS – certifikovatelná), 27002 (opatření), 27005 (rizika), ISO 22301 (kontinuita činností), NIST CSF 2.0 (Govern, Identify, Protect, Detect, Respond, Recover), COBIT, Common Criteria (ISO 15408), PCI DSS.</li>
 <li><strong>ISMS</strong> – systém řízení bezpečnosti informací (<em>Information Security Management System</em>), cyklus PDCA (Plan–Do–Check–Act).</li>
@@ -1185,7 +1186,7 @@
 <li><strong>Kryptografická agilita</strong> – schopnost měnit algoritmy (verze, vyjednávání šifrovacích sad) – vyjednávání ale umožňuje downgrade útoky.</li>
 <li>Přednáška: protokoly řeší složitější / reálné problémy, skládají se z více primitiv („kryptosystém“); příklady: <strong>TLS, SSH, Kerberos, blockchain, PKI, časová razítka</strong>.</li>
 </ul>
-<h3 id="9-2a-dukaz-s-nulovou-znalosti-schnorruv-protokol-prednaska-4">9.2a Důkaz s nulovou znalostí – Schnorrův protokol (přednáška 4)</h3>
+<h3 id="9-2a-dukaz-s-nulovou-znalosti-schnorruv-protokol">9.2a Důkaz s nulovou znalostí – Schnorrův protokol<sup class="src"><a href="#zdroj-2" title="Přednáška 4">2</a></sup></h3>
 <p>Peggy (<em>prover</em>) chce Victorovi (<em>verifier</em>) dokázat, že zná tajné <strong>x</strong>, kde veřejný klíč <strong>Y = gˣ mod p</strong>, aniž by x prozradila.</p>
 <ul>
 <li><strong>Naivně:</strong> pošle x → Victor ověří, ale x se dozví (jen <em>proof of knowledge</em>).</li>
@@ -1236,7 +1237,7 @@
 <li><strong>TRNG příklady:</strong> kostka, ruleta, losování Sazky, radioaktivní rozpad, tepelný šum, lavinová dioda, atmosférický šum, RDRAND; výstup je nutné upravovat (čistit) a monitorovat.</li>
 <li><strong>PRNG zevnitř:</strong> seed → interní stav → výstupní funkce (např. modulo). <strong>Interní stav musí být větší než výstup</strong> (stav 256 b → výstup 128 b → 2¹²⁸ možností). <code>java.util.Random</code> má stav 48 b a výstup 32 b; LCG v jazyce C používá konstanty 1 103 515 245 a 12 345, seed 2³²; periodicita – obrázek „Random vs. SecureRandom“ ukazuje viditelné vzory.</li>
 <li><strong>CSPRNG:</strong> bezpečné zdroje entropie pro seed + <strong>průběžné doplňování</strong> náhody; NIST SP 800-90A definuje 4 algoritmy, z toho 2 se nedoporučují (Dual_EC); Linux používá ChaCha20; <em>forward secrecy u PRNG</em> = ze stavu nelze spočítat dřívější čísla. <strong>CTR_DRBG:</strong> z klíče a seedu se šifrováním bloků a XORem s entropií vytvoří klíč a nonce → v CTR módu se šifrují nonce+1, nonce+2… → výstupem jsou náhodná čísla (max. 2⁴⁸ bloků na jedno naseedování).</li>
-<li><strong>Chyby z praxe (přednáška):</strong> 1978 <code>crypt()</code> – počáteční hesla studentů z generátoru s vnitřním stavem jen 2¹⁶; <strong>Kaspersky Password Manager</strong> – seed = čas v sekundách (<del>2²⁵ s za rok; při znalosti času založení stačí ~100 pokusů; opraveno 2019/20); <strong>Debian 2006–2008</strong> – jako entropie zůstal jen PID (1–32 768); <strong>UUID v4</strong> duplicity (</del>1 milion denně, po roce provozu) kvůli špatnému generátoru.</li>
+<li><strong>Chyby z praxe<sup class="src"><a href="#zdroj-9" title="Přednáška">9</a></sup>:</strong> 1978 <code>crypt()</code> – počáteční hesla studentů z generátoru s vnitřním stavem jen 2¹⁶; <strong>Kaspersky Password Manager</strong> – seed = čas v sekundách (<del>2²⁵ s za rok; při znalosti času založení stačí ~100 pokusů; opraveno 2019/20); <strong>Debian 2006–2008</strong> – jako entropie zůstal jen PID (1–32 768); <strong>UUID v4</strong> duplicity (</del>1 milion denně, po roce provozu) kvůli špatnému generátoru.</li>
 </ul>
 <h3 id="osnova-odpovedi-9">Osnova odpovědi</h3>
 <p>Definice primitiva + výčet podle kategorií → definice protokolu, příklady, útoky na protokoly (MITM, replay, downgrade), bezpečná primitiva ≠ bezpečný protokol → proč na náhodnosti záleží (klíče, nonce, IV, sůl, k v ECDSA) → TRNG vs. PRNG vs. CSPRNG (vlastnosti) → implementace v OS (/dev/urandom) → selhání (Debian, Dual_EC, PS3).</p>
@@ -1499,8 +1500,8 @@
 </tr>
 </tbody></table>
 <p><strong>Tabulka podle přednášky:</strong> MD5 – 128 b, 1992, nedoporučuje se od 1996; SHA-1 – 160 b, 1995, nedoporučuje se od 2011; SHA-2 – 256/384/512 b, 2001, NIST; SHA-3 – 2015, NIST; SHAKE (volitelná délka výstupu) a cSHAKE (+ dodatečný vstup) – 2015; BLAKE2 – 256/512 b, 2012 (WireGuard); Whirlpool – 512 b, 2004, ISO (TrueCrypt). <strong>NÚKIB doporučuje SHA-2, SHA-3, BLAKE2, Whirlpool.</strong></p>
-<p><strong>Skutečná síla SHA-1 (přednáška):</strong> preimage ideálně 160 b, reálně ~150 b; second preimage reálně <strong>105–110 b</strong> (minimálně jako kolize, ideálně jako preimage); kolize ideálně 80 b, reálně <strong>61 b</strong> (<em>SHA-1 is a Shambles</em>, 2^61,2), kolize se zvoleným prefixem 63 b (2^63,4).</p>
-<p><strong>Proč jsou kolize nebezpečné (přednáška):</strong> útočník připraví <strong>dvě žádosti o certifikát (CSR)</strong> se stejným hashem, ale různým jménem – např. <code>CN=bis121.vse.cz</code> (svůj server, CA ho ověří) a <code>CN=bis.vse.cz</code> → podpis CA na první platí i pro druhou. Tak vznikla v roce 2008 <strong>falešná CA</strong> díky kolizi MD5.</p>
+<p><strong>Skutečná síla SHA-1<sup class="src"><a href="#zdroj-9" title="Přednáška">9</a></sup>:</strong> preimage ideálně 160 b, reálně ~150 b; second preimage reálně <strong>105–110 b</strong> (minimálně jako kolize, ideálně jako preimage); kolize ideálně 80 b, reálně <strong>61 b</strong> (<em>SHA-1 is a Shambles</em>, 2^61,2), kolize se zvoleným prefixem 63 b (2^63,4).</p>
+<p><strong>Proč jsou kolize nebezpečné<sup class="src"><a href="#zdroj-9" title="Přednáška">9</a></sup>:</strong> útočník připraví <strong>dvě žádosti o certifikát (CSR)</strong> se stejným hashem, ale různým jménem – např. <code>CN=bis121.vse.cz</code> (svůj server, CA ho ověří) a <code>CN=bis.vse.cz</code> → podpis CA na první platí i pro druhou. Tak vznikla v roce 2008 <strong>falešná CA</strong> díky kolizi MD5.</p>
 <p><strong>Použití:</strong> kontrola integrity (kontrolní součty stahovaných souborů – jen pokud hash pochází z důvěryhodného zdroje!), <strong>digitální podpisy</strong> (nejdřív hashovat, pak podepsat), <strong>HMAC</strong>, <strong>ukládání hesel</strong> (se solí + pomalou KDF – <a href="#otazka-16">otázka 16</a>), <strong>KDF</strong>, commitmenty, <strong>Merkleovy stromy</strong> (git, blockchain, Certificate Transparency), proof-of-work, deduplikace, otisky klíčů/certifikátů (SSH fingerprint SHA256:…), digitální forenzní analýza, PRNG, <strong>časová razítka</strong> (TSA razítkuje hash), integrita souborů v HIDS.</p>
 <p>Další použití z přednášky: zjišťování změn souborů při zálohování; <strong>ID commitu</strong> v gitu a Mercurialu; BitTorrent magnet link; <strong>UUID typu 5</strong> (SHA-1 ze jména); rychlé vyhledávání (Java <code>hashCode()</code> – ta ale <strong>není</strong> kryptografická). Ukázka: <code>openssl dgst -sha256</code> pro „hello“ a „hellp“ – úplně jiné výstupy (lavinový/„motýlí“ efekt), výstup vypadá náhodně. SRI v HTML: <code>&lt;script src=&quot;…&quot; integrity=&quot;sha256-…&quot;&gt;</code>.</p>
 <h3 id="11-1a-schema-zavazku-commitment-scheme-prednaska-2">11.1a Schéma závazku (<em>commitment scheme</em>) – přednáška 2</h3>
@@ -1517,7 +1518,7 @@
 <li><strong>Samotný hash proti aktivnímu útočníkovi nestačí</strong>: když Mallory zprávu změní, prostě hash přepočítá. Hash chrání integritu jen tehdy, je-li sám doručen <strong>autentickým kanálem</strong> (např. zveřejněn na webu s HTTPS, podepsán).</li>
 <li>Proti úmyslné změně je potřeba <strong>tajemství</strong> (MAC – symetrický klíč) nebo <strong>soukromý klíč</strong> (digitální podpis).</li>
 <li>Obrázky z přednášky: Alice pošle Bobovi dokument + hash; Eve dokument změní a hash přepočítá → „též se rovnají!“. MAC se sdíleným tajemstvím = integrita + autenticita; jinak digitální podpis; u šifrování AEAD. <strong>Notář nedokáže rozhodnout, který z držitelů sdíleného klíče je autor</strong> → MAC bez nepopiratelnosti.</li>
-<li>Otázky, na které musí odpovědět příjemce zašifrované zprávy (přednáška): nepřepsala se část? nepromíchaly se bloky? přenesla se celá? nebyla zaměněna za jinou? dešifroval jsem správným klíčem (u binárních dat to nepoznám)? poslala ji oprávněná osoba? → řeší <strong>MAC / AEAD</strong>.</li>
+<li>Otázky, na které musí odpovědět příjemce zašifrované zprávy<sup class="src"><a href="#zdroj-9" title="Přednáška">9</a></sup>: nepřepsala se část? nepromíchaly se bloky? přenesla se celá? nebyla zaměněna za jinou? dešifroval jsem správným klíčem (u binárních dat to nepoznám)? poslala ji oprávněná osoba? → řeší <strong>MAC / AEAD</strong>.</li>
 </ul>
 <h3 id="11-3-mac-kod-overeni-zpravy-message-authentication-code">11.3 MAC – kód ověření zprávy (<em>Message Authentication Code</em>)</h3>
 <ul>
@@ -1554,7 +1555,7 @@
 <li>Algoritmy: <strong>AES-GCM</strong> (nejrozšířenější, HW akcelerace), <strong>ChaCha20-Poly1305</strong> (rychlý softwarově, mobily; TLS 1.3, WireGuard, SSH), AES-CCM (IoT, WPA2), AES-OCB, AES-GCM-SIV (odolný vůči chybnému použití nonce), AEGIS, Ascon (standard NIST pro lehkou kryptografii 2023).</li>
 <li><strong>TLS 1.3 povoluje jen AEAD šifry</strong>: TLS_AES_128_GCM_SHA256, TLS_AES_256_GCM_SHA384, TLS_CHACHA20_POLY1305_SHA256.</li>
 <li>Úskalí: <strong>unikátnost nonce</strong> je kritická.</li>
-<li><strong>GCM detailně (přednáška):</strong> vstupy – klíč K (128/256 b), <strong>nonce 96 b</strong> (nesmí se opakovat), otevřený text, autentizovaná data; 32bitový čítač; autentizační klíč <strong>H = E_K(0¹²⁸)</strong> → není nutné přenášet dva klíče; výstup – šifrové bloky + <strong>authTag</strong>. <strong>CCM</strong> – IPsec, TLS 1.2. <strong>ChaCha20-Poly1305:</strong> klíč 256 b, nonce 96 b, čítač 32 b; jednorázový klíč pro Poly1305 se vezme z bloku keystreamu s čítačem 0; AD se předávají otevřeně.</li>
+<li><strong>GCM detailně<sup class="src"><a href="#zdroj-9" title="Přednáška">9</a></sup>:</strong> vstupy – klíč K (128/256 b), <strong>nonce 96 b</strong> (nesmí se opakovat), otevřený text, autentizovaná data; 32bitový čítač; autentizační klíč <strong>H = E_K(0¹²⁸)</strong> → není nutné přenášet dva klíče; výstup – šifrové bloky + <strong>authTag</strong>. <strong>CCM</strong> – IPsec, TLS 1.2. <strong>ChaCha20-Poly1305:</strong> klíč 256 b, nonce 96 b, čítač 32 b; jednorázový klíč pro Poly1305 se vezme z bloku keystreamu s čítačem 0; AD se předávají otevřeně.</li>
 </ul>
 <h3 id="osnova-odpovedi-11">Osnova odpovědi</h3>
 <p>Definice hashe → 3 vlastnosti (s cenami 2ⁿ / 2ⁿ⁄², narozeninový paradox) → algoritmy a jejich stav (MD5/SHA-1 prolomené, SHA-2, SHA-3) → použití a protokoly → integrita: CRC vs. hash vs. s klíčem → MAC (definice, vzorec HMAC, vlastnosti, žádná neodmítnutelnost) → kombinace se šifrováním (EtM nejlepší, MtE padding oracle) → AEAD (rozhraní, význam AD, GCM, ChaCha20-Poly1305, TLS 1.3).</p>
@@ -1626,7 +1627,7 @@
 <li>Křivky: <strong>NIST P-256, P-384, P-521</strong> (secp256r1…), <strong>Curve25519 / X25519</strong> (výměna klíčů), <strong>Ed25519 / Ed448</strong> (podpisy EdDSA – deterministická nonce, rychlé, odolné proti chybnému použití), secp256k1 (Bitcoin), Brainpool (EU).</li>
 <li><strong>Křivky podle přednášky:</strong> EC navrženy 1985, standard 2005. P-256 (secp256r1 = prime256v1) – 128 b síly, P-384 – 192, P-521 – 256 (NIST, návrh NSA); <strong>Curve25519</strong> – 128 b, Bernstein 2005, NIST 2019, „bezpečnostní prvky návrhu“ (minimalizace chyb implementace); <strong>Curve448</strong> – 224 b, M. Hamburg 2015, NIST 2019. Užití: ECDH/ECDHE, X25519, X448; ECDSA (hash volitelný, potřebuje nonce); <strong>Ed25519</strong> (2011, SHA-512 + Curve25519, nonce odvozen z hashe zprávy a části klíče); Ed448 (SHAKE256 + Curve448); ECIES – minimální užití.</li>
 <li><strong>Výkon EC (podpisů/s / ověření/s):</strong> nistp256 30 506 / 10 207; ed25519 18 194 / 6 679; nistp384 842 / 1 032; ed448 2 476 / 1 331; nistp521 356 / 459. Podpis ≈ stejně rychlý jako ověření; podpis výrazně rychlejší než u RSA, ověření pomalejší.</li>
-<li><strong>RSA vs. ECC (přednáška):</strong> RSA – jednoduchý, standardy PKCS, zpomaluje se s délkou klíče, rychlé šifrování/ověření, pomalé dešifrování/podpis, bez efemérní výměny klíčů. ECC – náročnější implementace (EdDSA proti chybám), kratší klíče i podpisy, rychlejší generování klíče, asi zranitelnější kvantovými počítači (menší klíč). Všechny 3 skupiny jsou vůči kvantům málo odolné. V PGP se používají zvláštní páry pro podpis a šifrování.</li>
+<li><strong>RSA vs. ECC<sup class="src"><a href="#zdroj-9" title="Přednáška">9</a></sup>:</strong> RSA – jednoduchý, standardy PKCS, zpomaluje se s délkou klíče, rychlé šifrování/ověření, pomalé dešifrování/podpis, bez efemérní výměny klíčů. ECC – náročnější implementace (EdDSA proti chybám), kratší klíče i podpisy, rychlejší generování klíče, asi zranitelnější kvantovými počítači (menší klíč). Všechny 3 skupiny jsou vůči kvantům málo odolné. V PGP se používají zvláštní páry pro podpis a šifrování.</li>
 <li>Výhody: kratší klíče i podpisy, rychlejší, menší nároky na přenos/energii (čipové karty, mobily). Úskalí ECDSA: nonce k musí být tajné a unikátní (hack PS3); EdDSA ho odvozuje deterministicky.</li>
 </ul>
 <p><strong>Kvantová hrozba:</strong> <strong>Shorův algoritmus</strong> na velkém kvantovém počítači řeší faktorizaci i oba diskrétní logaritmy v polynomiálním čase → RSA, DH i ECC jsou prolomené. <strong>Groverův algoritmus</strong> symetrickou bezpečnost jen půlí (AES-256 → 128 bitů) → symetrická kryptografie s delšími klíči přežije. <strong>Postkvantová kryptografie (PQC)</strong>, standardy NIST ze srpna 2024: <strong>ML-KEM</strong> (Kyber, FIPS 203 – zapouzdření klíče, mřížky), <strong>ML-DSA</strong> (Dilithium, FIPS 204 – podpisy, mřížky), <strong>SLH-DSA</strong> (SPHINCS+, FIPS 205 – podpisy založené na hashování), připravuje se FN-DSA (Falcon); HQC vybrán v roce 2025 jako záložní KEM. <strong>„Harvest now, decrypt later“</strong> → hybridní výměna klíčů se nasazuje už nyní (X25519MLKEM768 v TLS, mlkem768x25519 jako výchozí v OpenSSH 10).</p>
@@ -1702,8 +1703,8 @@
 </ul>
 <h3 id="12-5-sila-zabezpeceni-security-strength">12.5 Síla zabezpečení (<em>security strength</em>)</h3>
 <ul>
-<li><strong>Entropie vs. síla zabezpečení (přednáška):</strong> entropie (Shannon) = log₂ počtu stejně pravděpodobných možností (náhodný 4místný PIN = log₂ 10⁴ ≈ 13,3 b); síla = log₂ počtu operací/pokusů nutných k prolomení. AES-128 má reálně <strong>126,1 b</strong> (slabiny algoritmu), kvantově ~64 b; sílu dále snižuje klíč odvozený z hesla, kvalita generátoru a postranní kanály (nešifrovaná kopie na disku, uložený klíč, podvržený RNG).</li>
-<li><strong>Kolik dokáže útočník – hrubá síla (odhad přednášky, 2020):</strong> jednotlivec CPU/týden <strong>42 b</strong>; GPU/měsíc <strong>52 b</strong>; firma, půl roku, 20 000 USD <strong>59 b</strong>; NSA, rok, 1 mil. USD <strong>74 b</strong>; NSA, rok, 1 mld. USD <strong>85 b</strong>; bitcoinová síť hodina <strong>78 b</strong>, rok <strong>91 b</strong> (tyto hodnoty se používají i v řešených příkladech ze cvičení).</li>
+<li><strong>Entropie vs. síla zabezpečení<sup class="src"><a href="#zdroj-9" title="Přednáška">9</a></sup>:</strong> entropie (Shannon) = log₂ počtu stejně pravděpodobných možností (náhodný 4místný PIN = log₂ 10⁴ ≈ 13,3 b); síla = log₂ počtu operací/pokusů nutných k prolomení. AES-128 má reálně <strong>126,1 b</strong> (slabiny algoritmu), kvantově ~64 b; sílu dále snižuje klíč odvozený z hesla, kvalita generátoru a postranní kanály (nešifrovaná kopie na disku, uložený klíč, podvržený RNG).</li>
+<li><strong>Kolik dokáže útočník – hrubá síla<sup class="src"><a href="#zdroj-12" title="Přednáška – odhad 2020">12</a></sup>:</strong> jednotlivec CPU/týden <strong>42 b</strong>; GPU/měsíc <strong>52 b</strong>; firma, půl roku, 20 000 USD <strong>59 b</strong>; NSA, rok, 1 mil. USD <strong>74 b</strong>; NSA, rok, 1 mld. USD <strong>85 b</strong>; bitcoinová síť hodina <strong>78 b</strong>, rok <strong>91 b</strong> (tyto hodnoty se používají i v řešených příkladech ze cvičení).</li>
 <li><strong>Fyzikální mez:</strong> termodynamická mez ≈ 4,4·10⁻¹⁶ J na změnu bitu; veškerá energie ČR za rok 2019 (62 TWh) by teoreticky stačila na ~2¹⁹² operací; pro 128bitový klíč (kvantově 64 b) stačí ~10 kWh. Narozeninové útoky kvantovým počítačem → cca třetina bitů.</li>
 <li><strong>Počet operací (jako mocnina dvou) potřebný k prolomení algoritmu nejlepším známým útokem</strong>: „síla zabezpečení <em>n</em> bitů“ = cca <strong>2ⁿ</strong> operací. Definováno v NIST SP 800-57.</li>
 <li>U ideální symetrické šifry je síla = délka klíče (hrubá síla přes 2ᵏ klíčů). U asymetrických je kvůli struktuře mnohem nižší než délka klíče (faktorizace je subexponenciální) → RSA 3072 ≈ 128 bitů. U ECC ≈ polovina velikosti klíče (Pollardova rho, √). U hashů: kolize n/2, vzor n.</li>
@@ -1752,7 +1753,7 @@
 <li><strong>Certifikát veřejného klíče</strong> = datová struktura <strong>svazující veřejný klíč s identitou</strong> (doménové jméno, osoba, organizace), <strong>digitálně podepsaná certifikační autoritou (CA)</strong>. Řeší problém distribuce/autenticity veřejných klíčů (<a href="#otazka-2">otázka 2</a>) – důvěřujete CA a CA ručí za klíč.</li>
 <li>Standard: <strong>X.509 v3</strong> (ITU-T, profil pro internet v <strong>RFC 5280</strong>), kódovaný v <strong>ASN.1 / DER</strong> (binárně) nebo <strong>PEM</strong> (Base64 mezi <code>-----BEGIN CERTIFICATE-----</code>). Kontejnery: PKCS#12 (.pfx/.p12 – certifikát + soukromý klíč, chráněno heslem), PKCS#7 (.p7b – řetězec).</li>
 <li>Certifikát je <strong>veřejný</strong>; <strong>soukromý klíč v certifikátu nikdy není</strong>.</li>
-<li><strong>Formáty souborů (cvičení):</strong> <strong>DER</strong> – binární ASN.1 (.cer/.der); <strong>PEM</strong> – Base64 DER s hlavičkami <code>-----BEGIN …-----</code> (certifikát, klíč, CSR); <strong>PKCS#7</strong> (.p7b) – kontejner pro certifikáty/řetězec bez klíče; <strong>PKCS#8</strong> – formát soukromého klíče (volitelně šifrovaný heslem); <strong>PKCS#12</strong> (.p12/.pfx) – certifikát + soukromý klíč (+ řetězec), chráněný heslem – pro přenos/import do prohlížeče.</li>
+<li><strong>Formáty souborů<sup class="src"><a href="#zdroj-13" title="Cvičení">13</a></sup>:</strong> <strong>DER</strong> – binární ASN.1 (.cer/.der); <strong>PEM</strong> – Base64 DER s hlavičkami <code>-----BEGIN …-----</code> (certifikát, klíč, CSR); <strong>PKCS#7</strong> (.p7b) – kontejner pro certifikáty/řetězec bez klíče; <strong>PKCS#8</strong> – formát soukromého klíče (volitelně šifrovaný heslem); <strong>PKCS#12</strong> (.p12/.pfx) – certifikát + soukromý klíč (+ řetězec), chráněný heslem – pro přenos/import do prohlížeče.</li>
 <li><strong>Definice přednášky:</strong> certifikát = identifikační údaje + doba platnosti + veřejný klíč + rozšiřující údaje včetně užití + <strong>podpis CA</strong>. CA podpisem garantuje správnost identifikace a přiřazení k veřejnému klíči; <strong>platnost se odvozuje od důvěry v CA</strong> (různé CA → různá důvěra a užití). Příklady DN: <code>CN=4bis.vse.cz</code>; <code>C=US, O=Let&#39;s Encrypt, CN=R3</code>; <code>C=CZ, O=Vysoka skola ekonomicka v Praze, OU=Oddeleni sitove infrastruktury, CN=pavlicek@vse.cz</code>.</li>
 <li><strong>Self-signed certifikát:</strong> platnost nelze odvodit od CA. Použití: kořenové CA (Issuer == Subject, mělo by mít jedinečné jméno), pošta mezi servery (DANE – důvěra z DNSSEC), BitLocker, autentizace uživatelů/API (obdoba SSH klíčů), síťové prvky, IoT.</li>
 </ul>
@@ -1781,7 +1782,7 @@
 </ul>
 </li>
 </ul>
-<p><strong>Příklad insis.vse.cz (přednáška):</strong> AIA → CA Issuers <code>http://GEANT.crt.sectigo.com/GEANTOVECCCA4.crt</code>, OCSP <code>http://GEANT.ocsp.sectigo.com</code>. Nadřízený certifikát se hledá přes <strong>AKI/SKI</strong> (preferováno), jinak podle jmen → CA potřebuje jedinečné jméno. Rozšíření se liší podle účelu (CA, web server, S/MIME, kvalifikovaný osobní, podepisování kódu, šifrování disku); pravidla pro weby stanoví CA/B Forum, pro kvalifikované certifikáty eIDAS. Chyby certifikátů si můžete vyzkoušet na <strong>badssl.com</strong>.</p>
+<p><strong>Příklad insis.vse.cz<sup class="src"><a href="#zdroj-9" title="Přednáška">9</a></sup>:</strong> AIA → CA Issuers <code>http://GEANT.crt.sectigo.com/GEANTOVECCCA4.crt</code>, OCSP <code>http://GEANT.ocsp.sectigo.com</code>. Nadřízený certifikát se hledá přes <strong>AKI/SKI</strong> (preferováno), jinak podle jmen → CA potřebuje jedinečné jméno. Rozšíření se liší podle účelu (CA, web server, S/MIME, kvalifikovaný osobní, podepisování kódu, šifrování disku); pravidla pro weby stanoví CA/B Forum, pro kvalifikované certifikáty eIDAS. Chyby certifikátů si můžete vyzkoušet na <strong>badssl.com</strong>.</p>
 <p>Jak si ho prohlédnout: zámek v prohlížeči → certifikát; <code>openssl x509 -in cert.pem -text -noout</code>; <code>openssl s_client -connect host:443 -showcerts</code>.</p>
 <h3 id="13-3-soucasti-pki">13.3 Součásti PKI</h3>
 <ul>
@@ -1792,7 +1793,7 @@
 <li><strong>Certifikační politika (CP)</strong> a <strong>Certifikační prováděcí směrnice (CPS)</strong> – dokumenty popisující pravidla.</li>
 <li>Úložiště důvěry (<em>trust store</em>) – seznam důvěryhodných kořenových CA v OS (Windows, macOS), prohlížeči (<strong>Mozilla NSS</strong>), Javě; řídí se Baseline Requirements <strong>CA/Browser Fora</strong> a kořenovými programy (Mozilla, Apple, Microsoft, Google Chrome Root Program).</li>
 </ul>
-<p><strong>Certifikáty na VŠE (přednáška 5):</strong></p>
+<p><strong>Certifikáty na VŠE<sup class="src"><a href="#zdroj-14" title="Přednáška 5">14</a></sup>:</strong></p>
 <ul>
 <li><strong>Hierarchie insis.vse.cz:</strong> leaf <code>insis.vse.cz</code> ← <code>GEANT TLS ECC 1</code> ← <code>HARICA TLS ECC Root CA 2021</code> ← <code>HARICA ECC RootCA 2015</code> (self-signed) – dvě cesty díky <strong>křížovému podpisu</strong>.</li>
 <li>Veřejné CA pro servery: UserTrust (Sectigo, GEANT) OV včetně wildcard, <strong>HARICA</strong> (nová CA sdružení GEANT), Let&#39;s Encrypt DV; nastavený <strong>CAA</strong> záznam.</li>
@@ -1801,7 +1802,7 @@
 <li>Autentizace služeb (skripty M365, ISIC, eduroam, základní registry, NIA): self-signed (jen nahraný certifikát – obdoba SSH klíčů) nebo od CA.</li>
 </ul>
 <h3 id="13-4-vydavani">13.4 Vydávání</h3>
-<p><strong>Obecný postup (obrázek přednášky):</strong> žadatel připraví identifikační údaje + veřejný klíč a <strong>žádost podepíše soukromým klíčem</strong> (→ žádá vlastník klíče a žádost se cestou nezměnila) → <strong>RA</strong> ověří → <strong>CA</strong> doplní údaje (platnost, rozšíření) a podepíše svým soukromým klíčem → předá certifikát. Ověření žadatele: osobně (kvalifikované podle eIDAS, podepisování kódu), servery automaticky (ACME), smlouva/objednávka + validace domény, webové rozhraní, API; ve firmách <strong>SCEP</strong>. ACME CA: Let&#39;s Encrypt, ZeroSSL, BuyPass, SSL.com.</p>
+<p><strong>Obecný postup<sup class="src"><a href="#zdroj-15" title="Přednáška – obrázek">15</a></sup>:</strong> žadatel připraví identifikační údaje + veřejný klíč a <strong>žádost podepíše soukromým klíčem</strong> (→ žádá vlastník klíče a žádost se cestou nezměnila) → <strong>RA</strong> ověří → <strong>CA</strong> doplní údaje (platnost, rozšíření) a podepíše svým soukromým klíčem → předá certifikát. Ověření žadatele: osobně (kvalifikované podle eIDAS, podepisování kódu), servery automaticky (ACME), smlouva/objednávka + validace domény, webové rozhraní, API; ve firmách <strong>SCEP</strong>. ACME CA: Let&#39;s Encrypt, ZeroSSL, BuyPass, SSL.com.</p>
 <p>Podrobněji: žadatel vygeneruje <strong>pár klíčů</strong> (soukromý klíč zůstává u něj) → vytvoří <strong>CSR (Certificate Signing Request, PKCS#10)</strong> obsahující veřejný klíč + požadovanou identitu, <strong>podepsaný soukromým klíčem</strong> (důkaz držení) → CA/RA <strong>ověří identitu / kontrolu nad doménou</strong> → CA podepíše a vydá certifikát.</p>
 <p><strong>Serverové (TLS) certifikáty – úrovně ověření:</strong></p>
 <ul>
@@ -1825,8 +1826,8 @@
 <li><strong>CRL – Certificate Revocation List</strong> – seznam <strong>sériových čísel</strong> revokovaných certifikátů + datum revokace + důvod, <strong>podepsaný CA</strong>, zveřejňovaný pravidelně (nextUpdate). Nevýhody: velké soubory, zpoždění mezi revokací a zveřejněním, klienti je musí stahovat. Delta CRL. Prohlížeče používají agregované seznamy (<strong>CRLite</strong> ve Firefoxu, CRLSets v Chrome).</li>
 <li><strong>OCSP – Online Certificate Status Protocol</strong> (RFC 6960) – klient se ptá OCSP respondéru CA na jeden certifikát; odpověď <em>good/revoked/unknown</em>, podepsaná. Nevýhody: <strong>soukromí</strong> (CA se dozví, které weby navštěvujete), latence, dostupnost – prohlížeče dělají <strong>soft-fail</strong> (když odpověď nepřijde, certifikát přijmou) → útočník, který OCSP zablokuje, ochranu obejde.</li>
 <li><strong>OCSP stapling</strong> – <strong>server</strong> pravidelně stahuje podepsanou OCSP odpověď a posílá ji v TLS handshaku → žádný únik soukromí, rychlejší. Rozšíření <strong>Must-Staple</strong>.</li>
-<li><strong>Postup revokace (přednáška):</strong> co když je soukromý klíč zcizen nebo certifikát vydán neoprávněné osobě? Držitel požádá CA (žádost lze podepsat i kompromitovaným klíčem); CA může revokovat i z vlastní iniciativy; CRL podepsaný CA se vydává obvykle <strong>jednou týdně (platnost 7 dní)</strong>. Osobní certifikáty kontroluje VPN server (stahuje CRL), e-mailový klient, Acrobat. <strong>Po skončení platnosti certifikátu CA obvykle informace o revokaci nedává</strong> → příklad: maturitní vysvědčení podepsané v červnu, v lednu přiložené k přihlášce – jak ověřit? → do podpisu se vloží CRL/OCSP z doby podpisu + časové razítko (<a href="#otazka-14">otázka 14</a>).</li>
-<li><strong>Srovnání v prohlížečích (přednáška):</strong> CRL – URL je ve webových certifikátech povinné, 7 dní; OCSP – volitelné, problém soukromí; stapling – podpora na serverech není garantována; zkrácení platnosti – provozní problémy.</li>
+<li><strong>Postup revokace<sup class="src"><a href="#zdroj-9" title="Přednáška">9</a></sup>:</strong> co když je soukromý klíč zcizen nebo certifikát vydán neoprávněné osobě? Držitel požádá CA (žádost lze podepsat i kompromitovaným klíčem); CA může revokovat i z vlastní iniciativy; CRL podepsaný CA se vydává obvykle <strong>jednou týdně (platnost 7 dní)</strong>. Osobní certifikáty kontroluje VPN server (stahuje CRL), e-mailový klient, Acrobat. <strong>Po skončení platnosti certifikátu CA obvykle informace o revokaci nedává</strong> → příklad: maturitní vysvědčení podepsané v červnu, v lednu přiložené k přihlášce – jak ověřit? → do podpisu se vloží CRL/OCSP z doby podpisu + časové razítko (<a href="#otazka-14">otázka 14</a>).</li>
+<li><strong>Srovnání v prohlížečích<sup class="src"><a href="#zdroj-9" title="Přednáška">9</a></sup>:</strong> CRL – URL je ve webových certifikátech povinné, 7 dní; OCSP – volitelné, problém soukromí; stapling – podpora na serverech není garantována; zkrácení platnosti – provozní problémy.</li>
 <li><strong>Trend:</strong> <strong>Let&#39;s Encrypt ukončil podporu OCSP (2025)</strong> a vrátil se k CRL; CA/B Forum učinilo OCSP volitelným; <strong>krátkodobé certifikáty</strong> (dny) snižují potřebu revokace.</li>
 <li>Revokace je nejslabší částí PKI.</li>
 </ul>
@@ -1853,9 +1854,9 @@
 <li>Zmírnění: <strong>Certificate Transparency</strong>, <strong>CAA</strong>, odebrání důvěry kořenovými programy, HPKP (zastaralé), DANE/TLSA s DNSSEC, krátká platnost.</li>
 <li><strong>Privátní/firemní CA</strong> – interní CA firmy (AD CS); kořeny nainstalované na firemních zařízeních (používá se i pro TLS interception).</li>
 <li>Certifikáty podepsané sami sebou (<em>self-signed</em>) – žádná důvěra třetí strany; je nutné je ověřit ručně (TOFU).</li>
-<li><strong>Důvěryhodná CA (přednáška)</strong> = důvěřujeme, že nevydá certifikát pro Alici Mallorymu a že sama nebude útočit. Otázky lektora: <em>Kterým CA důvěřujete? Potvrzovali jste někdy důvěru? Jak zjistit, jak CA ověřuje? Používá se stejná CA pro více účelů?</em></li>
+<li><strong>Důvěryhodná CA<sup class="src"><a href="#zdroj-9" title="Přednáška">9</a></sup></strong> = důvěřujeme, že nevydá certifikát pro Alici Mallorymu a že sama nebude útočit. Otázky lektora: <em>Kterým CA důvěřujete? Potvrzovali jste někdy důvěru? Jak zjistit, jak CA ověřuje? Používá se stejná CA pro více účelů?</em></li>
 <li><strong>Distribuce kořenů:</strong> každý si ověří sám (nepraktické) → <strong>Certificate Trust List</strong> (důvěřuji Microsoftu/Mozille/Googlu/Applu/Adobe, že CA ověřili); <strong>CCADB</strong> (Linux Foundation; Mozilla, Microsoft, Google, Cisco) – cca <strong>152 kořenových CA</strong>; <strong>EU seznam kvalifikovaných CA</strong> pro dokumenty (stahuje Acrobat); křížová certifikace; zvláštní seznamy pro e-mail a code signing. <strong>Aplikace nesmí důvěřovat kořenům získaným z webu, e-mailu či dokumentu.</strong></li>
-<li><strong>Útoky na PKI (přednáška):</strong> I. vydání certifikátu někomu jinému – chyba CA (vzácné, spíš u interních CA; obrana CAA, CT), podvržení žadatele (útočník na serveru požádá o certifikát; úprava DNS; přesměrování IP). II. MitM – <strong>podvržení CA na počítači uživatele</strong> (interní CA – neplatí pro ni CT ani max. platnost; sociální inženýrství; uživateli se nic nezobrazí); podvržení certifikátu na stejné jméno (varování, uživatel klikne „pokračovat“) → HSTS, HPKP (zrušeno), DANE (otisky v DNS, hlavně pro e-mail).</li>
+<li><strong>Útoky na PKI<sup class="src"><a href="#zdroj-9" title="Přednáška">9</a></sup>:</strong> I. vydání certifikátu někomu jinému – chyba CA (vzácné, spíš u interních CA; obrana CAA, CT), podvržení žadatele (útočník na serveru požádá o certifikát; úprava DNS; přesměrování IP). II. MitM – <strong>podvržení CA na počítači uživatele</strong> (interní CA – neplatí pro ni CT ani max. platnost; sociální inženýrství; uživateli se nic nezobrazí); podvržení certifikátu na stejné jméno (varování, uživatel klikne „pokračovat“) → HSTS, HPKP (zrušeno), DANE (otisky v DNS, hlavně pro e-mail).</li>
 </ul>
 <h3 id="osnova-odpovedi-13">Osnova odpovědi</h3>
 <p>Definice (svázání klíč↔identita, CA podepisuje) → pole X.509 (nakreslit) a rozšíření (SAN, KU/EKU, BasicConstraints, CRL DP, AIA) → hierarchie PKI (kořen offline, zprostředkující, koncový, RA) → vydávání: CSR, DV/OV/EV, ACME/Let&#39;s Encrypt, zkracování platnosti, CT, CAA; osobní certifikáty s osobním ověřením totožnosti → revokace: důvody, CRL, OCSP, stapling, soft-fail, trend → kroky validace → problém důvěryhodných CA (DigiNotar) a jeho zmírnění.</p>
@@ -1898,7 +1899,7 @@
 <li>Dva pilíře: (1) <strong>vzájemné uznávání elektronické identifikace (eID)</strong> mezi členskými státy (notifikované systémy eID, úrovně záruky – <a href="#otazka-15">otázky 15</a>/17); (2) <strong>služby vytvářející důvěru</strong> (<em>trust services</em>): elektronické podpisy, pečetě, časová razítka, služby elektronického doporučeného doručování, certifikáty pro autentizaci internetových stránek (QWAC), a jejich <strong>kvalifikované</strong> verze poskytované <strong>kvalifikovanými poskytovateli služeb vytvářejících důvěru (QTSP)</strong> uvedenými na <strong>důvěryhodném seznamu EU</strong> (<em>EU Trusted List</em>; dozor – v ČR <strong>Digitální a informační agentura (DIA)</strong>, dříve Ministerstvo vnitra).</li>
 <li>Český adaptační zákon: <strong>zákon č. 297/2016 Sb., o službách vytvářejících důvěru pro elektronické transakce</strong>; elektronická identifikace: <strong>zákon 250/2017 Sb., o elektronické identifikaci</strong>.</li>
 <li><strong>Oblasti podle přednášky:</strong> e-Signature (kvalifikované certifikáty a pečetě, podepisování včetně časových razítek, validační služby), e-ID, e-Delivery, webové certifikáty (QWAC – lektor se zdráhavým „?“), EUDI Wallet, elektronická archivace, elektronické knihy záznamů (ledgers). Služby: CA, TSA, vytváření podpisů a pečetí, validace, <strong>dlouhodobé uchování</strong> (preservation), elektronické doručování.</li>
-<li><strong>Kvalifikovaní poskytovatelé v ČR (přednáška):</strong> kvalifikované CA a TSA – <strong>Česká pošta (PostSignum), I.CA, eIdentity, Komerční banka, Správa státních služeb vytvářejících důvěru (DIA)</strong> – poslední dvě neposkytují služby veřejnosti. Další eIDAS služby: Software602 (validace, uchování), SEFIRA, Techniserv, Seyfor (validace). EU trust list stahuje např. Adobe Acrobat.</li>
+<li><strong>Kvalifikovaní poskytovatelé v ČR<sup class="src"><a href="#zdroj-9" title="Přednáška">9</a></sup>:</strong> kvalifikované CA a TSA – <strong>Česká pošta (PostSignum), I.CA, eIdentity, Komerční banka, Správa státních služeb vytvářejících důvěru (DIA)</strong> – poslední dvě neposkytují služby veřejnosti. Další eIDAS služby: Software602 (validace, uchování), SEFIRA, Techniserv, Seyfor (validace). EU trust list stahuje např. Adobe Acrobat.</li>
 <li><strong>eIDAS 2.0 – nařízení (EU) 2024/1183</strong> (v platnosti od května 2024): <strong>evropská peněženka digitální identity (EUDI Wallet)</strong>, kterou musí každý členský stát nabídnout (zhruba do konce roku 2026), nové služby vytvářející důvěru – elektronické ověřování atributů, elektronická archivace, elektronické knihy záznamů, vzdálená správa QSCD; uznávání QWAC prohlížeči.</li>
 </ul>
 <h3 id="14-2-typy-elektronickych-podpisu">14.2 Typy elektronických podpisů</h3>
@@ -1955,7 +1956,7 @@
 <li>Otázka lektora: <em>Jaký podpis vytvoříte osobním certifikátem od CESNET?</em> <strong>Zaručený.</strong> <em>Kdo ho musí uznávat?</em> <strong>Nikdo automaticky.</strong> (Srovnání: komerční certifikát PostSignum vs. osobní přes CESNET vs. interní CA.)</li>
 <li><strong>Terminologie:</strong> <em>digital signature</em> = „počítaný“ (kryptografický) podpis; <em>electronic signature</em> = i „nepočítaný“ (sken, biometrický, vložený text); „digitální vlastnoruční podpis“ = biometrický podpis na tabletu.</li>
 </ul>
-<p><strong>Zaručený elektronický vs. vlastnoruční podpis (přednáška):</strong></p>
+<p><strong>Zaručený elektronický vs. vlastnoruční podpis<sup class="src"><a href="#zdroj-9" title="Přednáška">9</a></sup>:</strong></p>
 <table>
 <thead>
 <tr>
@@ -2000,7 +2001,7 @@
 <li><strong>Elektronická pečeť</strong> (<em>electronic seal</em>) – jako podpis, ale pro <strong>právnickou osobu</strong> (organizaci) – zaručuje <strong>původ a integritu</strong> dokumentů (faktury, úřední rozhodnutí, automatizované výstupy z IS), aniž by podepisoval konkrétní člověk. Úrovně: pečeť, <strong>zaručená pečeť</strong>, <strong>kvalifikovaná elektronická pečeť</strong> = zaručená pečeť vytvořená <strong>kvalifikovaným prostředkem pro vytváření pečetí (QSCD)</strong> s <strong>kvalifikovaným certifikátem pro elektronickou pečeť</strong> → domněnka integrity a správnosti původu. V ČR: <em>uznávaná elektronická pečeť</em> pro orgány veřejné moci (např. dokumenty vydávané úřady, výstupy z datových schránek).</li>
 <li><strong>QWAC</strong> – kvalifikovaný certifikát pro autentizaci internetových stránek.</li>
 </ul>
-<p><strong>Podpis vs. pečeť (přednáška):</strong> technicky shodné; úrovně kvalifikovaná, uznávaná, zaručená, elektronická; certifikát obsahuje jméno organizace; pečeť ≈ fyzické razítko.</p>
+<p><strong>Podpis vs. pečeť<sup class="src"><a href="#zdroj-9" title="Přednáška">9</a></sup>:</strong> technicky shodné; úrovně kvalifikovaná, uznávaná, zaručená, elektronická; certifikát obsahuje jméno organizace; pečeť ≈ fyzické razítko.</p>
 <table>
 <thead>
 <tr>
@@ -2048,7 +2049,7 @@
 <ul>
 <li>Alternativy: ukotvení v blockchainu (OpenTimestamps), propojené razítkování (<em>linked timestamping</em>).</li>
 </ul>
-<h3 id="14-5-digitalni-kontinuita-a-urovne-pades-prednaska-5">14.5 Digitální kontinuita a úrovně PAdES (přednáška 5)</h3>
+<h3 id="14-5-digitalni-kontinuita-a-urovne-pades">14.5 Digitální kontinuita a úrovně PAdES<sup class="src"><a href="#zdroj-14" title="Přednáška 5">14</a></sup></h3>
 <ul>
 <li><strong>Problém 1:</strong> PDF podepsané v červnu 2024 certifikátem platným do 30. 9. 2024; v listopadu chcete ověřit, zda nebyl certifikát revokován – CA ale po konci platnosti certifikát do CRL nedává. Řešení: validovat jinak (rozporuje podepsaný podpis? choval se podle dokumentu? svědek?), validační služba uchovávající CRL, nebo <strong>vložit CRL/OCSP z doby podpisu do podpisu</strong>.</li>
 <li><strong>Úrovně PAdES:</strong> <strong>B</strong> (basic) → <strong>T</strong> (+ časové razítko) → <strong>LT</strong> (+ certifikáty a CRL/OCSP; vše podepsáno včetně razítka) → <strong>LTA</strong> (LT + <strong>dokumentové časové razítko</strong>); stejně XAdES, JAdES (JSON). U více podpisů má každý vlastní razítko a revokační údaje, nakonec dokumentové razítko (pak už se nepodepisuje). Dokumentových razítek může být více (proti technologickému pokroku). Acrobat Reader vytváří B-B / B-T; doplněním ověřovacích informací a dokumentového razítka vznikne B-LTA.</li>
@@ -2121,7 +2122,7 @@
 <li><strong>Vydání a svázání verifikátoru</strong> – počáteční heslo (doručené bezpečně, např. na VŠE: počáteční heslo převzaté osobně / dopisem; na vašem serveru bisXXX počáteční heslo v <code>/var/heslo</code>, které jste pak změnili a nastavili SSH klíče), aktivace TOTP (QR kód se sdíleným tajemstvím), registrace veřejného klíče / passkey, vydání čipové karty s certifikátem.</li>
 </ol>
 <ul>
-<li><strong>Přiřazení identity podle NIST (přednáška):</strong> <strong>rozlišení</strong> (<em>resolution</em> – shromáždit údaje, odlišit zájemce od ostatních) → <strong>validace</strong> (ověřit údaje: e-mail – heslo/URL, telefon – SMS, jméno/adresa proti dokladu či registrům, adresa dopisem – na domácí adresu, ne P.O. Box) → <strong>verifikace</strong> (je živý a fyzicky odpovídá – fyzická přítomnost, fotka, kamera). Výsledek: ověřené údaje, přiřazený identifikátor, přiřazené verifikátory. Dále: odvozené přihlašovací údaje (eduroam), změna identifikátoru, změna údajů, ukončení identity.</li>
+<li><strong>Přiřazení identity podle NIST<sup class="src"><a href="#zdroj-9" title="Přednáška">9</a></sup>:</strong> <strong>rozlišení</strong> (<em>resolution</em> – shromáždit údaje, odlišit zájemce od ostatních) → <strong>validace</strong> (ověřit údaje: e-mail – heslo/URL, telefon – SMS, jméno/adresa proti dokladu či registrům, adresa dopisem – na domácí adresu, ne P.O. Box) → <strong>verifikace</strong> (je živý a fyzicky odpovídá – fyzická přítomnost, fotka, kamera). Výsledek: ověřené údaje, přiřazený identifikátor, přiřazené verifikátory. Dále: odvozené přihlašovací údaje (eduroam), změna identifikátoru, změna údajů, ukončení identity.</li>
 <li><strong>Síla dokladů (NIST):</strong> <em>weak</em> (vydavatel neověřuje; ID/fotka), <em>fair</em> (vydavatel ověřuje, ID/fotka, neexpiroval), <em>strong</em> (písemná procedura, garantuje jméno, ID, fotka nebo AAL2), <em>superior</em> (+ vydává stát, fotka, biometrie).</li>
 <li><strong>IAL:</strong> <strong>IAL1</strong> – bez validace a verifikace; <strong>IAL2</strong> – 1 strong + 2 fair / 2 strong / 1 strong či superior + ověření u vydavatele, prezenčně i vzdáleně; <strong>IAL3</strong> – 2 superior / 2 strong + 1 fair / 1 superior + 1 strong s ověřením; fyzická přítomnost, fotozáznam. <em>Kam patří školní karta, platební karta, e-mail?</em> Poskytovatel služby volí IAL a AAL podle analýzy rizik (finanční ztráty, nedostupnost, reputace, osobní údaje, neautorizovaný přístup, zájem kriminálních struktur).</li>
 <li><strong>Síla identity = nejslabší z (kvalita ověření identity, síla autentizátoru, proces vydání/obnovy)</strong>. Slabá <strong>obnova účtu</strong> (bezpečnostní otázky, reset přes SMS) podkopává silnou autentizaci – útočníci míří právě na obnovu (SIM swap).</li>
@@ -2145,13 +2146,13 @@
 <li><strong>Značná</strong> (<em>substantial</em>) – značná míra důvěry; <strong>podstatně snižuje</strong> riziko zneužití. Identita ověřená proti autoritativním zdrojům/dokladům (nebo přes existující prostředek úrovně značné), <strong>dvoufaktorová autentizace</strong> (alespoň dva faktory z různých kategorií), dynamická autentizace. Např. <strong>Bank iD</strong>, <strong>Mobilní klíč eGovernmentu</strong>, NIA ID (jméno + heslo + SMS), mojeID s bezpečnostním klíčem / ověřené.</li>
 <li><strong>Vysoká</strong> (<em>high</em>) – vyšší míra důvěry; <strong>zabraňuje</strong> zneužití. Ověření identity osobně nebo rovnocenným způsobem s dokladem s fotografií/biometrií, MFA s <strong>hardwarem chráněným proti klonování a manipulaci</strong> (čipová karta), ochrana proti útočníkům s vysokým potenciálem útoku. Např. <strong>eObčanka (občanský průkaz s čipem) + čtečka + PIN</strong>, Mobilní klíč (vysoká v závislosti na způsobu aktivace), některé kvalifikované karty.</li>
 <li>Posuzuje se: <strong>registrace</strong> (žádost, ověření identity, ověření, svázání), <strong>správa prostředků elektronické identifikace</strong> (vlastnosti, vydání, pozastavení/zneplatnění, obnova), <strong>autentizace</strong> (mechanismus, odolnost proti útokům), <strong>řízení a organizace</strong> (audity, bezpečnost).</li>
-<li><strong>Vydávání (enrolment) podle eIDAS (přednáška):</strong> nízká – existuje důkaz totožnosti uznávaný státem, pravý a platný; značná – navíc ošetřeno riziko ztráty, zcizení, vypršení; vysoká – navíc fotka/biometrie a kontrola fyzických vlastností, nebo stejný postup jako vydání státních dokladů. Zvláštní pravidla pro právnické osoby.</li>
+<li><strong>Vydávání (enrolment) podle eIDAS<sup class="src"><a href="#zdroj-9" title="Přednáška">9</a></sup>:</strong> nízká – existuje důkaz totožnosti uznávaný státem, pravý a platný; značná – navíc ošetřeno riziko ztráty, zcizení, vypršení; vysoká – navíc fotka/biometrie a kontrola fyzických vlastností, nebo stejný postup jako vydání státních dokladů. Zvláštní pravidla pro právnické osoby.</li>
 <li><strong>Správa prostředků:</strong> nízká – 1 faktor, může ho převzít určená osoba, obnova se stejnou zárukou; značná – 2 faktory, převezme pouze vlastník; vysoká – nelze vytvořit duplikát, ověřit, že převzal pouze vlastník. Vždy: pozastavení/zrušení, ochrana proti hádání/odposlechu/manipulaci, záznamy.</li>
 <li>Cíl eIDAS: uznávání autentizace mezi státy a pro služby státu; <strong>kvalifikovaní poskytovatelé identit</strong> (NIA – Mobilní klíč, eObčanka; MojeID, banky, zahraniční) vs. <strong>kvalifikovaní poskytovatelé služeb</strong> (Portál občana, daňová správa, InSIS); každá služba deklaruje požadovanou úroveň. eIDAS a NIST jsou podobné; minimální požadavky i na nejnižší úroveň: ověření jména proti dokladu, požadavky na hesla.</li>
 <li><strong>Český zákon 250/2017 Sb.</strong> – online služby veřejné správy, které vyžadují identifikaci, musí přijímat prostředky eID na úrovni <strong>značné nebo vysoké</strong> přes <strong>NIA (Národní identitní autorita, „Identita občana“)</strong>; systém eID musí být pro přeshraniční použití <strong>notifikován</strong> EU (český systém s eObčankou je notifikován na úrovni „vysoká“).</li>
 <li>Srovnání: <strong>NIST SP 800-63-3/4</strong>: IAL (záruka identity – ověření), AAL (záruka autentizátoru), FAL (federace); ISO/IEC 29115 úrovně 1–4 (nízká ≈ 2, značná ≈ 3, vysoká ≈ 4) – viz schéma na stránce přednášek; <strong>ITU X.1254</strong> (2020, obecnější).</li>
 </ul>
-<h3 id="15-6-decentralizovana-identita-prednaska-6">15.6 Decentralizovaná identita (přednáška 6)</h3>
+<h3 id="15-6-decentralizovana-identita">15.6 Decentralizovaná identita<sup class="src"><a href="#zdroj-16" title="Přednáška 6">16</a></sup></h3>
 <ul>
 <li>Vývoj: <strong>centralizovaný</strong> model (account-based – účet ve škole, v bance) → <strong>federovaný</strong> (eduroam přes školní účet, Google/Facebook, NIA → daňové přiznání) → <strong>decentralizovaný / self-sovereign</strong> (jako reálné doklady: vydavatel vydá potvrzení, uživatel si ho uloží, ověřovatel ho ověří – např. přes blockchain/registr vydavatelů, vydavatel se o použití nedozví).</li>
 <li>Příklady: přihlášení osobním certifikátem (CA neví, kde jste se přihlásili); elektronické potvrzení o studiu (VŠE neví, komu jste ho dali; příjemce musí důvěřovat pečeti); <strong>občanka v aplikaci eDoklady</strong> (ověření offline i online, platnost elektronického dokladu 2 dny).</li>
@@ -2193,7 +2194,7 @@
 <p><strong>Nevýhody:</strong> lidé volí <strong>slabá, předvídatelná hesla</strong> (123456, Leto2024!); <strong>opakovaně je používají</strong> napříč službami (jeden únik → <strong>credential stuffing</strong> jinde); <strong>phishing</strong> – tajemství se zadá do jakékoli stránky, která si o něj řekne (není svázané s webem); lze ho sdílet, odpozorovat (shoulder surfing), zachytit keyloggerem; server musí ukládat verifikátor → úniky databází; <strong>zapomenutá hesla</strong> → procesy resetu (často nejslabší místo), náklady na helpdesk; heslo se při každém přihlášení <strong>přenáší na server</strong> (server ho vidí v otevřené podobě); jediný faktor.</p>
 <ul>
 <li><strong>Podle přednášky:</strong> heslo je nejčastější, nejjednodušší, všem známé – a nejméně bezpečné. <strong>Případ VPN heslem:</strong> útočník zkouší hesla, odposlouchává/upravuje provoz, získá uložená hesla, napadne VPN/RADIUS server, použije malware, ovlivní uživatele (phishing, kamera) – <strong>za 12 měsíců kompromitováno 13 VPN účtů na VŠE</strong> (1. pol. 2026 zneužito 17 účtů přes SMTP a 5 VPN). VPN certifikátem omezí jen některé útoky – heslo zůstává pro změnu hesla / vydání nového certifikátu → bezpečnější jen málo, ale pohodlnější.</li>
-<li><strong>Druhy hesel podle použití (cvičení):</strong> zapamatovatelné (školní heslo), opsatelné (počáteční heslo), zkopírovatelné (e-shop ve správci hesel). Paměť: 7 ± 2 prvků (znak, slabika, slovo, smysluplné číslo); člověk si pamatuje 5–10 hesel včetně PINů.</li>
+<li><strong>Druhy hesel podle použití<sup class="src"><a href="#zdroj-13" title="Cvičení">13</a></sup>:</strong> zapamatovatelné (školní heslo), opsatelné (počáteční heslo), zkopírovatelné (e-shop ve správci hesel). Paměť: 7 ± 2 prvků (znak, slabika, slovo, smysluplné číslo); člověk si pamatuje 5–10 hesel včetně PINů.</li>
 </ul>
 <h3 id="16-2-jak-ukladat-hesla-strana-serveru">16.2 Jak ukládat hesla (strana serveru)</h3>
 <ul>
@@ -2207,9 +2208,9 @@
 </li>
 <li>Příklad uloženého formátu: <code>$argon2id$v=19$m=65536,t=3,p=4$&lt;sůl&gt;$&lt;hash&gt;</code>.</li>
 <li><strong>Přednáška 2:</strong> sůl (kvůli nízké entropii hesel), pomalé (iterace), paměťově náročné (proti GPU/FPGA). Algoritmy: Argon2 (vítěz), bcrypt, scrypt, yescrypt, sha256crypt, sha512crypt, <strong>PBKDF2 s HMAC-SHA-512 min. 210 000 iterací</strong> (OWASP: HMAC-SHA256 600 000). Stejné funkce slouží jako KDF – např. <strong>KeePass</strong>: trezor šifrován AES, klíč z hlavního hesla přes Argon2d, parametry nastavené na ≈ 1 s zpoždění.</li>
-<li><strong>Možnosti uložení (cvičení):</strong> v čitelné podobě (v databázi vzácně, ale ve zdrojácích, konfiguracích a skriptech běžně!); verifikátor (hash); prostý hash → rainbow tables → sůl (jedna pro celou DB, nebo pro každé heslo?); sůl nezpomalí zkoušení jednoho hesla → zesložitit časově (PBKDF2) nebo časově i paměťově (Argon2, scrypt, bcrypt); <strong>pepř</strong> = zašifrování databáze hesel / tajný klíč.</li>
+<li><strong>Možnosti uložení<sup class="src"><a href="#zdroj-13" title="Cvičení">13</a></sup>:</strong> v čitelné podobě (v databázi vzácně, ale ve zdrojácích, konfiguracích a skriptech běžně!); verifikátor (hash); prostý hash → rainbow tables → sůl (jedna pro celou DB, nebo pro každé heslo?); sůl nezpomalí zkoušení jednoho hesla → zesložitit časově (PBKDF2) nebo časově i paměťově (Argon2, scrypt, bcrypt); <strong>pepř</strong> = zašifrování databáze hesel / tajný klíč.</li>
 </ul>
-<p><strong>Tabulka KDF / formátů v <code>/etc/shadow</code> (cvičení):</strong></p>
+<p><strong>Tabulka KDF / formátů v <code>/etc/shadow</code><sup class="src"><a href="#zdroj-13" title="Cvičení">13</a></sup>:</strong></p>
 <table>
 <thead>
 <tr>
@@ -2274,7 +2275,7 @@
 <li>Ověření: přepočítat s uloženou solí/parametry, porovnat v konstantním čase. Staré hashe při příštím přihlášení přehashovat novějším algoritmem.</li>
 <li>Ještě lépe: neukládat vůbec nic, co je ekvivalentem hesla (PAKE jako OPAQUE/SRP; passkeys).</li>
 </ul>
-<h3 id="16-3a-entropie-a-jak-utocnici-hadaji-cviceni-1">16.3a Entropie a jak útočníci hádají (cvičení 1)</h3>
+<h3 id="16-3a-entropie-a-jak-utocnici-hadaji">16.3a Entropie a jak útočníci hádají<sup class="src"><a href="#zdroj-17" title="Cvičení 1">17</a></sup></h3>
 <ul>
 <li><strong>H = log₂ Nᴸ = L·log₂ N</strong> (náhodně generované heslo); PIN 4 číslice = 13,29 b.</li>
 <li><strong>Generovaná hesla s entropií 48 b:</strong> malá písmena 11 znaků (4,7 b/znak); alfanumerické 9 znaků (5,95 b); tisknutelné ASCII 8 znaků (6,6 b); krátký seznam diceware – 5 slov; diceware 7776 slov – 4 slova (12,9 b/slovo); slabiky 5 (≈ 9,6 b).</li>
@@ -2309,7 +2310,7 @@
 <li><strong>Pomáhat tvořit</strong> – nevyžadovat zbytečnosti, slovníky slabých hesel (zxcvbn, HIBP), podporovat generovaná hesla, neomezovat znaky ani délku.</li>
 <li><strong>Nepřetěžovat uživatele</strong> – správci hesel, expirovat při incidentu (ne preventivně), delegovat práva místo sdílení hesel.</li>
 </ol>
-<p><strong>NIST SP 800-63B (podle cvičení):</strong> min. 8 znaků, povolit 64+, neomezovat znaky, žádná pravidla skupin znaků, kontrola proti slovníku (min. 100 000 nejčastějších), nevyžadovat pravidelnou změnu, umožnit zobrazit heslo při zadávání. Principy: přívětivost, realistická očekávání, nároky na provozovatele (ne na uživatele), nevnucovat neúčinná pravidla.</p>
+<p><strong>NIST SP 800-63B<sup class="src"><a href="#zdroj-13" title="Cvičení">13</a></sup>:</strong> min. 8 znaků, povolit 64+, neomezovat znaky, žádná pravidla skupin znaků, kontrola proti slovníku (min. 100 000 nejčastějších), nevyžadovat pravidelnou změnu, umožnit zobrazit heslo při zadávání. Principy: přívětivost, realistická očekávání, nároky na provozovatele (ne na uživatele), nevnucovat neúčinná pravidla.</p>
 <p><strong>Pro uživatele:</strong></p>
 <ul>
 <li><strong>Pro každou službu jedinečné heslo</strong> (nejdůležitější!) → reálně proveditelné jen se <strong>správcem hesel</strong>.</li>
@@ -2373,7 +2374,7 @@
 <li>Udržujte ho aktualizovaný; při odchodu ho zamkněte; chraňte zařízení (aktualizace OS, šifrování disku, žádný malware).</li>
 <li>Zálohujte trezor / nouzovou sadu; naplánujte obnovu (při zapomenutí hlavního hesla jsou data v návrhu zero-knowledge ztracena).</li>
 <li>Neukládejte do něj hlavní heslo ;) Zvažte, zda MFA/TOTP pro nejdůležitější účty nemít mimo něj.</li>
-<li><strong>KeePass (přednáška):</strong> AES, klíč z hlavního hesla přes Argon2d, parametry nastavené na zpoždění ≈ 1 s → offline útok na ukradený soubor je drahý.</li>
+<li><strong>KeePass<sup class="src"><a href="#zdroj-9" title="Přednáška">9</a></sup>:</strong> AES, klíč z hlavního hesla přes Argon2d, parametry nastavené na zpoždění ≈ 1 s → offline útok na ukradený soubor je drahý.</li>
 </ul>
 <p><strong>Chrání proti:</strong> <strong>opakovanému používání hesel → credential stuffing</strong>, <strong>slabým heslům → hádání / hrubá síla / offline lámání</strong>, <strong>phishingu</strong> (vyplňování vázané na doménu), shoulder surfingu / keyloggingu (částečně – automatické vyplnění místo psaní), zapomínání hesel, zapisování hesel na papír.
 <strong>NECHRÁNÍ proti:</strong> malwaru v zařízení (může číst odemčený trezor/paměť/schránku), kompromitovanému hlavnímu heslu, únikům na straně cílového webu (ale omezí škodu na jeden web), AiTM phishingu přes proxy v reálném čase, pokud uživatel heslo zkopíruje ručně, únosu relace. Vytváří <strong>jediný bod selhání</strong> (trezor + hlavní heslo) – proto MFA a silné hlavní heslo.</p>
@@ -2424,7 +2425,7 @@
 </ul>
 <p><strong>MFA (vícefaktorová autentizace)</strong> = kombinace <strong>alespoň dvou faktorů z různých kategorií</strong>. Dvě hesla = jeden faktor (dvoukroková, ale ne dvoufaktorová autentizace). Logika: útočník by musel kompromitovat nezávislé věci (ukrást telefon + znát PIN). <strong>2FA</strong>.</p>
 <ul>
-<li><strong>2FA vs. 2SV (přednáška):</strong> 2FA = dva různé faktory (např. klíč chráněný heslem); 2SV = postupně (heslo, pak kód z mobilu – OTP/SMS); <em>passwordless</em> = heslo není prvním faktorem. Práva lze odstupňovat podle úrovně autentizace (jen heslo – číst; 2FA – zapisovat). V praxi nemá smysl rozlišování přehánět – udělejte <strong>model hrozeb</strong>.</li>
+<li><strong>2FA vs. 2SV<sup class="src"><a href="#zdroj-9" title="Přednáška">9</a></sup>:</strong> 2FA = dva různé faktory (např. klíč chráněný heslem); 2SV = postupně (heslo, pak kód z mobilu – OTP/SMS); <em>passwordless</em> = heslo není prvním faktorem. Práva lze odstupňovat podle úrovně autentizace (jen heslo – číst; 2FA – zapisovat). V praxi nemá smysl rozlišování přehánět – udělejte <strong>model hrozeb</strong>.</li>
 </ul>
 <h3 id="17-1a-typy-verifikatoru-podle-nist-sp-800-63b-prednaska-znat">17.1a Typy verifikátorů podle NIST SP 800-63B (přednáška – znát)</h3>
 <table>
@@ -2567,7 +2568,7 @@
 <li>Kombinuje vlastnictví (zařízení) + biometrii/znalost (lokálně biometrie/PIN) → MFA jedním gestem.</li>
 <li><strong>FIDO podle přednášky:</strong> <strong>FIDO UAF</strong> = passkey (PIN/otisk; pro každou aplikaci/identitu vlastní klíč + identita; při přihlášení se nezadává username); <strong>device-bound</strong> (klíč nelze získat – FIDO2 klíč, TPM, mobil) vs. <strong>syncable</strong> (synchronizovaný). <strong>FIDO U2F</strong> = druhý faktor (dotyk – potvrzení přítomnosti). Vždy nejdřív <strong>registrace</strong>; párování = bezpečné doručení veřejného klíče na server. Autentizátor: externí přes <strong>CTAP</strong> (USB token, mobil, hodinky), mobil se Secure Enclave / Android TrustZone, Windows s TPM 2.0. Vyzkoušejte webauthn.me, webauthn.io.</li>
 <li>Otázky lektora: <em>Čemu zabrání TOTP jako 2. faktor (MS Authenticator)? Čemu U2F? Rozdíl mezi SSH klíčem a FIDO UAF? Jak zálohovat TOTP tajemství? Jak zálohovat FIDO UAF na USB tokenu?</em> (SSH klíč – server ověří jen klíč, bez vazby na origin a bez atestace; FIDO – klíč pro každý origin. Záloha – druhý registrovaný token.)</li>
-<li><strong>Certifikát (přednáška):</strong> není potřeba registrace na serveru – stačí certifikát od správné CA; soukromý klíč v OS nebo v HW.</li>
+<li><strong>Certifikát<sup class="src"><a href="#zdroj-9" title="Přednáška">9</a></sup>:</strong> není potřeba registrace na serveru – stačí certifikát od správné CA; soukromý klíč v OS nebo v HW.</li>
 </ul>
 <h3 id="17-5-autentizace-bez-hesla-password-less">17.5 Autentizace bez hesla (<em>password-less</em>)</h3>
 <ul>
@@ -2625,7 +2626,7 @@
 <li>Pojmy: <strong>subjekt</strong> (uživatel, proces – aktivní entita), <strong>objekt</strong> (soubor, tabulka v DB, zařízení – pasivní zdroj), <strong>přístupové právo / oprávnění</strong> (operace), <strong>politika řízení přístupu</strong>, <strong>referenční monitor</strong> (komponenta, která zprostředkovává <em>každý</em> přístup – musí být odolná proti manipulaci, vždy volaná, ověřitelná/malá).</li>
 <li><strong>Matice přístupových práv</strong> (<em>access control matrix</em>, Lampson 1971): řádky = subjekty, sloupce = objekty, buňky = práva. Je příliš velká a řídká na přímé uložení → ukládá se buď <strong>po sloupcích = ACL</strong> (u každého objektu: kdo smí co), nebo <strong>po řádcích = capabilities</strong> (u každého subjektu: tokeny/tikety s výčtem toho, k čemu smí přistupovat – např. tikety Kerbera, OAuth tokeny, deskriptory souborů).</li>
 <li>Principy: <strong>minimální oprávnění</strong> (<em>least privilege</em>), <strong>need to know</strong>, <strong>oddělení povinností</strong> (<em>separation of duties</em>; jedna osoba nemůže platbu zároveň vytvořit i schválit), <strong>výchozí zákaz</strong> (<em>default deny</em>), úplné zprostředkování (<em>complete mediation</em>).</li>
-<li><strong>Matice oprávnění – modelový InSIS (přednáška):</strong></li>
+<li><strong>Matice oprávnění – modelový InSIS<sup class="src"><a href="#zdroj-9" title="Přednáška">9</a></sup>:</strong></li>
 </ul>
 <table>
 <thead>
@@ -2658,7 +2659,7 @@
 <p><em>Jak velká by byla matice celého InSIS? Jak ji zmenšit?</em> → role, pravidla, ACL jako řídký zápis.</p>
 <ul>
 <li><strong>Otázky lektora:</strong> <em>Klíč od dveří – autorizace, nebo autentizace? SMS kód k převodu? Jízdenka u revizora? Může být autorizace bez identifikace</em> (veřejný web – čtení bez autentizace)? <em>S identifikací bez autentizace? Nejdřív autorizace, pak identifikace?</em></li>
-<li><strong>Mechanismy řízení přístupu (přednáška):</strong> matice; <strong>ACL</strong> (primární je objekt); <strong>capability table</strong> (primární je subjekt; tickety v SSO); <strong>implicitní zákaz</strong> (práva v DB, pravidla FW); <strong>omezené rozhraní</strong> (<em>constrained interface</em> – UI podle práv); <strong>content-dependent control</strong> (různý obsah podle práv – DB view jen se jménem a e-mailem bez čísla karty); <strong>context-dependent control</strong> (přístup podle předchozí aktivity – stažení po zaplacení); minimální práva; <strong>rozdělení povinností a odpovědnosti</strong> (i administrativně – jak u administrátorů?). Práva nelze přidělit jednorázově → pravidelné kontroly, PDCA z ISMS.</li>
+<li><strong>Mechanismy řízení přístupu<sup class="src"><a href="#zdroj-9" title="Přednáška">9</a></sup>:</strong> matice; <strong>ACL</strong> (primární je objekt); <strong>capability table</strong> (primární je subjekt; tickety v SSO); <strong>implicitní zákaz</strong> (práva v DB, pravidla FW); <strong>omezené rozhraní</strong> (<em>constrained interface</em> – UI podle práv); <strong>content-dependent control</strong> (různý obsah podle práv – DB view jen se jménem a e-mailem bez čísla karty); <strong>context-dependent control</strong> (přístup podle předchozí aktivity – stažení po zaplacení); minimální práva; <strong>rozdělení povinností a odpovědnosti</strong> (i administrativně – jak u administrátorů?). Práva nelze přidělit jednorázově → pravidelné kontroly, PDCA z ISMS.</li>
 <li><strong>TCB – Trusted Computing Base:</strong> část HW a SW, na které závisí bezpečnost; chyby okolí bezpečnost neovlivní; chráněna bezpečnostním perimetrem; veškerá komunikace (uvnitř TCB i mezi TCB a zbytkem) jde přes <strong>referenční monitor</strong>, který vynucuje oprávnění. Původ v TCSEC (Orange Book, zrušen 2002). Příklady: oddělená přihlašovací stránka SSO, soukromý klíč na čipové kartě.</li>
 <li>Common Criteria (ISO 15408) – hodnocení bezpečnostních produktů (EAL1–7) proti ochranným profilům; přednáška je zmiňuje spolu s bezpečnostními modely (historicky Orange Book TCSEC, třídy D–A1).</li>
 </ul>
@@ -2786,7 +2787,7 @@
 <li><strong>Práva k adresářům podle přednášky:</strong> r – výpis jmen, w – vytvářet, x – otevřít soubor, <strong>t (sticky)</strong> – nelze mazat/přejmenovat/přesouvat cizí soubory (<code>/tmp</code> = <code>drwxrwxrwt</code>), setuid se ignoruje, <strong>setgid – nové soubory dědí skupinu</strong> (<code>/var/mail</code> = <code>drwxrwsr-x root mail</code>). Mazání a přejmenování se řídí právy k <strong>adresáři</strong>, ne k souboru. 11. znak výpisu <code>ls -l</code> = dodatečný systém práv (<code>.</code> SELinux, <code>+</code> ACL); typy souborů <code>d l s p</code>. Vlastník mění práva a skupinu (musí být jejím členem); vlastník může změnit práva i u souboru s právy 000 (práva k souboru ≠ právo měnit práva).</li>
 <li><strong>Řešené příklady ze cvičení 3/4:</strong> <code>/var/log/apache2</code> <code>drwxr-x--- root adm</code> – studenti obsah nevidí, vyučující jen je-li ve skupině adm; <code>/vmlinuz</code> symlink v <code>/</code> (root, <code>drwxr-xr-x</code>) – běžný uživatel nesmaže link ani cíl; soubor v <code>/var/tmp</code> smaže jen vlastník (sticky) a root; hardlink sdílí i-node – po smazání originálu funguje, symlink ne.</li>
 <li><strong>Otázky lektora:</strong> <em>Jak <code>passwd</code> změní <code>/etc/shadow</code> (<code>-rw-r----- root root</code>)?</em> (SUID root). <em>Jak udělat soubor čitelný jen jedním uživatelem, který ho nesmí zpřístupnit dál?</em> (<code>/var/heslo</code> na bis.vse.cz – vlastník root, skupina uživatele, práva 040). <em>Právo k neexistujícímu souboru?</em> (default ACL). <em>Teachers upravují, students čtou, ostatní nic?</em> (ACL nebo skupiny).</li>
-<li><strong>Real vs. effective UID (cvičení):</strong> <strong>real UID/GID</strong> = kdo proces spustil (vlastník – posílání signálů), <strong>effective UID/GID</strong> = s jakými oprávněními přistupuje k souborům. Liší se díky setuid/setgid nebo u procesu s euid 0. <code>passwd</code>: real = uživatel, effective = root; <code>ssh-agent</code> je setgid (egid <code>_ssh</code>). <strong>Privilege separation:</strong> sshd má privilegovaný proces a pro každého uživatele proces s jeho euid; apache2 – master běží jako root (port 443, klíče), workery jako <code>www-data</code>. <code>ps --User</code> (reálný) vs. <code>ps --user</code> (efektivní).</li>
+<li><strong>Real vs. effective UID<sup class="src"><a href="#zdroj-13" title="Cvičení">13</a></sup>:</strong> <strong>real UID/GID</strong> = kdo proces spustil (vlastník – posílání signálů), <strong>effective UID/GID</strong> = s jakými oprávněními přistupuje k souborům. Liší se díky setuid/setgid nebo u procesu s euid 0. <code>passwd</code>: real = uživatel, effective = root; <code>ssh-agent</code> je setgid (egid <code>_ssh</code>). <strong>Privilege separation:</strong> sshd má privilegovaný proces a pro každého uživatele proces s jeho euid; apache2 – master běží jako root (port 443, klíče), workery jako <code>www-data</code>. <code>ps --User</code> (reálný) vs. <code>ps --user</code> (efektivní).</li>
 <li><strong>Capabilities podle přednášky:</strong> privilegované procesy (EUID 0) vs. neprivilegované; místo setuid se privilegované operace rozdělí do skupin přiřazených procesům – <code>ping</code> byl dříve setuid root, nyní má <strong>CAP_NET_RAW</strong>.</li>
 <li><strong>SELinux</strong> (2000, NSA; Android, jemnější, bezpečnostní úrovně, kontejnery) vs. <strong>AppArmor</strong> (2005, Debian/Ubuntu, jednodušší – profily podle cest): doplňují MAC, kontrolní rutiny na kritických místech jádra, profily aplikací, <strong>omezují i roota</strong>.</li>
 <li><strong>Capabilities</strong> (<code>CAP_NET_BIND_SERVICE</code> – navázání na port &lt; 1024 bez plného roota; <code>setcap</code>), rozdělení moci roota.</li>
@@ -2873,7 +2874,7 @@ homeDirectory: /home/novj00
 <ul>
 <li><strong>Bind</strong> – autentizace k adresáři: <strong>anonymní</strong>, <strong>simple bind</strong> (DN + heslo – <strong>bez TLS se posílá v otevřené podobě!</strong>), <strong>SASL</strong> (GSSAPI/Kerberos, EXTERNAL = klientský certifikát, DIGEST-MD5 zastaralé). <strong>Unbind</strong> – ukončení relace.</li>
 <li><strong>Search</strong> – parametry: <strong>base DN</strong> (kde začít), <strong>scope</strong> (base – jen daný záznam; one – jedna úroveň; sub – celý podstrom), <strong>filtr</strong> (prefixová notace, RFC 4515: <code>(&amp;(objectClass=person)(|(uid=novj00)(mail=jan*)))</code>, operátory <code>&amp; | ! = ~= &gt;= &lt;= *</code> přítomnost/podřetězec), atributy, které se mají vrátit, limity velikosti/času.</li>
-<li><strong>Filtry (cvičení):</strong> <code>(givenName=John)</code>, <code>(&amp;(…)(…))</code> – a zároveň, <code>(|(…)(…))</code> – nebo, <code>(!(…))</code> – negace, wildcard <code>*</code> (<code>(cn=Jan*)</code>).</li>
+<li><strong>Filtry<sup class="src"><a href="#zdroj-13" title="Cvičení">13</a></sup>:</strong> <code>(givenName=John)</code>, <code>(&amp;(…)(…))</code> – a zároveň, <code>(|(…)(…))</code> – nebo, <code>(!(…))</code> – negace, wildcard <code>*</code> (<code>(cn=Jan*)</code>).</li>
 <li><strong>Compare</strong> – ověří, zda má záznam atribut = hodnota (např. kontrola hesla bez jeho čtení).</li>
 <li><strong>Add</strong>, <strong>Delete</strong>, <strong>Modify</strong> (přidání/odebrání/nahrazení hodnot atributů), <strong>ModifyDN / ModRDN</strong> (přejmenování/přesun záznamu).</li>
 <li><strong>Abandon</strong> (zrušení požadavku), <strong>Extended operations</strong> – <strong>StartTLS</strong>, Password Modify, WhoAmI.</li>
@@ -2892,7 +2893,7 @@ homeDirectory: /home/novj00
 <li><strong>Přímý bind</strong> s DN sestaveným z username (<code>uid=&lt;jméno&gt;,ou=People,dc=vse,dc=cz</code>) – funguje jen, když jsou všichni uživatelé ve stejné OU.</li>
 </ol>
 </li>
-<li><strong>Apache mod_authnz_ldap (cvičení):</strong></li>
+<li><strong>Apache mod_authnz_ldap<sup class="src"><a href="#zdroj-13" title="Cvičení">13</a></sup>:</strong></li>
 </ul>
 <pre><code>AuthType Basic
 AuthBasicProvider ldap
@@ -3020,7 +3021,7 @@ Require valid-user
 </li>
 <li><p>Výhody: přehled o aplikacích/uživatelích a jejich řízení, konsolidace. Nevýhody: drahé, pokles výkonu při zapnutí všech funkcí + TLS inspekce, složitost, jediný bod selhání, otázky soukromí.</p>
 </li>
-<li><p><strong>Hraniční NGFW na VŠE (přednáška – praktický příklad):</strong> <em>příchozí</em> – detekce anomálií/DoS (2–5 tis. případů denně), analýza TLS handshake, blokování skenování portů, blokování Toru, IPS (200–500 zdrojových IP denně, 20–40 typů útoků); <em>odchozí</em> – analýza TLS handshake, blokování závadných stránek (stahovaný seznam), P2P, těžby kryptoměn, IPS (2–10 podezřelých IP denně – botnety; eduroam, koleje). Pravidla: VŠE blocklist ~29 tis. IP → DENY; kategorie malicious/phishing/botnet/scanner (Shodan, Censys) → porty 1024–65535 a SMB, TELNET, FTP, IMAP, POP3 DENY; na stanice a management DENY; nepoužité subnety vše kromě 80/443/ping DENY; InSIS s ochranou proti DoS. Architektura: internet – hraniční FW – interní FW – ~30 segmentů; logy → nerd.cesnet.cz, AbuseIPDB.</p>
+<li><p><strong>Hraniční NGFW na VŠE<sup class="src"><a href="#zdroj-18" title="Přednáška – praktický příklad">18</a></sup>:</strong> <em>příchozí</em> – detekce anomálií/DoS (2–5 tis. případů denně), analýza TLS handshake, blokování skenování portů, blokování Toru, IPS (200–500 zdrojových IP denně, 20–40 typů útoků); <em>odchozí</em> – analýza TLS handshake, blokování závadných stránek (stahovaný seznam), P2P, těžby kryptoměn, IPS (2–10 podezřelých IP denně – botnety; eduroam, koleje). Pravidla: VŠE blocklist ~29 tis. IP → DENY; kategorie malicious/phishing/botnet/scanner (Shodan, Censys) → porty 1024–65535 a SMB, TELNET, FTP, IMAP, POP3 DENY; na stanice a management DENY; nepoužité subnety vše kromě 80/443/ping DENY; InSIS s ochranou proti DoS. Architektura: internet – hraniční FW – interní FW – ~30 segmentů; logy → nerd.cesnet.cz, AbuseIPDB.</p>
 </li>
 </ul>
 <h3 id="20-3-podle-umisteni">20.3 Podle umístění</h3>
@@ -3036,9 +3037,9 @@ Require valid-user
 </ul>
 <p><strong>Cloudové firewally / Firewall-as-a-Service</strong> – security groups v cloudu (AWS SG, Azure NSG), FWaaS jako součást <strong>SASE/SSE</strong> (Zscaler, Cloudflare); <strong>síťové politiky kontejnerů/Kubernetes</strong>.</p>
 <p>Rozlišujte i podle formy: <strong>hardwarová appliance vs. software vs. virtuální</strong>.</p>
-<p><strong>Segmentace (přednáška):</strong> firewall/router odděluje VLAN. Cíle: omezit útoky na linkové vrstvě, kompromitace jednoho prvku ≠ kompromitace celé sítě, jednodušší pravidla. Techniky: uživatelé podle oprávnění (zaměstnanci, učebny, eduroam, koleje), servery podle služeb (studijní, knihovní), <strong>IoT zvlášť</strong> (IP telefony, kamery, ústředny, switche, sondy, kotelny), pravidla podle oprávnění (Wi-Fi, VPN, proxy a firewally s autentizací). <strong>VŠE: ~120 subnetů, ~30–40 segmentů</strong> (segmentů je méně – např. 6 kancelářských subnetů má stejná pravidla).</p>
-<p><strong>Problém perimetru (přednáška):</strong> Je M365 tenant součástí sítě? Studenti jiných škol na eduroamu? Zařízení studentů na kolejích? Učitelé s administrátorskými právy? Mají mít všichni přístup ke kamerám a IP telefonům? Pravidla VŠE jsou téměř stejná od pol. 90. let: na stanice nelze otevírat spojení zvenku; na servery jen povolené služby; SMTP ven jen z poštovních serverů; blokování MS Network a P2P; stavový firewall; nově blokování phishing/malware webů.</p>
-<p><strong>Firewall v Linuxu (přednáška):</strong> historie 2.0 IP masquerading → 2.2 ipchains → 2.4/2.6 iptables (+ ebtables, arptables) → <strong>nftables</strong> (sloučení, přehlednější syntaxe; Docker ho zatím nepodporuje); nadstavby firewalld, ufw; distribuce IPFire, OPNsense, OpenWrt. Netfilter hooky: <strong>prerouting/postrouting</strong> (NAT, Docker), <strong>forward</strong> (router), <strong>input</strong> (k lokálním procesům), <strong>output</strong>. Příklad <code>/etc/nftables.conf</code> (Debian, chain input):</p>
+<p><strong>Segmentace<sup class="src"><a href="#zdroj-9" title="Přednáška">9</a></sup>:</strong> firewall/router odděluje VLAN. Cíle: omezit útoky na linkové vrstvě, kompromitace jednoho prvku ≠ kompromitace celé sítě, jednodušší pravidla. Techniky: uživatelé podle oprávnění (zaměstnanci, učebny, eduroam, koleje), servery podle služeb (studijní, knihovní), <strong>IoT zvlášť</strong> (IP telefony, kamery, ústředny, switche, sondy, kotelny), pravidla podle oprávnění (Wi-Fi, VPN, proxy a firewally s autentizací). <strong>VŠE: ~120 subnetů, ~30–40 segmentů</strong> (segmentů je méně – např. 6 kancelářských subnetů má stejná pravidla).</p>
+<p><strong>Problém perimetru<sup class="src"><a href="#zdroj-9" title="Přednáška">9</a></sup>:</strong> Je M365 tenant součástí sítě? Studenti jiných škol na eduroamu? Zařízení studentů na kolejích? Učitelé s administrátorskými právy? Mají mít všichni přístup ke kamerám a IP telefonům? Pravidla VŠE jsou téměř stejná od pol. 90. let: na stanice nelze otevírat spojení zvenku; na servery jen povolené služby; SMTP ven jen z poštovních serverů; blokování MS Network a P2P; stavový firewall; nově blokování phishing/malware webů.</p>
+<p><strong>Firewall v Linuxu<sup class="src"><a href="#zdroj-9" title="Přednáška">9</a></sup>:</strong> historie 2.0 IP masquerading → 2.2 ipchains → 2.4/2.6 iptables (+ ebtables, arptables) → <strong>nftables</strong> (sloučení, přehlednější syntaxe; Docker ho zatím nepodporuje); nadstavby firewalld, ufw; distribuce IPFire, OPNsense, OpenWrt. Netfilter hooky: <strong>prerouting/postrouting</strong> (NAT, Docker), <strong>forward</strong> (router), <strong>input</strong> (k lokálním procesům), <strong>output</strong>. Příklad <code>/etc/nftables.conf</code> (Debian, chain input):</p>
 <pre><code>iif lo accept
 ct state established,related accept
 ct state invalid drop
@@ -3153,7 +3154,7 @@ reject with icmp type admin-prohibited
 </tbody></table>
 <p>Útoky, které je dobré znát (jménem): BEAST, CRIME/BREACH (komprese), Lucky13, POODLE, <strong>Heartbleed</strong> (2014 – chyba v OpenSSL vyzrazující paměť včetně soukromých klíčů – chyba implementace, ne protokolu), FREAK/Logjam (downgrade na exportní šifry), DROWN, ROBOT (RSA padding), Sweet32 (64bitové bloky).</p>
 <ul>
-<li>Podle slidu dále: 1999 TLS 1.0, 2006 1.1, 2008 1.2, 2018 1.3, <strong>2021 QUIC (HTTP/3)</strong>. Souhrn útoků na SSL 2/3 a TLS: <strong>RFC 7457</strong>. Statistiky nasazení – Cloudflare Radar; <strong>na VŠE žádný server nepodporuje QUIC, www a InSIS ani HTTP/2</strong> (stav podle přednášky).</li>
+<li>Podle slidu dále: 1999 TLS 1.0, 2006 1.1, 2008 1.2, 2018 1.3, <strong>2021 QUIC (HTTP/3)</strong>. Souhrn útoků na SSL 2/3 a TLS: <strong>RFC 7457</strong>. Statistiky nasazení – Cloudflare Radar; <strong>na VŠE žádný server nepodporuje QUIC, www a InSIS ani HTTP/2</strong><sup class="src"><a href="#zdroj-9" title="Přednáška">9</a></sup>.</li>
 </ul>
 <h3 id="21-2-pouziti">21.2 Použití</h3>
 <ul>
@@ -3175,7 +3176,7 @@ reject with icmp type admin-prohibited
 <li>Vrstva: mezi transportní (TCP) a aplikační – podprotokoly: <strong>Handshake protocol</strong>, <strong>Record protocol</strong> (fragmentuje, šifruje a autentizuje aplikační data), Alert protocol, (ChangeCipherSpec v ≤ 1.2).</li>
 </ul>
 <h3 id="21-3-handshake-protokol">21.3 Handshake protokol</h3>
-<p><strong>Cíle handshaku (přednáška):</strong> domluvit parametry; autentizovat server (+ klienta); dohodnout master secret; detekovat změny třetí stranou; umožnit obnovu spojení.</p>
+<p><strong>Cíle handshaku<sup class="src"><a href="#zdroj-9" title="Přednáška">9</a></sup>:</strong> domluvit parametry; autentizovat server (+ klienta); dohodnout master secret; detekovat změny třetí stranou; umožnit obnovu spojení.</p>
 <p><strong>Diagram z přednášky (TLS 1.3 nad TCP):</strong></p>
 <pre><code>Klient                                        Server
   |--- TCP SYN -------------------------------&gt;|
@@ -3479,7 +3480,7 @@ Are you sure you want to continue connecting (yes/no/[fingerprint])?
 <h2 id="priloha-b"><a class="toc-back" href="#obsah" title="Zpět na obsah">Příloha B – Tahák: čísla a fakta</a></h2>
 <ul>
 <li><strong>Síla zabezpečení</strong>: RSA-2048 = 112 b; RSA-3072 = 128 b; P-256/X25519/Ed25519 = 128 b; AES-128 = 128 b (reálně 126,1); kolize SHA-256 = 128 b. 112 b: NIST do roku 2030, <strong>přednáška – legacy</strong>; „Vaše servery = 128 bitů!“</li>
-<li><strong>Útočníci (přednáška, 2020)</strong>: CPU/týden 42 b; GPU/měsíc 52 b; firma 59 b; NSA 1 mil. USD 74 b; NSA 1 mld. USD 85 b; bitcoin rok 91 b.</li>
+<li><strong>Útočníci<sup class="src"><a href="#zdroj-19" title="Přednáška – stav 2020">19</a></sup></strong>: CPU/týden 42 b; GPU/měsíc 52 b; firma 59 b; NSA 1 mil. USD 74 b; NSA 1 mld. USD 85 b; bitcoin rok 91 b.</li>
 <li><strong>SHA-1 reálně</strong>: preimage ~150 b, second preimage 105–110 b, kolize 61 b (zvolený prefix 63 b).</li>
 <li><strong>PBKDF2-HMAC-SHA512</strong> ≥ 210 000 iterací; WPA2 = PBKDF2(HMAC-SHA1, heslo, SSID, 4096).</li>
 <li><strong>Hesla podle vyhlášky</strong> (bez MFA): uživatelé 12, administrátoři 17, technická aktiva 22 znaků; změna min. po 30 min, povinně po 18 měsících.</li>
@@ -3493,11 +3494,37 @@ Are you sure you want to continue connecting (yes/no/[fingerprint])?
 <li><strong>Data</strong>: DH 1976, RSA 1977, DES 1977, Kerckhoffs 1883, Vernam 1917, Shannon 1949, BLP 1973, Biba 1977, SSH 1995 / SSH-2 2006, SSL 2.0 1994/95, SSL 3.0 1995/96, TLS 1.0 1999, TLS 1.2 2008, TLS 1.3 2018, QUIC 2021, zero trust 2004/2010/2016, AES 2001, SHA-3 2015, eIDAS 910/2014 účinné od 1. 7. 2016, eIDAS 2.0 2024/1183, ZKB 181/2014 → nový ZKB (NIS2) 264/2025 Sb. účinný od 1. 11. 2025, český zákon o službách vytvářejících důvěru 297/2016 Sb., zákon o elektronické identifikaci 250/2017 Sb., standardy NIST PQC srpen 2024 (FIPS 203/204/205), NIST SP 800-207 zero trust 2020, SAML 2.0 2005, OAuth 2.0 2012, OIDC 2014.</li>
 <li><strong>Hlášení incidentů (NIS2)</strong>: prvotní hlášení do 24 h, hlášení do 72 h, závěrečná zpráva do 1 měsíce.</li>
 <li><strong>Maximální platnost certifikátů</strong>: 60 měsíců (2012) → 39 měs. (2015) → 825 dní (2018) → 398 dní (2020) → 200 (2026) → 100 (2027) → 47 dní (2029; slide přednášky: 2028).</li>
-<li><strong>Rate limiting InSIS (cvičení)</strong>: 10 pokusů / 10 min → blok IP 15 min; fail2ban výchozí 5 pokusů / 10 min → 15 min.</li>
+<li><strong>Rate limiting InSIS<sup class="src"><a href="#zdroj-13" title="Cvičení">13</a></sup></strong>: 10 pokusů / 10 min → blok IP 15 min; fail2ban výchozí 5 pokusů / 10 min → 15 min.</li>
 <li><strong>BLP</strong>: no read up, no write down (důvěrnost); prověrky Přísně tajné / Tajné / Důvěrné / žádná (+ Veřejné u objektů). <strong>Biba</strong>: no read down, no write up (integrita).</li>
 <li><strong>Úrovně záruky eIDAS</strong>: nízká / značná / vysoká. <strong>NIST</strong>: IAL/AAL/FAL 1–3.</li>
 </ul>
 <p><em>Hodně štěstí u zkoušky!</em></p>
+
+<section class="sources" id="zdroje">
+<h2>Zdroje</h2>
+<p>Čísla v textu odkazují na tento seznam. Přednášky a cvičení: <a href="https://4bis.vse.cz/" rel="noopener">4bis.vse.cz</a>.</p>
+<ol>
+<li id="zdroj-1">Přednáška 8</li>
+<li id="zdroj-2">Přednáška 4</li>
+<li id="zdroj-3">Přednáška – definice</li>
+<li id="zdroj-4">Cvičení 10</li>
+<li id="zdroj-5">Přednáška – slide</li>
+<li id="zdroj-6">Přednáška 7</li>
+<li id="zdroj-7">Přednáška – tabulka</li>
+<li id="zdroj-8">Přednáška – příklady</li>
+<li id="zdroj-9">Přednáška</li>
+<li id="zdroj-10">Přednáška – výčet</li>
+<li id="zdroj-11">Přednáška – Bezpečnost informací</li>
+<li id="zdroj-12">Přednáška – odhad 2020</li>
+<li id="zdroj-13">Cvičení</li>
+<li id="zdroj-14">Přednáška 5</li>
+<li id="zdroj-15">Přednáška – obrázek</li>
+<li id="zdroj-16">Přednáška 6</li>
+<li id="zdroj-17">Cvičení 1</li>
+<li id="zdroj-18">Přednáška – praktický příklad</li>
+<li id="zdroj-19">Přednáška – stav 2020</li>
+</ol>
+</section>
 
 </main>
 <script>
