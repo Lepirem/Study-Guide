@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>22. SSH – 4SA313 (4BIS)</title>
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="topbar">
+<a href="../../index.html">Studijní hub</a> › <a href="../index.html">4SA313</a> › <span>Otázka 22</span> · <a href="../pruvodce.html#otazka-22">v celém průvodci</a>
+<span class="spacer"></span>
+<button class="pdf" type="button" onclick="window.print()" title="Otevře tisk – jako tiskárnu zvolte „Uložit jako PDF“">⤓ Uložit jako PDF</button>
+</header>
+<main>
+<h2 id="otazka-22"><a class="toc-back" href="../index.html#otazky" title="Zpět na seznam otázek">22. SSH</a></h2>
+<blockquote>
+<p><em>SSH – historie, použití, struktura protokolu. Autentizace serveru (model důvěry). Autentizace uživatele pomocí hesla a klíče, porovnání, výhody a nevýhody.</em></p>
+</blockquote>
+<details class="terms"><summary>Vysvětlivky – pojmy a zkratky</summary>
+
+<ul>
+<li><strong>SSH</strong> (Secure Shell), <strong>SSH-1 / SSH-2</strong>, <strong>OpenSSH, PuTTY, Dropbear</strong>.</li>
+<li><strong>Transport / User Authentication / Connection protocol</strong> – tři vrstvy SSH-2.</li>
+<li><strong>Host key</strong> – klíč serveru; <strong>fingerprint</strong> (otisk); <strong>known_hosts</strong>; <strong>TOFU</strong> (Trust On First Use); <strong>SSHFP</strong> – otisk v DNS.</li>
+<li><strong>KEX</strong> (Key Exchange), <strong>exchange hash H</strong> – identifikátor relace.</li>
+<li><strong>authorized_keys</strong> – povolené veřejné klíče uživatele; <strong>passphrase</strong> – heslo k soukromému klíči.</li>
+<li><strong>ssh-agent / Pageant</strong> – agent držící odemčené klíče; <strong>agent forwarding</strong>; <strong>puttygen</strong> – generátor klíčů PuTTY (.ppk).</li>
+<li><strong>Port forwarding</strong>: <code>-L</code> lokální, <code>-R</code> vzdálený, <code>-D</code> dynamický (SOCKS); <strong>ProxyJump / jump host / bastion</strong>.</li>
+<li><strong>SCP / SFTP</strong> – přenos souborů přes SSH.</li>
+<li><strong>keyboard-interactive</strong> (OTP/PAM), <strong>GSSAPI</strong> (Kerberos), <strong>SSH certifikáty</strong> (SSH CA).</li>
+<li><strong><code>-sk</code> klíče</strong> – klíče na bezpečnostním klíči FIDO (ed25519-sk).</li>
+</ul>
+</details>
+
+<p><em>(Literatura předmětu: <a href="https://4bis.vse.cz/texty/20_ssh.html">https://4bis.vse.cz/texty/20_ssh.html</a> a 26_ssh_server.html – přečtěte si je; zkoušející ocení odkazy na cvičení, kde jste na bisXXX.vse.cz nastavovali přihlášení klíčem a vypínali přihlašování heslem.)</em></p>
+<h3 id="22-1-historie">22.1 Historie</h3>
+<ul>
+<li><p><strong>1995 – SSH-1</strong> od <strong>Tatu Ylönena</strong> (Helsinská technická univerzita) po útoku, při kterém byla v univerzitní síti odposlouchávána hesla; náhrada za nebezpečné <strong>telnet, rlogin, rsh, rcp, FTP</strong> (všechny posílaly hesla v otevřené podobě; rsh důvěřoval IP adresám / jménům hostitelů). Založil SSH Communications Security.</p>
+</li>
+<li><p>SSH-1 mělo chyby v návrhu (integrita přes CRC-32 → útoky vkládáním) → <strong>SSH-2 (2006, RFC 4250–4254)</strong> – přepracované, nekompatibilní, standard IETF. SSH-1 je zastaralé/odstraněné.</p>
+</li>
+<li><p><strong>OpenSSH (1999, projekt OpenBSD)</strong> – svobodná implementace, dnes dominantní; ve Windows 10/11 je od roku 2018 vestavěný klient/server. Další: PuTTY (klient pro Windows – používá klíče .ppk), Dropbear (vestavěná zařízení), libssh, Bitvise.</p>
+</li>
+<li><p>Moderní vývoj: klíče Ed25519 (2014), hardwarově chráněné klíče FIDO/U2F (<code>ed25519-sk</code>, 2020), ukončení podpory <code>ssh-rsa</code> s podpisy SHA-1 (OpenSSH 8.8, 2021 – rsa-sha2-256/512 je stále v pořádku), postkvantová hybridní výměna klíčů (<code>sntrup761x25519-sha512</code> výchozí od 9.0, <strong><code>mlkem768x25519-sha256</code> výchozí od OpenSSH 10.0, 2025</strong>), <strong>odstranění DSA</strong> (10.0), útok Terrapin (2023, zkrácení prefixu, opraveno režimem „strict kex“).</p>
+</li>
+<li><p><strong>Podle cvičení 2:</strong> SSH1 1995, SSH2 2006 (RFC 4253); SSH1 je „zranitelné by design“.</p>
+</li>
+</ul>
+<h3 id="22-2-pouziti">22.2 Použití</h3>
+<ul>
+<li><strong>Vzdálený shell / spouštění příkazů</strong> (<code>ssh user@bis123.vse.cz</code>, <code>ssh host &#39;uptime&#39;</code>) – správa serverů.</li>
+<li><strong>Přenos souborů</strong>: <strong>SCP</strong>, <strong>SFTP</strong> (SSH File Transfer Protocol – subsystém), rsync přes SSH, sshfs.</li>
+<li><strong>Přesměrování portů / tunelování</strong>: lokální <code>-L 8080:internal:80</code> (přístup k internímu serveru přes SSH server), vzdálené <code>-R</code> (zpřístupnění lokální služby na straně serveru), dynamické <code>-D 1080</code> (SOCKS proxy), <code>-J</code> <strong>jump host / bastion</strong> (ProxyJump), přesměrování X11 (<code>-X</code>), přesměrování agenta (<code>-A</code> – riskantní na nedůvěryhodných serverech).</li>
+<li><strong>Git</strong> přes SSH (GitHub/GitLab), automatizace (Ansible), zálohy, <strong>podepisování</strong> git commitů a souborů SSH klíči (<code>ssh-keygen -Y sign</code>), tunely podobné VPN (<code>-w</code>).</li>
+</ul>
+<p><strong>Tunely ze cvičení (umějte vysvětlit):</strong></p>
+<ul>
+<li><code>ssh -L 7000:localhost:11371 user@4bis.vse.cz</code> – lokální port 7000 vede na keyserver běžící na 4bis (port 11371 je zvenku nedostupný).</li>
+<li><code>ssh -L 7001:fisadm.vse.cz:80 user@4bis.vse.cz</code> – <code>server-status</code> na fisadm je povolen jen z 4bis → přístup <strong>skrz firewall</strong> (cíl vidí spojení z IP 4bis).</li>
+<li><code>ssh -R 8000:telehack.com:23 user@bisXXX.vse.cz</code> – na serveru bez přístupu do internetu se na portu 8000 otevře služba z druhé strany (export služby).</li>
+<li><strong>Jump host / bastion</strong> (<code>ssh -J 4bis.vse.cz bisXXX.vse.cz</code>, <code>ProxyJump</code> v <code>~/.ssh/config</code>) – v logu bisXXX je vidět IP 4bis; klíč zůstává u vás. Oproti tomu <strong>agent forwarding</strong> (<code>ssh -A</code>) zpřístupní vašeho agenta na mezilehlém serveru (root tam může agenta použít) → bezpečnější je ProxyJump.</li>
+</ul>
+<h3 id="22-3-struktura-protokolu-ssh-2-tri-vrstvy-nad-tcp-portem-22">22.3 Struktura protokolu (SSH-2 – tři vrstvy nad TCP portem 22)</h3>
+<ol>
+<li><strong>Transport Layer Protocol (RFC 4253)</strong> – běží nad TCP:<ul>
+<li><strong>Výměna verzí</strong> (<code>SSH-2.0-OpenSSH_9.6</code>).</li>
+<li><strong>Vyjednání algoritmů</strong> (KEXINIT) – výměna klíčů (curve25519-sha256, mlkem768x25519…), algoritmy klíče hostitele (ssh-ed25519, ecdsa-sha2-nistp256, rsa-sha2-512), šifry (<a href="mailto:chacha20-poly1305@openssh.com">chacha20-poly1305@openssh.com</a>, aes256-gcm, aes128-ctr), MAC (hmac-sha2-256-etm), komprese.</li>
+<li><strong>Výměna klíčů</strong> – efemérní <strong>Diffie–Hellman / ECDH</strong> → sdílené tajemství K a <strong>exchange hash H</strong> (hash všech vyměněných hodnot) → <strong>H = identifikátor relace</strong>. Server <strong>podepíše H svým soukromým klíčem hostitele</strong> → <strong>autentizace serveru</strong> (+ dopředná bezpečnost).</li>
+<li>Odvození klíčů pro šifrování a integritu; poté je veškerý provoz šifrovaný a autentizovaný (binary packet protocol: délka, padding, payload, MAC; pořadová čísla). Pravidelná <strong>výměna klíčů</strong> (<em>rekeying</em>; po 1 GB / 1 h).</li>
+</ul>
+</li>
+<li><strong>User Authentication Protocol (RFC 4252)</strong> – běží nad šifrovaným transportem (služba <code>ssh-userauth</code>): metody <strong>publickey</strong>, <strong>password</strong>, <strong>keyboard-interactive</strong> (OTP/výzva přes PAM – např. TOTP přes PAM), <strong>hostbased</strong>, <strong>gssapi-with-mic</strong> (Kerberos), none. Server sděluje, kterými metodami lze pokračovat; lze vyžadovat více metod (<code>AuthenticationMethods publickey,keyboard-interactive</code> → MFA).</li>
+<li><strong>Connection Protocol (RFC 4254)</strong> – multiplexuje více logických <strong>kanálů</strong> v jednom spojení: interaktivní relace (shell, pty), exec (příkaz), subsystémy (sftp), přesměrování portů (direct-tcpip, forwarded-tcpip), X11, přesměrování agenta; řízení toku (velikosti oken), signály, návratový kód.</li>
+</ol>
+<p><strong>Podle cvičení:</strong> vrstvy IP – TCP – Transport Layer – User Authentication – Connection – aplikace. Transport: ověření serveru, důvěrnost a integrita, forward secrecy, volitelně komprese; klíč serveru RSA, DSA, ECDSA, Ed25519; klient ověřuje klíč proti lokální DB, CA nebo DNS; výměna klíčů a algoritmů; průběžné obnovování klíčů. Paket: pořadové číslo, délka, (komprimovaný) payload, šifrový text, MAC. Metody autentizace: password, publickey, keyboard-interactive (OTP), GSSAPI (Kerberos, NTLM), certifikáty (jen část klientů). Kanály: <strong>session</strong> (shell, přenos souborů, subsystémy), <strong>x11</strong>, <strong>forwarded-tcpip</strong> (remote forwarding), <strong>direct-tcpip</strong> (local forwarding).</p>
+<p><strong>Log PuTTY při připojení na 4bis.vse.cz (2015, cvičení):</strong> server <code>OpenSSH_6.0p1 Debian</code> → DH group exchange SHA-256 → AES-256 SDCTR + HMAC-SHA-256 → host key <code>ssh-rsa 2048</code> s MD5 otiskem <code>9c:de:…</code> → <strong>nejdřív ověření serveru, pak parametry kanálu</strong> → klíč z Pageantu → <em>Access granted</em> → main channel → agent forwarding → pty → shell.</p>
+<p><strong>Konfigurační soubory:</strong> klient <code>/etc/ssh/ssh_config</code>, <code>~/.ssh/config</code>, <code>~/.ssh/known_hosts</code>; PuTTY v registru <code>HKCU\Software\SimonTatham\PuTTY</code> (Sessions, SshHostKeys); server <code>/etc/ssh/sshd_config</code>, <code>/etc/ssh/ssh_host_*_key{,.pub}</code>, <code>~/.ssh/authorized_keys</code>. Nástroje: puttygen, pageant; <code>ssh-keygen -t ed25519</code>, <code>ssh-copy-id</code>, <code>ssh-agent</code>, <code>ssh-add</code> (<code>-K</code> na macOS).</p>
+<h3 id="22-4-autentizace-serveru-model-duvery">22.4 Autentizace serveru – model důvěry</h3>
+<ul>
+<li>Server má <strong>pár klíčů hostitele</strong> (<em>host key</em>; <code>/etc/ssh/ssh_host_ed25519_key</code> + <code>.pub</code>, také ECDSA/RSA) vygenerovaný při instalaci.</li>
+<li>Při výměně klíčů server podepíše exchange hash svým soukromým klíčem hostitele; klient ověří podpis veřejným klíčem hostitele → prokazuje, že server drží soukromý klíč. <strong>Je ale tento veřejný klíč opravdu klíčem <code>bis123.vse.cz</code>?</strong> → model důvěry:</li>
+<li><strong>TOFU – Trust On First Use</strong> (výchozí): při prvním připojení klient zobrazí <strong>otisk</strong> (<em>fingerprint</em>):<pre><code>The authenticity of host &#39;bis123.vse.cz (146.102.x.x)&#39; can&#39;t be established.
+ED25519 key fingerprint is SHA256:abc123....
+Are you sure you want to continue connecting (yes/no/[fingerprint])?
+</code></pre>
+→ uživatel by měl <strong>otisk ověřit jiným kanálem</strong> (sdělí ho správce, webová stránka přes HTTPS, konzole <code>ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub</code>); po „yes“ se klíč uloží do <strong><code>~/.ssh/known_hosts</code></strong> (volitelně s hashovanými jmény hostitelů). Další připojení se s ním porovnávají; pokud se klíč <strong>změní</strong>: <code>WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED! … someone could be eavesdropping on you right now (man-in-the-middle attack)</code> → spojení je odmítnuto (StrictHostKeyChecking). Legitimní důvody: přeinstalovaný server, rotace klíčů, znovu použitá IP.<ul>
+<li>Slabina: <strong>první připojení</strong> je zranitelné vůči MITM; uživatelé slepě píšou „yes“ (a varování ignorují tím, že řádek smažou).</li>
+</ul>
+</li>
+<li><strong>Lepší alternativy</strong>: centrálně distribuovaný <code>/etc/ssh/ssh_known_hosts</code> (spravovaný správci/Ansiblem); <strong>DNS záznamy SSHFP</strong> + DNSSEC (<code>VerifyHostKeyDNS yes</code>); <strong>SSH certifikáty</strong> – interní SSH CA podepisuje klíče hostitelů (<code>@cert-authority *.vse.cz ssh-ed25519 AAAA…</code> v known_hosts) – hierarchická důvěra jako u PKI, ale jednodušší (bez X.509); <code>UpdateHostKeys</code> (server oznamuje nové klíče kvůli rotaci).</li>
+<li>SSH ve výchozím stavu nemá žádnou globální CA → kontrast s TLS (hierarchická PKI) — dobrý bod pro srovnání.</li>
+</ul>
+<h3 id="22-5-autentizace-uzivatele">22.5 Autentizace uživatele</h3>
+<p><strong>Autentizace heslem</strong></p>
+<ul>
+<li>Heslo se posílá <strong>uvnitř šifrovaného kanálu</strong> na server, který ho ověří proti <code>/etc/shadow</code> (PAM). (Na rozdíl od telnetu není v síti vidět.)</li>
+<li>Výhody: není co nastavovat ani nosit s sebou, funguje z jakéhokoli zařízení, snadné pro začátečníky, známé.</li>
+<li>Nevýhody: <strong>brute-force / slovníkové útoky</strong> z internetu (každý veřejný SSH server dostává tisíce pokusů denně – viz <code>/var/log/auth.log</code>, <code>journalctl -u ssh</code>; zmírnění fail2ban, rate limiting); slabá/opakovaně používaná hesla; <strong>server dostává heslo v otevřené podobě</strong> → pokud se připojíte k falešnému/kompromitovanému serveru (MITM po přijetí špatného klíče hostitele), heslo je ukradeno a lze ho použít jinde; phishing; lze ho odpozorovat / zachytit keyloggerem; automatizace vyžaduje ukládání hesel ve skriptech; samo o sobě bez MFA.</li>
+</ul>
+<p><strong>Autentizace veřejným klíčem</strong></p>
+<ul>
+<li>Vygenerujte pár klíčů na klientovi: <code>ssh-keygen -t ed25519 -C &quot;david@laptop&quot;</code> → <code>~/.ssh/id_ed25519</code> (soukromý, chraňte ho <strong>passphrase</strong> – na disku je pak zašifrovaný) a <code>~/.ssh/id_ed25519.pub</code>.</li>
+<li>Veřejný klíč vložte na serveru do <code>~/.ssh/authorized_keys</code> (<code>ssh-copy-id user@host</code> nebo ručně; oprávnění 700/600). Volby pro jednotlivé klíče: <code>from=&quot;IP&quot;</code>, <code>command=&quot;…&quot;</code>, <code>no-port-forwarding</code>, <code>restrict</code>, <code>expiry-time</code>.</li>
+<li>Protokol: klient nabídne veřejný klíč → server zkontroluje, že je v authorized_keys → klient <strong>podepíše data obsahující identifikátor relace H</strong> (+ uživatelské jméno, službu) <strong>soukromým klíčem</strong> → server ověří podpis uloženým veřejným klíčem. Podpis je vázán na tuto relaci → nelze ho přehrát; soukromý klíč klienta <strong>nikdy neopustí</strong>.</li>
+<li><strong>ssh-agent</strong> drží dešifrované klíče v paměti (passphrase zadáte jednou; <code>ssh-add</code>); <strong>přesměrování agenta</strong> je pohodlné, ale riskantní (root na vzdáleném serveru může vašeho agenta použít).</li>
+<li><strong>Hardwarově chráněné klíče</strong>: <code>ssh-keygen -t ed25519-sk</code> (bezpečnostní klíč FIDO2 – soukromý klíč nelze vytáhnout, vyžaduje dotyk), čipové karty/PIV (PKCS#11), TPM.</li>
+<li><strong>Uživatelské SSH certifikáty</strong>: SSH CA podepisuje klíče uživatelů s platností a principals → není nutné distribuovat authorized_keys na každý server; krátkodobé certifikáty.</li>
+<li>Výhody: <strong>odolné proti hrubé síle</strong> (klíče s bezpečností 256+ bitů, nelze je uhodnout), <strong>na server se neposílá nic znovupoužitelného</strong> → škodlivý server nemůže ukrást údaj použitelný jinde; jeden klíč pro mnoho serverů bez rizika opakovaného použití; pohodlné (s agentem se nic nepíše) a vhodné pro <strong>automatizaci</strong> (skripty, git, Ansible – s omezenými klíči); lze kombinovat: klíč + passphrase (dva faktory: vlastnictví + znalost), hardwarové tokeny; snadná revokace pro jednotlivý server (smazat řádek).</li>
+<li>Nevýhody: <strong>soubor se soukromým klíčem lze ukrást</strong> (malware, zálohy, ztracený notebook) – nešifrovaný klíč bez passphrase = plný přístup; správa klíčů ve velkém (kdo má klíče kde, odchody zaměstnanců, zapomenuté klíče v authorized_keys, ve výchozím stavu bez expirace) → SSH CA; počáteční nastavení je pro začátečníky obtížnější; ztracený klíč → zablokovaný přístup (je potřeba záložní klíč/konzole); riziko přesměrování agenta.</li>
+</ul>
+<p><strong>Shrnutí srovnání:</strong></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Heslo</th>
+<th>Veřejný klíč</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Tajemství posíláno na server</td>
+<td>Ano (šifrovaným kanálem, ale server ho vidí)</td>
+<td>Ne – jen podpis</td>
+</tr>
+<tr>
+<td>Hrubá síla</td>
+<td>Zranitelné</td>
+<td>Prakticky nemožné</td>
+</tr>
+<tr>
+<td>Phishing / falešný server</td>
+<td>Heslo ukradeno a znovu použitelné</td>
+<td>Podpis je jinde k ničemu (vázán na relaci)</td>
+</tr>
+<tr>
+<td>Krádež</td>
+<td>Uhodnout/odpozorovat/keylogger</td>
+<td>Ukrást soubor s klíčem (+ passphrase)</td>
+</tr>
+<tr>
+<td>Použitelnost</td>
+<td>Kdekoli, bez nastavení</td>
+<td>Vyžaduje klíč v zařízení, nastavení</td>
+</tr>
+<tr>
+<td>Automatizace</td>
+<td>Špatná (uložená hesla)</td>
+<td>Dobrá</td>
+</tr>
+<tr>
+<td>Správa</td>
+<td>Centrální politiky hesel přes PAM/LDAP</td>
+<td>Výzva v distribuci/rotaci klíčů; SSH CA</td>
+</tr>
+<tr>
+<td>Server ukládá</td>
+<td>Hash hesla</td>
+<td>Veřejný klíč (není tajný)</td>
+</tr>
+</tbody></table>
+<p><strong>Doporučené zabezpečení serveru (váš úkol ze cvičení):</strong> v <code>/etc/ssh/sshd_config</code> (nebo v souboru v <code>/etc/ssh/sshd_config.d/</code>): <code>PasswordAuthentication no</code>, <code>KbdInteractiveAuthentication no</code>, <code>PermitRootLogin prohibit-password</code> (nebo <code>no</code>), <code>PubkeyAuthentication yes</code>, volitelně <code>AllowUsers</code>, <code>AuthenticationMethods</code>; otestovat pomocí <code>sshd -t</code>; restart/reload <code>systemctl restart ssh(d)</code>; <strong>přihlášení klíčem otestujte v novém okně, než zavřete aktuální relaci</strong>; ověřte to odebráním klíčů z agenta – klient by měl napsat <em>„Permission denied (publickey)“</em> bez výzvy k zadání hesla. Navíc fail2ban, aktualizované OpenSSH, jen moderní algoritmy (k testování nástroj ssh-audit).</p>
+<h3 id="osnova-odpovedi">Osnova odpovědi</h3>
+<p>Historie (Ylönen 1995 → SSH-2 2006, OpenSSH, nahrazuje telnet/rsh; nedávná PQ výměna klíčů) → použití (shell, SCP/SFTP, tunely -L/-R/-D, jump hosty, git) → třívrstvá struktura (transport: vyjednání, DH, exchange hash = ID relace, podpis klíčem hostitele, šifrování/MAC; metody autentizace uživatele; kanály spojení) → autentizace serveru: klíče hostitele, TOFU + known_hosts, varování při změně, možnosti ověření (SSHFP, SSH CA) vs. PKI v TLS → autentizace uživatele: heslo (jak, výhody/nevýhody) vs. klíč (keygen, authorized_keys, podpis nad ID relace, agent, passphrase, klíče FIDO) → srovnávací tabulka → zabezpečení ze cvičení.</p>
+<h3 id="pravdepodobne-doplnujici-otazky">Pravděpodobné doplňující otázky</h3>
+<ul>
+<li><em>Co klient při autentizaci klíčem podepisuje?</em> Data obsahující identifikátor relace (exchange hash), uživatelské jméno, službu, veřejný klíč.</li>
+<li><em>Proč klíč neunikne škodlivému serveru?</em> Posílá se jen podpis vázaný na relaci.</li>
+<li><em>Co se stane, když se klíč hostitele změní?</em> Varování, spojení odmítnuto; před úpravou known_hosts je nutné ověřit.</li>
+<li><em>Jak jste ověřili, že je přihlašování heslem vypnuté?</em> <code>ssh -v</code> vypíše nabízené metody („Authentications that can continue: publickey“), nebo <code>ssh -o PubkeyAuthentication=no host</code> selže; log serveru.</li>
+<li><em>Které útoky na hesla klíč eliminuje?</em> Hádání/brute-force, phishing/falešný server, opakované použití, únik z databáze serveru.</li>
+<li><em>Ed25519 má 128 b síly – stejně jako náhodné 128bitové heslo uložené v souboru. Je klíč stále bezpečnější?</em> Ano – heslo se posílá na server (falešný server ho získá a použije jinde), klíč se neposílá a podpis je vázaný na relaci.</li>
+<li><em>Umí správce hesel fungovat jako SSH agent?</em> Ano – Bitwarden, Proton Pass, KeePassXC (+ KeeAgent), macOS Keychain.</li>
+<li><em>Čím se liší ProxyJump a agent forwarding?</em> ProxyJump jen tuneluje spojení, agent zůstává u vás; agent forwarding zpřístupní agenta na mezilehlém serveru.</li>
+</ul>
+<nav class="pager"><a class="prev" href="21-tls.html"><small>← Předchozí</small>21. TLS</a><a class="next" href="A-nia.html"><small>Další →</small>Příloha A: Přihlášení přes NIA (Identita občana) – otázky ze stránky přednášek</a></nav>
+</main>
+<script>
+addEventListener('beforeprint',function(){document.querySelectorAll('details').forEach(function(d){if(!d.open){d.setAttribute('data-was-closed','');d.open=true}})});
+addEventListener('afterprint',function(){document.querySelectorAll('details[data-was-closed]').forEach(function(d){d.open=false;d.removeAttribute('data-was-closed')})});
+</script>
+</body>
+</html>

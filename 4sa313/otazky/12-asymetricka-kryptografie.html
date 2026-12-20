@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>12. Asymetrická kryptografie – 4SA313 (4BIS)</title>
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="topbar">
+<a href="../../index.html">Studijní hub</a> › <a href="../index.html">4SA313</a> › <span>Otázka 12</span> · <a href="../pruvodce.html#otazka-12">v celém průvodci</a>
+<span class="spacer"></span>
+<button class="pdf" type="button" onclick="window.print()" title="Otevře tisk – jako tiskárnu zvolte „Uložit jako PDF“">⤓ Uložit jako PDF</button>
+</header>
+<main>
+<h2 id="otazka-12"><a class="toc-back" href="../index.html#otazky" title="Zpět na seznam otázek">12. Asymetrická kryptografie</a></h2>
+<blockquote>
+<p><em>Matematické problémy: faktorizace velkých čísel, diskrétní logaritmus, diskrétní logaritmus nad eliptickými křivkami. Základní užití asymetrické kryptografie: šifrování, digitální podpisy (včetně autentizace), výměna klíčů. Používané algoritmy a délky klíčů. Síla zabezpečení (security strength).</em></p>
+</blockquote>
+<details class="terms"><summary>Vysvětlivky – pojmy a zkratky</summary>
+
+<ul>
+<li><strong>Veřejný / soukromý (privátní) klíč</strong>, <strong>pár klíčů</strong> (key pair); <strong>trapdoor</strong> – jednosměrná funkce se zadními vrátky.</li>
+<li><strong>RSA</strong> (Rivest–Shamir–Adleman), <strong>DH</strong> (Diffie–Hellman), <strong>DLP</strong> (Discrete Logarithm Problem), <strong>ECDLP</strong> (nad eliptickými křivkami), <strong>ECC</strong> (Elliptic Curve Cryptography).</li>
+<li><strong>ECDH / ECDHE</strong> – (efemérní) DH na eliptických křivkách; <strong>X25519 / X448</strong> – výměna klíčů na Curve25519/448.</li>
+<li><strong>DSA / ECDSA / EdDSA (Ed25519, Ed448)</strong> – algoritmy digitálního podpisu.</li>
+<li><strong>OAEP / PSS / PKCS#1 v1.5</strong> – paddingy RSA pro šifrování / podpis.</li>
+<li><strong>KEM</strong> (Key Encapsulation Mechanism), <strong>ECIES</strong> – asymetrické šifrování na EC.</li>
+<li><strong>PQC</strong> (Post-Quantum Cryptography), <strong>ML-KEM / ML-DSA / SLH-DSA</strong> – postkvantové standardy NIST; <strong>Shor / Grover</strong> – kvantové algoritmy.</li>
+<li><strong>Security strength</strong> (síla zabezpečení) – log₂ počtu operací nejlepšího útoku; <strong>entropie</strong> – log₂ počtu možností.</li>
+<li><strong>Legacy</strong> – „jen pro zpětnou kompatibilitu“ (ověřit staré, nové nevytvářet).</li>
+<li><strong>libsodium</strong> – kryptografická knihovna s jednoduchým rozhraním (<code>crypto_sign</code>, <code>crypto_box</code>).</li>
+</ul>
+</details>
+
+<h3 id="12-1-princip">12.1 Princip</h3>
+<ul>
+<li>Každý účastník má <strong>pár klíčů</strong>: <strong>soukromý klíč</strong> (<em>private key</em>, tajný) a <strong>veřejný klíč</strong> (<em>public key</em>, zveřejněný). Vypočítat soukromý klíč z veřejného musí být výpočetně nemožné.</li>
+<li>Založeno na <strong>jednosměrných funkcích se zadními vrátky</strong> (<em>trapdoor one-way functions</em>) – snadno spočitatelné jedním směrem, obtížně invertovatelné, pokud neznáte tajemství (zadní vrátka).</li>
+<li>Veřejně vynalezeno <strong>Diffiem a Hellmanem (1976)</strong> („New Directions in Cryptography“), <strong>RSA (Rivest, Shamir, Adleman 1977)</strong>; tajně dříve v GCHQ (Ellis, Cocks, Williamson cca 1970–74).</li>
+<li>Pomalá (100–1000× pomalejší než symetrická) → používá se pro klíče a podpisy, ne pro objemná data (hybridní schéma).</li>
+<li><strong>Analogie z přednášky:</strong> symetrická šifra = <strong>trezor se dvěma klíči</strong> (Alice i Bob vkládají i vybírají; nevýhoda – bezpečný kanál pro předání klíče a nepoznáte, zda zprávu vložila Alice, nebo Bob → notář nerozhodne). Asymetrické šifrování = <strong>poštovní schránka</strong> (vhodit může kdokoli, otevřít jen vlastník); podpis = <strong>královská pečeť</strong> (ověří kdokoli, otisknout ji může jen král).</li>
+<li><strong>Rozhraní knihoven (libsodium):</strong> <code>signature = crypto_sign(plaintext, secret_key)</code>, <code>crypto_sign_verify(plaintext, signature, public_key)</code>; <code>crypto_box(plaintext, bob_public, alice_secret)</code> / <code>crypto_box_open</code> = šifrování + autentizace odesílatele. Hash u podpisu je „obvyklá optimalizace“; programátor nemá hash volit sám.</li>
+<li><strong>Pravidlo přednášky: „Vždy, když zašifrujete asymetricky soubor, tak ho i podepište.“</strong> Bobův veřejný klíč má kdokoli → Mallory zašifruje vlastní zprávu a Bob nepozná, že není od Alice.</li>
+</ul>
+<h3 id="12-2-tezke-matematicke-problemy">12.2 Těžké matematické problémy</h3>
+<p><strong>1. Faktorizace velkých čísel</strong> (<em>integer factorization</em>) – RSA</p>
+<ul>
+<li>Snadné: vynásobit dvě velká prvočísla p·q = n. Těžké: pro dané n (2048+ bitů) najít p a q.</li>
+<li>Nejlepší klasický algoritmus: obecné číselné síto (<em>General Number Field Sieve</em>, subexponenciální). Rekord: RSA-250 (829 bitů) faktorizováno v roce 2020. 1024 bitů je považováno za dosažitelné pro státní aktéry → zastaralé.</li>
+<li><strong>RSA:</strong> zvolit prvočísla p, q; n = p·q; φ(n) = (p−1)(q−1); veřejný exponent e (obvykle 65537) nesoudělný s φ(n); soukromý d = e⁻¹ mod φ(n). Veřejný klíč (n, e), soukromý klíč d.<ul>
+<li>Šifrování: c = mᵉ mod n; dešifrování: m = cᵈ mod n.</li>
+<li>Podpis: s = H(m)ᵈ mod n; ověření: sᵉ mod n = H(m)?</li>
+<li>Přednáška: 1977; použití – šifrování (obvykle tajného klíče) a podpisy; výhody – prověřený, <strong>stejný pár pro šifrování i podpis</strong>; nevýhody – nevhodné pro výměnu klíčů (nepodporuje efemérní klíče), dlouhé klíče a podpisy. p, q z RNG + testy prvočíselnosti; RSA 2048 = n má 2048 bitů (1024 b ≈ 300 dekadických číslic, 2048 ≈ 600). Kvantové počítače reálně faktorizovaly zatím jen ~48bitová čísla (2022/23); NSA má podle lektora asi 5 let náskok před akademickou sférou.</li>
+<li><strong>Výkon (openssl speed, přednáška):</strong> RSA 2048 – 909 podpisů/s, 29 730 ověření/s; 3072 – 288 / 13 979; 4096 – 125 / 7 850; 7680 – 14,6 / 2 335; 15360 – 2,5 / 577. Zdvojnásobení klíče ≈ 7× pomalejší dešifrování/podpis → zneužitelné k DoS na TLS; volit nejnižší vyhovující délku, přecházet na EC. Šifrování/ověření je rychlé, dešifrování/podpis pomalé.</li>
+<li><strong>Učebnicové RSA je nebezpečné</strong> (deterministické, tvárné) → je nutné použít <strong>padding</strong>: pro šifrování <strong>OAEP</strong> (šifrovací padding PKCS#1 v1.5 → Bleichenbacherův útok, ROBOT); pro podpisy <strong>PSS</strong> (nebo podpisový PKCS#1 v1.5, stále v pořádku).</li>
+</ul>
+</li>
+</ul>
+<p><strong>2. Problém diskrétního logaritmu – DLP</strong> – DH, DSA, ElGamal</p>
+<ul>
+<li>V multiplikativní grupě modulo prvočíslo p s generátorem g: pro dané y = gˣ mod p najít x. Snadné: modulární umocňování (square-and-multiply). Těžké: inverze (nejlepší: číselné síto, subexponenciální) → podobné délky klíčů jako u RSA (p o 2048+ bitech).</li>
+<li>Algoritmy: výměna klíčů <strong>Diffie–Hellman</strong>, šifrování/podpisy <strong>ElGamal</strong>, <strong>DSA</strong> (Digital Signature Algorithm, ve FIPS 186-5 zastaralý).</li>
+<li>Logjam (2015) – slabý 512bitový „exportní“ DH, předvýpočet nad běžnými 1024bitovými prvočísly.</li>
+<li>Přednáška: DH 1976 (před RSA), ElGamal šifrování (PGP), ElGamal podpis (v praxi ne), DSA 1991. Nevýhody DL: veřejný klíč i šifrový text 2× větší než u RSA, <strong>každý podpis potřebuje náhodné číslo</strong> (riziko RNG), podepisování rychlejší a ověřování pomalejší než RSA, jiné klíče pro podpis a šifrování. V SSH už DSA není podporován a podle lektora DL v TLS 1.3 chybí → <strong>legacy</strong>. (Přesněji: TLS 1.3 má ještě skupiny ffdhe2048…, ale DSA i statické DH zmizely – formulujte opatrně.)</li>
+</ul>
+<p><strong>3. Problém diskrétního logaritmu nad eliptickými křivkami – ECDLP</strong> – ECDH, ECDSA, EdDSA</p>
+<ul>
+<li>Eliptická křivka nad konečným tělesem: y² = x³ + ax + b (mod p); body tvoří grupu se „sčítáním bodů“. Skalární násobení Q = k·G je snadné (double-and-add); pro dané Q a G najít k = ECDLP – <strong>známé jsou jen exponenciální útoky (obecné √n, Pollardova rho metoda)</strong> → <strong>mnohem kratší klíče</strong>: 256bitová EC ≈ 3072bitové RSA.</li>
+<li>Křivky: <strong>NIST P-256, P-384, P-521</strong> (secp256r1…), <strong>Curve25519 / X25519</strong> (výměna klíčů), <strong>Ed25519 / Ed448</strong> (podpisy EdDSA – deterministická nonce, rychlé, odolné proti chybnému použití), secp256k1 (Bitcoin), Brainpool (EU).</li>
+<li><strong>Křivky podle přednášky:</strong> EC navrženy 1985, standard 2005. P-256 (secp256r1 = prime256v1) – 128 b síly, P-384 – 192, P-521 – 256 (NIST, návrh NSA); <strong>Curve25519</strong> – 128 b, Bernstein 2005, NIST 2019, „bezpečnostní prvky návrhu“ (minimalizace chyb implementace); <strong>Curve448</strong> – 224 b, M. Hamburg 2015, NIST 2019. Užití: ECDH/ECDHE, X25519, X448; ECDSA (hash volitelný, potřebuje nonce); <strong>Ed25519</strong> (2011, SHA-512 + Curve25519, nonce odvozen z hashe zprávy a části klíče); Ed448 (SHAKE256 + Curve448); ECIES – minimální užití.</li>
+<li><strong>Výkon EC (podpisů/s / ověření/s):</strong> nistp256 30 506 / 10 207; ed25519 18 194 / 6 679; nistp384 842 / 1 032; ed448 2 476 / 1 331; nistp521 356 / 459. Podpis ≈ stejně rychlý jako ověření; podpis výrazně rychlejší než u RSA, ověření pomalejší.</li>
+<li><strong>RSA vs. ECC (přednáška):</strong> RSA – jednoduchý, standardy PKCS, zpomaluje se s délkou klíče, rychlé šifrování/ověření, pomalé dešifrování/podpis, bez efemérní výměny klíčů. ECC – náročnější implementace (EdDSA proti chybám), kratší klíče i podpisy, rychlejší generování klíče, asi zranitelnější kvantovými počítači (menší klíč). Všechny 3 skupiny jsou vůči kvantům málo odolné. V PGP se používají zvláštní páry pro podpis a šifrování.</li>
+<li>Výhody: kratší klíče i podpisy, rychlejší, menší nároky na přenos/energii (čipové karty, mobily). Úskalí ECDSA: nonce k musí být tajné a unikátní (hack PS3); EdDSA ho odvozuje deterministicky.</li>
+</ul>
+<p><strong>Kvantová hrozba:</strong> <strong>Shorův algoritmus</strong> na velkém kvantovém počítači řeší faktorizaci i oba diskrétní logaritmy v polynomiálním čase → RSA, DH i ECC jsou prolomené. <strong>Groverův algoritmus</strong> symetrickou bezpečnost jen půlí (AES-256 → 128 bitů) → symetrická kryptografie s delšími klíči přežije. <strong>Postkvantová kryptografie (PQC)</strong>, standardy NIST ze srpna 2024: <strong>ML-KEM</strong> (Kyber, FIPS 203 – zapouzdření klíče, mřížky), <strong>ML-DSA</strong> (Dilithium, FIPS 204 – podpisy, mřížky), <strong>SLH-DSA</strong> (SPHINCS+, FIPS 205 – podpisy založené na hashování), připravuje se FN-DSA (Falcon); HQC vybrán v roce 2025 jako záložní KEM. <strong>„Harvest now, decrypt later“</strong> → hybridní výměna klíčů se nasazuje už nyní (X25519MLKEM768 v TLS, mlkem768x25519 jako výchozí v OpenSSH 10).</p>
+<h3 id="12-3-pouziti">12.3 Použití</h3>
+<ol>
+<li><strong>Šifrování (důvěrnost)</strong> – šifruje se <strong>veřejným klíčem</strong> příjemce, dešifruje <strong>soukromým klíčem</strong>. V praxi jen k zašifrování symetrického klíče (<strong>hybridní šifrování</strong>, KEM). RSA-OAEP, ECIES, ElGamal, ML-KEM.</li>
+<li><strong>Digitální podpisy (integrita, autenticita, neodmítnutelnost)</strong> – <strong>hash</strong> zprávy se podepíše <strong>soukromým klíčem</strong>; ověřit ho může kdokoli <strong>veřejným klíčem</strong>. RSA-PSS/PKCS#1 v1.5, ECDSA, Ed25519, ML-DSA. Používají se v certifikátech, při podepisování kódu, dokumentů (eIDAS), aktualizací softwaru, v DNSSEC, JWT (RS256/ES256).<ul>
+<li>Příklad přednášky: Alice se hlásí na bis.vse.cz klíčem; Bob (server) pošle velké náhodné číslo (nonce) + parametry spojení; Alice je podepíše; Bob ověří. Pokaždé jiný nonce → obrana proti replay.</li>
+<li><strong>Autentizace pomocí podpisu (výzva–odpověď)</strong>: ověřovatel pošle náhodnou <strong>výzvu</strong> (<em>challenge</em>, nonce); dokazovatel ji podepíše soukromým klíčem; ověřovatel ji zkontroluje veřejným klíčem → prokáže držení soukromého klíče, aniž by ho prozradil. Používá se v <strong>autentizaci veřejným klíčem v SSH</strong>, v <strong>TLS</strong> (server podepisuje přepis handshaku v CertificateVerify; klientské certifikáty), ve <strong>FIDO2/WebAuthn/passkeys</strong>, u čipových karet.</li>
+</ul>
+</li>
+<li><strong>Výměna klíčů / domlouvání klíčů</strong> – <strong>DH, ECDH (X25519)</strong>, efemérní → dopředná bezpečnost; autentizováno podpisy. KEM (ML-KEM). Také přenos klíče (zašifrování relačního klíče pomocí RSA – bez PFS).</li>
+</ol>
+<p>Podpis vs. šifrování: <strong>šifruje se veřejným klíčem příjemce</strong>; <strong>podepisuje se vlastním soukromým klíčem</strong>. (Neříkejte „podepisování = šifrování soukromým klíčem“ – platí jen pro učebnicové RSA a je to zavádějící.)</p>
+<h3 id="12-4-algoritmy-a-delky-klicu">12.4 Algoritmy a délky klíčů</h3>
+<table>
+<thead>
+<tr>
+<th>Síla zabezpečení (bity)</th>
+<th>Symetrické</th>
+<th>RSA / DH (modul)</th>
+<th>ECC (velikost klíče)</th>
+<th>Hash (kolize)</th>
+<th>Stav</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>80</td>
+<td>2TDEA</td>
+<td>1024</td>
+<td>160</td>
+<td>SHA-1</td>
+<td><strong>Zakázáno</strong></td>
+</tr>
+<tr>
+<td><strong>112</strong></td>
+<td>3TDEA</td>
+<td><strong>2048</strong></td>
+<td>224</td>
+<td>SHA-224</td>
+<td>NIST: minimum přijatelné do roku <strong>2030</strong>; <strong>přednáška: „legacy“</strong></td>
+</tr>
+<tr>
+<td><strong>128</strong></td>
+<td><strong>AES-128</strong></td>
+<td><strong>3072</strong></td>
+<td><strong>256</strong> (P-256, X25519, Ed25519)</td>
+<td>SHA-256</td>
+<td>Doporučeno, dlouhodobě</td>
+</tr>
+<tr>
+<td>192</td>
+<td>AES-192</td>
+<td>7680</td>
+<td>384 (P-384)</td>
+<td>SHA-384</td>
+<td>Vysoká</td>
+</tr>
+<tr>
+<td>256</td>
+<td>AES-256</td>
+<td>15360</td>
+<td>512+ (P-521)</td>
+<td>SHA-512</td>
+<td>Nejvyšší</td>
+</tr>
+</tbody></table>
+<p>(NIST SP 800-57 Part 1; podobná doporučení vydávají ENISA, BSI, NÚKIB; srovnání najdete na keylength.com.)</p>
+<ul>
+<li><strong>Pozor na rozpor:</strong> NIST SP 800-131A připouští 112 bitů do roku 2030, <strong>přednáška je označuje za legacy</strong> (slide dokonce „max do 2023“) a říká <strong>„Vaše servery = 128 bitů!“</strong> U zkoušky uveďte obojí a doporučte 128.</li>
+<li><strong>Doporučení podle přednášky:</strong> NÚKIB <em>Minimální požadavky na kryptografické algoritmy</em> (2025) – schválené a kvantově odolné algoritmy; ENISA (2018) – legacy / near term (do 2028) / long term (50 let); NIST (2020) – 80 legacy, 112, 128, 192, 256 + plánovat změny (symetrické klíče obnovovat, algoritmus měnit po ~5 letech).</li>
+<li>Plán NIST (IR 8547): po roce 2030 označit 112bitové RSA/ECC za zastaralé a <strong>po roce 2035 zakázat všechny algoritmy zranitelné kvantovými počítači (RSA, ECDSA, ECDH)</strong>.</li>
+</ul>
+<h3 id="12-5-sila-zabezpeceni-security-strength">12.5 Síla zabezpečení (<em>security strength</em>)</h3>
+<ul>
+<li><strong>Entropie vs. síla zabezpečení (přednáška):</strong> entropie (Shannon) = log₂ počtu stejně pravděpodobných možností (náhodný 4místný PIN = log₂ 10⁴ ≈ 13,3 b); síla = log₂ počtu operací/pokusů nutných k prolomení. AES-128 má reálně <strong>126,1 b</strong> (slabiny algoritmu), kvantově ~64 b; sílu dále snižuje klíč odvozený z hesla, kvalita generátoru a postranní kanály (nešifrovaná kopie na disku, uložený klíč, podvržený RNG).</li>
+<li><strong>Kolik dokáže útočník – hrubá síla (odhad přednášky, 2020):</strong> jednotlivec CPU/týden <strong>42 b</strong>; GPU/měsíc <strong>52 b</strong>; firma, půl roku, 20 000 USD <strong>59 b</strong>; NSA, rok, 1 mil. USD <strong>74 b</strong>; NSA, rok, 1 mld. USD <strong>85 b</strong>; bitcoinová síť hodina <strong>78 b</strong>, rok <strong>91 b</strong> (tyto hodnoty se používají i v řešených příkladech ze cvičení).</li>
+<li><strong>Fyzikální mez:</strong> termodynamická mez ≈ 4,4·10⁻¹⁶ J na změnu bitu; veškerá energie ČR za rok 2019 (62 TWh) by teoreticky stačila na ~2¹⁹² operací; pro 128bitový klíč (kvantově 64 b) stačí ~10 kWh. Narozeninové útoky kvantovým počítačem → cca třetina bitů.</li>
+<li><strong>Počet operací (jako mocnina dvou) potřebný k prolomení algoritmu nejlepším známým útokem</strong>: „síla zabezpečení <em>n</em> bitů“ = cca <strong>2ⁿ</strong> operací. Definováno v NIST SP 800-57.</li>
+<li>U ideální symetrické šifry je síla = délka klíče (hrubá síla přes 2ᵏ klíčů). U asymetrických je kvůli struktuře mnohem nižší než délka klíče (faktorizace je subexponenciální) → RSA 3072 ≈ 128 bitů. U ECC ≈ polovina velikosti klíče (Pollardova rho, √). U hashů: kolize n/2, vzor n.</li>
+<li><strong>Systém je jen tak silný jako jeho nejslabší součást</strong>: relační klíč AES-256 vyměněný pomocí RSA-2048 → celkem cca 112 bitů. Volte součásti odpovídající síly (např. sada TLS s X25519 + AES-128-GCM + SHA-256 = 128 bitů).</li>
+<li>Síla závisí i na <strong>entropii klíčů</strong> (256bitový klíč odvozený ze 6znakového hesla má cca 30 bitů bezpečnosti!) – <a href="16-hesla.html">otázka 16</a> / entropie hesel, zxcvbn.</li>
+<li>Pro představu: 2¹²⁸ operací je daleko za hranicí jakéhokoli proveditelného výpočtu (i se všemi počítači na Zemi po dobu stáří vesmíru); 2⁸⁰ je na hranici možností států (bitcoinová síť ≈ 2⁹⁵ hashů ročně).</li>
+<li>Zvažte také <strong>dobu, po kterou musí být data chráněna</strong> (data, která musí zůstat chráněná do roku 2040, by měla už dnes používat 128+ bitů a PQC).</li>
+</ul>
+<h3 id="osnova-odpovedi">Osnova odpovědi</h3>
+<p>Princip (pár klíčů, zadní vrátka, historie) → 3 těžké problémy (u každého: co je snadné/těžké, algoritmus, velikosti; vzorce RSA; kratší klíče u ECC) → kvantová hrozba a PQC → 3 použití (šifrování/hybridní, podpisy + autentizace výzva–odpověď, výměna klíčů/PFS) → tabulka délek klíčů → definice síly zabezpečení, nejslabší článek, entropie.</p>
+<h3 id="pravdepodobne-doplnujici-otazky">Pravděpodobné doplňující otázky</h3>
+<ul>
+<li><em>Proč mohou být klíče EC kratší?</em> Pro ECDLP neexistuje subexponenciální algoritmus.</li>
+<li><em>Jakým klíčem šifruji zprávu pro Boba? Jakým podepisuji?</em></li>
+<li><em>Jakou sílu zabezpečení má RSA-2048?</em> 112 bitů.</li>
+<li><em>Co prolomí kvantový počítač?</em> RSA/DH/ECC (Shor); AES na polovinu (Grover).</li>
+<li><em>Proč šifrovanou zprávu i podepsat?</em> Šifrovat Bobovým veřejným klíčem může kdokoli – podpis prokazuje odesílatele.</li>
+<li><em>Kolik bitů zvládne útočník s 1 mil. USD?</em> Cca 74 b → 80 b je hraniční, 128 b bezpečné.</li>
+<li><em>Proč se nedoporučuje RSA 15360?</em> Extrémně pomalé (2,5 podpisu/s) → DoS; pro takovou sílu použít EC.</li>
+<li><em>Je 112 bitů v pořádku?</em> NIST do 2030 ano, lektor: legacy, servery 128.</li>
+</ul>
+<nav class="pager"><a class="prev" href="11-hasovaci-funkce-overovani-integrity-zprav.html"><small>← Předchozí</small>11. Hašovací funkce, ověřování integrity zpráv</a><a class="next" href="13-certifikaty-infrastruktura-verejnych-klicu-pki.html"><small>Další →</small>13. Certifikáty, infrastruktura veřejných klíčů (PKI)</a></nav>
+</main>
+<script>
+addEventListener('beforeprint',function(){document.querySelectorAll('details').forEach(function(d){if(!d.open){d.setAttribute('data-was-closed','');d.open=true}})});
+addEventListener('afterprint',function(){document.querySelectorAll('details[data-was-closed]').forEach(function(d){d.open=false;d.removeAttribute('data-was-closed')})});
+</script>
+</body>
+</html>

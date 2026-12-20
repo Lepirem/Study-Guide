@@ -1,0 +1,64 @@
+/* Studijní hub – sdílený styl */
+:root{--accent:#2b5797;--accent-soft:#eef3fb;--line:#ccd;--bg:#fdfdfc;--panel:#f5f6f9;--text:#1d1d1f;--muted:#555}
+*{box-sizing:border-box}
+html{scroll-padding-top:4rem}
+body{font-family:"Segoe UI",system-ui,-apple-system,sans-serif;max-width:900px;margin:0 auto;padding:0 1.5rem 6rem;line-height:1.6;color:var(--text);background:var(--bg)}
+a{color:var(--accent)}
+h1{font-size:2rem;border-bottom:3px solid var(--accent);padding-bottom:.4rem;margin-top:1.5rem}
+h2{margin-top:3.5rem;color:var(--accent);border-bottom:1px solid var(--line);padding-bottom:.3rem}
+h2 a.toc-back{color:inherit;text-decoration:none}
+h2 a.toc-back::after{content:"↑ obsah";font-size:.75rem;font-weight:400;color:var(--muted);margin-left:.6rem;opacity:0;transition:opacity .15s}
+h2 a.toc-back:hover::after,h2 a.toc-back:focus::after{opacity:1}
+h3{margin-top:2rem}
+blockquote{margin:1rem 0;padding:.6rem 1rem;background:var(--accent-soft);border-left:4px solid var(--accent);color:#333}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.92rem;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:.4rem .6rem;vertical-align:top;text-align:left}
+th{background:#eef1f6}
+code{background:#f1f1f4;padding:.1rem .3rem;border-radius:3px;font-size:.9em}
+pre{background:#f1f1f4;padding:.8rem;overflow-x:auto;border-radius:5px}
+pre code{background:none;padding:0}
+
+/* horní lišta */
+.topbar{position:sticky;top:0;z-index:10;display:flex;flex-wrap:wrap;gap:.4rem 1rem;align-items:center;padding:.6rem 0;background:var(--bg);border-bottom:1px solid var(--line);font-size:.92rem}
+.topbar .spacer{flex:1}
+.topbar a{text-decoration:none}
+button.pdf{font:inherit;cursor:pointer;border:1px solid var(--accent);background:var(--accent);color:#fff;border-radius:5px;padding:.3rem .8rem}
+button.pdf:hover{background:#1f4378}
+
+/* vysvětlivky */
+details.terms{margin:1rem 0 1.5rem;border:1px solid #c9d6ea;border-radius:6px;background:#f7f9fd;padding:0 1rem}
+details.terms>summary{cursor:pointer;font-weight:600;color:var(--accent);padding:.6rem 0;list-style-position:inside}
+details.terms[open]>summary{border-bottom:1px solid #dbe3f0;margin-bottom:.4rem}
+details.terms ul{padding-left:1.2rem;margin:.4rem 0 .8rem}
+
+/* předchozí / další */
+.pager{display:flex;justify-content:space-between;gap:1rem;margin:3rem 0 0;padding-top:1rem;border-top:1px solid var(--line)}
+.pager a{display:block;max-width:48%;padding:.6rem .9rem;border:1px solid var(--line);border-radius:6px;background:var(--panel);text-decoration:none;color:inherit}
+.pager a:hover{border-color:var(--accent);background:var(--accent-soft)}
+.pager small{display:block;color:var(--muted)}
+.pager .next{margin-left:auto;text-align:right}
+
+/* karty */
+.lead{font-size:1.05rem;color:#333}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1rem;margin:1.5rem 0 2rem}
+.cards.small{grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.6rem}
+a.card,div.card{display:block;padding:1.1rem 1.3rem;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:inherit;text-decoration:none}
+a.card:hover{border-color:var(--accent);background:var(--accent-soft)}
+.card strong{display:block;font-size:1.12rem;color:var(--accent);margin-bottom:.25rem}
+.card .code{display:inline-block;font-size:.8rem;font-weight:600;letter-spacing:.04em;color:#fff;background:var(--accent);border-radius:4px;padding:.05rem .45rem;margin-bottom:.5rem}
+.card span.meta{display:block;font-size:.88rem;color:var(--muted);margin-top:.4rem}
+.cards.small a.card{padding:.6rem .8rem;font-size:.92rem}
+.cards.small .card strong{font-size:.95rem;margin:0}
+div.card.placeholder{border-style:dashed;background:transparent;color:var(--muted)}
+.note{font-size:.9rem;color:var(--muted);background:var(--accent-soft);border-left:4px solid var(--accent);padding:.6rem 1rem}
+footer{margin-top:3rem;font-size:.85rem;color:var(--muted)}
+
+@media print{
+  body{max-width:none;padding:0}
+  .topbar,.pager,.no-print{display:none!important}
+  h2{page-break-before:always}
+  h2 a.toc-back::after{content:none}
+  a{color:inherit;text-decoration:none}
+  details.terms{background:none}
+  pre,table,blockquote{page-break-inside:avoid}
+}

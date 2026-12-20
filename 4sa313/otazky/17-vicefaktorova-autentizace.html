@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>17. Vícefaktorová autentizace – 4SA313 (4BIS)</title>
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="topbar">
+<a href="../../index.html">Studijní hub</a> › <a href="../index.html">4SA313</a> › <span>Otázka 17</span> · <a href="../pruvodce.html#otazka-17">v celém průvodci</a>
+<span class="spacer"></span>
+<button class="pdf" type="button" onclick="window.print()" title="Otevře tisk – jako tiskárnu zvolte „Uložit jako PDF“">⤓ Uložit jako PDF</button>
+</header>
+<main>
+<h2 id="otazka-17"><a class="toc-back" href="../index.html#otazky" title="Zpět na seznam otázek">17. Vícefaktorová autentizace</a></h2>
+<blockquote>
+<p><em>Autentizace – faktory, metody vícefaktorové autentizace. Password-less autentizace. TOTP, autentizace veřejným klíčem (SSH, WebAuthn/FIDO2/passkey, autentizace certifikátem). Úrovně záruky systémů elektronické identifikace dle eIDAS.</em></p>
+</blockquote>
+<details class="terms"><summary>Vysvětlivky – pojmy a zkratky</summary>
+
+<ul>
+<li><strong>MFA / 2FA</strong> – vícefaktorová / dvoufaktorová autentizace; <strong>2SV</strong> (2-Step Verification) – dvoukrokové ověření.</li>
+<li><strong>OTP</strong> (One-Time Password), <strong>HOTP</strong> (čítač, RFC 4226), <strong>TOTP</strong> (čas, RFC 6238).</li>
+<li><strong>OOB</strong> (Out-of-Band) – ověření jiným kanálem (SMS, push, QR).</li>
+<li><strong>FIDO</strong> (Fast IDentity Online): <strong>UAF</strong> (bez hesla), <strong>U2F</strong> (druhý faktor), <strong>FIDO2 = WebAuthn + CTAP2</strong>; <strong>passkey</strong> – discoverable credential; <strong>RP</strong> (Relying Party).</li>
+<li><strong>Authenticator</strong> – autentizátor (USB klíč, mobil, TPM); <strong>platform / roaming</strong> – vestavěný / přenosný.</li>
+<li><strong>TPM</strong> (Trusted Platform Module), <strong>Secure Enclave</strong> (Apple), <strong>TrustZone</strong> (ARM/Android).</li>
+<li><strong>AAL</strong> (Authenticator Assurance Level) podle NIST 800-63B; <strong>LoA</strong> eIDAS nízká/značná/vysoká.</li>
+<li><strong>Push fatigue / MFA bombing</strong> – zahlcení uživatele žádostmi o schválení; <strong>number matching</strong> – opisování čísla.</li>
+<li><strong>SIM swap</strong> – převzetí telefonního čísla; <strong>AiTM</strong> – adversary-in-the-middle phishing.</li>
+<li><strong>FAR / FRR</strong> – False Acceptance / Rejection Rate biometrie; <strong>CASMM</strong> – Cybersecurity Awareness Self-Maturity Model (D. Miessler).</li>
+</ul>
+</details>
+
+<h3 id="17-1-autentizacni-faktory">17.1 Autentizační faktory</h3>
+<ol>
+<li><strong>Něco, co znáte (znalost)</strong> – heslo, PIN, passphrase, odpovědi na bezpečnostní otázky, gesto (vzor).</li>
+<li><strong>Něco, co máte (vlastnictví)</strong> – telefon (TOTP aplikace, push, SMS), hardwarový token (YubiKey), čipová karta (eObčanka, firemní karta), soubor se soukromým klíčem, seznam OTP (grid karta).</li>
+<li><strong>Něco, čím jste (vlastnost, biometrie)</strong> – otisk prstu, obličej, duhovka, hlas, (behaviorální: rytmus psaní, chůze). Biometrii nelze po úniku změnit, je pravděpodobnostní (FAR/FRR), obvykle se používá <strong>lokálně k odemčení</strong> klíče (Face ID odemyká passkey), nikoli k odeslání na server.</li>
+</ol>
+<ul>
+<li>Další kontext („někde, kde jste“ – poloha/IP, „něco, co děláte“, čas) – používá se v rizikově řízené / adaptivní autentizaci, nejde o skutečné faktory.</li>
+</ul>
+<p><strong>Faktory podle přednášky:</strong> <em>vím</em> (heslo, PIN, gesto, obrázkové heslo Windows, otázky na obnovu); <em>mám</em> (platební karta, mobil, osobní doklady – lze zcizit); <em>jsem</em> (biometrie – při prozrazení ji nelze změnit, lze vyrobit kopii → <strong>POUZE JAKO DRUHÝ FAKTOR!</strong>); <em>vzorce chování</em> (ITU X.1254 – psaní, myš, pohyb mobilem; NIST zná jen 3 faktory). <em>Jsou CAPTCHA, lokalita a čas faktory?</em> Ne – jen omezení/kontext.</p>
+<ul>
+<li><strong>Typy verifikátorů:</strong> heslo, SSH klíč, passkey, PIN, certifikát, heslo + 2. faktor, otisk, sken obličeje. <strong>Neexistuje všeobecné pořadí bezpečnosti</strong> – správně se říká „při obvyklém a správném nasazení je X bezpečnější než Y“. <em>M365: heslo + kód, nebo passkey?</em></li>
+</ul>
+<p><strong>MFA (vícefaktorová autentizace)</strong> = kombinace <strong>alespoň dvou faktorů z různých kategorií</strong>. Dvě hesla = jeden faktor (dvoukroková, ale ne dvoufaktorová autentizace). Logika: útočník by musel kompromitovat nezávislé věci (ukrást telefon + znát PIN). <strong>2FA</strong>.</p>
+<ul>
+<li><strong>2FA vs. 2SV (přednáška):</strong> 2FA = dva různé faktory (např. klíč chráněný heslem); 2SV = postupně (heslo, pak kód z mobilu – OTP/SMS); <em>passwordless</em> = heslo není prvním faktorem. Práva lze odstupňovat podle úrovně autentizace (jen heslo – číst; 2FA – zapisovat). V praxi nemá smysl rozlišování přehánět – udělejte <strong>model hrozeb</strong>.</li>
+</ul>
+<h3 id="17-1a-typy-verifikatoru-podle-nist-sp-800-63b-prednaska-znat">17.1a Typy verifikátorů podle NIST SP 800-63B (přednáška – znát)</h3>
+<table>
+<thead>
+<tr>
+<th>Typ</th>
+<th>Příklad</th>
+<th>Faktory</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Memorized secret</strong></td>
+<td>heslo, PIN, i počáteční heslo</td>
+<td>vím (slabé)</td>
+</tr>
+<tr>
+<td><strong>Look-up secret</strong></td>
+<td>záložní kódy na papíře</td>
+<td>mám</td>
+</tr>
+<tr>
+<td><strong>Out-of-Band device</strong></td>
+<td>SMS (nedoporučuje se), potvrzení v aplikaci, sken QR mobilem</td>
+<td>mám</td>
+</tr>
+<tr>
+<td><strong>Single-factor OTP device</strong></td>
+<td>TOTP v HW tokenu / aplikaci (nepotřebuje druhý kanál)</td>
+<td>mám</td>
+</tr>
+<tr>
+<td><strong>Multi-factor OTP device</strong></td>
+<td>OTP generátor odemykaný PINem / otiskem</td>
+<td>mám + vím/jsem</td>
+</tr>
+<tr>
+<td><strong>Single-factor cryptographic software</strong></td>
+<td>klíč na disku / v TPM bez hesla</td>
+<td>mám</td>
+</tr>
+<tr>
+<td><strong>Single-factor cryptographic device</strong></td>
+<td>FIDO2 USB token (jen dotyk)</td>
+<td>mám</td>
+</tr>
+<tr>
+<td><strong>Multi-factor cryptographic software</strong></td>
+<td>SSH klíč chráněný passphrase</td>
+<td>mám + vím</td>
+</tr>
+<tr>
+<td><strong>Multi-factor cryptographic device</strong></td>
+<td>čipová karta, nová občanka, USB token s PIN/biometrií (klíč nelze exportovat)</td>
+<td>mám + vím/jsem</td>
+</tr>
+</tbody></table>
+<p><strong>AAL (NIST):</strong></p>
+<ul>
+<li><strong>AAL1</strong> – libovolný typ; reautentizace max. po 30 dnech.</li>
+<li><strong>AAL2</strong> – MF OTP, MF crypto SW, MF crypto device, nebo heslo + (look-up / OOB / SF OTP / SF crypto SW / SF crypto device); reautentizace po 12 h.</li>
+<li><strong>AAL3</strong> – MF crypto device; SF crypto device + heslo; SF crypto device + MF OTP; MF OTP (HW) + SF crypto SW; SF OTP (HW) + MF crypto SW; SF OTP (HW) + SF crypto SW + heslo; reautentizace po 12 h nebo 15 min nečinnosti.</li>
+</ul>
+<h3 id="17-2-metody-mfa-od-nejslabsi-po-nejsilnejsi">17.2 Metody MFA (od nejslabší po nejsilnější)</h3>
+<table>
+<thead>
+<tr>
+<th>Metoda</th>
+<th>Jak</th>
+<th>Slabiny</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>SMS / hlasové OTP</strong></td>
+<td>Kód poslaný SMS</td>
+<td><strong>SIM swap</strong>, odposlech přes SS7, malware čtoucí SMS, náchylné k phishingu; u NIST „restricted“</td>
+</tr>
+<tr>
+<td><strong>E-mailové OTP / magic link</strong></td>
+<td>Kód/odkaz do schránky</td>
+<td>Závisí na zabezpečení schránky; náchylné k phishingu</td>
+</tr>
+<tr>
+<td><strong>HOTP</strong> (RFC 4226)</td>
+<td>OTP založené na čítači: HMAC(K, čítač) zkrácené na 6 číslic</td>
+<td>Rozsynchronizování; náchylné k phishingu</td>
+</tr>
+<tr>
+<td><strong>TOTP</strong> (RFC 6238)</td>
+<td>Založené na čase (viz níže) – Google/Microsoft Authenticator, Aegis, 2FA v InSIS</td>
+<td>Náchylné k phishingu (předávání v reálném čase), sdílené tajemství uložené na serveru (může uniknout), ztráta zařízení</td>
+</tr>
+<tr>
+<td><strong>Push notifikace</strong></td>
+<td>Schválení přihlášení v aplikaci (Microsoft Authenticator)</td>
+<td><strong>MFA fatigue / push bombing</strong> (Uber 2022) → zmírňuje <strong>number matching</strong> (opisování čísla)</td>
+</tr>
+<tr>
+<td><strong>Čipová karta / certifikát</strong></td>
+<td>Soukromý klíč na kartě, PIN</td>
+<td>Potřebuje čtečku, správu PKI</td>
+</tr>
+<tr>
+<td><strong>Bezpečnostní klíče FIDO2 / WebAuthn, passkeys</strong></td>
+<td>Výzva–odpověď s veřejným klíčem, vázaná na origin</td>
+<td><strong>Odolné proti phishingu</strong>; ztráta zařízení → potřeba záložních klíčů</td>
+</tr>
+<tr>
+<td>Biometrie</td>
+<td>Obvykle lokální odemčení výše uvedeného</td>
+<td></td>
+</tr>
+</tbody></table>
+<p>Záložní/obnovovací kódy, důvěryhodná zařízení („zapamatovat toto zařízení“) a procesy obnovy musí být stejně bezpečné jako hlavní metoda.</p>
+<h3 id="17-3-totp-time-based-one-time-password-rfc-6238">17.3 TOTP – Time-based One-Time Password (RFC 6238)</h3>
+<ul>
+<li><strong>Registrace</strong>: server vygeneruje náhodné <strong>sdílené tajemství K</strong> (např. 160 bitů), zobrazí ho jako <strong>QR kód</strong> (<code>otpauth://totp/VSE:xname00?secret=BASE32…&amp;issuer=…&amp;period=30&amp;digits=6&amp;algorithm=SHA1</code>); uživatel ho naskenuje do autentizační aplikace; server uloží K (musí být chráněno – je to symetrické tajemství, ne hash!).</li>
+<li><strong>Generování</strong>: T = floor((aktuální unixový čas − T0) / 30 s); <strong>kód = Truncate(HMAC-SHA1(K, T)) mod 10⁶</strong> (dynamické zkrácení → 6 číslic). Obě strany spočítají stejnou hodnotu nezávisle – token nepotřebuje síťové připojení.</li>
+<li><strong>Ověření</strong>: server spočítá kódy pro aktuální okno (± 1 okno kvůli posunu hodin); měl by zabránit opakovanému použití stejného kódu (replay v rámci okna).</li>
+<li>Vlastnosti: jednorázové, krátká platnost → zachycený kód je po cca 30–60 s k ničemu; odolává credential stuffingu / přehrání starých kódů.</li>
+<li>Slabiny: <strong>phishing v reálném čase</strong> (AiTM proxy kód okamžitě předá), <strong>sdílené tajemství</strong> na serveru (únik DB → útočník může generovat kódy), tajemství v telefonu lze vytáhnout/naklonovat (zálohovací aplikace), nutná synchronizace hodin, ztráta telefonu → obnovovací kódy.</li>
+<li>HOTP = totéž, ale s čítačem místo času.</li>
+<li><strong>Podle přednášky:</strong> tajemství 160–320 b (jinde 256/512); server zkouší čas′−1, čas′, čas′+1; 6 nebo 8 číslic; závisí na hodinách. <strong>Klient má tajemství (a heslo) ve správci, server má heslo hashované, ale TOTP tajemství v PLAINTEXTU</strong> (musí kód spočítat). Otázky: <em>Chrání „jen TOTP“ před phishingem, únikem z jiné aplikace, shoulder surfingem, HW keyloggerem? Je heslo ve správci s entropií 160 b stejně bezpečné jako TOTP?</em> Samotné TOTP se nepoužívá – jen jako 2. faktor (Google/MS Authenticator, Authy, správci hesel; podporuje ho InSIS). Speciální HW tokeny neumožňují tajemství získat. MojeID ukončuje vlastní OTP aplikaci; blog Trezor: „never use Google Authenticator“ (zálohování tajemství).</li>
+</ul>
+<h3 id="17-4-autentizace-verejnym-klicem">17.4 Autentizace veřejným klíčem</h3>
+<p>Obecný princip: <strong>výzva–odpověď</strong> – server ukládá jen <strong>veřejný klíč</strong> (nic tajného, co by mohlo uniknout!); klient prokazuje držení <strong>soukromého klíče</strong> tím, že <strong>podepíše náhodnou výzvu</strong> (nebo data specifická pro relaci). Soukromý klíč nikdy neopustí klienta (ideálně je chráněn hardwarově).</p>
+<p><strong>Autentizace veřejným klíčem v SSH</strong> (viz <a href="22-ssh.html">otázka 22</a>): <code>ssh-keygen -t ed25519</code>, veřejný klíč v <code>~/.ssh/authorized_keys</code> na serveru, klient podepisuje data včetně <strong>identifikátoru relace</strong> (exchange hash) → nelze je přehrát v jiné relaci; soukromý klíč chráněný passphrase; ssh-agent. Úkol v předmětu: <strong>vypnout přihlašování heslem</strong> (<code>PasswordAuthentication no</code> v sshd_config), předtím ověřit přihlášení klíčem.</p>
+<p><strong>Autentizace certifikátem (klientský certifikát)</strong>:</p>
+<ul>
+<li>Autentizace klienta v TLS (mutual TLS) – server pošle CertificateRequest; klient pošle svůj certifikát a <strong>CertificateVerify</strong> (podpis nad přepisem handshaku soukromým klíčem); server ověří řetězec certifikátů proti důvěryhodným CA a namapuje subjekt na účet. (Předmět: přihlášení certifikátem na <a href="https://4bis.vse.cz:8443/">https://4bis.vse.cz:8443/</a>.)</li>
+<li>Čipové karty (PIV, eObčanka, firemní karty – přihlášení čipovou kartou do Windows přes Kerberos PKINIT), SSH certifikáty.</li>
+<li>Výhody: silná, do jisté míry odolná proti phishingu, identitu potvrzuje CA; nevýhody: správa PKI, špatné uživatelské rozhraní v prohlížečích, revokace.</li>
+</ul>
+<p><strong>FIDO2 = WebAuthn (API prohlížeče od W3C) + CTAP2 (protokol mezi prohlížečem/OS a autentizátorem)</strong>:</p>
+<ul>
+<li><strong>Registrace</strong>: web (Relying Party) pošle výzvu + RP ID (doménu) + údaje o uživateli → autentizátor vygeneruje <strong>nový pár klíčů specifický pro dané RP ID</strong> (a uživatele) → vrátí <strong>veřejný klíč + ID credentialu</strong> (+ volitelně atestaci modelu autentizátoru) → server uloží veřejný klíč.</li>
+<li><strong>Autentizace</strong>: server pošle <strong>náhodnou výzvu</strong> → prohlížeč ji předá spolu s <strong>originem</strong> autentizátoru → uživatel se ověří (<strong>user presence</strong> – dotyk; <strong>user verification</strong> – PIN/biometrie lokálně) → autentizátor <strong>podepíše výzvu + hash RP ID + příznaky + čítač podpisů</strong> (clientDataJSON obsahuje origin) → server ověří podpis uloženým veřejným klíčem.</li>
+<li><strong>Odolnost proti phishingu</strong>: skutečný <strong>origin</strong> vkládá sám prohlížeč; credential pro <code>vse.cz</code> nelze použít na <code>vse-login.cz</code>; neposílá se nic znovupoužitelného (žádné sdílené tajemství). Na serveru navíc není žádné tajemství, které by mohlo uniknout; klíče pro každý web zvlášť → žádné sledování napříč weby.</li>
+<li>Typy autentizátorů: <strong>přenosné</strong> (<em>roaming</em>; bezpečnostní klíče USB/NFC/BLE – YubiKey, Titan) vs. <strong>platformní</strong> (<em>platform</em>; zabudované v zařízení – Windows Hello, Touch ID, Android s TPM/secure enclave).</li>
+<li><strong>Passkeys</strong> = <strong>discoverable credentials</strong> FIDO2 (resident keys – uživatel nemusí zadávat uživatelské jméno), typicky <strong>synchronizované</strong> mezi zařízeními přes správce hesel / platformu (iCloud Keychain, Správce hesel Google, Bitwarden, 1Password) – řeší problém ztráty zařízení, o něco slabší než klíče vázané na zařízení (záleží na zabezpečení cloudového účtu). <strong>Autentizace z jiného zařízení</strong> přes QR kód + blízkost přes Bluetooth (hybrid transport). (Alternativní úkol v předmětu: synchronizovatelný passkey v Microsoft 365.)</li>
+<li>Kombinuje vlastnictví (zařízení) + biometrii/znalost (lokálně biometrie/PIN) → MFA jedním gestem.</li>
+<li><strong>FIDO podle přednášky:</strong> <strong>FIDO UAF</strong> = passkey (PIN/otisk; pro každou aplikaci/identitu vlastní klíč + identita; při přihlášení se nezadává username); <strong>device-bound</strong> (klíč nelze získat – FIDO2 klíč, TPM, mobil) vs. <strong>syncable</strong> (synchronizovaný). <strong>FIDO U2F</strong> = druhý faktor (dotyk – potvrzení přítomnosti). Vždy nejdřív <strong>registrace</strong>; párování = bezpečné doručení veřejného klíče na server. Autentizátor: externí přes <strong>CTAP</strong> (USB token, mobil, hodinky), mobil se Secure Enclave / Android TrustZone, Windows s TPM 2.0. Vyzkoušejte webauthn.me, webauthn.io.</li>
+<li>Otázky lektora: <em>Čemu zabrání TOTP jako 2. faktor (MS Authenticator)? Čemu U2F? Rozdíl mezi SSH klíčem a FIDO UAF? Jak zálohovat TOTP tajemství? Jak zálohovat FIDO UAF na USB tokenu?</em> (SSH klíč – server ověří jen klíč, bez vazby na origin a bez atestace; FIDO – klíč pro každý origin. Záloha – druhý registrovaný token.)</li>
+<li><strong>Certifikát (přednáška):</strong> není potřeba registrace na serveru – stačí certifikát od správné CA; soukromý klíč v OS nebo v HW.</li>
+</ul>
+<h3 id="17-5-autentizace-bez-hesla-password-less">17.5 Autentizace bez hesla (<em>password-less</em>)</h3>
+<ul>
+<li>Autentizace <strong>bez hesla</strong> – uživatel si nepamatuje ani nezadává žádné sdílené tajemství.</li>
+<li>Metody: <strong>passkeys/FIDO2</strong> (nejlepší – odolné proti phishingu), Windows Hello for Business, čipové karty/certifikáty, <strong>magic links</strong> (odkaz v e-mailu – závisí na schránce, slabší), schválení push notifikací v aplikaci (Microsoft Authenticator bez hesla s number matchingem), biometrie odemykající klíč vázaný na zařízení, přihlášení QR kódem z přihlášeného telefonu.</li>
+<li>Přínosy: žádné heslo, které by šlo vylákat, opakovaně použít, vyzradit nebo zapomenout; nižší náklady na helpdesk; často silnější i pohodlnější.</li>
+<li>Výzvy: ztráta zařízení a <strong>obnova účtu</strong> (záložní postup často znovu zavádí slabé metody), více zařízení, uzamčení v ekosystému, starší systémy, sdílené počítače.</li>
+</ul>
+<h3 id="17-6-urovne-zaruky-systemu-elektronicke-identifikace-dle-eidas">17.6 Úrovně záruky systémů elektronické identifikace dle eIDAS</h3>
+<p>(Viz také <a href="15-identita-a-identifikace.html">otázka 15</a>.) <strong>Nízká / Značná / Vysoká</strong> – prováděcí nařízení 2015/1502:</p>
+<ul>
+<li><strong>Nízká</strong> – alespoň <strong>jeden faktor</strong>; identitu osoby lze rozumně předpokládat (např. deklarovaná samotným uživatelem) – heslo splňující požadavky (nelze snadno uhodnout, ukládá se hashované + osolené).</li>
+<li><strong>Značná</strong> – <strong>alespoň dva faktory z různých kategorií</strong>; identita ověřená autoritativními doklady; autentizační mechanismus chrání proti <strong>útočníkům se středním potenciálem útoku</strong> (dynamická autentizace – např. OTP nebo podpis výzvy). Př.: Bank iD, NIA ID s SMS, Mobilní klíč eGovernmentu.</li>
+<li><strong>Vysoká</strong> – dva faktory, <strong>autentizační prostředek chráněný proti duplikaci a manipulaci</strong> (hardware, např. čip v občanském průkazu), odolný proti <strong>vysokému potenciálu útoku</strong>, identita ověřená osobně nebo rovnocenně; Př.: <strong>eObčanka s čipem + PIN</strong>.</li>
+<li>Odpovídá NIST AAL1 (jeden faktor), <strong>AAL2</strong> (dva faktory, např. TOTP), <strong>AAL3</strong> (hardwarově založené, odolné proti phishingu – klíč FIDO2, čipová karta) a ISO 29115 LoA2/3/4.</li>
+<li>InSIS / veřejný sektor vyžaduje přes NIA minimálně úroveň <strong>značnou</strong> (Příloha A).</li>
+<li><strong>Analýza eIDAS verifikátorů 2022 (přednáška; 19 zemí, 41 poskytovatelů):</strong> <strong>nízká</strong> – 12× heslo (9 z Itálie); <strong>značná</strong> – 20 (13× heslo + SMS, 10× push, 1× QR, 1× heslo + FIDO2); <strong>vysoká</strong> – 26 (18× čipová karta, 6× mobilní aplikace, 2× FIDO2); 11 států nabízí jen vysokou.</li>
+</ul>
+<h3 id="osnova-odpovedi">Osnova odpovědi</h3>
+<p>Faktory (3 + kontext) → definice MFA (různé kategorie!) → tabulka metod se slabinami (SMS, TOTP, push fatigue, FIDO2) → TOTP podrobně (tajemství v QR, HMAC(K, čas/30), okno, náchylné k phishingu) → autentizace veřejným klíčem: princip (výzva–odpověď, server ukládá veřejný klíč), SSH, klientské certifikáty, FIDO2/WebAuthn registrace a autentizace, vazba na origin = odolnost proti phishingu, passkeys (synchronizované, discoverable) → bez hesla (přínosy, problém obnovy) → úrovně záruky eIDAS (nízká/značná/vysoká + příklady) a NIST AAL.</p>
+<h3 id="pravdepodobne-doplnujici-otazky">Pravděpodobné doplňující otázky</h3>
+<ul>
+<li><em>Proč je FIDO2 odolné proti phishingu a TOTP ne?</em> Vazba na origin vs. kód opisovaný uživatelem.</li>
+<li><em>Je heslo + bezpečnostní otázka MFA?</em> Ne – obojí je znalost.</li>
+<li><em>Co se ukládá na serveru u TOTP a co u FIDO2?</em> Sdílené tajemství vs. veřejný klíč.</li>
+<li><em>Je biometrie vhodná jako jediný faktor?</em> Ne – nelze ji změnit a lze ji okopírovat; jen jako druhý faktor / k lokálnímu odemčení.</li>
+<li><em>Jaký typ verifikátoru podle NIST je SSH klíč s passphrase?</em> Multi-factor cryptographic software.</li>
+<li><em>Jakou AAL má heslo + TOTP?</em> AAL2.</li>
+<li><em>Jaké verifikátory používají státy EU pro úroveň vysokou?</em> Hlavně čipové karty (18 z 26).</li>
+</ul>
+<nav class="pager"><a class="prev" href="16-hesla.html"><small>← Předchozí</small>16. Hesla</a><a class="next" href="18-autorizace-modely-pristupu-acl.html"><small>Další →</small>18. Autorizace, modely přístupu, ACL</a></nav>
+</main>
+<script>
+addEventListener('beforeprint',function(){document.querySelectorAll('details').forEach(function(d){if(!d.open){d.setAttribute('data-was-closed','');d.open=true}})});
+addEventListener('afterprint',function(){document.querySelectorAll('details[data-was-closed]').forEach(function(d){d.open=false;d.removeAttribute('data-was-closed')})});
+</script>
+</body>
+</html>

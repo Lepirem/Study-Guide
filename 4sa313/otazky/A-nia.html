@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Příloha A: Přihlášení přes NIA (Identita občana) – otázky ze stránky přednášek – 4SA313 (4BIS)</title>
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="topbar">
+<a href="../../index.html">Studijní hub</a> › <a href="../index.html">4SA313</a> › <span>Příloha A</span> · <a href="../pruvodce.html#priloha-a">v celém průvodci</a>
+<span class="spacer"></span>
+<button class="pdf" type="button" onclick="window.print()" title="Otevře tisk – jako tiskárnu zvolte „Uložit jako PDF“">⤓ Uložit jako PDF</button>
+</header>
+<main>
+<h2 id="priloha-a"><a class="toc-back" href="../index.html#otazky" title="Zpět na seznam otázek">Příloha A – Přihlášení přes NIA (Identita občana) – otázky ze stránky přednášek</a></h2>
+<p>Vyučující výslovně uvádí, že úkol s přihlášením přes NIA (párování s InSIS) je součástí jedné z otázek ústní zkoušky (pravděpodobně SSO, identita nebo MFA). Připravte si tyto odpovědi:</p>
+<p><strong>1. Je přihlášení přes NIA SSO? Jaký protokol?</strong></p>
+<ul>
+<li><strong>Ano</strong> – jde o <strong>federované SSO</strong>: NIA (Národní identitní autorita, portál <strong>identitaobcana.cz</strong>, provozuje Digitální a informační agentura / Správa základních registrů) vystupuje jako <strong>identity broker / IdP</strong> pro veřejné služby (<strong>SP – „kvalifikovaný poskytovatel služeb“</strong>, např. InSIS, Portál občana, ePortál ČSSZ). Jakmile se jednou přihlásíte u NIA, ostatní služby mohou relaci NIA znovu využít (po dobu její platnosti).</li>
+<li>Protokol: <strong>SAML 2.0</strong> (historicky profily WS-Federation/SAML; NIA nyní nabízí i <strong>OpenID Connect</strong>). SP musí být u NIA zaregistrován a důvěra je nastavena přes certifikáty/metadata.</li>
+</ul>
+<p><strong>2. Jak přihlášení probíhá (kroky a se kterými weby prohlížeč komunikuje)?</strong></p>
+<ol>
+<li>Uživatel otevře <strong>insis.vse.cz/auth</strong> a zvolí <em>eID (NIA)</em>.</li>
+<li>InSIS (SP) vytvoří <strong>SAML AuthnRequest</strong> (požadovaná úroveň záruky, požadované atributy) a <strong>přesměruje prohlížeč</strong> na přihlašovací stránku <strong>NIA</strong> (identitaobcana.cz / nia.identitaobcana.cz).</li>
+<li>Na NIA si uživatel <strong>zvolí identifikační prostředek / poskytovatele identity</strong>: státní prostředky (eObčanka, NIA ID – jméno + heslo + SMS, Mobilní klíč eGovernmentu), <strong>bankovní identitu</strong> (Bank iD), <strong>MojeID / I.CA</strong> nebo zahraniční uzel eIDAS.</li>
+<li>Prohlížeč je <strong>přesměrován ke zvolenému poskytovateli identity</strong> (např. přihlášení do banky – přes bankid.cz do vaší banky, nebo mojeid.cz), kde se uživatel autentizuje (potvrzení v bankovní aplikaci / MFA).</li>
+<li>Poskytovatel identity pošle výsledek (assertion) <strong>přes prohlížeč zpět do NIA</strong>.</li>
+<li>NIA ho ověří, vyhledá osobu v <strong>základním registru obyvatel (ROB)</strong>, vytvoří pro InSIS <strong>SAML assertion</strong> obsahující <strong>BSI (bezvýznamový směrový identifikátor)</strong> – bezvýznamový identifikátor <strong>specifický pro daného SP</strong> (pseudonym, pro každou službu jiný, aby služby nemohly uživatele vzájemně korelovat) – plus požadované atributy, s jejichž předáním uživatel souhlasil (jméno, datum narození, adresa, e-mail…), a dosaženou úroveň záruky; podepíše ji.</li>
+<li>NIA <strong>přesměruje/odešle (POST) assertion přes prohlížeč zpět do InSIS</strong> (Assertion Consumer Service). InSIS ověří podpis a uživatele přihlásí.
+→ Prohlížeč komunikuje s: <strong>InSIS → NIA → poskytovatel identity (banka/mojeID/…) → NIA → InSIS</strong>.</li>
+</ol>
+<p><strong>3. Jak se identita v InSIS páruje (ztotožňuje) s identitou v NIA?</strong></p>
+<ul>
+<li>Při prvním přihlášení přes NIA dostane InSIS <strong>BSI</strong>, které nezná. Uživatel se musí v rámci stejného procesu <strong>přihlásit svými údaji do InSIS</strong> (uživatelské jméno + heslo [+ TOTP]) → InSIS uloží <strong>BSI propojené s účtem uživatele v InSIS</strong> (spárování). Příště už účet identifikuje samotné BSI.</li>
+<li>(Alternativně ztotožnění podle atributů – jméno + datum narození – proti záznamům univerzity, ale explicitní spárování, které prokazuje kontrolu nad oběma identitami, je bezpečnější.)</li>
+<li>Přínosy (poznámky VŠE): změna hesla bez znalosti starého, vlastní reset TOTP, přihlášení i roky po odchodu ze školy bez pamatování si univerzitních údajů.</li>
+</ul>
+<p><strong>2a. Model NIA podle přednášky (znát 8 kroků):</strong> NIA = <em>Národní bod pro identifikaci a autentizaci</em>; základem je SAML. ČR používá <strong>nepřímý model</strong>: <strong>IdP neví, k jaké službě se uživatel hlásí; SeP (poskytovatel služby) neví, jak se uživatel autentizoval.</strong></p>
+<ol>
+<li>Uživatel žádá službu (SeP).</li>
+<li>SeP požaduje ověření (u NIA).</li>
+<li>NIA nabídne poskytovatele identity (IdP).</li>
+<li>Uživatel se ověří u IdP.</li>
+<li>IdP sdělí NIA: osoba ověřena.</li>
+<li>NIA získá atributy ze základních registrů.</li>
+<li>NIA předá atributy SeP.</li>
+<li>Uživatel dostane přístup.</li>
+</ol>
+<ul>
+<li>Chybí výslovný <strong>souhlas uživatele</strong> s předáním údajů (user consent). Přeshraniční propojení: <strong>eIDAS uzly</strong> (dříve projekt STORK 2.0, založené na SAML 2.0) – národní uzel ČR podle přednášky provozuje <strong>CZ.NIC</strong> (<em>ověřte – NIA jinak spravuje DIA</em>). Příklad: italský občan studující v zahraničí se přihlásí svou národní eID; úkol: přihlaste se na europass.eu pomocí eID.</li>
+<li>eIDAS úrovně se týkají vlastností prostředku, způsobu vydání/doručení/aktivace a ověření identity před vydáním.</li>
+</ul>
+<p><strong>4. Úrovně záruky eIDAS a úroveň vyžadovaná pro InSIS</strong></p>
+<ul>
+<li><strong>Nízká, značná, vysoká</strong> (viz <a href="15-identita-a-identifikace.html">otázky 15</a>/17).</li>
+<li>České veřejné online služby, které vyžadují identifikaci, musí přijímat prostředky úrovně <strong>značné nebo vysoké</strong> (zákon 250/2017 Sb.) – <strong>InSIS vyžaduje minimálně úroveň „značná“</strong>. Bank iD, Mobilní klíč, NIA ID s SMS = značná; eObčanka s čipem = vysoká.</li>
+</ul>
+<p><strong>5. Úroveň záruky se netýká jen autentizace, ale i ověření identity</strong></p>
+<ul>
+<li>Úroveň záruky zahrnuje (a) <strong>ověření identity před vydáním prostředku</strong> (a při <strong>obnově po ztrátě</strong>) – např. osobní kontrola občanského průkazu v bance / na CzechPOINTu, vzdálené ověření přes jiný prostředek úrovně značné; (b) <strong>vlastnosti autentizačního prostředku</strong> – počet faktorů, odolnost proti útokům, ochrana proti duplikaci; (c) vydávání, správu, zneplatnění.</li>
+<li>Mapování podle schématu (methics.fi): eIDAS nízká ≈ ISO 29115 LoA2 ≈ NIST IAL1/AAL1-2; značná ≈ LoA3 ≈ IAL2/AAL2; vysoká ≈ LoA4 ≈ IAL3/AAL3.</li>
+<li>Upřesnění vyučujícího: na úrovni eIDAS <strong>nízká</strong> (ISO LoA 2) je <strong>přihlášení pouze jménem a heslem možné</strong>, ale hesla nesmí být snadno prolomitelná (složitost, délka, kontrola proti slovníku) a musí být <strong>bezpečně uložena</strong> (správné hashování se solí).</li>
+</ul>
+<p><strong>Specifika Bank iD (z poznámek k přednášce):</strong> lze se jí přihlásit do státních systémů; do soukromých systémů (placená služba); <strong>nelze</strong> ji použít v zahraničí; <strong>nelze</strong> se jí přihlásit do veřejnoprávních systémů jako <strong>InSIS</strong> (pokud škola neplatí za každé přihlášení – proto NIA v InSIS nabízí jiné možnosti); lze ji použít k aktivaci Mobilního klíče eGovernmentu. Doporučení: nastavte si dva prostředky NIA (např. Bank iD + Mobilní klíč/mojeID/eObčanka) – zvažte, aby nezávisely oba na telefonu.</p>
+<p><strong>Úkol ze cvičení č. 1 (vypnout přihlašování heslem přes SSH)</strong> → souvisí s <a href="16-hesla.html">otázkami 16</a>, 17, 22.</p>
+<nav class="pager"><a class="prev" href="22-ssh.html"><small>← Předchozí</small>22. SSH</a><a class="next" href="B-tahak.html"><small>Další →</small>Příloha B: Tahák: čísla a fakta</a></nav>
+</main>
+<script>
+addEventListener('beforeprint',function(){document.querySelectorAll('details').forEach(function(d){if(!d.open){d.setAttribute('data-was-closed','');d.open=true}})});
+addEventListener('afterprint',function(){document.querySelectorAll('details[data-was-closed]').forEach(function(d){d.open=false;d.removeAttribute('data-was-closed')})});
+</script>
+</body>
+</html>

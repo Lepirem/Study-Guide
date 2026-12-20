@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5. VPN – 4SA313 (4BIS)</title>
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="topbar">
+<a href="../../index.html">Studijní hub</a> › <a href="../index.html">4SA313</a> › <span>Otázka 5</span> · <a href="../pruvodce.html#otazka-5">v celém průvodci</a>
+<span class="spacer"></span>
+<button class="pdf" type="button" onclick="window.print()" title="Otevře tisk – jako tiskárnu zvolte „Uložit jako PDF“">⤓ Uložit jako PDF</button>
+</header>
+<main>
+<h2 id="otazka-5"><a class="toc-back" href="../index.html#otazky" title="Zpět na seznam otázek">5. VPN</a></h2>
+<blockquote>
+<p><em>Základní typy VPN – Remote access, Public VPN, Site-to-Site, Mesh VPN. Protokoly pro VPN. VPN a soukromí na internetu. Tor network.</em></p>
+</blockquote>
+<details class="terms"><summary>Vysvětlivky – pojmy a zkratky</summary>
+
+<ul>
+<li><strong>VPN</strong> (Virtual Private Network) – tunel přes otevřenou síť s vlastním adresováním; <strong>tunelování</strong> – zapouzdření paketů do jiných paketů.</li>
+<li><strong>Remote access / client-to-site</strong> – připojení jednotlivých zařízení; <strong>site-to-site</strong> – propojení sítí; <strong>mesh</strong> – každý s každým; <strong>overlay</strong> – virtuální logická topologie nad fyzickou sítí (SD-WAN, VXLAN).</li>
+<li><strong>Split tunnel</strong> – tunelem jde jen provoz do chráněné sítě; <strong>full tunnel</strong> – veškerý provoz.</li>
+<li><strong>IPsec</strong> – šifrování na síťové vrstvě; <strong>IKE/IKEv2</strong> (domluva klíčů a parametrů, UDP 500), <strong>SA</strong> (Security Association – domluvené parametry), <strong>ESP</strong> (Encapsulating Security Payload, IP protokol 50), <strong>AH</strong> (Authentication Header), <strong>PSK</strong> (Pre-Shared Key).</li>
+<li><strong>L2TP</strong> (Layer 2 Tunneling Protocol), <strong>PPTP</strong> (Point-to-Point Tunneling Protocol – zastaralý), <strong>OpenVPN / SSL VPN</strong> (tunel přes TLS), <strong>WireGuard</strong> (moderní, UDP).</li>
+<li><strong>NAT traversal</strong> – průchod přes NAT; <strong>STUN / TURN</strong> – protokoly pro zjištění veřejné adresy / přeposílání přes prostředníka.</li>
+<li><strong>Tor</strong> (The Onion Router) – anonymizační síť; <strong>relay / guard / exit</strong> – uzly okruhu; <strong>.onion</strong> – služby dostupné jen v síti Tor; <strong>I2P, Freenet</strong> – jiné anonymní sítě.</li>
+<li><strong>Fingerprinting</strong> – identifikace prohlížeče podle jeho vlastností; <strong>tracker</strong> – sledovací skript/cookie třetí strany.</li>
+</ul>
+</details>
+
+<h3 id="5-1-co-je-vpn">5.1 Co je VPN</h3>
+<p><strong>Virtual Private Network</strong> – šifrovaný (a autentizovaný) <strong>tunel</strong> přes nedůvěryhodnou síť (internet), díky kterému se vzdálená zařízení/sítě chovají, jako by byla připojena do stejné privátní sítě. Poskytuje <strong>důvěrnost, integritu, autentizaci koncových bodů</strong> a přístup k interním zdrojům. Tunelování = zapouzdření paketů jedné sítě do paketů jiné sítě.</p>
+<ul>
+<li><strong>Definice přednášky:</strong> privátní propojení (tunel) přes otevřenou síť; <strong>nezávislé na aplikaci</strong>; vznikne <strong>nové síťové spojení se samostatným adresováním</strong> (obvykle IPv4/IPv6, ale může být i MAC); obvykle zahrnuje autentizaci, šifrování a <strong>úpravu směrování</strong>. VPN server je v principu specializovaný router (může mít integrovaný NAT). Otázka lektora: <em>jak se liší od SSH tunelu?</em> (SSH tunel přesměrovává jednotlivé porty/aplikace a nevytváří nové síťové rozhraní ani adresy.)</li>
+</ul>
+<p><strong>Topologie podle přednášky (6):</strong></p>
+<ol>
+<li><strong>Point to Point</strong> – přímé propojení A ↔ B bez dalšího směrování (přístup administrátora k jednomu systému).</li>
+<li><strong>Site to Site</strong> – point-to-point doplněné o směrování na obou stranách (pobočky, obchodní partneři).</li>
+<li><strong>Hub and Spoke / Client to Site / Remote Access</strong> – stanice se připojují k jednomu VPN serveru, který směruje pakety (firemní či domácí síť).</li>
+<li><strong>Multiple VPN servers / Public VPN</strong> – výběr serveru, obvykle podle lokality (veřejní poskytovatelé).</li>
+<li><strong>Mesh</strong> – úplný (každý s každým) nebo částečný.</li>
+<li><strong>Overlay networks</strong> – virtuální logická topologie (SD-WAN, DMVPN, VXLAN, 6to4) – „pokročilý kurz sítí“.</li>
+</ol>
+<p><strong>Jak funguje remote access VPN (přednáška):</strong> VPN server má svou IP (např. 192.0.2.1) a skupinu adres, které <strong>pronajímá klientům</strong> (192.0.2.100–200); v internetu se provoz na tyto adresy směruje na VPN server. Klient (veřejná IP 203.0.113.10) se připojí (tcp/443, UDP, ESP, GRE…), dostane dočasnou IP (192.0.2.101), přiřadí ji <strong>novému virtuálnímu síťovému rozhraní</strong> a <strong>upraví směrování</strong> – provoz do chráněné sítě (např. na 198.51.100.1) jde z pronajaté adresy tunelem na VPN server a odtud dál. Aplikace se nemusí upravovat, cílový server vidí pronajatou adresu, často se změní i DNS resolver. Mezi VPN serverem a internetem může být NAT – pak server přiděluje privátní adresy.</p>
+<p><strong>vpn.vse.cz</strong> (146.102.41.131): získáte školní IP (např. 146.102.75.11), změní se směrování – přes tunel jde jen část provozu (<em>Secured Routes</em>), provoz do internetu tunelem nejde (<strong>split tunnel</strong>; slide používá výraz „split horizont“), nastaví se školní DNS resolvery (lze překládat interní jména). VPN na VŠE používají i dodavatelé (InSIS, kotelny, EPS, kamerový systém).</p>
+<p><strong>Proč remote access VPN:</strong> ochrana podnikové sítě (služby jen pro zaměstnance – např. výplatní pásky – nejsou dostupné z internetu), <strong>další úroveň/překážka</strong> při autentizaci a autorizaci (lektor upozorňuje: označovat to jako „faktor“ je zavádějící!), ochrana notebooků (po zapnutí se samy připojí do firemní sítě, provoz jde přes firemní firewally, IDS/IPS, proxy). Alternativy: SSH tunel, forward proxy s <code>CONNECT</code>.</p>
+<p><strong>Site to Site na VŠE:</strong> rekreační areály (Dobronice…) – tunelem jde i veškerý provoz do internetu; některé dodavatele – tunelem jde jen přístup ke spravovaným IS.</p>
+<p><strong>Mesh VPN – problém z přednášky:</strong> Alice a Bob chtějí bezpečnou síť mezi a1, a2, b1, b2 (např. „LAN multiplayer“) a koupí veřejnou VPN. Uvidí a1 soubory na b2? Budou fungovat jména a1…b2? Bude to fungovat, když a2 je mobil střídající Wi-Fi a data (roaming)? Je to bezpečné – provozovatel nesmí vidět obsah ani u nešifrovaných protokolů (MS Network) a nesmí do sítě podvrhnout počítač. Řešení mesh VPN musí řešit: full mesh je při větším počtu nepraktický; <strong>průchod NATem</strong> (uzly na veřejných adresách, STUN/TURN); výpadky tras a redundanci (komunikace přes jiný uzel); správu jmen (DNS) a mapy sítě; autentizaci a autorizaci; logování; centrální správu. Produkty: Hamachi, Wippien, Nebula, freelan, SoftEther, ZeroTier, <strong>Tailscale</strong>, NetBird, Netmaker, Innernet, Pangolin.</p>
+<h3 id="5-2-typy">5.2 Typy</h3>
+<ol>
+<li><strong>Remote access VPN</strong> – jednotliví uživatelé (notebook, telefon) se připojují do firemní/školní sítě (VPN VŠE, home office). VPN klient na zařízení ↔ VPN koncentrátor/brána. Full tunnel (veškerý provoz přes firmu) vs. <strong>split tunnel</strong> (jen firemní podsítě). Autentizace uživatele (heslo + MFA, certifikát).</li>
+<li><strong>Site-to-site VPN</strong> – propojuje celé sítě (pobočka ↔ centrála) mezi routery/firewally; uživatelé nespouštějí žádného klienta. Typicky IPsec. Topologie hub-and-spoke.</li>
+<li><strong>Veřejná / komerční VPN (spotřebitelská)</strong> – služby jako NordVPN, ProtonVPN, Mullvad: provoz uživatele jde přes server poskytovatele do internetu. Účel: skrýt provoz před lokální sítí/ISP, změnit zdánlivou IP/polohu (geo-blocking), ochrana na veřejné Wi-Fi. <em>Neslouží</em> k přístupu do privátní sítě.</li>
+<li><strong>Mesh VPN (peer-to-peer overlay)</strong> – každý uzel může komunikovat přímo s každým; koordinační server distribuuje klíče a řeší průchod přes NAT, data jdou přímo peer-to-peer. Příklady: <strong>Tailscale</strong>, ZeroTier, Nebula, Netmaker (často nad WireGuardem). Vhodné pro sítě ve stylu zero trust, žádné centrální úzké hrdlo.</li>
+</ol>
+<h3 id="5-3-protokoly-pro-vpn">5.3 Protokoly pro VPN</h3>
+<table>
+<thead>
+<tr>
+<th>Protokol</th>
+<th>Vrstva</th>
+<th>Poznámky</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>IPsec</strong></td>
+<td>L3 (síťová)</td>
+<td>Standard IETF. <strong>IKEv2</strong> (výměna klíčů, autentizace certifikáty/PSK/EAP), <strong>ESP</strong> (šifrování + integrita), AH (jen integrita, nekompatibilní s NAT). Režimy: <strong>transportní</strong> (chrání payload mezi dvěma hostiteli) a <strong>tunelový</strong> (zapouzdřen celý původní IP paket – site-to-site). Složitý, průchod NAT přes UDP 4500. Zabudovaný v OS.</td>
+</tr>
+<tr>
+<td><strong>OpenVPN</strong></td>
+<td>uživatelský prostor, nad TLS</td>
+<td>Používá TLS pro výměnu klíčů/autentizaci (certifikáty), vlastní datový kanál; UDP nebo TCP (může běžet na portu 443 kvůli průchodu firewally); tun (L3) / tap (L2). Vyzrálý, flexibilní, pomalejší.</td>
+</tr>
+<tr>
+<td><strong>WireGuard</strong></td>
+<td>L3, UDP</td>
+<td>Moderní, cca 4000 řádků kódu, v jádře Linuxu; pevně daná kryptografie (Curve25519, ChaCha20-Poly1305, BLAKE2s, Noise protocol framework); klíče jako u SSH (veřejný klíč pro každého peera); rychlý, jednoduchý; navenek bezstavový, bez vestavěné autentizace uživatelů / dynamického přidělování IP.</td>
+</tr>
+<tr>
+<td><strong>SSL/TLS VPN</strong></td>
+<td></td>
+<td>Cisco AnyConnect/OpenConnect, Fortinet, GlobalProtect – přes HTTPS, také bez klienta (webový portál).</td>
+</tr>
+<tr>
+<td><strong>L2TP/IPsec</strong></td>
+<td>L2 tunel + IPsec</td>
+<td>Samotné L2TP nešifruje. Zastaralé.</td>
+</tr>
+<tr>
+<td><strong>PPTP</strong></td>
+<td></td>
+<td><strong>Prolomené</strong> (MS-CHAPv2) – nikdy nepoužívat.</td>
+</tr>
+<tr>
+<td><strong>SSH tunely</strong></td>
+<td></td>
+<td><code>ssh -L/-R/-D</code> přesměrování portů, SOCKS proxy; „VPN pro chudé“.</td>
+</tr>
+<tr>
+<td>GRE, VXLAN</td>
+<td></td>
+<td>Tunely bez šifrování (často kombinované s IPsec).</td>
+</tr>
+</tbody></table>
+<p><strong>Protokoly stručně podle přednášky:</strong> PPTP – nejstarší, slabé zabezpečení, rychlý (nepoužívat); <strong>IPsec</strong> – standard 1995, bezpečný, rychlý, problémy s NATem, tunelovací varianty IKEv2 a L2TP/IPsec, remote access i site-to-site, podpora v routerech/firewallech; <strong>OpenVPN / SSL VPN</strong> – tunel přes TLS (nad TCP či UDP), větší režie, lépe prochází firewally a NATem, obvykle remote access; <strong>WireGuard</strong> – rychlý, málo kódu, UDP, <strong>podpora roamingu</strong>, ChaCha20 + Curve25519, správu (směrování, autentizaci uživatelů) je nutné řešit mimo něj.</p>
+<p><strong>IPsec podrobněji:</strong> <em>transportní mód</em> – šifruje a autentizuje jen obsah; point-to-point; je vidět, kdo s kým komunikuje; komunikace každý s každým = problém autentizace jednotlivých uzlů; ve Windows se doplňuje tunelováním L2TP. <em>Tunelovací mód</em> – zabalí celý původní paket, ten se dešifruje na novém cíli → remote access i site-to-site. Navázání: domluva parametrů (<strong>Security Association</strong>) přes <strong>UDP 500</strong> (IKE), autentizace <strong>certifikáty nebo PSK</strong>, data v <strong>ESP = IP protokol č. 50</strong>.</p>
+<h3 id="5-4-vpn-a-soukromi-na-internetu">5.4 VPN a soukromí na internetu</h3>
+<ul>
+<li>VPN <strong>přesouvá důvěru</strong> z vašeho ISP / lokální sítě na <strong>poskytovatele VPN</strong> – ten vidí metadata veškerého vašeho (nešifrovaného) provozu i vaši skutečnou IP. Tvrzením „no-logs“ je nutné věřit (audity, jurisdikce).</li>
+<li>Chrání proti: odposlechu na lokální Wi-Fi, ISP vidícímu navštívené domény, geolokaci podle IP ze strany webů.</li>
+<li><strong>Nechrání</strong> proti: sledování pomocí cookies, fingerprintingu prohlížeče, přihlášeným účtům (Google ví, že jste to vy), malwaru, phishingu; únikům DNS/WebRTC/IPv6 při chybné konfiguraci; samotnému poskytovateli VPN. <strong>VPN ≠ anonymita.</strong></li>
+<li>Při všudypřítomném HTTPS je přidaná hodnota VPN na veřejné Wi-Fi menší (jen metadata/DNS).</li>
+<li><strong>Public VPN podle přednášky:</strong> zvýšení bezpečnosti <strong>jen částečně</strong> (jen na trase k poskytovateli); ochrana soukromí <strong>sporná</strong> (poskytovatel může logovat vše, má údaje o platbě, reklamní systémy vás trasují cookies a dalšími technikami, s trochou úsilí může sledovat provoz i serverhousing poskytovatele); obcházení firemních pravidel (veřejnou VPN lze snadno zablokovat); <strong>změna lokality</strong> pro audiovizuální služby (musí to být v obchodním zájmu poskytovatele služby, jinak to snadno detekuje podle cookies, platby, účtu). Odkazy: článek „Don’t use VPN services“, EFF <strong>Surveillance Self-Defense</strong> (ssd.eff.org).</li>
+<li><strong>Anonymita</strong> (přednáška) = situace, kdy není známá identita osoby, osoba je nedostupná či nedohledatelná; střet ochrany soukromí a svobody vs. ochrany před porušováním zákonů. Internet není navržen pro anonymitu – IP adresa je identifikátor. Anonymní sítě: Tor, <strong>I2P</strong>, <strong>Freenet</strong>; anonymní služby: remailery; ochrana oznamovatelů (whistleblowers).</li>
+</ul>
+<h3 id="5-5-tor-the-onion-router">5.5 Tor (The Onion Router)</h3>
+<ul>
+<li>Anonymizační síť, relaye provozované dobrovolníky (cca 7000). <strong>Cibulové směrování</strong> (<em>onion routing</em>): klient zvolí <strong>okruh ze 3 relayů</strong> – <strong>guard (vstupní)</strong>, <strong>middle (prostřední)</strong>, <strong>exit (výstupní)</strong> – a data zašifruje ve 3 vrstvách (cibule), každý relay odstraní jednu vrstvu svým klíčem (dojednaným pomocí DH handshaku ntor pro každý skok).<ul>
+<li>Guard zná vaši IP, ale ne cíl; exit zná cíl, ale ne vás; middle nezná ani jedno. <strong>Žádný jednotlivý relay nezná obojí.</strong></li>
+<li>Okruhy se mění zhruba každých 10 minut; adresářové autority zveřejňují konsenzus relayů.</li>
+</ul>
+</li>
+<li><strong>Onion služby</strong> (.onion, v3 – adresa = veřejný klíč ed25519): skrytý je i server; rendezvous bod, šifrování end-to-end, samoautentizující adresy.</li>
+<li><strong>Tor Browser</strong> – zabezpečený Firefox: jednotný otisk, žádné pluginy, NoScript, izoluje okruhy pro jednotlivé weby, maže data. Přednáška: blokuje sledovací cookies třetích stran, pokusy o fingerprinting, obsahuje NoScript; Tor nabízí i <strong>SOCKS proxy</strong> pro další aplikace (Pidgin, BitTorrent – pozor na úniky), aplikace s integrovanou podporou, OS <strong>Tails</strong>; .onion služby jsou dostupné jen v Tor síti, mohou vzájemně komunikovat a <strong>neexistuje jejich index</strong>.</li>
+<li><strong>Bridges / pluggable transports</strong> (obfs4, Snowflake, meek) – obcházení cenzury Toru.</li>
+<li>Omezení: <strong>výstupní uzel vidí nešifrovaný provoz</strong> (používejte HTTPS); pomalé; <strong>korelace provozu globálním protivníkem</strong>, který vidí oba konce (časová analýza); chyby uživatelů (přihlášení do osobních účtů, stažené dokumenty otevřené mimo Tor); výstupní IP jsou často blokované / CAPTCHA; škodlivé relaye.</li>
+<li>VPN vs. Tor: VPN = jeden důvěryhodný poskytovatel, rychlá, soukromí vůči lokální síti; Tor = rozložená důvěra, anonymita, pomalejší.</li>
+</ul>
+<h3 id="osnova-odpovedi">Osnova odpovědi</h3>
+<p>Definice (tunel, nové adresování, směrování) → topologie (6 dle přednášky; 4 ze znění otázky) s příklady z VŠE (vpn.vse.cz split tunnel, Dobronice) → jak funguje remote access (pronajatá IP, virtuální rozhraní) → mesh a NAT traversal → protokoly (IPsec režimy/IKE/ESP, OpenVPN, WireGuard, zastaralé PPTP) → soukromí: přesouvá důvěru, co chrání / nechrání → Tor: 3 relaye, cibulové šifrování, kdo co ví, onion služby, omezení.</p>
+<h3 id="pravdepodobne-doplnujici-otazky">Pravděpodobné doplňující otázky</h3>
+<ul>
+<li><em>Rozdíl mezi transportním a tunelovým režimem IPsec?</em></li>
+<li><em>Proč Tor používá 3 skoky, a ne 1 nebo 2?</em> 1 = relay zná obojí; 2 = guard a exit lze snadno korelovat / exit se dozví guard; 3 je kompromis mezi anonymitou a latencí.</li>
+<li><em>Udělá mě VPN anonymním?</em> Ne.</li>
+<li><em>Jak se liší VPN od SSH tunelu?</em> VPN = nové síťové rozhraní, adresy, směrování, nezávislá na aplikaci; SSH tunel = přesměrování portů pro konkrétní aplikaci.</li>
+<li><em>Je VPN další autentizační faktor?</em> Lektor: je to další překážka, ale „faktor“ je zavádějící pojem.</li>
+<li><em>Co je split tunnel a jak je nastavená vpn.vse.cz?</em></li>
+<li><em>Co musí řešit mesh VPN pro Alici a Boba?</em> NAT, roaming, jména, aby provozovatel neviděl obsah a nepodvrhl uzel.</li>
+</ul>
+<nav class="pager"><a class="prev" href="04-proxy-servery-ids-a-ips.html"><small>← Předchozí</small>4. Proxy servery, IDS a IPS</a><a class="next" href="06-bezpecnost-informaci-analyza-rizik.html"><small>Další →</small>6. Bezpečnost informací, analýza rizik</a></nav>
+</main>
+<script>
+addEventListener('beforeprint',function(){document.querySelectorAll('details').forEach(function(d){if(!d.open){d.setAttribute('data-was-closed','');d.open=true}})});
+addEventListener('afterprint',function(){document.querySelectorAll('details[data-was-closed]').forEach(function(d){d.open=false;d.removeAttribute('data-was-closed')})});
+</script>
+</body>
+</html>

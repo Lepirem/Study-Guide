@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>6. Bezpečnost informací, analýza rizik – 4SA313 (4BIS)</title>
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="topbar">
+<a href="../../index.html">Studijní hub</a> › <a href="../index.html">4SA313</a> › <span>Otázka 6</span> · <a href="../pruvodce.html#otazka-6">v celém průvodci</a>
+<span class="spacer"></span>
+<button class="pdf" type="button" onclick="window.print()" title="Otevře tisk – jako tiskárnu zvolte „Uložit jako PDF“">⤓ Uložit jako PDF</button>
+</header>
+<main>
+<h2 id="otazka-6"><a class="toc-back" href="../index.html#otazky" title="Zpět na seznam otázek">6. Bezpečnost informací, analýza rizik</a></h2>
+<blockquote>
+<p><em>Bezpečnost informací: důvěrnost, integrita a dostupnost. Hrozby, zranitelnosti, dopady, rizika, opatření, chráněná aktiva. Analýza bezpečnostních rizik.</em></p>
+</blockquote>
+<details class="terms"><summary>Vysvětlivky – pojmy a zkratky</summary>
+
+<ul>
+<li><strong>CIA</strong> – Confidentiality, Integrity, Availability (důvěrnost, integrita, dostupnost); <strong>bezpečnostní triáda</strong>.</li>
+<li><strong>Aktivum</strong> (asset), <strong>hrozba</strong> (threat), <strong>zranitelnost</strong> (vulnerability), <strong>dopad</strong> (impact), <strong>riziko</strong> (risk), <strong>opatření</strong> (control), <strong>zbytkové riziko</strong> (residual risk).</li>
+<li><strong>ISMS</strong> (Information Security Management System) – systém řízení bezpečnosti informací; <strong>PDCA</strong> – Plan-Do-Check-Act.</li>
+<li><strong>ISO/IEC 27001/27002/27005</strong> – normy pro ISMS / opatření / řízení rizik; <strong>NIST CSF</strong> – Cybersecurity Framework.</li>
+<li><strong>CVE</strong> (Common Vulnerabilities and Exposures) – katalog zranitelností; <strong>CVSS</strong> – jejich hodnocení.</li>
+<li><strong>SLE / ARO / ALE</strong> – Single Loss Expectancy / Annualized Rate of Occurrence / Annualized Loss Expectancy.</li>
+<li><strong>BIA</strong> (Business Impact Analysis), <strong>BCP / DRP</strong> (Business Continuity / Disaster Recovery Plan), <strong>RTO / RPO</strong> (Recovery Time / Point Objective).</li>
+<li><strong>SoA</strong> (Statement of Applicability) – prohlášení o aplikovatelnosti opatření.</li>
+<li><strong>Kybernetická bezpečnost</strong> (cybersecurity) vs. <strong>bezpečnost informací</strong> (information security) – viz 6.1.</li>
+</ul>
+</details>
+
+<h3 id="6-1-triada-cia">6.1 Triáda CIA</h3>
+<p><strong>Definice přednášky:</strong> <em>Bezpečnost informací</em> (information security) = ochrana informací ve všech jejich formách a po celý jejich životní cyklus.</p>
+<ul>
+<li><strong>Důvěrnost</strong> – informace přístupné jen oprávněným; ochrana před neautorizovaným přístupem, užitím či vyzrazením – v systému, při přenosu i při zpracování. Metody: fyzická bezpečnost (dveře, ochranka, kamery), šifrování, autentizace, autorizace (přístupová práva).</li>
+<li><strong>Integrita</strong> – zabránit neautorizovaným změnám systému a informací; detekce nežádoucích změn při uložení, přenosu a zpracování. Metody: digitální podpisy, hashe, auditování operací, odolnost k chybám uživatele.</li>
+<li><strong>Dostupnost</strong> – zajištění dostupnosti systému, služeb a informací; akceptovatelná výkonnost; prevence ztráty a zničení. Metody: redundance uložení, zpracování či přístupových tras; zálohování a obnova; plány obnovy; aktualizace a záplatování; řízení prostředí (elektřina, chlazení, požární čidla).</li>
+<li>Bezpečnostní incident se obvykle zdůvodňuje <strong>narušením CIA</strong> – pokud k narušení CIA nedošlo, nejde o bezpečnostní incident. NIS2 přidala <strong>autenticitu</strong>, česká implementace ji ale podle lektora nepřevzala (viz 7.5).</li>
+<li><strong>Bezpečnost informací vs. kryptografie:</strong> cíle kryptografie = důvěrnost, integrita dat, autentizace (subjektu i původu dat), nepopiratelnost (<a href="08-cile-kryptografie-steganografie.html">otázka 8</a>); cíle bezpečnosti informací = CIA. Kryptografie = matematické metody k dosažení části těchto cílů.</li>
+<li><strong>Bezpečnost informací vs. kybernetická bezpečnost:</strong> <em>kybernetická bezpečnost</em> = souhrn právních, organizačních, technických a vzdělávacích prostředků směřujících k zajištění ochrany kybernetického prostoru (definice ze zákona; NIST: <em>ability to protect or defend the use of cyberspace from cyber attacks</em>). Překrývají se a často se používají jako synonyma; <strong>bezpečnost informací</strong> chrání i analogové informace a i proti jiným hrozbám (požár, krádež zařízení); <strong>kybernetická bezpečnost</strong> chrání i jiná aktiva než informace (soukromí, zařízení – např. semafory). Průnik = informace v kyberprostoru.</li>
+</ul>
+<p><strong>Podrobněji:</strong></p>
+<ul>
+<li><strong>Důvěrnost</strong> (<em>confidentiality</em>) – informace je přístupná pouze oprávněným subjektům. Prostředky: šifrování, řízení přístupu, klasifikace. Narušení: únik dat, odposlech.</li>
+<li><strong>Integrita</strong> (<em>integrity</em>) – informace je přesná a úplná, nebyla neoprávněně / nepozorovaně změněna. Prostředky: hashe, MAC, digitální podpisy, řízení přístupu, verzování, validace vstupů. Narušení: podvržení, neoprávněné změny, poškození.</li>
+<li><strong>Dostupnost</strong> (<em>availability</em>) – informace/služby jsou oprávněným uživatelům k dispozici, když je potřebují. Prostředky: redundance, zálohy, ochrana proti DDoS, BCP/DRP, monitoring, kapacita. Narušení: DDoS, ransomware, porucha hardwaru, výpadek proudu.</li>
+<li>Rozšiřující atributy: <strong>autenticita</strong> (<em>authenticity</em>), <strong>nepopiratelnost</strong> (<em>non-repudiation</em>), <strong>odpovědnost</strong> (<em>accountability</em>, auditní stopa), spolehlivost. Parkerův hexagon přidává vlastnictví/kontrolu (<em>possession/control</em>) a užitečnost (<em>utility</em>).</li>
+<li><strong>Bezpečnost informací</strong> (ISO/IEC 27000) = zachování C, I, A informací (v jakékoli podobě – papírové, ústní, elektronické); <strong>kybernetická bezpečnost</strong> = bezpečnost kyberprostoru/ICT.</li>
+</ul>
+<h3 id="6-2-klicove-pojmy-velmi-dulezite-definujte-presne">6.2 Klíčové pojmy (velmi důležité – definujte přesně)</h3>
+<ul>
+<li><strong>Aktivum</strong> (<em>asset</em>) – cokoli, co má pro organizaci hodnotu: <strong>primární aktiva</strong> (informace, obchodní procesy/služby) a <strong>podpůrná aktiva</strong> (hardware, software, sítě, lidé, prostory, dodavatelé). Aktiva mají vlastníka (<em>garant aktiva</em>) a hodnotu vyjádřenou dopadem na C/I/A.</li>
+<li><strong>Hrozba</strong> (<em>threat</em>) – potenciální příčina nežádoucího incidentu, která může poškodit aktiva (např. hackerský útok, malware, požár, povodeň, chyba zaměstnance, krádež, výpadek proudu). Zdroje: přírodní, lidské úmyslné/neúmyslné, technické. <em>Původce hrozby</em> (<em>threat agent</em>) = kdo/co ji uskuteční.</li>
+<li><strong>Zranitelnost</strong> (<em>vulnerability</em>) – slabina aktiva nebo opatření, kterou může hrozba <strong>zneužít</strong> (neaktualizovaný software, slabé heslo, chybějící záloha, nevyškolený personál, budova v záplavové zóně). Databáze CVE, hodnocení CVSS.</li>
+<li><strong>Dopad</strong> (<em>impact</em>) – důsledek/škoda uskutečněné hrozby pro organizaci (finanční ztráta, poškození pověsti, právní sankce, újma na zdraví, narušení provozu).</li>
+<li><strong>Riziko</strong> (<em>risk</em>) – možnost, že hrozba zneužije zranitelnost a způsobí dopad; ISO 27005: <em>účinek nejistoty na cíle</em>. Typicky <strong>Riziko = Pravděpodobnost × Dopad</strong>, nebo <strong>Riziko = f(hodnota aktiva, hrozba, zranitelnost)</strong>, např. R = A × T × V.</li>
+<li><strong>Opatření</strong> (<em>control / countermeasure</em>) – prostředek, který snižuje riziko (snižuje pravděpodobnost nebo dopad): <strong>podle typu</strong> – preventivní, detekční, nápravná, odstrašující, obnovovací, kompenzační; <strong>podle povahy</strong> – technická (firewall, šifrování), organizační/administrativní (politiky, školení, postupy), fyzická (zámky, ostraha). Katalog ISO 27002 (93 opatření ve verzi 2022: organizační, personální, fyzická, technologická).</li>
+<li><strong>Zbytkové riziko</strong> (<em>residual risk</em>) – riziko zbývající po uplatnění opatření; musí ho <strong>akceptovat vedení</strong>.</li>
+<li><strong>Bezpečnostní incident</strong> – událost, která narušila (nebo pravděpodobně narušila) bezpečnost.</li>
+</ul>
+<p>Řetězec vztahů, který je dobré říct nahlas: <em>původce hrozby → zneužije → zranitelnost → aktiva → způsobí dopad → riziko; opatření snižují zranitelnost/pravděpodobnost/dopad.</em></p>
+<h3 id="6-3-analyza-rizik-risk-analysis">6.3 Analýza rizik (<em>risk analysis</em>)</h3>
+<p>Součást <strong>řízení rizik</strong> (<em>risk management</em>; ISO/IEC 27005, ISO 31000, NIST SP 800-30). Kroky:</p>
+<ol>
+<li><strong>Stanovení kontextu a rozsahu</strong> – jaké systémy/procesy, kritéria pro akceptaci rizik.</li>
+<li><strong>Identifikace aktiv</strong> a jejich vlastníků; <strong>ohodnocení</strong> (dopad ztráty C/I/A – stupnice např. 1–4 / 1–5: nízká, střední, vysoká, kritická).</li>
+<li><strong>Identifikace hrozeb</strong> pro každé aktivum (katalogy: příloha ISO 27005, BSI IT-Grundschutz, vyhláška NÚKIB obsahuje seznamy hrozeb a zranitelností).</li>
+<li><strong>Identifikace zranitelností</strong> a existujících opatření.</li>
+<li><strong>Odhad pravděpodobnosti a dopadu → určení úrovně rizika</strong> (matice rizik / heat mapa).</li>
+<li><strong>Vyhodnocení rizik</strong> – porovnání s kritérii akceptace, prioritizace.</li>
+<li><strong>Zvládání rizik</strong> (<em>risk treatment</em>) – 4 možnosti:<ul>
+<li><strong>Snížení</strong> (<em>mitigate/reduce</em>) – zavést opatření.</li>
+<li><strong>Přenesení / sdílení</strong> (<em>transfer/share</em>) – pojištění, outsourcing, smlouvy.</li>
+<li><strong>Vyhnutí se</strong> (<em>avoid</em>) – ukončit rizikovou činnost.</li>
+<li><strong>Akceptace</strong> (<em>accept</em>) – vědomě přijmout (když cena opatření &gt; očekávaná ztráta).</li>
+</ul>
+</li>
+<li><strong>Plán zvládání rizik</strong>, Prohlášení o aplikovatelnosti (SoA v ISO 27001), implementace, <strong>monitoring a přezkoumání</strong> – pravidelně, cyklicky (PDCA).</li>
+</ol>
+<p><strong>Kvalitativní vs. kvantitativní:</strong></p>
+<ul>
+<li><strong>Kvalitativní</strong> – stupnice (nízká/střední/vysoká), expertní odhad, matice rizik. Jednodušší, subjektivní. Nejběžnější (a používá ji i česká vyhláška).</li>
+<li><strong>Kvantitativní</strong> – v penězích: <strong>SLE</strong> (<em>Single Loss Expectancy</em>) = hodnota aktiva × expoziční faktor; <strong>ARO</strong> (<em>Annualized Rate of Occurrence</em>, roční četnost výskytu); <strong>ALE = SLE × ARO</strong> (<em>Annualized Loss Expectancy</em>, očekávaná roční ztráta). Opatření se vyplatí, pokud jeho roční náklady &lt; snížení ALE. Vypadá přesně, ale data se těžko získávají.</li>
+<li>Metody/nástroje: CRAMM, OCTAVE, FMEA, ISO 27005, NIST RMF, FAIR, metodika NÚKIB.</li>
+</ul>
+<p><strong>Česká vyhláška (vyhláška o bezpečnostních opatřeních)</strong> používá stupnice pro hodnotu aktiv (<em>nízká, střední, vysoká, kritická</em>), hrozby a zranitelnosti (<em>nízká, střední, vysoká, kritická</em>) a riziko = dopad × hrozba × zranitelnost.</p>
+<h3 id="6-4-souvisejici-kontext-z-prednasky-bezpecnost-informaci">6.4 Související kontext (z přednášky „Bezpečnost informací“)</h3>
+<ul>
+<li><strong>Normy</strong>: ISO/IEC 27001 (požadavky na ISMS – certifikovatelná), 27002 (opatření), 27005 (rizika), ISO 22301 (kontinuita činností), NIST CSF 2.0 (Govern, Identify, Protect, Detect, Respond, Recover), COBIT, Common Criteria (ISO 15408), PCI DSS.</li>
+<li><strong>ISMS</strong> – systém řízení bezpečnosti informací (<em>Information Security Management System</em>), cyklus PDCA (Plan–Do–Check–Act).</li>
+<li><strong>Bezpečnostní politika</strong> – závazek vrcholového vedení.</li>
+<li><strong>Kontinuita činností</strong> (<em>business continuity</em>) – BIA (<em>Business Impact Analysis</em>), <strong>RTO</strong> (<em>Recovery Time Objective</em> – maximální doba výpadku), <strong>RPO</strong> (<em>Recovery Point Objective</em> – maximální ztráta dat), <strong>MTPD</strong>; BCP a DRP; zálohy podle pravidla 3-2-1.</li>
+<li>Principy: minimální oprávnění (<em>least privilege</em>), ochrana do hloubky, oddělení povinností (<em>separation of duties</em>), need to know, security by design / by default, bezpečné selhání (<em>fail secure</em>).</li>
+</ul>
+<h3 id="osnova-odpovedi">Osnova odpovědi</h3>
+<p>Definice bezpečnosti informací (všechny formy, celý životní cyklus) → CIA + příklady narušení a opatření → vztah ke kryptografii a ke kybernetické bezpečnosti → rozšiřující atributy → pojmy: aktivum, hrozba, zranitelnost, dopad, riziko (vzorec), typy opatření, zbytkové riziko → kroky analýzy rizik → kvalitativní vs. kvantitativní (ALE) → možnosti zvládání → normy (ISO 27001/27005, česká vyhláška).</p>
+<h3 id="pravdepodobne-doplnujici-otazky">Pravděpodobné doplňující otázky</h3>
+<ul>
+<li><em>Rozdíl mezi hrozbou a zranitelností?</em> Hrozba = co se může stát; zranitelnost = slabina, která to umožňuje. Bez zranitelnosti hrozba škodu způsobit nemůže.</li>
+<li><em>Kdo akceptuje zbytkové riziko?</em> Vedení / vlastník (garant) aktiva.</li>
+<li><em>Příklad narušení každé složky CIA.</em></li>
+<li><em>Čím se liší bezpečnost informací od kybernetické bezpečnosti?</em> Viz 6.1 (analogové informace / jiná aktiva než informace).</li>
+<li><em>Je to incident, když nedošlo k narušení CIA?</em> Ne – jde nanejvýš o událost.</li>
+</ul>
+<nav class="pager"><a class="prev" href="05-vpn.html"><small>← Předchozí</small>5. VPN</a><a class="next" href="07-zakon-o-kyberneticke-bezpecnosti.html"><small>Další →</small>7. Zákon o kybernetické bezpečnosti</a></nav>
+</main>
+<script>
+addEventListener('beforeprint',function(){document.querySelectorAll('details').forEach(function(d){if(!d.open){d.setAttribute('data-was-closed','');d.open=true}})});
+addEventListener('afterprint',function(){document.querySelectorAll('details[data-was-closed]').forEach(function(d){d.open=false;d.removeAttribute('data-was-closed')})});
+</script>
+</body>
+</html>

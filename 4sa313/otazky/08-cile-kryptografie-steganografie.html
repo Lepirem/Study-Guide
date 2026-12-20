@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>8. Cíle kryptografie, steganografie – 4SA313 (4BIS)</title>
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="topbar">
+<a href="../../index.html">Studijní hub</a> › <a href="../index.html">4SA313</a> › <span>Otázka 8</span> · <a href="../pruvodce.html#otazka-8">v celém průvodci</a>
+<span class="spacer"></span>
+<button class="pdf" type="button" onclick="window.print()" title="Otevře tisk – jako tiskárnu zvolte „Uložit jako PDF“">⤓ Uložit jako PDF</button>
+</header>
+<main>
+<h2 id="otazka-8"><a class="toc-back" href="../index.html#otazky" title="Zpět na seznam otázek">8. Cíle kryptografie, steganografie</a></h2>
+<blockquote>
+<p><em>Kryptologie jako věda, její součásti. Jaké jsou základní způsoby dosažení cílů kryptografie: důvěrnosti, autentizace, integrity dat a neodmítnutelnosti? Kerckhoffsovy principy. Steganografie, problém vězňů.</em></p>
+</blockquote>
+<details class="terms"><summary>Vysvětlivky – pojmy a zkratky</summary>
+
+<ul>
+<li><strong>Kryptologie</strong> = kryptografie (návrh) + kryptoanalýza (luštění); <strong>steganografie</strong> – ukrytí samotné existence zprávy; <strong>steganalýza</strong> – její odhalování.</li>
+<li><strong>Plaintext / ciphertext</strong> – otevřený / šifrový text; <strong>šifra</strong> (cipher, algoritmus) vs. <strong>kód</strong> (code, kódová kniha) vs. <strong>kódování</strong> (encoding – ASCII, UTF-8, Base64; nic netají).</li>
+<li><strong>Substituce</strong> – nahrazení znaků; <strong>transpozice</strong> – přeházení pořadí; <strong>homofony</strong> – více symbolů pro jedno časté slovo/písmeno.</li>
+<li><strong>Known-plaintext / chosen-plaintext / chosen-ciphertext</strong> – modely útoků (útočník zná / volí otevřený / šifrový text).</li>
+<li><strong>Rubber-hose</strong> („pendreková“) a <strong>purchase-key</strong> („agenturní/korupční“) kryptoanalýza – získání klíče násilím / úplatkem.</li>
+<li><strong>MAC</strong> (Message Authentication Code), <strong>digitální podpis</strong>, <strong>AEAD</strong> – viz <a href="11-hasovaci-funkce-overovani-integrity-zprav.html">otázky 11</a> a 12.</li>
+<li><strong>Non-repudiation</strong> – neodmítnutelnost/nepopiratelnost.</li>
+<li><strong>Security by obscurity</strong> – bezpečnost založená na utajení algoritmu.</li>
+<li><strong>Covert / subliminal channel</strong> – skrytý / podprahový kanál; <strong>LSB</strong> – nejnižší bit (least significant bit); <strong>vodoznak</strong> (watermark).</li>
+<li><strong>Deniable encryption</strong> – popíratelné šifrování.</li>
+</ul>
+</details>
+
+<blockquote>
+<p>Úvodní citáty přednášky: Bruce Schneier – <em>„Bezpečnost není produkt, ale proces.“</em> a <em>„Pokud se domníváte, že technologie vyřeší vaše bezpečnostní problémy, pak nerozumíte problémům a nerozumíte technologii.“</em></p>
+</blockquote>
+<h3 id="8-1-kryptologie-jako-veda">8.1 Kryptologie jako věda</h3>
+<ul>
+<li><strong>Kryptologie</strong> (<em>cryptology</em>) = věda o utajené komunikaci; skládá se z:<ul>
+<li><strong>Kryptografie</strong> (<em>cryptography</em>) – návrh metod/algoritmů na ochranu informací (šifrování, podpisy, hashe, protokoly).</li>
+<li><strong>Kryptoanalýzy</strong> (<em>cryptanalysis</em>) – prolamování/analýza kryptografických systémů (hledání slabin, získání klíčů/otevřeného textu). Modely útoků: pouze se znalostí šifrového textu (<em>ciphertext-only</em>), se znalostí otevřeného textu (<em>known-plaintext</em>), s volbou otevřeného textu (<em>chosen-plaintext</em>), s volbou šifrového textu (<em>chosen-ciphertext</em>); hrubá síla, postranní kanály (čas, spotřeba, elektromagnetické vyzařování), sociální inženýrství („rubber-hose“).</li>
+<li>Někdy se vedle nich uvádí i <strong>steganografie</strong> (skrývání samotné existence zprávy) a <strong>steganalýza</strong>.</li>
+</ul>
+</li>
+<li>Základní pojmy: <strong>otevřený text</strong> (<em>plaintext</em>), <strong>šifrový text</strong> (<em>ciphertext</em>), <strong>klíč</strong>, <strong>šifrování/dešifrování</strong>, <strong>šifra</strong> (<em>cipher</em> – algoritmus) vs. <strong>kód</strong> (<em>code</em> – nahrazuje slova/fráze pomocí kódové knihy, např. „orel přistál“).</li>
+<li>Historie: klasická (Caesar, substituce, Vigenère, transpozice), mechanická (Enigma), moderní (DES 1977, Diffie–Hellman 1976, RSA 1977, AES 2001), postkvantová (NIST 2024).</li>
+<li><strong>Z přednášky 1:</strong><ul>
+<li>Kryptografie studuje i hardwarové implementace a kryptografické protokoly. Kryptoanalýza: kromě technických útoků i „agenturní/korupční“ (koupit klíč) a „pendreková“ (rubber-hose). <em>Chosen-plaintext</em> = „získali jste šifrovací stroj“, <em>chosen-ciphertext</em> = „získali jste dešifrovací stroj“.</li>
+<li><strong>Kódování ≠ šifrování</strong> – ASCII, UTF-8, Morseovka jen upravují zprávu pro zpracování/přenos.</li>
+<li><strong>Caesar</strong> – posun o n (n = klíč). <strong>Vigenère</strong> (16. st.) – sčítání pozic (A = 0): <code>ATTACKATDAWN</code> + klíč <code>LEMON</code> → <code>LXFOPVEFRNHR</code>; C = (P + K) mod 26, P = (C − K) mod 26. <strong>Transpozice</strong> – klíč <code>NEPRECTES</code> → permutace 526731948, čtení po sloupcích. <strong>Kódová kniha</strong> – cca 1500 slov, reakce na frekvenční analýzu; Francie 1676 „Velká šifra“; pro častá slova více čísel (homofony).</li>
+<li>Elektromechanické stroje: <strong>Enigma</strong> (1919/1933), Purple (Japonsko), TypeX (UK), SIGABA a M-209 (USA), Fialka M-125 (ČSSR / Varšavská smlouva).</li>
+<li><strong>Shannon</strong> – 1948 <em>Matematická teorie komunikace</em>, 1949 <em>Teorie komunikace v šifrových systémech</em>; redundance (po „q“ následuje „u“), komprese, entropie, bit.</li>
+<li><strong>Příklad směnky</strong> (ukazuje všechny cíle najednou): Alice podepíše směnku a pak to popírá. Jméno na směnce = <strong>identifikace</strong>; patří Alice k tomu jménu = <strong>autentizace</strong>; měla na to právo = <strong>autorizace</strong>; není zfalšovaná = <strong>integrita</strong>; je k dispozici = <strong>dostupnost</strong>; nemůže popřít = <strong>nepopiratelnost</strong> – podle lektora „částečně sociálně-právní cíl“.</li>
+<li>Autentizace = prokázání totožnosti (ověření subjektu) <strong>a</strong> prokázání původu dat.</li>
+</ul>
+</li>
+</ul>
+<h3 id="8-2-cile-kryptografie-a-jak-jich-dosahnout">8.2 Cíle kryptografie a jak jich dosáhnout</h3>
+<table>
+<thead>
+<tr>
+<th>Cíl</th>
+<th>Význam</th>
+<th>Prostředky</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Důvěrnost</strong> (<em>confidentiality</em>)</td>
+<td>Obsah mohou číst jen oprávněné strany</td>
+<td><strong>Šifrování</strong> – symetrické (AES, ChaCha20), asymetrické (RSA-OAEP, ECIES), hybridní</td>
+</tr>
+<tr>
+<td><strong>Integrita dat</strong> (<em>data integrity</em>)</td>
+<td>Odhalit jakoukoli neoprávněnou změnu</td>
+<td><strong>Hashovací funkce</strong> (jen proti náhodným změnám, nebo je-li hash doručen bezpečně), <strong>MAC</strong> (HMAC, Poly1305), <strong>digitální podpisy</strong>, <strong>AEAD</strong> (AES-GCM)</td>
+</tr>
+<tr>
+<td><strong>Autentizace</strong> (<em>authentication</em>)</td>
+<td><strong>Autentizace entity</strong> – ověření identity komunikující strany; <strong>autentizace původu dat</strong> – ověření, kdo zprávu vytvořil</td>
+<td>Hesla, protokoly výzva–odpověď (<em>challenge–response</em>), MAC (sdílený klíč → prokazuje původ druhé straně), <strong>digitální podpisy</strong>, certifikáty</td>
+</tr>
+<tr>
+<td><strong>Neodmítnutelnost, nepopiratelnost</strong> (<em>non-repudiation</em>)</td>
+<td>Autor nemůže později popřít, že zprávu vytvořil/odeslal; prokazatelné <strong>třetí straně</strong> (soudci)</td>
+<td><strong>Digitální podpis</strong> (asymetrický) – vytvořit ho mohl jen držitel soukromého klíče. <strong>MAC neodmítnutelnost poskytnout nemůže</strong> (obě strany sdílejí klíč, vytvořit ho mohla kterákoli). Navíc <strong>časová razítka</strong> a certifikáty/PKI k prokázání <em>kdy</em> a <em>kdo</em>.</td>
+</tr>
+</tbody></table>
+<p>Klíčový bod: <strong>MAC poskytuje integritu + autenticitu mezi dvěma stranami, ale ne neodmítnutelnost; digitální podpis poskytuje všechny tři.</strong> Samotné šifrování integritu <strong>nezaručuje</strong> (<em>malleability</em> – např. překlápění bitů u proudových šifer / CTR).</p>
+<h3 id="8-3-kerckhoffsovy-principy-auguste-kerckhoffs-1883-la-cryptographie-militaire">8.3 Kerckhoffsovy principy (Auguste Kerckhoffs, 1883, „La cryptographie militaire“)</h3>
+<p>Šest původních principů:</p>
+<ol>
+<li>Systém musí být prakticky, ne-li matematicky, <strong>nerozluštitelný</strong>.</li>
+<li><strong>Nesmí vyžadovat utajení a musí být schopen padnout do rukou nepřítele bez újmy</strong> ← ten slavný: <em>bezpečnost musí záviset pouze na utajení klíče, nikoli na utajení algoritmu</em>.</li>
+<li>Klíč musí být sdělitelný a zapamatovatelný bez písemných poznámek a libovolně měnitelný.</li>
+<li>Musí být použitelný pro telegrafickou korespondenci.</li>
+<li>Musí být přenosný a ovladatelný jedinou osobou.</li>
+<li>Musí být snadno použitelný, bez duševního vypětí či znalosti mnoha pravidel.</li>
+</ol>
+<p><strong>Verze z přednášky (3 body, takto je umějte říct):</strong> Kerckhoffs – holandský kryptolog, 1883, dva články v časopise o vojenské kryptografii (<em>La cryptographie militaire</em>):</p>
+<ol>
+<li><strong>Bezpečnost nesmí záviset na utajení algoritmu, ale jen na utajení klíče</strong>; klíče lze měnit.</li>
+<li>Je potřeba rozlišovat systém pro okamžitou výměnu zpráv mezi dvěma osobami a systém pro armády na dlouhou dobu.</li>
+<li>Systém <strong>nemusí být matematicky bezpečný, musí být prakticky bezpečný</strong>.</li>
+</ol>
+<ul>
+<li><strong>Shannonova maxima</strong>: „nepřítel zná systém“.</li>
+<li>Opak: <strong>security through obscurity</strong> (bezpečnost utajením) – skrývání algoritmu; špatné, protože algoritmy uniknou (reverzní inženýrství), nemohou projít veřejnou revizí a nelze je snadno změnit (klíč ano). Příklady selhání: GSM A5/1, Mifare Classic Crypto1, CSS na DVD.</li>
+<li>Moderní důsledek: používat <strong>veřejné, standardizované, recenzované algoritmy</strong> (soutěž AES, soutěž SHA-3, soutěž NIST PQC), tajné držet jen klíče.</li>
+</ul>
+<h3 id="8-4-steganografie">8.4 Steganografie</h3>
+<ul>
+<li><strong>Skrývání samotné existence</strong> zprávy (oproti kryptografii, která skrývá <em>obsah</em>, ale komunikace je viditelná). Řecky <em>steganos</em> = zakrytý.</li>
+<li>Historie: tetování na oholené hlavě (Hérodotos), neviditelný inkoust, mikrotečky (2. světová válka), nulové šifry (první písmena slov).</li>
+<li>Digitální: <strong>vkládání do LSB</strong> (<em>least significant bit</em>) v obrázcích (změna nejnižšího bitu barev pixelů – okem neviditelné), zvuk, video, nevyužitá pole síťových protokolů (skryté kanály, <em>covert channels</em>), bílé znaky v textu, metadata dokumentů; <strong>vodoznaky</strong> (<em>watermarking</em>; autorská práva, dohledání úniků – žluté tečky tiskáren).</li>
+<li><strong>Steganalýza</strong> – odhalování skrytých dat (statistická analýza, chí-kvadrát útok na LSB).</li>
+<li>Dobrá praxe: <strong>nejdřív zašifrovat, pak skrýt</strong> (šifrový text vypadá náhodně, hůř se odhaluje; i když se najde, je nečitelný). I steganografie se řídí Kerckhoffsem – bezpečnost má záviset na stego-klíči.</li>
+<li>Použití: obcházení cenzury, malware skrývající C2 data v obrázcích, exfiltrace.</li>
+<li><strong>Podle přednášky:</strong> steganografie patří k <em>security by obscurity</em> (bezpečnost stojí na utajení postupu); vzniká <strong>skrytý kanál v otevřeném kanálu</strong>. Fyzikální: neviditelný inkoust, text pod poštovní známkou, mikrotečky, otevřený kód (null cipher), <strong>žluté tečky tiskáren</strong> (přestávají se používat). Digitální techniky: <strong>vkládání</strong> (soubor se zvětší), <strong>nahrazování</strong> (velikost stejná, degradace kvality, jaká kapacita?), <strong>úprava metadat</strong> (EXIF, malá kapacita). Nástroj <strong>Outguess</strong> (1999 – zašifruje a vloží do JPEG). Skryté kanály v sítích: časování zpráv, <strong>port knocking</strong>, data za koncem TCP / nepoužité bity hlaviček.</li>
+<li><strong>Vodoznaky:</strong> robustní (přežije transformace – autorská práva), <strong>křehký</strong> (rozbije se při změně → kontrola integrity), digitální otisk (identifikace konkrétní kopie), skrytý, viditelný. Patří do širší oblasti <em>information hiding</em> (spolu s anonymitou).</li>
+<li><strong>Popíratelné šifrování</strong> (deniable encryption): dva různé otevřené texty podle zadaného klíče, skrytý oddíl (VeraCrypt), Vanish (při špatném klíči data přepíše); <strong>popíratelná autentizace</strong> (OTR – Mallory nemůže třetí straně prokázat, kdo zprávu napsal).</li>
+</ul>
+<h3 id="8-5-problem-veznu-gustavus-simmons-1983">8.5 Problém vězňů (Gustavus Simmons, 1983)</h3>
+<ul>
+<li>Alice a Bob jsou ve vězení a chtějí naplánovat útěk. Mohou si vyměňovat zprávy, ale <strong>všechny zprávy procházejí přes dozorkyni Wendy</strong>, která je čte.</li>
+<li>Pokud Wendy uvidí <strong>zašifrované</strong> zprávy, pojme podezření a komunikaci zastaví (nebo je dá na samotku). Musí proto komunikaci skrýt do <strong>nevinně vypadajících zpráv</strong> → <strong>podprahový kanál</strong> (<em>subliminal channel</em>) / <strong>steganografie</strong>.</li>
+<li>Pasivní dozorce (jen čte a blokuje podezřelé zprávy) vs. <strong>aktivní dozorce</strong> (může zprávy i měnit, aby zničil skrytý obsah, např. překomprimováním obrázků).</li>
+<li>Pointa: v některých kontextech už samotný <strong>fakt, že se používá šifrování, něco prozrazuje</strong> (analýza provozu, autoritářské režimy) → je potřeba steganografie.</li>
+<li>Přednáška: každý vězeň je v jiné cele, dozorce nepředá podezřelou zprávu; algoritmus si musí domluvit předem; klasická kryptografie problém neřeší; nad krycím (cover) kanálem vzniká <strong>podprahový kanál</strong>. <strong>Varianty:</strong> dozorce přestane předávat zprávy už po první podezřelé; upravuje zprávy beze změny jejich významu; posílá falešné zprávy; donutí Boba poslat zprávu – <em>jak dá Bob Alici vědět, že je vynucená?</em></li>
+</ul>
+<h3 id="osnova-odpovedi">Osnova odpovědi</h3>
+<p>Kryptologie = kryptografie + kryptoanalýza (+ steganografie) → základní pojmy, šifra vs. kód vs. kódování → historie (Caesar, Vigenère, transpozice, Enigma, Shannon) → 4 cíle v tabulce s prostředky (příklad směnky; zdůraznit MAC vs. podpis u neodmítnutelnosti) → Kerckhoffsovy principy (3 body přednášky) + security by obscurity → steganografie (techniky, vodoznaky, nejdřív šifrovat, pak skrýt) → problém vězňů a jeho varianty.</p>
+<h3 id="pravdepodobne-doplnujici-otazky">Pravděpodobné doplňující otázky</h3>
+<ul>
+<li><em>Je Base64 šifrování?</em> Ne, kódování – nic netají.</li>
+<li><em>Proč MAC neposkytuje nepopiratelnost?</em> Klíč mají obě strany, notář/soudce nepozná, kdo MAC vytvořil.</li>
+<li><em>Je steganografie v souladu s Kerckhoffsovým principem?</em> Klasicky ne (security by obscurity); moderní stego by mělo stát na stego-klíči.</li>
+<li><em>Jak Bob ve vězení naznačí vynucenou zprávu?</em> Předem domluvený signál (určité slovo, chyba, tíseňový klíč).</li>
+<li><em>Co je popíratelné šifrování a kde se používá?</em> VeraCrypt skrytý oddíl, OTR.</li>
+</ul>
+<nav class="pager"><a class="prev" href="07-zakon-o-kyberneticke-bezpecnosti.html"><small>← Předchozí</small>7. Zákon o kybernetické bezpečnosti</a><a class="next" href="09-kryptograficka-primitiva-nahodna-cisla.html"><small>Další →</small>9. Kryptografická primitiva, náhodná čísla</a></nav>
+</main>
+<script>
+addEventListener('beforeprint',function(){document.querySelectorAll('details').forEach(function(d){if(!d.open){d.setAttribute('data-was-closed','');d.open=true}})});
+addEventListener('afterprint',function(){document.querySelectorAll('details[data-was-closed]').forEach(function(d){d.open=false;d.removeAttribute('data-was-closed')})});
+</script>
+</body>
+</html>

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1. Útoky na weby a bezpečnostní hlavičky HTTP – 4SA313 (4BIS)</title>
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="topbar">
+<a href="../../index.html">Studijní hub</a> › <a href="../index.html">4SA313</a> › <span>Otázka 1</span> · <a href="../pruvodce.html#otazka-1">v celém průvodci</a>
+<span class="spacer"></span>
+<button class="pdf" type="button" onclick="window.print()" title="Otevře tisk – jako tiskárnu zvolte „Uložit jako PDF“">⤓ Uložit jako PDF</button>
+</header>
+<main>
+<h2 id="otazka-1"><a class="toc-back" href="../index.html#otazky" title="Zpět na seznam otázek">1. Útoky na weby a bezpečnostní hlavičky HTTP</a></h2>
+<blockquote>
+<p><em>Bezpečnostní hlavičky HTTP protokolu (HTTP Strict Transport Security, Content Security Policy, ...) a proti jakým útokům chrání.</em></p>
+<p>Pozn.: v přednášce 8 je otázka citována jako <em>„HTTPS a HTTP, bezpečnostní hlavičky HTTP protokolu (HSTS, CSP, …) a proti jakým útokům chrání“</em> → umějte i rozdíl HTTP/HTTPS a útoky MitM (oddíl 1.0).</p>
+</blockquote>
+<details class="terms"><summary>Vysvětlivky – pojmy a zkratky</summary>
+
+<ul>
+<li><strong>HTTP / HTTPS</strong> – HyperText Transfer Protocol; HTTPS = HTTP uvnitř TLS (port 443), HTTP běží v čitelné podobě (port 80).</li>
+<li><strong>MitM / AiTM</strong> – Man-in-the-Middle / Adversary-in-the-Middle: útočník stojí mezi klientem a serverem, čte nebo mění provoz; AiTM = varianta s reverse proxy, která ukradne session cookie i po MFA.</li>
+<li><strong>Origin</strong> – schéma + host + port (<code>https://insis.vse.cz:443</code>); <strong>site</strong> – registrovatelná doména (<code>vse.cz</code>, viz publicsuffix.org). <strong>SOP</strong> (Same-Origin Policy) – skript z jednoho originu nesmí číst data jiného.</li>
+<li><strong>XSS</strong> (Cross-Site Scripting) – vložení JavaScriptu do stránky; <strong>CSRF</strong> (Cross-Site Request Forgery) – podvržený požadavek odeslaný prohlížečem přihlášené oběti; <strong>clickjacking</strong> – neviditelný <code>iframe</code>, oběť kliká na cizí stránku.</li>
+<li><strong>sslstrip</strong> – útok, který udrží oběť na HTTP (nebo na podobné doméně) a sám komunikuje se serverem přes HTTPS.</li>
+<li><strong>HSTS</strong> (HTTP Strict Transport Security), <strong>CSP</strong> (Content Security Policy), <strong>nonce</strong> – náhodná jednorázová hodnota.</li>
+<li><strong>TOFU</strong> (Trust On First Use) – důvěra při prvním použití; <strong>preload list</strong> – seznam HSTS domén zabudovaný v prohlížeči.</li>
+<li><strong>Session cookie</strong> – cookie s identifikátorem přihlášené relace; <strong>session hijacking</strong> – její krádež.</li>
+<li><strong>WAF</strong> (Web Application Firewall), <strong>OWASP</strong> (Open Worldwide Application Security Project), <strong>iframe</strong> – vložený rámec (frame) s jinou stránkou.</li>
+<li><strong>RADIUS</strong> – autentizační server Wi-Fi/VPN; <strong>MSCHAPv2</strong> – autentizační metoda uvnitř eduroam tunelu.</li>
+</ul>
+</details>
+
+<h3 id="1-0-http-vs-https-a-utoky-mitm-prednaska-8">1.0 HTTP vs. HTTPS a útoky MitM (přednáška 8)</h3>
+<ul>
+<li><strong>HTTP</strong> – vše v čitelné podobě: kdokoli na trase (Wi-Fi, LAN, ISP) čte hesla i cookies a může obsah měnit. <strong>HTTPS</strong> = HTTP nad <strong>TLS</strong> → důvěrnost, integrita a autentizace serveru certifikátem (<a href="21-tls.html">otázka 21</a>). Dnes je šifrováno cca 95 % webového provozu.</li>
+<li>Lektorův úvod: útočník neláme kryptografii, nemá ukradené údaje ani malware – a přesto se k účtům dostane přes <strong>MitM</strong>. Skutečný případ z VŠE: falešná Wi-Fi + doména <strong>webinsis.cz</strong>.</li>
+<li><strong>MitM má 2 části:</strong><ol>
+<li><strong>Dostat provoz přes sebe</strong> – sdílené médium (Wi-Fi, LAN), útok na infrastrukturu (kabeláž, switche, routery), úprava DNS, úprava konfigurace zařízení (proxy, WPAD), podvržené soubory na sdílených úložištích. MITRE ATT&amp;CK T1557: LLMNR/NBT-NS poisoning + SMB relay, ARP cache poisoning, DHCP spoofing, <strong>Evil Twin</strong> (falešný AP se stejným SSID).</li>
+<li><strong>Dostat se do obsahu šifrované komunikace.</strong></li>
+</ol>
+</li>
+<li><strong>Wi-Fi:</strong> AP vysílá jedno či více SSID, klienti se připojují ke známým SSID a vybírají podle síly signálu. Typy: open, WPA2/3-Personal (sdílené heslo), WPA2/3-Enterprise (jméno + heslo či certifikát – <strong>eduroam</strong>), ad-hoc / Wi-Fi Direct.</li>
+<li><strong>eduroam:</strong> TLS tunel k RADIUS serveru <code>radius.vse.cz</code> (certifikát od USERTrust / HARICA). Uvnitř <strong>MSCHAPv2</strong> – heslo se neposílá, z hesla se spočítá NT hash a jím se (DES) zašifruje výzva serveru. Pokud klient <strong>nekontroluje jméno serveru a CA</strong>, útočník vysílá „eduroam“ s falešným RADIUSem, získá výzvu a odpověď → online vyzkouší ~100 tis. nejčastějších hesel nebo je louská offline. Další varianty použité na VŠE: zařízení vysílá seznam známých sítí → útočník vysílá ty, které jsou Open; otevřené sítě „eduroamVSE“, „eduroamOPEN“.</li>
+<li><strong>Jak se dostat k heslu v InSIS přes TLS:</strong> (a) podvržený certifikát → prohlížeč varuje (kolik uživatelů pokračuje? u IMAPS klient často varování ani nezobrazí); (b) <strong>sslstrip</strong> – oběť dostane <code>http://</code> nebo podobnou doménu (<code>webinsis.cz</code> místo <code>insis.vse.cz</code>, klidně i s platným certifikátem pro webinsis.cz) – „kolik uživatelů si všimne?“; (c) TLS inspekce na firewallu – musí mít privátní klíč webu nebo firemní CA na klientovi.</li>
+<li><strong>Obrana proti sslstrip:</strong> vždy HTTPS (Firefox HTTPS-only, Chrome zkouší HTTPS nejdřív), <strong>HSTS</strong> – prohlížeč převádí http→https <strong>pro všechny porty</strong> a nedovolí obejít neplatný certifikát; DNS záznam typu <strong>HTTPS</strong> (oznámí, že web jede jen po HTTPS a jaké verze HTTP).</li>
+<li><strong>HSTS NEBRÁNÍ</strong>, když útočník: získá platný certifikát pro doménu (obrana: CAA záznam, monitoring CT logů); podvrhne CA na zařízení oběti (dělají to některé antiviry a vlády); podvrhne odkaz na podobnou doménu (e-mail „přepsal jste se v bodech…“ s odkazem <code>https://insis-vse.cz/auth/ukoly?…</code>).</li>
+<li><strong>AiTM</strong> (phishing přes reverse proxy, např. Evilginx): oběť se přihlásí na falešné stránce → proxy vše předává skutečnému serveru → po MFA ukradne <strong>session cookie</strong> → útočník ji použije ve svém prohlížeči. MFA v M365 přesto zastaví 99,2 % útoků na účty; proti AiTM pomáhá FIDO2/passkey (<a href="17-vicefaktorova-autentizace.html">otázka 17</a>).</li>
+<li><strong>Krádež session cookie:</strong> malware (AV, opatrnost); přesměrování na HTTP (atribut <strong>Secure</strong>); jiný server v doméně – cookie nastavená pro <code>insis.vse.cz</code> s <code>Domain</code> jde i na <code>www.insis.vse.cz</code> → správně nastavit Domain a bezpečně spravovat DNS (lektorova otázka: <em>„Je lepší adm-bis001.vse.cz, nebo adm.bis001.vse.cz?“</em> → první, protože cookie pro bis001.vse.cz s Domain by šla i na adm.bis001.vse.cz); JavaScript přes XSS → <strong>HttpOnly</strong>.</li>
+</ul>
+<h3 id="1-1-bezne-utoky-na-webove-aplikace-kontext">1.1 Běžné útoky na webové aplikace (kontext)</h3>
+<p>Bezpečnostní hlavičky jsou vrstvou <strong>ochrany do hloubky</strong> (<em>defence in depth</em>): server přikazuje <em>prohlížeči</em>, aby vynucoval dodatečná omezení. Neopravují chyby v aplikaci, pouze omezují škody.</p>
+<table>
+<thead>
+<tr>
+<th>Útok</th>
+<th>Co se děje</th>
+<th>Hlavní obrana</th>
+<th>Hlavička, která pomáhá</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>XSS – Cross-Site Scripting</strong> (stored, reflected, DOM-based)</td>
+<td>Útočník vloží do stránky JavaScript; ten běží v prohlížeči oběti v originu webu → krade session cookies, provádí akce jménem uživatele, keylogging, phishingové formuláře</td>
+<td>Kódování/escapování výstupu, validace vstupu, šablonovací systémy</td>
+<td><strong>CSP</strong>, příznak cookie <code>HttpOnly</code>, <code>X-Content-Type-Options</code></td>
+</tr>
+<tr>
+<td><strong>Clickjacking (UI redressing)</strong></td>
+<td>Útočníkova stránka načte web oběti v neviditelném <code>&lt;iframe&gt;</code> a přiměje uživatele kliknout (např. „Potvrdit platbu“)</td>
+<td>Zakázat vkládání do rámů</td>
+<td><strong>CSP <code>frame-ancestors</code></strong>, <code>X-Frame-Options</code></td>
+</tr>
+<tr>
+<td><strong>SSL stripping / downgrade / MITM</strong></td>
+<td>Útočník v síti (veřejná Wi-Fi) zachytí první požadavek přes čisté HTTP a udrží uživatele na HTTP, takže čte vše</td>
+<td>Vždy používat HTTPS</td>
+<td><strong>HSTS</strong> (+ HSTS preload list)</td>
+</tr>
+<tr>
+<td><strong>CSRF – Cross-Site Request Forgery</strong></td>
+<td>Oběť je přihlášena do bank.cz; škodlivý web přiměje prohlížeč poslat požadavek na bank.cz (cookies se přiloží automaticky)</td>
+<td>Anti-CSRF tokeny, kontrola <code>Origin</code></td>
+<td>Atribut cookie <strong><code>SameSite</code></strong> (Lax/Strict)</td>
+</tr>
+<tr>
+<td><strong>MIME sniffing</strong></td>
+<td>Prohlížeč „odhadne“, že nahraný .txt/.jpg je HTML/JS, a spustí ho</td>
+<td>Správný <code>Content-Type</code></td>
+<td><strong><code>X-Content-Type-Options: nosniff</code></strong></td>
+</tr>
+<tr>
+<td><strong>Únik informací přes Referer</strong></td>
+<td>Celá URL (s tokeny, ID) unikne třetím stranám</td>
+<td>–</td>
+<td><strong><code>Referrer-Policy</code></strong></td>
+</tr>
+<tr>
+<td><strong>Zneužití funkcí prohlížeče</strong></td>
+<td>Vložený obsah třetích stran používá kameru, mikrofon, geolokaci</td>
+<td>–</td>
+<td><strong><code>Permissions-Policy</code></strong></td>
+</tr>
+<tr>
+<td><strong>Cross-origin útoky (typu Spectre, reference na okna)</strong></td>
+<td>–</td>
+<td>Izolace</td>
+<td><code>Cross-Origin-Opener-Policy</code>, <code>Cross-Origin-Embedder-Policy</code>, <code>Cross-Origin-Resource-Policy</code></td>
+</tr>
+<tr>
+<td>SQL injection, command injection, path traversal</td>
+<td>Chyby na straně serveru</td>
+<td>Parametrizované dotazy, validace, minimální oprávnění, WAF</td>
+<td><em>hlavičky NEPOMOHOU</em> – řekněte to výslovně!</td>
+</tr>
+</tbody></table>
+<p><strong>Příklady z přednášky (zapamatujte si je – lektor se na ně ptá):</strong></p>
+<ul>
+<li><strong>CSRF:</strong> InSIS by měl URL pro zadání bodů <code>https://insis.vse.cz/auth/ukoly?predmet=4SA313;cviceni=02;test=abc;student=271032;body=10</code>. Útočník ji vloží na example.cz jako <code>&lt;img width=1 height=1 src=&quot;…&quot;&gt;</code> → prohlížeč přihlášeného učitele požadavek odešle i s cookies. <code>SameSite=None</code> – cookie se pošle; <code>Lax</code> – nepošle (uživatel neklikl, <code>&lt;img&gt;</code> není navigace); <code>Strict</code> – nepošle nikdy cross-site. <strong>Pozor: celé <code>*.vse.cz</code> je jedna <em>site</em></strong> → útočník na <code>bisxxx.vse.cz</code> SameSite obejde → kombinovat s <strong>CSRF tokenem</strong>. Výchozí Lax vyřeší cca 80 % případů; clickjacking obchází Lax (klik je skutečný).</li>
+<li><strong>Clickjacking:</strong> atraktivní stránka pro učitele, v neviditelném <code>iframe</code> formulář pro zadání známky; pod tlačítkem „Další snímek“ je ve skutečnosti „Potvrdit známku“. Obrana: <strong>CSP <code>frame-ancestors &#39;none&#39; | &#39;self&#39; | &lt;host&gt;</code></strong> (+ X-Frame-Options).</li>
+<li><strong>XSS:</strong> typy <strong>stored</strong> (útočník uloží skript do DB → oběť si data zobrazí → skript stáhne další skripty → pošle údaje útočníkovi), <strong>reflected</strong> (oběť klikne na URL s podvrženými parametry), <strong>DOM-based</strong>. Nástroj BeEF (ovládání prohlížeče oběti). Obrana: oprava kódu, testování (Burp Suite, OWASP ZAP), WAF (filtrování vstupu), <strong>CSP</strong>.</li>
+</ul>
+<p>Zmiňte také <strong>OWASP Top 10</strong> (Broken access control, Cryptographic failures, Injection, Insecure design, Security misconfiguration, Vulnerable components, Identification &amp; authentication failures, Software &amp; data integrity failures, Logging &amp; monitoring failures, SSRF) a <strong>WAF</strong> (Web Application Firewall, např. ModSecurity) jako ochranu na úrovni sítě.</p>
+<h3 id="1-2-hlavicky-podrobne">1.2 Hlavičky podrobně</h3>
+<p><strong>HTTP Strict Transport Security (HSTS)</strong></p>
+<pre><code>Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
+</code></pre>
+<ul>
+<li>Říká prohlížeči: po dobu <code>max-age</code> sekund komunikuj s touto doménou <strong>pouze přes HTTPS</strong>; automaticky přepiš <code>http://</code> na <code>https://</code> <em>ještě před</em> odesláním čehokoli; a <strong>nedovol uživateli proklikat se přes chyby certifikátu</strong>.</li>
+<li>Chrání proti <strong>SSL strippingu</strong> (sslstrip od Moxie Marlinspika), downgradu na HTTP, krádeži cookies přes HTTP a ignorování varování o certifikátu.</li>
+<li>Hlavička se respektuje jen tehdy, je-li přijata přes HTTPS (jinak by ji mohl vložit útočník).</li>
+<li>Slabina: <strong>TOFU – první návštěva</strong> není chráněna (prohlížeč o hlavičce ještě neví). Řešení: <strong>HSTS preload list</strong> (hstspreload.org) natvrdo zabudovaný v prohlížečích; vyžaduje <code>includeSubDomains</code>, <code>preload</code>, max-age ≥ 1 rok.</li>
+<li><code>includeSubDomains</code> – platí pro všechny subdomény (chrání proti podvržení cookies ze subdomény).</li>
+</ul>
+<p><strong>Content Security Policy (CSP)</strong></p>
+<pre><code>Content-Security-Policy: default-src &#39;self&#39;; script-src &#39;self&#39; &#39;nonce-r4nd0m&#39;; object-src &#39;none&#39;; frame-ancestors &#39;none&#39;; base-uri &#39;self&#39;; upgrade-insecure-requests; report-to csp-endpoint
+</code></pre>
+<ul>
+<li>Whitelist toho, <strong>odkud smí stránka načítat zdroje</strong> (skripty, styly, obrázky, fonty, rámy, spojení) – direktivy <code>default-src</code>, <code>script-src</code>, <code>style-src</code>, <code>img-src</code>, <code>connect-src</code>, <code>frame-src</code>, <code>object-src</code>…</li>
+<li>Hlavní účel: <strong>zmírnit XSS</strong> – i když útočník vloží <code>&lt;script&gt;</code>, prohlížeč odmítne spustit inline skripty a skripty z cizích domén. Inline skripty jsou blokovány, pokud není uvedeno <code>&#39;unsafe-inline&#39;</code> (což popírá smysl), nebo pokud nejsou povoleny pomocí <strong>nonce</strong> (<code>&#39;nonce-…&#39;</code>, náhodná hodnota pro každou odpověď) či <strong>hashe</strong> (<code>&#39;sha256-…&#39;</code>). <code>&#39;strict-dynamic&#39;</code> – důvěra se přenáší na skripty načtené důvěryhodnými skripty.</li>
+<li><code>frame-ancestors</code> – kdo smí stránku vložit do rámu → ochrana proti <strong>clickjackingu</strong> (moderní náhrada X-Frame-Options).</li>
+<li><code>upgrade-insecure-requests</code> – přepíše http podzdroje na https (mixed content).</li>
+<li><code>Content-Security-Policy-Report-Only</code> – testovací režim, pouze hlásí porušení (<code>report-uri</code> / <code>report-to</code>).</li>
+</ul>
+<p><strong>X-Frame-Options</strong> – <code>DENY</code> nebo <code>SAMEORIGIN</code>; starší hlavička proti clickjackingu (nahrazena CSP frame-ancestors, ale stále se posílá kvůli starým prohlížečům).</p>
+<p><strong>X-Content-Type-Options: nosniff</strong> – prohlížeč musí respektovat deklarovaný <code>Content-Type</code>, žádný MIME sniffing; blokuje skripty/styly se špatným typem. Chrání proti XSS přes nahrané soubory.</p>
+<p><strong>Referrer-Policy</strong> – např. <code>strict-origin-when-cross-origin</code> nebo <code>no-referrer</code>; omezuje, co se posílá v hlavičce <code>Referer</code> → brání úniku citlivých částí URL (session ID, tokeny pro reset hesla, vyhledávací dotazy).</p>
+<p><strong>Permissions-Policy</strong> (dříve Feature-Policy) – např. <code>camera=(), microphone=(), geolocation=()</code>; vypíná mocná API prohlížeče pro stránku i vložené iframy.</p>
+<p><strong>Atributy cookies</strong> (v <code>Set-Cookie</code>, nejde o samostatnou hlavičku, ale vždy se na ně ptají):</p>
+<ul>
+<li><code>Secure</code> – cookie se posílá jen přes HTTPS.</li>
+<li><code>HttpOnly</code> – není přístupná z JavaScriptu (<code>document.cookie</code>) → XSS nemůže ukrást session cookie.</li>
+<li><code>SameSite=Strict|Lax|None</code> – zda se cookie posílá při cross-site požadavcích → ochrana proti <strong>CSRF</strong>. Lax je dnes výchozí hodnota prohlížečů.</li>
+<li><code>Expires</code>/<code>Max-Age</code> – bez nich platí cookie do zavření prohlížeče (prohlížeč ale umí obnovit relaci i se session cookies → platnost kontrolovat i na serveru); <code>Domain</code> – bez něj jen pro daný host, s ním i pro subdomény; <code>Path</code>. <code>HttpOnly</code> brání čtení z JS, ale prohlížeč cookie k požadavkům z JS stejně připojí.</li>
+<li>Prefixy <code>__Host-</code> / <code>__Secure-</code>.</li>
+</ul>
+<p><strong>Cross-Origin-*-Policy (COOP/COEP/CORP)</strong> – izolace procesů, ochrana proti cross-origin únikům a postranním kanálům typu Spectre.</p>
+<p><strong>CORS (Access-Control-Allow-Origin …)</strong> – <em>uvolňuje</em> Same-Origin Policy; chybná konfigurace (<code>*</code> spolu s credentials, zrcadlení hlavičky Origin) je zranitelnost. Nejde o ochrannou hlavičku – zmiňte ji, abyste ukázali porozumění.</p>
+<p><strong>Odstraněné/zastaralé:</strong> <code>X-XSS-Protection</code> (XSS auditor byl z prohlížečů odstraněn, nastavuje se na <code>0</code>), <code>Public-Key-Pins</code> (HPKP – zastaralé, riziko „zazdění“ webu), <code>Expect-CT</code> (zastaralé, CT je nyní povinné).</p>
+<p><strong>Same-Origin Policy</strong> (základní koncept): skripty z originu A (schéma + host + port) nemohou číst data originu B. XSS je tak nebezpečné proto, že SOP obchází – kód běží <em>uvnitř</em> originu oběti.</p>
+<h3 id="1-3-testovani">1.3 Testování</h3>
+<ul>
+<li><strong>securityheaders.com</strong>, <strong>Mozilla Observatory</strong> (observatory.mozilla.org) – na cvičení cíl hodnocení <strong>B a lepší</strong>; webbkoll.dataskydd.net; vývojářské nástroje prohlížeče (záložka Network), <code>curl --head --verbose https://bis.vse.cz/</code>.</li>
+<li>TLS: <strong>ssllabs.com</strong> (cíl A/A+), testssl.sh, internet.nl, badssl.com (test reakcí prohlížeče na chybné certifikáty).</li>
+<li>Konfigurace serveru: Apache – modul <code>headers</code> (<code>a2enmod headers</code>), <code>Header always set Strict-Transport-Security &quot;max-age=…&quot;</code>; nginx <code>add_header … always;</code>. Pozor: aplikace jako adminer nebo LAM generují vlastní hlavičky. Přesměrování http→https s výjimkou <code>/.well-known/</code> (kvůli obnově certifikátu přes ACME): <code>RedirectMatch 301 ^/((?!\.well-known/).*)$ https://bisxxx.vse.cz/$1</code>.</li>
+</ul>
+<h3 id="osnova-odpovedi">Osnova odpovědi</h3>
+<ol start="0">
+<li>HTTP vs. HTTPS, MitM ve 2 krocích (dostat provoz přes sebe – Wi-Fi/eduroam; dostat se do TLS – podvržený certifikát, sslstrip/webinsis.cz), AiTM, krádež session cookie.</li>
+<li>Přehled webových útoků (XSS, clickjacking, MITM/SSL stripping, CSRF, MIME sniffing; injection na straně serveru) – s příklady z InSIS.</li>
+<li>Hlavičky = server dává pokyny prohlížeči, ochrana do hloubky.</li>
+<li>HSTS – co, jak, problém první návštěvy, preload.</li>
+<li>CSP – direktivy, nonce/hash, XSS, frame-ancestors.</li>
+<li>X-Frame-Options, nosniff, Referrer-Policy, Permissions-Policy, příznaky cookies.</li>
+<li>Nástroje pro testování; co hlavičky nevyřeší (SQLi).</li>
+</ol>
+<h3 id="pravdepodobne-doplnujici-otazky">Pravděpodobné doplňující otázky</h3>
+<ul>
+<li><em>Proč HSTS nechrání úplně první návštěvu?</em> → prohlížeč hlavičku ještě neviděl; preload list.</li>
+<li><em>Může CSP nahradit escapování výstupu?</em> → Ne, je to druhá vrstva.</li>
+<li><em>Rozdíl mezi XSS a CSRF?</em> → XSS: útočníkův kód běží na webu oběti; CSRF: prohlížeč oběti pošle na web podvržený požadavek, útočník ale nemůže číst odpověď.</li>
+<li><em>Co je nonce v CSP?</em> → náhodná hodnota pro každou odpověď, spustí se jen skripty, které ji nesou.</li>
+<li><em>Proti čemu HSTS nechrání?</em> → platný certifikát pro doménu, podvržená CA na zařízení, odkaz na podobnou doménu (insis-vse.cz).</li>
+<li><em>Stačí SameSite=Lax proti CSRF?</em> → Ne vždy: útočník na jiné subdoméně stejné <em>site</em> (bisxxx.vse.cz) ho obejde; clickjacking; přidat CSRF token.</li>
+<li><em>Jak se dá ukrást heslo do eduroam?</em> → falešný AP + RADIUS, klient nekontroluje jméno serveru a CA, MSCHAPv2 výzva/odpověď → slovníkový útok.</li>
+<li><em>Chrání MFA proti AiTM?</em> → TOTP/SMS ne (útočník ukradne session cookie po MFA); FIDO2/passkey ano (podpis vázaný na doménu).</li>
+</ul>
+<nav class="pager"><a class="next" href="02-distribuce-klicu.html"><small>Další →</small>2. Distribuce klíčů</a></nav>
+</main>
+<script>
+addEventListener('beforeprint',function(){document.querySelectorAll('details').forEach(function(d){if(!d.open){d.setAttribute('data-was-closed','');d.open=true}})});
+addEventListener('afterprint',function(){document.querySelectorAll('details[data-was-closed]').forEach(function(d){d.open=false;d.removeAttribute('data-was-closed')})});
+</script>
+</body>
+</html>

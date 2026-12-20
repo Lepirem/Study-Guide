@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>15. Identita a identifikace – 4SA313 (4BIS)</title>
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="topbar">
+<a href="../../index.html">Studijní hub</a> › <a href="../index.html">4SA313</a> › <span>Otázka 15</span> · <a href="../pruvodce.html#otazka-15">v celém průvodci</a>
+<span class="spacer"></span>
+<button class="pdf" type="button" onclick="window.print()" title="Otevře tisk – jako tiskárnu zvolte „Uložit jako PDF“">⤓ Uložit jako PDF</button>
+</header>
+<main>
+<h2 id="otazka-15"><a class="toc-back" href="../index.html#otazky" title="Zpět na seznam otázek">15. Identita a identifikace</a></h2>
+<blockquote>
+<p><em>Fyzická a elektronická identita. Identifikátory, verifikátory a autentizace. Přiřazení identity (identifikátoru a verifikátoru), ztotožnění identit. Úrovně elektronických identit dle eIDAS.</em></p>
+</blockquote>
+<details class="terms"><summary>Vysvětlivky – pojmy a zkratky</summary>
+
+<ul>
+<li><strong>Identifikace / autentizace / autorizace / accountability</strong> (odpovědnost, auditování) – IAAA.</li>
+<li><strong>Identifikátor</strong> (jméno, e-mail, číslo) vs. <strong>verifikátor / autentizátor</strong> (důkaz – heslo, klíč, token).</li>
+<li><strong>Ztotožnění</strong> – přiřazení fyzické identity k digitální nebo dvou digitálních k sobě.</li>
+<li><strong>BSI</strong> – bezvýznamový směrový identifikátor (NIA); <strong>AIFO</strong> – agendový identifikátor fyzické osoby; <strong>ROB</strong> – registr obyvatel.</li>
+<li><strong>NIA</strong> – Národní identitní autorita (Identita občana); <strong>eObčanka</strong>, <strong>Mobilní klíč eGovernmentu</strong>, <strong>Bank iD</strong>, <strong>MojeID</strong>.</li>
+<li><strong>NIST SP 800-63</strong>: <strong>IAL / AAL / FAL</strong> – Identity / Authenticator / Federation Assurance Level; role <strong>applicant, claimant, subscriber, CSP, relying party, verifier</strong>.</li>
+<li><strong>LoA</strong> (Level of Assurance) eIDAS – <strong>nízká / značná / vysoká</strong>; <strong>ISO/IEC 29115</strong>, <strong>ITU X.1254</strong>.</li>
+<li><strong>IAM</strong> – Identity and Access Management; <strong>identity proofing</strong> – ověření identity při registraci.</li>
+<li><strong>SSI</strong> (Self-Sovereign Identity) – decentralizovaná identita; <strong>EUDI Wallet</strong> – evropská peněženka digitální identity.</li>
+</ul>
+</details>
+
+<h3 id="15-1-identita">15.1 Identita</h3>
+<ul>
+<li><strong>Identita</strong> = soubor atributů (charakteristik), které jednoznačně popisují subjekt (osobu, zařízení, službu) v daném kontextu. Člověk má <strong>jednu fyzickou identitu</strong>, ale <strong>mnoho elektronických (dílčích) identit</strong> (účtů).</li>
+<li><strong>Fyzická identita</strong> – skutečná osoba; atributy: jméno, datum a místo narození, rodné číslo, fotografie, biometrie (otisk prstu, obličej), adresa, státní občanství. Prokazuje se úředními doklady: občanský průkaz, cestovní pas – vydává je stát po ověření (registry – základní registr obyvatel ROB).</li>
+<li><strong>Elektronická (digitální) identita</strong> – reprezentace subjektu v informačním systému: <strong>identifikátor + atributy + autentizační prostředky (verifikátory)</strong>, např. účet v InSIS (uživatelské jméno xname00, UČO/ID, role student, fakulta), účet Google, eID v eObčance, Bank iD, identita v NIA.</li>
+<li>Elektronická identita může být <strong>propojená</strong> s fyzickou osobou (ověřená – „skutečná“ identita: bankovní účet, NIA), nebo <strong>anonymní / pseudonymní</strong> (herní přezdívka, anonymní e-mail).</li>
+<li><strong>Podle přednášky:</strong> fyzická identita je jen jedna; údaje o ní jsou v různých evidencích; atributy tvoří elektronickou identitu; k jedné fyzické může být více elektronických; elektronická identita je právní i technický pojem. <em>Kolik digitálních identit máte ve škole? Je přihlášení do InSIS přes Google/Facebook dobrý nápad? Co je krádež digitální identity?</em></li>
+<li><strong>Úřední identifikace osoby v ČR</strong> = jméno, příjmení, datum narození, adresa trvalého bydliště (ne číslo OP ani RČ). NIA předává jméno, příjmení a datum narození – <strong>pro cca 10 000 osob v ČR tato trojice není jednoznačná!</strong> Číslo pasu se mění, cizinci RČ nemají → proto <strong>BSI</strong> (bezvýznamový směrový identifikátor, např. <code>CZ/CZ/225171f6-4662-4f04-a889-5e9b1870f608</code>; konec RČ v OP).</li>
+<li><strong>Příklady InSIS:</strong> přihlášení přes M365 → M365 předá <code>pavlicek@vse.cz</code>; na helpdesku ukážete občanku → jak zjistit username?; NIA vrátí BSI → spárování účtů; studium na jiné VŠ (poplatky za délku studia) – podle čeho ztotožnit?; <em>Jana Nováková chce duplikát diplomu</em> (změna příjmení, stěhování, jiný OP, titul před nástupem IS).</li>
+<li><strong>Životní cyklus identity</strong>: registrace (ověření identity, <em>identity proofing</em>) → vydání autentizačních prostředků → používání (autentizace) → údržba (změny atributů, obnova/výměna prostředků) → pozastavení/zneplatnění/smazání. <strong>IAM</strong> (Identity and Access Management, správa identit a přístupů).</li>
+</ul>
+<h3 id="15-2-identifikace-identifikator-verifikator-autentizace">15.2 Identifikace, identifikátor, verifikátor, autentizace</h3>
+<ul>
+<li><strong>Identifikace</strong> – subjekt <strong>tvrdí</strong> určitou identitu – „jsem X“ – tím, že předloží <strong>identifikátor</strong>.</li>
+<li><strong>Identifikátor</strong> – hodnota <strong>jedinečná v daném kontextu (jmenném prostoru)</strong>, která identitu označuje: uživatelské jméno, e-mail, číslo studenta, rodné číslo, číslo karty, sériové číslo/DN certifikátu, IP/MAC adresa (u zařízení), <code>sub</code> v OIDC, BSI v NIA. Identifikátory <strong>nejsou tajné</strong> (často jsou veřejné). Vlastnosti: jedinečnost, trvalost (nemění se – problémy se změnou e-mailu/jména), může být <strong>významový</strong> (rodné číslo kóduje datum narození a pohlaví → problém se soukromím) nebo <strong>bezvýznamový</strong> (náhodná ID; český eGovernment používá <strong>BSI/AIFO – agendový identifikátor fyzické osoby</strong>, který je pro každou agendu jiný, takže registry nelze snadno propojit).</li>
+<li><strong>Verifikátor / autentizátor</strong> (<em>verifier, authenticator</em>; autentizační údaj/prostředek) – důkaz, kterým se tvrzená identita <strong>prokazuje</strong>: něco, co <strong>znáte</strong> (heslo, PIN), <strong>máte</strong> (token, čipová karta, telefon s TOTP aplikací, soukromý klíč), <strong>jste</strong> (biometrie). Na straně serveru je „verifikátorem“ uložený údaj, se kterým se porovnává (hash hesla, veřejný klíč, sdílené tajemství TOTP, biometrická šablona).</li>
+<li><strong>Autentizace</strong> – proces <strong>ověření</strong>, že subjekt je tím, za koho se vydává (ověření dvojice identifikátor–verifikátor). Výsledek: autentizovaná identita (s určitou <strong>úrovní záruky</strong>).</li>
+<li>Následuje <strong>autorizace</strong> (<a href="18-autorizace-modely-pristupu-acl.html">otázka 18</a>) – co smí autentizovaný subjekt dělat.</li>
+<li>Pořadí: <strong>identifikace → autentizace → autorizace → odpovědnost (audit/logování)</strong> (IAAA).</li>
+<li><strong>Definice přednášky:</strong> <em>Identifikace</em> = akt/proces, kdy entita předloží systému identifikátor, na jehož základě ji systém rozezná a odliší od jiných. <em>Autentizace</em> = provedení testů umožňujících systému rozpoznání a potvrzení entity. <em>Autorizace</em> = udělení práv/přístupu podle přístupových práv. <em>Accountability</em> = odpovědnost entity za činnosti; zajišťuje ji auditování (záznamy). Předpoklad identifikace: někdo musel identifikátor přiřadit.</li>
+<li>Otázky lektora: <em>Mobil v Wi-Fi – identifikuje se osoba, nebo zařízení? Musí po identifikaci vždy proběhnout autentizace? Je klíč od bytu autentizace?</em> (Klíč = verifikátor bez identifikace – prokazuje oprávnění, ne identitu.)</li>
+<li><strong>Role podle NIST SP 800-63:</strong> <em>applicant</em> (zájemce), <em>claimant</em> (žadatel při přihlášení), <em>subscriber</em> (uživatel/účastník), <strong>CSP</strong> (credential service provider – správa identit), <em>relying party</em> (poskytovatel služby), <em>verifier</em> (verifikační služba).</li>
+</ul>
+<h3 id="15-3-prirazeni-identity">15.3 Přiřazení identity</h3>
+<p>Jak osoba získá elektronickou identitu – <strong>registrace</strong>:</p>
+<ol>
+<li><strong>Ověření identity</strong> (<em>identity proofing</em>) – ověření, kdo osoba skutečně je, ještě před vytvořením účtu: osobně s dokladem totožnosti (pobočka banky, CzechPOINT, studijní oddělení při zápisu), vzdálená videoidentifikace, přes jinou důvěryhodnou elektronickou identitu (Bank iD, NIA, eObčanka), data z registrů, nebo <strong>bez ověření</strong> (samoregistrace na webu – jen e-mail).</li>
+<li><strong>Přidělení identifikátoru</strong> – jedinečné uživatelské jméno / číslo.</li>
+<li><strong>Vydání a svázání verifikátoru</strong> – počáteční heslo (doručené bezpečně, např. na VŠE: počáteční heslo převzaté osobně / dopisem; na vašem serveru bisXXX počáteční heslo v <code>/var/heslo</code>, které jste pak změnili a nastavili SSH klíče), aktivace TOTP (QR kód se sdíleným tajemstvím), registrace veřejného klíče / passkey, vydání čipové karty s certifikátem.</li>
+</ol>
+<ul>
+<li><strong>Přiřazení identity podle NIST (přednáška):</strong> <strong>rozlišení</strong> (<em>resolution</em> – shromáždit údaje, odlišit zájemce od ostatních) → <strong>validace</strong> (ověřit údaje: e-mail – heslo/URL, telefon – SMS, jméno/adresa proti dokladu či registrům, adresa dopisem – na domácí adresu, ne P.O. Box) → <strong>verifikace</strong> (je živý a fyzicky odpovídá – fyzická přítomnost, fotka, kamera). Výsledek: ověřené údaje, přiřazený identifikátor, přiřazené verifikátory. Dále: odvozené přihlašovací údaje (eduroam), změna identifikátoru, změna údajů, ukončení identity.</li>
+<li><strong>Síla dokladů (NIST):</strong> <em>weak</em> (vydavatel neověřuje; ID/fotka), <em>fair</em> (vydavatel ověřuje, ID/fotka, neexpiroval), <em>strong</em> (písemná procedura, garantuje jméno, ID, fotka nebo AAL2), <em>superior</em> (+ vydává stát, fotka, biometrie).</li>
+<li><strong>IAL:</strong> <strong>IAL1</strong> – bez validace a verifikace; <strong>IAL2</strong> – 1 strong + 2 fair / 2 strong / 1 strong či superior + ověření u vydavatele, prezenčně i vzdáleně; <strong>IAL3</strong> – 2 superior / 2 strong + 1 fair / 1 superior + 1 strong s ověřením; fyzická přítomnost, fotozáznam. <em>Kam patří školní karta, platební karta, e-mail?</em> Poskytovatel služby volí IAL a AAL podle analýzy rizik (finanční ztráty, nedostupnost, reputace, osobní údaje, neautorizovaný přístup, zájem kriminálních struktur).</li>
+<li><strong>Síla identity = nejslabší z (kvalita ověření identity, síla autentizátoru, proces vydání/obnovy)</strong>. Slabá <strong>obnova účtu</strong> (bezpečnostní otázky, reset přes SMS) podkopává silnou autentizaci – útočníci míří právě na obnovu (SIM swap).</li>
+</ul>
+<h3 id="15-4-ztotozneni-identit-identity-matching-linking">15.4 Ztotožnění identit (<em>identity matching / linking</em>)</h3>
+<ul>
+<li>Zjištění, že <strong>dvě (elektronické) identity patří stejné fyzické osobě</strong> – např. propojení externí identity (NIA, eduID, Google) s lokálním účtem (InSIS).</li>
+<li>Metody:<ul>
+<li><strong>Ztotožnění podle atributů</strong> – jméno, příjmení, datum narození, místo narození, adresa, rodné číslo… (NIA poskytuje ověřené atributy) – riziko chybného ztotožnění (jmenovci) nebo nenalezení (změna jména, překlepy, diakritika).</li>
+<li><strong>Spárování účtů uživatelem</strong> – uživatel se v jedné relaci přihlásí oběma identitami (nejprve lokálním jménem a heslem, poté přes NIA) → systém uloží externí identifikátor (BSI) k lokálnímu účtu. Takto funguje párování v InSIS (Příloha A).</li>
+<li>Přes sdílený identifikátor – rodné číslo (citlivé), AIFO přes ORG základních registrů (<em>převodník identifikátorů</em>, Správa základních registrů).</li>
+</ul>
+</li>
+<li>Přínosy: obnova hesla bez znalosti starého hesla, přihlášení i po odchodu ze školy (poznámky VŠE).</li>
+<li>Rizika: chybné propojení = přístup k cizím datům; soukromí (propojování identit napříč kontexty, sledování) – proto <strong>párové/směrové identifikátory</strong> (pro každého SP jiný identifikátor: BSI v NIA, párový <code>sub</code> v OIDC).</li>
+</ul>
+<h3 id="15-5-urovne-elektronickych-identit-dle-eidas-urovne-zaruky-loa">15.5 Úrovně elektronických identit dle eIDAS (úrovně záruky – LoA)</h3>
+<p>Čl. 8 eIDAS + <strong>prováděcí nařízení (EU) 2015/1502</strong> definují tři úrovně pro <strong>prostředky elektronické identifikace</strong>:</p>
+<ul>
+<li><strong>Nízká</strong> (<em>low</em>) – omezená míra důvěry v tvrzenou identitu; snižuje riziko zneužití nebo pozměnění. Např. samoregistrace, autentizace heslem (s požadavky: heslo nesmí jít snadno uhodnout, je bezpečně uloženo – hashované + osolené).</li>
+<li><strong>Značná</strong> (<em>substantial</em>) – značná míra důvěry; <strong>podstatně snižuje</strong> riziko zneužití. Identita ověřená proti autoritativním zdrojům/dokladům (nebo přes existující prostředek úrovně značné), <strong>dvoufaktorová autentizace</strong> (alespoň dva faktory z různých kategorií), dynamická autentizace. Např. <strong>Bank iD</strong>, <strong>Mobilní klíč eGovernmentu</strong>, NIA ID (jméno + heslo + SMS), mojeID s bezpečnostním klíčem / ověřené.</li>
+<li><strong>Vysoká</strong> (<em>high</em>) – vyšší míra důvěry; <strong>zabraňuje</strong> zneužití. Ověření identity osobně nebo rovnocenným způsobem s dokladem s fotografií/biometrií, MFA s <strong>hardwarem chráněným proti klonování a manipulaci</strong> (čipová karta), ochrana proti útočníkům s vysokým potenciálem útoku. Např. <strong>eObčanka (občanský průkaz s čipem) + čtečka + PIN</strong>, Mobilní klíč (vysoká v závislosti na způsobu aktivace), některé kvalifikované karty.</li>
+<li>Posuzuje se: <strong>registrace</strong> (žádost, ověření identity, ověření, svázání), <strong>správa prostředků elektronické identifikace</strong> (vlastnosti, vydání, pozastavení/zneplatnění, obnova), <strong>autentizace</strong> (mechanismus, odolnost proti útokům), <strong>řízení a organizace</strong> (audity, bezpečnost).</li>
+<li><strong>Vydávání (enrolment) podle eIDAS (přednáška):</strong> nízká – existuje důkaz totožnosti uznávaný státem, pravý a platný; značná – navíc ošetřeno riziko ztráty, zcizení, vypršení; vysoká – navíc fotka/biometrie a kontrola fyzických vlastností, nebo stejný postup jako vydání státních dokladů. Zvláštní pravidla pro právnické osoby.</li>
+<li><strong>Správa prostředků:</strong> nízká – 1 faktor, může ho převzít určená osoba, obnova se stejnou zárukou; značná – 2 faktory, převezme pouze vlastník; vysoká – nelze vytvořit duplikát, ověřit, že převzal pouze vlastník. Vždy: pozastavení/zrušení, ochrana proti hádání/odposlechu/manipulaci, záznamy.</li>
+<li>Cíl eIDAS: uznávání autentizace mezi státy a pro služby státu; <strong>kvalifikovaní poskytovatelé identit</strong> (NIA – Mobilní klíč, eObčanka; MojeID, banky, zahraniční) vs. <strong>kvalifikovaní poskytovatelé služeb</strong> (Portál občana, daňová správa, InSIS); každá služba deklaruje požadovanou úroveň. eIDAS a NIST jsou podobné; minimální požadavky i na nejnižší úroveň: ověření jména proti dokladu, požadavky na hesla.</li>
+<li><strong>Český zákon 250/2017 Sb.</strong> – online služby veřejné správy, které vyžadují identifikaci, musí přijímat prostředky eID na úrovni <strong>značné nebo vysoké</strong> přes <strong>NIA (Národní identitní autorita, „Identita občana“)</strong>; systém eID musí být pro přeshraniční použití <strong>notifikován</strong> EU (český systém s eObčankou je notifikován na úrovni „vysoká“).</li>
+<li>Srovnání: <strong>NIST SP 800-63-3/4</strong>: IAL (záruka identity – ověření), AAL (záruka autentizátoru), FAL (federace); ISO/IEC 29115 úrovně 1–4 (nízká ≈ 2, značná ≈ 3, vysoká ≈ 4) – viz schéma na stránce přednášek; <strong>ITU X.1254</strong> (2020, obecnější).</li>
+</ul>
+<h3 id="15-6-decentralizovana-identita-prednaska-6">15.6 Decentralizovaná identita (přednáška 6)</h3>
+<ul>
+<li>Vývoj: <strong>centralizovaný</strong> model (account-based – účet ve škole, v bance) → <strong>federovaný</strong> (eduroam přes školní účet, Google/Facebook, NIA → daňové přiznání) → <strong>decentralizovaný / self-sovereign</strong> (jako reálné doklady: vydavatel vydá potvrzení, uživatel si ho uloží, ověřovatel ho ověří – např. přes blockchain/registr vydavatelů, vydavatel se o použití nedozví).</li>
+<li>Příklady: přihlášení osobním certifikátem (CA neví, kde jste se přihlásili); elektronické potvrzení o studiu (VŠE neví, komu jste ho dali; příjemce musí důvěřovat pečeti); <strong>občanka v aplikaci eDoklady</strong> (ověření offline i online, platnost elektronického dokladu 2 dny).</li>
+<li><strong>EUDI Wallet</strong> – členské státy ji musí nabídnout <strong>do 24. 12. 2026</strong>; specifikace nejsou dokončeny; části: mobilní/webová aplikace, infrastruktura vydávání, použití, struktura dat; existují ukázkové peněženky.</li>
+</ul>
+<h3 id="osnova-odpovedi">Osnova odpovědi</h3>
+<p>Definice identity, fyzická vs. elektronická, dílčí identity → identifikace (tvrzení) vs. autentizace (důkaz); identifikátor (jedinečný, netajný, významový vs. bezvýznamový / BSI) vs. verifikátor (faktory; data uložená na serveru) → přiřazení identity: ověření, identifikátor, svázání verifikátoru; nejslabší článek; obnova → ztotožnění identit (atributy vs. párování uživatelem, InSIS + NIA, rizika, párové identifikátory) → úrovně záruky eIDAS nízká/značná/vysoká s příklady a kritérii, 250/2017 Sb., NIA.</p>
+<h3 id="pravdepodobne-doplnujici-otazky">Pravděpodobné doplňující otázky</h3>
+<ul>
+<li><em>Je trojice jméno + příjmení + datum narození jednoznačná?</em> Ne – v ČR asi 10 000 kolizí → BSI.</li>
+<li><em>Rozdíl mezi validací a verifikací při přiřazení identity?</em> Validace = údaje jsou pravé; verifikace = osoba je ta, které údaje patří.</li>
+<li><em>Jaký IAL potřebuje e-shop, banka, InSIS pro uchazeče?</em> Podle analýzy rizik – e-shop IAL1, banka IAL2/3.</li>
+<li><em>Co je decentralizovaná identita a EUDI Wallet?</em> Doklady v peněžence uživatele, vydavatel se nedozví o použití; povinnost do 24. 12. 2026.</li>
+<li><em>Proč směrové identifikátory?</em> Ochrana soukromí – služby nemohou identity propojit.</li>
+</ul>
+<nav class="pager"><a class="prev" href="14-eidas-a-elektronicke-podpisy-casove-znacky.html"><small>← Předchozí</small>14. eIDAS a elektronické podpisy, časové značky</a><a class="next" href="16-hesla.html"><small>Další →</small>16. Hesla</a></nav>
+</main>
+<script>
+addEventListener('beforeprint',function(){document.querySelectorAll('details').forEach(function(d){if(!d.open){d.setAttribute('data-was-closed','');d.open=true}})});
+addEventListener('afterprint',function(){document.querySelectorAll('details[data-was-closed]').forEach(function(d){d.open=false;d.removeAttribute('data-was-closed')})});
+</script>
+</body>
+</html>

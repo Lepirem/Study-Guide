@@ -1,0 +1,199 @@
+// Generátor stránek studijního hubu: npm run build
+// Vstupy:  4sa313/src/pruvodce.md, 4sa313/src/priklady.md
+// Výstupy: 4sa313/pruvodce.html, 4sa313/priklady.html, 4sa313/otazky/*.html
+'use strict';
+const fs = require('fs');
+const path = require('path');
+const { Marked } = require('marked');
+
+const ROOT = path.join(__dirname, '..');
+const SUBJ = path.join(ROOT, '4sa313');
+const OUT_Q = path.join(SUBJ, 'otazky');
+
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const stripTags = s => String(s).replace(/<[^>]+>/g, '');
+const slugify = s => stripTags(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+  .toLowerCase().replace(/&[a-z]+;/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+
+// ---------- rozdělení průvodce na části ----------
+const guideMd = fs.readFileSync(path.join(SUBJ, 'src', 'pruvodce.md'), 'utf8').replace(/\r\n/g, '\n');
+const lines = guideMd.split('\n');
+const h2idx = [];
+lines.forEach((l, i) => { if (/^## /.test(l)) h2idx.push(i); });
+
+const sections = []; // {key, num, title, md, file, id}
+for (let k = 0; k < h2idx.length; k++) {
+  const start = h2idx[k], end = k + 1 < h2idx.length ? h2idx[k + 1] : lines.length;
+  const title = lines[start].slice(3).trim();
+  let m;
+  let sec = { title, start, end };
+  if ((m = title.match(/^(\d+)\.\s+(.*)$/))) {
+    sec.num = +m[1]; sec.short = m[2]; sec.id = 'otazka-' + m[1];
+    sec.file = String(m[1]).padStart(2, '0') + '-' + slugify(m[2]) + '.html';
+  } else if ((m = title.match(/^Příloha ([AB])/))) {
+    sec.letter = m[1]; sec.id = 'priloha-' + m[1].toLowerCase();
+    sec.file = m[1] === 'A' ? 'A-nia.html' : 'B-tahak.html';
+    sec.short = title.replace(/^Příloha [AB]\s*[–:-]\s*/, '');
+  } else {
+    sec.id = slugify(title); // Obsah
+  }
+  sec.md = lines.slice(start, end).join('\n').replace(/\n+---\s*\n*$/, '\n');
+  sections.push(sec);
+}
+const pages = sections.filter(s => s.file);
+const introEnd = pages[0].start;
+const byNum = n => pages.find(p => p.num === n);
+
+// ---------- úpravy Markdownu ----------
+// odkazy „otázka 16“ → na danou otázku; mimo kód a nadpisy
+function linkRefs(md, hrefFor) {
+  let inFence = false;
+  return md.split('\n').map(line => {
+    if (/^\s*```/.test(line)) { inFence = !inFence; return line; }
+    if (inFence || /^#/.test(line)) return line;
+    return line.split('`').map((seg, i) => i % 2 ? seg :
+      seg.replace(/(otázk(?:a|y|u|ou|ami|ách|ám)|otázce|otázek)\s+(\d{1,2})(?![\d.,]\d)/g, (all, word, n) => {
+        const p = byNum(+n);
+        return p ? `[${word} ${n}](${hrefFor(p)})` : all;
+      })).join('`');
+  }).join('\n');
+}
+
+function makeMarked(opts) {
+  const used = new Map();
+  const uniq = base => {
+    const c = used.get(base) || 0; used.set(base, c + 1);
+    return c ? `${base}-${c + 1}` : base;
+  };
+  const renderer = {
+    heading(text, level, raw) {
+      if (level === 2) {
+        const sec = sections.find(s => s.title === raw.trim());
+        const id = uniq(sec ? sec.id : slugify(raw));
+        if (!opts.h2Back || (sec && sec.id === 'obsah')) return `<h2 id="${id}">${text}</h2>\n`;
+        return `<h2 id="${id}"><a class="toc-back" href="${opts.h2Back}" title="${esc(opts.h2BackTitle)}">${text}</a></h2>\n`;
+      }
+      const id = uniq(slugify(raw) || 'sekce');
+      return `<h${level} id="${id}">${text}</h${level}>\n`;
+    }
+  };
+  return new Marked({ gfm: true, renderer });
+}
+
+// ---------- šablona ----------
+const PRINT_JS = `<script>
+addEventListener('beforeprint',function(){document.querySelectorAll('details').forEach(function(d){if(!d.open){d.setAttribute('data-was-closed','');d.open=true}})});
+addEventListener('afterprint',function(){document.querySelectorAll('details[data-was-closed]').forEach(function(d){d.open=false;d.removeAttribute('data-was-closed')})});
+</script>`;
+
+function page({ title, depth, nav, body, desc }) {
+  const up = '../'.repeat(depth);
+  return `<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(title)}</title>
+${desc ? `<meta name="description" content="${esc(desc)}">\n` : ''}<link rel="stylesheet" href="${up}assets/style.css">
+</head>
+<body>
+<header class="topbar">
+${nav}
+<span class="spacer"></span>
+<button class="pdf" type="button" onclick="window.print()" title="Otevře tisk – jako tiskárnu zvolte „Uložit jako PDF“">⤓ Uložit jako PDF</button>
+</header>
+<main>
+${body}
+</main>
+${PRINT_JS}
+</body>
+</html>
+`;
+}
+
+const write = (file, html) => { fs.mkdirSync(path.dirname(file), { recursive: true }); fs.writeFileSync(file, html); console.log('  ' + path.relative(ROOT, file)); };
+
+console.log('Generuji stránky:');
+
+// ---------- 1) celý průvodce ----------
+{
+  let md = guideMd;
+  // položky obsahu → odkazy
+  const ob = sections.find(s => s.id === 'obsah');
+  const obMd = ob.md.split('\n').map(l => {
+    let m;
+    if ((m = l.match(/^(\d+)\.\s+(.+)$/))) return `${m[1]}. [${m[2]}](#otazka-${m[1]})`;
+    if ((m = l.match(/^- Příloha ([AB]):\s*(.+)$/))) return `- [Příloha ${m[1]}: ${m[2]}](#priloha-${m[1].toLowerCase()})`;
+    return l;
+  }).join('\n');
+  md = lines.slice(0, ob.start).join('\n') + '\n' + obMd + '\n---\n\n' + lines.slice(ob.end).join('\n');
+  md = linkRefs(md, p => '#' + p.id);
+  const body = makeMarked({ h2Back: '#obsah', h2BackTitle: 'Zpět na obsah' }).parse(md);
+  write(path.join(SUBJ, 'pruvodce.html'), page({
+    title: '4SA313 (4BIS) – kompletní průvodce ke zkoušce',
+    desc: 'Studijní průvodce k ústní zkoušce z předmětu 4SA313 Bezpečnost informačních systémů.',
+    depth: 1,
+    nav: `<a href="../index.html">Studijní hub</a> › <a href="index.html">4SA313</a> › <span>Kompletní průvodce</span> · <a href="#obsah">Obsah</a>`,
+    body
+  }));
+}
+
+// ---------- 2) jednotlivé otázky ----------
+const label = p => p.num ? `${p.num}. ${p.short}` : `Příloha ${p.letter}: ${p.short}`;
+pages.forEach((p, i) => {
+  const prev = pages[i - 1], next = pages[i + 1];
+  const md = linkRefs(p.md, q => q.file);
+  const body = makeMarked({ h2Back: '../index.html#otazky', h2BackTitle: 'Zpět na seznam otázek' }).parse(md) +
+    `<nav class="pager">${prev ? `<a class="prev" href="${prev.file}"><small>← Předchozí</small>${esc(label(prev))}</a>` : ''}` +
+    `${next ? `<a class="next" href="${next.file}"><small>Další →</small>${esc(label(next))}</a>` : ''}</nav>`;
+  write(path.join(OUT_Q, p.file), page({
+    title: `${label(p)} – 4SA313 (4BIS)`,
+    depth: 2,
+    nav: `<a href="../../index.html">Studijní hub</a> › <a href="../index.html">4SA313</a> › <span>${p.num ? 'Otázka ' + p.num : 'Příloha ' + p.letter}</span> · <a href="../pruvodce.html#${p.id}">v celém průvodci</a>`,
+    body
+  }));
+});
+
+// ---------- 3) řešené příklady ----------
+{
+  const md = linkRefs(fs.readFileSync(path.join(SUBJ, 'src', 'priklady.md'), 'utf8').replace(/\r\n/g, '\n'), q => 'otazky/' + q.file);
+  const body = makeMarked({}).parse(md);
+  write(path.join(SUBJ, 'priklady.html'), page({
+    title: 'Řešené příklady ze cvičení – 4SA313 (4BIS)',
+    depth: 1,
+    nav: `<a href="../index.html">Studijní hub</a> › <a href="index.html">4SA313</a> › <span>Řešené příklady</span>`,
+    body
+  }));
+}
+
+// ---------- 4) rozcestník předmětu ----------
+{
+  const qCards = pages.map(p => `  <a class="card" href="otazky/${p.file}"><strong>${p.num ? p.num + '.' : p.letter}</strong>${esc(p.short)}</a>`).join('\n');
+  const body = `<h1>4SA313 – Bezpečnost informačních systémů <small style="font-weight:400;color:#555">(4BIS)</small></h1>
+<p class="lead">Příprava na ústní zkoušku: kompletní průvodce všemi 22 otázkami, každá otázka i zvlášť, řešené příklady ze cvičení a tahák s čísly. Obsah je ověřený proti přednáškám, cvičením a jejich řešením.</p>
+
+<div class="cards">
+  <a class="card" href="pruvodce.html"><strong>📘 Kompletní průvodce</strong>Všech 22 otázek na jedné stránce – s vysvětlivkami, osnovami odpovědí a doplňujícími otázkami.<span class="meta">Vhodné pro tisk / uložení do PDF</span></a>
+  <a class="card" href="priklady.html"><strong>🧮 Řešené příklady ze cvičení</strong>Entropie hesel, doby lámání, iterace PBKDF2, narozeninový paradox a velikost soli.</a>
+  <a class="card" href="otazky/B-tahak.html"><strong>📌 Tahák</strong>Čísla, roky, délky klíčů a porty na jednom místě – na poslední opakování.</a>
+  <a class="card" href="otazky/A-nia.html"><strong>🔐 Přihlášení přes NIA</strong>Otázky k úkolu s Identitou občana a párováním účtu v InSIS.</a>
+  <div class="card"><strong>🔗 Stránky předmětu</strong>Oficiální přednášky a cvičení na <a href="https://4bis.vse.cz/" rel="noopener">4bis.vse.cz</a>, <a href="https://4bis.vse.cz/dokuwiki/doku.php/zkouska" rel="noopener">otázky a pravidla zkoušky</a>.<span class="meta">externí odkazy</span></div>
+</div>
+
+<h2 id="otazky">Otázky ke zkoušce</h2>
+<p>Každá otázka na samostatné stránce, s odkazy na předchozí a další.</p>
+<div class="cards small">
+${qCards}
+</div>
+
+<p class="note">Neoficiální studentský materiál – nejde o oficiální podklady předmětu. V případě rozporu mají přednost přednášky a materiály vyučujících.</p>`;
+  write(path.join(SUBJ, 'index.html'), page({
+    title: '4SA313 (4BIS) – Bezpečnost informačních systémů',
+    desc: 'Studijní materiály k předmětu 4SA313 Bezpečnost informačních systémů (4BIS).',
+    depth: 1,
+    nav: `<a href="../index.html">Studijní hub</a> › <span>4SA313</span>`,
+    body
+  }).replace(/<span class="spacer"><\/span>\n<button[^\n]*\n/, ''));
+}
+
+console.log('Hotovo.');

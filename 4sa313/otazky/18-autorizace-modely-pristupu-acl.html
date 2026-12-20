@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>18. Autorizace, modely přístupu, ACL – 4SA313 (4BIS)</title>
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="topbar">
+<a href="../../index.html">Studijní hub</a> › <a href="../index.html">4SA313</a> › <span>Otázka 18</span> · <a href="../pruvodce.html#otazka-18">v celém průvodci</a>
+<span class="spacer"></span>
+<button class="pdf" type="button" onclick="window.print()" title="Otevře tisk – jako tiskárnu zvolte „Uložit jako PDF“">⤓ Uložit jako PDF</button>
+</header>
+<main>
+<h2 id="otazka-18"><a class="toc-back" href="../index.html#otazky" title="Zpět na seznam otázek">18. Autorizace, modely přístupu, ACL</a></h2>
+<blockquote>
+<p><em>Autorizace. Bezpečnostní modely, Bell-LaPadula, Biba. Modely přístupu: DAC, MAC. ACL. Řízení přístupu na základě rolí (RBAC) a atributů (ABAC). Přístupová práva ve vybraném operačním systému.</em></p>
+</blockquote>
+<details class="terms"><summary>Vysvětlivky – pojmy a zkratky</summary>
+
+<ul>
+<li><strong>Subjekt</strong> (uživatel, proces) / <strong>objekt</strong> (soubor, záznam, zařízení) / <strong>operace</strong> (read, write, delete, create, grant, revoke).</li>
+<li><strong>Matice přístupu</strong>, <strong>ACL</strong> (Access Control List), <strong>ACE</strong> (položka ACL), <strong>capability</strong> (oprávnění vázané na subjekt).</li>
+<li><strong>Referenční monitor</strong> – komponenta vynucující každý přístup; <strong>TCB</strong> (Trusted Computing Base).</li>
+<li><strong>BLP</strong> (Bell–LaPadula) – důvěrnost; <strong>Biba</strong> – integrita; <strong>Clark–Wilson</strong>, <strong>Chinese Wall</strong> (Brewer–Nash).</li>
+<li><strong>DAC / MAC</strong> – Discretionary / Mandatory Access Control; <strong>RBAC / ABAC</strong> – Role / Attribute-Based Access Control; <strong>PBAC, CBAC, RAdAC, ReBAC</strong> – varianty.</li>
+<li><strong>XACML</strong>, <strong>PEP / PDP / PIP / PAP</strong> – architektura ABAC.</li>
+<li><strong>MLS</strong> (Multi-Level Security); <strong>TCSEC</strong> (Orange Book), <strong>Common Criteria</strong> (EAL).</li>
+<li><strong>SUID / SGID / sticky bit</strong>, <strong>UID / GID</strong>, <strong>real / effective UID</strong>, <strong>umask</strong>.</li>
+<li><strong>SELinux / AppArmor</strong> – MAC v Linuxu; <strong>Linux capabilities</strong> (CAP_NET_RAW…); <strong>MIC / UAC</strong> – integrita ve Windows.</li>
+<li><strong>Least privilege</strong> (minimální oprávnění), <strong>need to know</strong>, <strong>separation of duties</strong> (oddělení povinností).</li>
+</ul>
+</details>
+
+<h3 id="18-1-autorizace">18.1 Autorizace</h3>
+<ul>
+<li><strong>Autorizace</strong> = rozhodování o tom, <strong>co smí autentizovaný subjekt dělat</strong> – jaké operace (čtení, zápis, spuštění, smazání, schválení) nad jakými objekty (soubory, záznamy, API). Následuje po autentizaci.</li>
+<li>Pojmy: <strong>subjekt</strong> (uživatel, proces – aktivní entita), <strong>objekt</strong> (soubor, tabulka v DB, zařízení – pasivní zdroj), <strong>přístupové právo / oprávnění</strong> (operace), <strong>politika řízení přístupu</strong>, <strong>referenční monitor</strong> (komponenta, která zprostředkovává <em>každý</em> přístup – musí být odolná proti manipulaci, vždy volaná, ověřitelná/malá).</li>
+<li><strong>Matice přístupových práv</strong> (<em>access control matrix</em>, Lampson 1971): řádky = subjekty, sloupce = objekty, buňky = práva. Je příliš velká a řídká na přímé uložení → ukládá se buď <strong>po sloupcích = ACL</strong> (u každého objektu: kdo smí co), nebo <strong>po řádcích = capabilities</strong> (u každého subjektu: tokeny/tikety s výčtem toho, k čemu smí přistupovat – např. tikety Kerbera, OAuth tokeny, deskriptory souborů).</li>
+<li>Principy: <strong>minimální oprávnění</strong> (<em>least privilege</em>), <strong>need to know</strong>, <strong>oddělení povinností</strong> (<em>separation of duties</em>; jedna osoba nemůže platbu zároveň vytvořit i schválit), <strong>výchozí zákaz</strong> (<em>default deny</em>), úplné zprostředkování (<em>complete mediation</em>).</li>
+<li><strong>Matice oprávnění – modelový InSIS (přednáška):</strong></li>
+</ul>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Zápis Anny na předmět</th>
+<th>Známka Anny</th>
+<th>Studijní záznam Anny</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Studentka Anna</strong></td>
+<td>vytvořit, zrušit</td>
+<td>číst</td>
+<td>číst</td>
+</tr>
+<tr>
+<td><strong>Vyučující Petr</strong></td>
+<td>číst</td>
+<td>číst, zapsat</td>
+<td>–</td>
+</tr>
+<tr>
+<td><strong>Referentka Eva</strong></td>
+<td>číst, upravit</td>
+<td>–</td>
+<td>číst, upravit</td>
+</tr>
+</tbody></table>
+<p><em>Jak velká by byla matice celého InSIS? Jak ji zmenšit?</em> → role, pravidla, ACL jako řídký zápis.</p>
+<ul>
+<li><strong>Otázky lektora:</strong> <em>Klíč od dveří – autorizace, nebo autentizace? SMS kód k převodu? Jízdenka u revizora? Může být autorizace bez identifikace</em> (veřejný web – čtení bez autentizace)? <em>S identifikací bez autentizace? Nejdřív autorizace, pak identifikace?</em></li>
+<li><strong>Mechanismy řízení přístupu (přednáška):</strong> matice; <strong>ACL</strong> (primární je objekt); <strong>capability table</strong> (primární je subjekt; tickety v SSO); <strong>implicitní zákaz</strong> (práva v DB, pravidla FW); <strong>omezené rozhraní</strong> (<em>constrained interface</em> – UI podle práv); <strong>content-dependent control</strong> (různý obsah podle práv – DB view jen se jménem a e-mailem bez čísla karty); <strong>context-dependent control</strong> (přístup podle předchozí aktivity – stažení po zaplacení); minimální práva; <strong>rozdělení povinností a odpovědnosti</strong> (i administrativně – jak u administrátorů?). Práva nelze přidělit jednorázově → pravidelné kontroly, PDCA z ISMS.</li>
+<li><strong>TCB – Trusted Computing Base:</strong> část HW a SW, na které závisí bezpečnost; chyby okolí bezpečnost neovlivní; chráněna bezpečnostním perimetrem; veškerá komunikace (uvnitř TCB i mezi TCB a zbytkem) jde přes <strong>referenční monitor</strong>, který vynucuje oprávnění. Původ v TCSEC (Orange Book, zrušen 2002). Příklady: oddělená přihlašovací stránka SSO, soukromý klíč na čipové kartě.</li>
+<li>Common Criteria (ISO 15408) – hodnocení bezpečnostních produktů (EAL1–7) proti ochranným profilům; přednáška je zmiňuje spolu s bezpečnostními modely (historicky Orange Book TCSEC, třídy D–A1).</li>
+</ul>
+<h3 id="18-2-bezpecnostni-modely">18.2 Bezpečnostní modely</h3>
+<p>Formální modely bezpečnostních politik – většinou z vojenského prostředí (víceúrovňová bezpečnost, MLS).</p>
+<ul>
+<li><strong>Definice přednášky:</strong> bezpečnostní model = formální popis bezpečnostních pravidel; říká, jak navrhovat zabezpečení; jeho dodržování umožňuje auditovat návrh i systém.</li>
+<li><strong>Model konečných automatů</strong> (<em>state machine model</em>): konečná množina stavů, počáteční a koncový stav, přechodové funkce, vstupní symboly; systém je bezpečný, pokud je bezpečný každý stav a každý přechod – velmi pracný (nákladný).</li>
+</ul>
+<p><strong>Bell–LaPadula (BLP, 1973, US DoD) – chrání DŮVĚRNOST</strong></p>
+<ul>
+<li>Subjekty mají <strong>prověrky</strong> (<em>clearances</em>), objekty mají <strong>klasifikace</strong> (stupně utajení) – úrovně (Unclassified &lt; Confidential &lt; Secret &lt; Top Secret) + kategorie/kompartmenty (need-to-know: NATO, Nuclear…). Česky: Vyhrazené &lt; Důvěrné &lt; Tajné &lt; Přísně tajné.</li>
+<li>Pravidla:<ul>
+<li><strong>Jednoduchá bezpečnostní vlastnost – „no read up“ (NRU)</strong>: subjekt smí číst objekt, jen pokud je jeho prověrka ≥ klasifikace objektu.</li>
+<li><strong>*-vlastnost (star property) – „no write down“ (NWD)</strong>: subjekt smí zapisovat jen do objektů na své úrovni nebo vyšší → brání úniku tajných informací na nižší úrovně (i prostřednictvím trojského koně běžícího s vysokou prověrkou).</li>
+<li>Diskreční bezpečnostní vlastnost – přístup musí povolovat i matice přístupových práv (DAC).</li>
+</ul>
+</li>
+<li>Slabiny: ignoruje integritu (uživatel s nízkou úrovní může zapisovat nahoru a přepsat přísně tajná data – „slepý zápis“), skryté kanály, princip <strong>tranquility</strong> (úrovně se nemění), potřebuje důvěryhodné subjekty pro odtajňování.</li>
+</ul>
+<p><strong>Biba (1977) – chrání INTEGRITU</strong> (duál BLP)</p>
+<ul>
+<li>Úrovně integrity (vysoká = důvěryhodná data/subjekty).</li>
+<li><strong>Jednoduchá vlastnost integrity – „no read down“</strong>: subjekt nesmí číst objekty s nižší integritou (byl by „kontaminován“ nedůvěryhodnými daty).</li>
+<li><strong>*-vlastnost integrity – „no write up“</strong>: subjekt nesmí zapisovat do objektů s vyšší integritou (nedůvěryhodný subjekt nemůže poškodit důvěryhodná data).</li>
+<li>Invokační vlastnost: nesmí volat subjekty s vyšší integritou.</li>
+<li>Příklad: <strong>Mandatory Integrity Control</strong> ve Windows (úrovně integrity Low/Medium/High/System – sandbox prohlížeče na úrovni Low nemůže zapisovat do uživatelských souborů na úrovni Medium; <strong>UAC</strong>).</li>
+<li><strong>BLP podle přednášky:</strong> úrovně zjednoduší matici; <em>no read up, no write down</em>; varianta <strong>strong star</strong> – číst i zapisovat jen na stejné úrovni. Prověrky osob: <strong>Přísně tajné, Tajné, Důvěrné, žádná</strong>; objekty navíc <strong>Veřejné</strong>. (Český zákon o ochraně utajovaných informací má stupně Vyhrazené &lt; Důvěrné &lt; Tajné &lt; Přísně tajné.)</li>
+<li><strong>Biba podle přednášky:</strong> <em>no read down, no write up</em>, případně stejná úroveň. Příklad: <strong>Velitel pluku / roty / čety / Vojín</strong> × <strong>Povel pro pluk / rotu / četu / vojína</strong> – velitel čety nesmí vydat povel pro rotu (write up) a neřídí se povely „zdola“ (read down).</li>
+<li><strong>Clark–Wilson podle přednášky:</strong> integrita pro komerční aplikace; k datům se přistupuje <strong>jen přes program/rozhraní</strong> – trojice subjekt / program / objekt. Příklady: změna hesla jen přes <code>passwd</code>, změna DB jen uloženou procedurou.</li>
+<li>Pomůcka: <strong>BLP: „čti dolů, piš nahoru“</strong> (důvěrnost); <strong>Biba: „čti nahoru, piš dolů“</strong> (integrita) – opačně.</li>
+<li>Další modely: <strong>Clark–Wilson</strong> (komerční integrita – dobře formované transakce, oddělení povinností, CDI/TP/IVP), <strong>Chinese Wall / Brewer–Nash</strong> (střet zájmů – konzultant, který viděl data banky A, nesmí přistupovat k bance B), Harrison–Ruzzo–Ullman, modely založené na svazech (<em>lattice-based</em>).</li>
+</ul>
+<h3 id="18-3-modely-rizeni-pristupu">18.3 Modely řízení přístupu</h3>
+<p><strong>DAC – Discretionary Access Control (volitelné řízení přístupu)</strong></p>
+<ul>
+<li>O tom, kdo má k objektu přístup, rozhoduje jeho <strong>vlastník</strong> (podle svého uvážení) – může ostatním práva udělovat/odebírat.</li>
+<li>Implementace pomocí ACL / bitů oprávnění: <strong>oprávnění souborů v Unixu</strong>, Windows NTFS, sdílení na Google Disku.</li>
+<li>Výhody: flexibilní, jednoduché, uživatelsky přívětivé. Nevýhody: těžko se vynucuje celoorganizační politika; <strong>problém trojského koně</strong> – programy běží s právy uživatele a mohou data zkopírovat jinam (práva se šíří s kopiemi); chyby vlastníků (příliš široké sdílení).</li>
+</ul>
+<p><strong>DAC vs. MAC podle přednášky:</strong></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>MAC</th>
+<th>DAC</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Kdo řídí</td>
+<td>administrátor + OS</td>
+<td>administrátor + uživatelé (subjekt s právy je může předávat)</td>
+</tr>
+<tr>
+<td>Pružnost</td>
+<td>nízká</td>
+<td>vysoká</td>
+</tr>
+<tr>
+<td>Správa</td>
+<td>náročná</td>
+<td>snazší</td>
+</tr>
+<tr>
+<td>Implementační náklady (podle slidu)</td>
+<td>nízké</td>
+<td>vyšší</td>
+</tr>
+<tr>
+<td>Bezpečnost</td>
+<td>vysoká</td>
+<td>nižší (závisí na rozsahu)</td>
+</tr>
+<tr>
+<td>Příklady</td>
+<td><strong>InSIS (z pohledu studenta!)</strong></td>
+<td>Unix bez SELinuxu, Office 365 (schránka, OneDrive)</td>
+</tr>
+</tbody></table>
+<p><strong>MAC – Mandatory Access Control (povinné řízení přístupu)</strong></p>
+<ul>
+<li>O přístupu rozhoduje <strong>celosystémová politika nastavená centrální autoritou (bezpečnostním správcem)</strong> na základě <strong>bezpečnostních štítků</strong> (<em>labels</em>) subjektů a objektů; <strong>uživatelé (ani vlastníci) ji nemohou změnit</strong>.</li>
+<li>Implementace: vojenské MLS (BLP), <strong>SELinux</strong> (type enforcement – každý proces a soubor má kontext <code>user:role:type:level</code>; politika určuje, které typy smí přistupovat ke kterým – např. <code>httpd_t</code> smí číst jen <code>httpd_sys_content_t</code>; Android používá SELinux), <strong>AppArmor</strong> (profily založené na cestách; Ubuntu), Windows MIC, Trusted Solaris.</li>
+<li>Výhody: silné, konzistentní, omezí kompromitované procesy (i webový server běžící pod rootem zůstane uzavřený). Nevýhody: složité, rigidní, administrativně nákladné.</li>
+<li>DAC a MAC se obvykle <strong>kombinují</strong> (Linux: nejprve se kontrolují oprávnění DAC, pak SELinux).</li>
+</ul>
+<p><strong>ACL – Access Control List (seznam řízení přístupu)</strong></p>
+<ul>
+<li>Seznam připojený k objektu: položky (<strong>ACE – Access Control Entries</strong>) ve tvaru <em>subjekt (uživatel/skupina) → povolená/zakázaná oprávnění</em>.</li>
+<li>Např. NTFS: <code>VSE\students: Read &amp; Execute; VSE\admins: Full Control; Deny: guest</code>. POSIX ACL v Linuxu (<code>setfacl -m u:alice:rw soubor</code>, <code>getfacl</code>). Síťové ACL na routerech/firewallech (permit/deny podle IP/portu – jiný význam, stejný koncept). Cloud: ACL bucketů v S3.</li>
+<li><strong>Podle přednášky:</strong> trojice (objekt; subjekt; oprávnění), subjektem může být i skupina; u souborového systému ve zvláštní struktuře; ACL může realizovat MAC i DAC. <strong>Windows</strong> – ACL u souborů i v registru, práva podle typu objektu, dědičnost, právo na změnu vlastníka. <strong>Unix ACL</strong> – dodatečné, práva i pro dosud neexistující soubory (<strong>default ACL</strong>), dědičnost, více skupin a osob; příklad <code>getfacl /var/log/HOSTS/vse.vse.cz/2022/05/03</code> (group:sprava, group:log_mail, maska / effective).</li>
+<li>Výhody: snadno se zjistí/změní, kdo má k objektu přístup; snadná revokace u jednotlivého objektu. Nevýhody: těžko se odpovídá na otázku „k čemu má uživatel X přístup?“ (je nutné projít všechny objekty), správa ve velkém; pořadí vyhodnocování (ve Windows deny před allow; u síťových ACL první shoda).</li>
+</ul>
+<p><strong>RBAC – Role-Based Access Control (řízení přístupu na základě rolí)</strong></p>
+<ul>
+<li>Oprávnění se přidělují <strong>rolím</strong> (pracovním funkcím: student, vyučující, studijní referentka, účetní, správce); uživatelé se přiřazují do rolí; oprávnění získávají prostřednictvím rolí. (Standard NIST RBAC: core, hierarchický – nadřazené role dědí, constrained – <strong>oddělení povinností</strong> statické/dynamické.)</li>
+<li>Např. InSIS: role <em>student</em> se může zapisovat do předmětů a vidí své známky; <em>vyučující</em> může zadávat známky ve svých předmětech; <em>studijní referentka</em> upravuje studijní záznamy. Skupiny v Active Directory, RBAC v Kubernetes, databázové role, IAM role v cloudu.</li>
+<li><strong>Podle přednášky:</strong> role → oprávnění (permission) → operace (vazby M:N); lze implementovat DAC i MAC; základní RBAC = ACL se skupinami (skupina ≈ role); hierarchie rolí; více rolí najednou („sčítají se?“); přepínání rolí; omezení pro rozdělení povinností; každá implementace je jiná; <strong>RBAC nezná kontext</strong>.</li>
+<li><strong>Příklad WordPress:</strong> role administrator, editor, author, contributor, subscriber; operace edit_published_posts, upload_files, publish_posts, delete_published_posts, edit_posts, delete_posts, read. WordPress nemá hierarchii rolí, nepodporuje více rolí u uživatele a rozšiřuje model o <strong>vlastnictví</strong> (autor upravuje své příspěvky).</li>
+<li>Výhody: dobře škáluje, odpovídá struktuře organizace, snadný nástup/odchod zaměstnanců (změní se role, ne stovky oprávnění), vhodné pro audit, podporuje minimální oprávnění. Nevýhody: <strong>exploze rolí</strong> (příliš mnoho jemně rozlišených rolí), statické – nedokáže vyjádřit kontext (čas, místo, vlastnictví konkrétního záznamu).</li>
+</ul>
+<p><strong>ABAC – Attribute-Based Access Control (řízení přístupu na základě atributů)</strong></p>
+<ul>
+<li>Rozhodnutí na základě <strong>politik vyhodnocujících atributy</strong> <strong>subjektu</strong> (oddělení, prověrka, role, pracovní stav), <strong>objektu/zdroje</strong> (vlastník, klasifikace, typ, projekt), <strong>akce</strong> (čtení/zápis) a <strong>prostředí/kontextu</strong> (čas, místo, shoda zařízení s politikou, rizikové skóre).</li>
+<li>Např. „Lékaři smějí číst záznamy pacientů <strong>svého oddělení</strong> během své směny ze <strong>spravovaného zařízení</strong>“; „vyučující smí upravovat známky jen v předmětech, které vyučuje, a jen do konce zkouškového období“.</li>
+<li><strong>Podle přednášky:</strong> atributy subjektu, operace, objektu a prostředí; role je jen jeden z atributů; vyhodnocuje se v nezávislé části (PDP); synonyma <strong>PBAC</strong> (policy), <strong>CBAC</strong> (claims), <strong>RAdAC</strong> (risk-adaptive); úzce spojeno se SSO (atributy z IdP). Příklady: Dan smí upravovat článek, dokud není publikován; jen ze školní IP; přes 2FA může editovat, jinak jen číst; soubor stažený z internetu jen pro čtení; vedoucí vidí dokumenty podřízených.</li>
+<li>Standardy: <strong>XACML</strong> (jazyk politik; architektura PEP – Policy Enforcement Point, PDP – Decision Point, PIP – Information Point, PAP – Administration Point), cloudové politiky (podmínky v AWS IAM, podmíněný přístup v Azure), OPA/Rego, Cedar.</li>
+<li>Výhody: velmi jemné, dynamické, zohledňuje kontext, méně rolí, hodí se pro <strong>zero trust</strong>. Nevýhody: složitý návrh, ladění i audit (otázka „kdo má přístup k X?“ je obtížná), výkon, kvalita atributů.</li>
+<li>Také: <strong>ReBAC</strong> (na základě vztahů – Google Zanzibar, „vlastník složky“), řízení přístupu na základě pravidel (firewally).</li>
+</ul>
+<h3 id="18-4-pristupova-prava-ve-vybranem-os-zvolte-linux-pouzivali-jste-ho-na-cvicenich">18.4 Přístupová práva ve vybraném OS (zvolte Linux – používali jste ho na cvičeních)</h3>
+<p><strong>Linux/Unix (DAC):</strong></p>
+<ul>
+<li>Každý soubor/adresář má <strong>vlastníka (uživatele)</strong>, <strong>skupinu</strong> a oprávnění pro <strong>u (uživatel/vlastník), g (skupina), o (ostatní)</strong>: <strong>r</strong> (čtení), <strong>w</strong> (zápis), <strong>x</strong> (spuštění).<ul>
+<li>U <strong>adresářů</strong>: r = výpis jmen, w = vytváření/mazání/přejmenování položek (i souborů, které vám nepatří!), x = vstup/průchod (<code>cd</code>, přístup k souborům uvnitř).</li>
+</ul>
+</li>
+<li><code>ls -l</code> → <code>-rwxr-x--- 1 david students 1234 file.sh</code>. Osmičkově: r=4, w=2, x=1 → <code>chmod 750 file.sh</code>, <code>chmod u+x</code>, <code>chown uzivatel:skupina soubor</code>, <code>chgrp</code>.</li>
+<li><strong>umask</strong> – výchozí maska oprávnění pro nové soubory (022 → soubory 644, adresáře 755).</li>
+<li><strong>Speciální bity</strong>: <strong>SUID</strong> (4000 – program běží s oprávněními <strong>vlastníka</strong>, např. <code>/usr/bin/passwd</code> běží jako root, aby mohl upravit <code>/etc/shadow</code>; bezpečnostní riziko, pokud je SUID root program chybný), <strong>SGID</strong> (2000 – běží s oprávněními skupiny; u adresáře: nové soubory dědí skupinu adresáře), <strong>sticky bit</strong> (1000 – u adresáře: své soubory smí smazat jen jejich vlastník – <code>/tmp</code> ukazuje <code>drwxrwxrwt</code>).</li>
+<li><strong>root (UID 0)</strong> obchází kontroly DAC; zvýšení oprávnění přes <strong>sudo</strong> (<code>/etc/sudoers</code>, skupina <code>sudo</code>/<code>wheel</code> – minimální oprávnění s logováním), <code>su</code>.</li>
+<li>Uživatelé a skupiny: <code>/etc/passwd</code>, <code>/etc/group</code>, <code>/etc/shadow</code> (hashe hesel, čitelné jen pro roota – 640/600), <code>id</code>, <code>groups</code>.</li>
+<li><strong>POSIX ACL</strong> (<code>setfacl</code>/<code>getfacl</code>, <code>+</code> ve výpisu ls) pro jemnější udělování práv.</li>
+<li><strong>Práva k adresářům podle přednášky:</strong> r – výpis jmen, w – vytvářet, x – otevřít soubor, <strong>t (sticky)</strong> – nelze mazat/přejmenovat/přesouvat cizí soubory (<code>/tmp</code> = <code>drwxrwxrwt</code>), setuid se ignoruje, <strong>setgid – nové soubory dědí skupinu</strong> (<code>/var/mail</code> = <code>drwxrwsr-x root mail</code>). Mazání a přejmenování se řídí právy k <strong>adresáři</strong>, ne k souboru. 11. znak výpisu <code>ls -l</code> = dodatečný systém práv (<code>.</code> SELinux, <code>+</code> ACL); typy souborů <code>d l s p</code>. Vlastník mění práva a skupinu (musí být jejím členem); vlastník může změnit práva i u souboru s právy 000 (práva k souboru ≠ právo měnit práva).</li>
+<li><strong>Řešené příklady ze cvičení 3/4:</strong> <code>/var/log/apache2</code> <code>drwxr-x--- root adm</code> – studenti obsah nevidí, vyučující jen je-li ve skupině adm; <code>/vmlinuz</code> symlink v <code>/</code> (root, <code>drwxr-xr-x</code>) – běžný uživatel nesmaže link ani cíl; soubor v <code>/var/tmp</code> smaže jen vlastník (sticky) a root; hardlink sdílí i-node – po smazání originálu funguje, symlink ne.</li>
+<li><strong>Otázky lektora:</strong> <em>Jak <code>passwd</code> změní <code>/etc/shadow</code> (<code>-rw-r----- root root</code>)?</em> (SUID root). <em>Jak udělat soubor čitelný jen jedním uživatelem, který ho nesmí zpřístupnit dál?</em> (<code>/var/heslo</code> na bis.vse.cz – vlastník root, skupina uživatele, práva 040). <em>Právo k neexistujícímu souboru?</em> (default ACL). <em>Teachers upravují, students čtou, ostatní nic?</em> (ACL nebo skupiny).</li>
+<li><strong>Real vs. effective UID (cvičení):</strong> <strong>real UID/GID</strong> = kdo proces spustil (vlastník – posílání signálů), <strong>effective UID/GID</strong> = s jakými oprávněními přistupuje k souborům. Liší se díky setuid/setgid nebo u procesu s euid 0. <code>passwd</code>: real = uživatel, effective = root; <code>ssh-agent</code> je setgid (egid <code>_ssh</code>). <strong>Privilege separation:</strong> sshd má privilegovaný proces a pro každého uživatele proces s jeho euid; apache2 – master běží jako root (port 443, klíče), workery jako <code>www-data</code>. <code>ps --User</code> (reálný) vs. <code>ps --user</code> (efektivní).</li>
+<li><strong>Capabilities podle přednášky:</strong> privilegované procesy (EUID 0) vs. neprivilegované; místo setuid se privilegované operace rozdělí do skupin přiřazených procesům – <code>ping</code> byl dříve setuid root, nyní má <strong>CAP_NET_RAW</strong>.</li>
+<li><strong>SELinux</strong> (2000, NSA; Android, jemnější, bezpečnostní úrovně, kontejnery) vs. <strong>AppArmor</strong> (2005, Debian/Ubuntu, jednodušší – profily podle cest): doplňují MAC, kontrolní rutiny na kritických místech jádra, profily aplikací, <strong>omezují i roota</strong>.</li>
+<li><strong>Capabilities</strong> (<code>CAP_NET_BIND_SERVICE</code> – navázání na port &lt; 1024 bez plného roota; <code>setcap</code>), rozdělení moci roota.</li>
+<li><strong>Vrstva MAC</strong>: SELinux (<code>ls -Z</code>, enforcing/permissive), AppArmor.</li>
+<li>Důležité pro SSH: <code>~/.ssh</code> musí mít 700, <code>authorized_keys</code> 600, soukromé klíče 600 – sshd odmítne klíče s příliš otevřenými oprávněními (<strong>StrictModes</strong>).
+<strong>Windows (pokud se zeptají):</strong> NTFS ACL s ACE (allow/deny; Full control, Modify, Read &amp; execute, List, Read, Write), dědění z nadřazených složek, vlastník, SID, skupiny (Administrators, Users), oprávnění sdílení vs. oprávnění NTFS (platí to restriktivnější), UAC (administrátor běží s filtrovaným tokenem), Mandatory Integrity Control (podobné Bibě), privilegia (SeDebugPrivilege…), zásady skupiny v Active Directory.</li>
+</ul>
+<h3 id="osnova-odpovedi">Osnova odpovědi</h3>
+<p>Definice autorizace, subjekt/objekt/právo, referenční monitor, matice přístupu → ACL vs. capabilities → BLP (NRU, NWD, důvěrnost) a Biba (no read down, no write up, integrita) + pomůcka, Clark–Wilson / Chinese Wall → DAC (vlastník, problém trojského koně) vs. MAC (štítky, SELinux) → podrobnosti o ACL → RBAC (role, výhody, exploze rolí) → ABAC (atributy, XACML PEP/PDP, kontext) → oprávnění v Linuxu (rwx, osmičkově, adresáře, SUID/SGID/sticky, root/sudo, ACL, SELinux).</p>
+<h3 id="pravdepodobne-doplnujici-otazky">Pravděpodobné doplňující otázky</h3>
+<ul>
+<li><em>Je InSIS DAC, nebo MAC?</em> Z pohledu studenta MAC – práva přiděluje systém/administrátor.</li>
+<li><em>Jak <code>passwd</code> zapíše do <code>/etc/shadow</code>?</em> SUID root → effective UID 0.</li>
+<li><em>Co znamená <code>t</code> u <code>/tmp</code>?</em> Sticky bit – cizí soubory nelze mazat.</li>
+<li><em>Proč apache2 běží jako root i jako www-data?</em> Privilege separation – root jen na port a klíče.</li>
+<li><em>Čím se liší BLP a Biba?</em> Důvěrnost (NRU/NWD) vs. integrita (no read down / no write up).</li>
+<li><em>Jak zmenšit matici přístupu?</em> Role, skupiny, pravidla (ABAC), ACL jako řídký zápis.</li>
+</ul>
+<nav class="pager"><a class="prev" href="17-vicefaktorova-autentizace.html"><small>← Předchozí</small>17. Vícefaktorová autentizace</a><a class="next" href="19-ldap-centralizovana-autentizace.html"><small>Další →</small>19. LDAP, centralizovaná autentizace</a></nav>
+</main>
+<script>
+addEventListener('beforeprint',function(){document.querySelectorAll('details').forEach(function(d){if(!d.open){d.setAttribute('data-was-closed','');d.open=true}})});
+addEventListener('afterprint',function(){document.querySelectorAll('details[data-was-closed]').forEach(function(d){d.open=false;d.removeAttribute('data-was-closed')})});
+</script>
+</body>
+</html>

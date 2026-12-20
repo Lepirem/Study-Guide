@@ -1,0 +1,7 @@
+{
+  "name": "study-hub",
+  "private": true,
+  "description": "Studijní hub – generátor HTML stránek z Markdownu",
+  "scripts": { "build": "node tools/build.js" },
+  "devDependencies": { "marked": "^12.0.2" }
+}
