@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>9. Kryptografická primitiva, náhodná čísla – 4SA313 (4BIS) – podrobně</title>
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body>
+<header class="topbar">
+<a href="../../../index.html">Studijní hub</a> › <a href="../../index.html">4SA313</a> › <span>Podrobná verze</span> › <span>Otázka 9</span> · <a href="../pruvodce.html#otazka-9">v celém průvodci</a>
+<span class="spacer"></span>
+<a class="btn fb" href="https://github.com/Lepirem/Study-Guide/issues/new?template=zpetna-vazba.yml&amp;title=%5B9.+Kryptografick%C3%A1+primitiva%2C+n%C3%A1hodn%C3%A1+%C4%8D%C3%ADsla+%E2%80%93+4SA313+%284BIS%29+%E2%80%93+podrobn%C4%9B%5D+&amp;stranka=https%3A%2F%2Flepirem.github.io%2FStudy-Guide%2F4sa313%2Fpodrobne%2Fotazky%2F09-kryptograficka-primitiva-nahodna-cisla.html" target="_blank" rel="noopener" title="Nahlásit chybu, navrhnout zlepšení nebo poslat materiál k revizi (otevře GitHub)">💬 Zpětná vazba</a>
+<button class="pdf" type="button" onclick="window.print()" title="Otevře tisk – jako tiskárnu zvolte „Uložit jako PDF“">⤓ Uložit jako PDF</button>
+</header>
+<main>
+<p class="archive-note">📚 <strong>Podrobná verze (archiv).</strong> Obsahuje víc detailů, než je ke zkoušce potřeba – slouží k dohledání souvislostí. Na přípravu použij <a href="../../otazky/09-kryptograficka-primitiva-nahodna-cisla.html">zkrácenou verzi</a>.</p>
+<h2 id="otazka-9"><a class="toc-back" href="../../index.html#otazky" title="Zpět na seznam otázek">9. Kryptografická primitiva, náhodná čísla</a></h2>
+<blockquote>
+<p><em>Kryptografická primitiva, kryptografické protokoly. Generátory náhodných čísel – typy generátorů, využití v kryptografii.</em></p>
+</blockquote>
+<details class="terms"><summary>Vysvětlivky – pojmy a zkratky</summary>
+
+<ul>
+<li><strong>Primitivum</strong> – základní kryptografický algoritmus s definovanou vlastností (šifra, hash, MAC, podpis…); <strong>protokol</strong> – posloupnost zpráv mezi stranami, která z primitiv skládá řešení reálného problému.</li>
+<li><strong>RNG / TRNG / PRNG / CSPRNG</strong> – (True / Pseudo / Cryptographically Secure Pseudo) Random Number Generator; <strong>DRBG</strong> – Deterministic Random Bit Generator (NIST název pro CSPRNG).</li>
+<li><strong>Seed</strong> (semínko) – počáteční hodnota PRNG; <strong>interní stav</strong>; <strong>entropy pool</strong> – zásobník entropie v OS.</li>
+<li><strong>Nonce</strong> – number used once; <strong>IV</strong> – inicializační vektor; <strong>salt</strong> (sůl).</li>
+<li><strong>LCG</strong> – lineární kongruenční generátor; <strong>Mersenne Twister</strong> – nekryptografický PRNG.</li>
+<li><strong>CTR_DRBG / HMAC_DRBG / Hash_DRBG</strong> – DRBG podle NIST SP 800-90A; <strong>Dual_EC_DRBG</strong> – generátor se zadními vrátky.</li>
+<li><strong>ZKP</strong> (Zero-Knowledge Proof) – důkaz s nulovou znalostí; <strong>Schnorrův protokol</strong>; <strong>prover / verifier</strong> (Peggy / Victor).</li>
+<li><strong>Commitment scheme</strong> – schéma závazku (viz <a href="11-hasovaci-funkce-overovani-integrity-zprav.html">otázka 11</a>).</li>
+<li><strong>Replay</strong> – opakování staré zprávy; <strong>downgrade</strong> – vynucení slabší verze.</li>
+<li><strong>ASLR</strong> (Address Space Layout Randomization) – náhodné rozmístění paměti procesu.</li>
+</ul>
+</details>
+
+<h3 id="9-1-kryptograficka-primitiva-cryptographic-primitives">9.1 Kryptografická primitiva (<em>cryptographic primitives</em>)</h3>
+<p>Základní, přesně definované nízkoúrovňové algoritmy používané jako <strong>stavební kameny</strong> kryptografických systémů. Každé má přesně definovanou bezpečnostní vlastnost; kombinují se do schémat a protokolů.</p>
+<ul>
+<li><strong>Symetrické šifry</strong> – blokové šifry (AES, 3DES, Camellia), proudové šifry (ChaCha20, RC4 – prolomená).</li>
+<li><strong>Hashovací funkce</strong> – SHA-2 (SHA-256/512), SHA-3, BLAKE2/3; (MD5, SHA-1 prolomené).</li>
+<li><strong>MAC</strong> – HMAC, CMAC, Poly1305, GMAC.</li>
+<li><strong>Asymetrické šifrování / KEM</strong> – RSA-OAEP, ECIES, ML-KEM.</li>
+<li><strong>Digitální podpisy</strong> – RSA-PSS / PKCS#1 v1.5, ECDSA, EdDSA (Ed25519), ML-DSA.</li>
+<li><strong>Domlouvání klíčů</strong> – DH, ECDH (X25519).</li>
+<li><strong>Generátory náhodných čísel</strong> (CSPRNG).</li>
+<li><strong>KDF</strong> – HKDF; hashování hesel (PBKDF2, bcrypt, scrypt, Argon2).</li>
+<li><strong>AEAD</strong> – AES-GCM, ChaCha20-Poly1305 (často se považuje za primitivum/schéma).</li>
+<li>Další: commitment schémata, sdílení tajemství (Shamir), důkazy s nulovou znalostí (<em>zero-knowledge proofs</em>), oblivious transfer.</li>
+</ul>
+<p>Vlastnosti primitiv: jednosměrnost, odolnost proti kolizím, pseudonáhodnost, nerozlišitelnost (IND-CPA/IND-CCA), nepadělatelnost (EUF-CMA).</p>
+<p>Přednáška zmiňuje i klasické stavební prvky: <strong>substituce</strong> (nahrazování symbolů – Caesar, monoalfabetická, polyalfabetická Vigenèrova), <strong>transpozice/permutace</strong> (přeskupení symbolů – skytalé, sloupcová), <strong>kódová kniha</strong> (<em>codebook</em>). Moderní blokové šifry = opakovaná kola substituce (S-boxy, konfuze) a permutace (P-boxy, difuze) – Shannon.</p>
+<h3 id="9-2-kryptograficke-protokoly-cryptographic-protocols">9.2 Kryptografické protokoly (<em>cryptographic protocols</em>)</h3>
+<ul>
+<li><strong>Protokol</strong> = distribuovaný algoritmus: definovaná posloupnost zpráv vyměňovaných mezi dvěma či více stranami s využitím primitiv za účelem dosažení bezpečnostního cíle (autentizovaná výměna klíčů, autentizace entity, zabezpečený kanál, e-volby atd.).</li>
+<li>Příklady: <strong>TLS</strong>, <strong>SSH</strong>, <strong>IPsec/IKE</strong>, <strong>Kerberos</strong>, <strong>Signal protocol</strong>, <strong>WireGuard (Noise)</strong>, autentizace výzva–odpověď, <strong>OAuth/OIDC/SAML</strong>, <strong>FIDO2/WebAuthn</strong>, <strong>Diffie–Hellman</strong>, protokoly s nulovou znalostí, sdílení tajemství.</li>
+<li><strong>Bezpečná primitiva nezaručují bezpečný protokol!</strong> Útoky na úrovni protokolu: <strong>MITM</strong>, <strong>replay</strong> (opětovné odeslání staré platné zprávy – brání se mu nonce, časová razítka, pořadová čísla), <strong>reflection</strong>, <strong>downgrade</strong> (vynucení slabší verze/šifry – např. FREAK, Logjam, POODLE), padding oracle, interleaving útoky, unknown key share.</li>
+<li>Principy návrhu: používat nonce/čerstvost, svázat všechny zprávy (hash přepisu komunikace, <em>transcript hash</em>), autentizovat výměnu klíčů, explicitní identity, formální verifikace (ProVerif, Tamarin – TLS 1.3 byl formálně analyzován).</li>
+<li><strong>Kryptografická agilita</strong> – schopnost měnit algoritmy (verze, vyjednávání šifrovacích sad) – vyjednávání ale umožňuje downgrade útoky.</li>
+<li>Přednáška: protokoly řeší složitější / reálné problémy, skládají se z více primitiv („kryptosystém“); příklady: <strong>TLS, SSH, Kerberos, blockchain, PKI, časová razítka</strong>.</li>
+</ul>
+<h3 id="9-2a-dukaz-s-nulovou-znalosti-schnorruv-protokol">9.2a Důkaz s nulovou znalostí – Schnorrův protokol<sup class="src"><a href="#zdroj-1" title="Přednáška 4">1</a></sup></h3>
+<p>Peggy (<em>prover</em>) chce Victorovi (<em>verifier</em>) dokázat, že zná tajné <strong>x</strong>, kde veřejný klíč <strong>Y = gˣ mod p</strong>, aniž by x prozradila.</p>
+<ul>
+<li><strong>Naivně:</strong> pošle x → Victor ověří, ale x se dozví (jen <em>proof of knowledge</em>).</li>
+<li><strong>Neinteraktivně a špatně:</strong> Peggy zvolí náhodné r, pošle T = gʳ a s = r + x; Victor ověří gˢ = T·Y. Peggy ale může podvádět – zvolí libovolné s a dopočítá T = gˢ / Y, aniž zná x.</li>
+<li><strong>Schnorrův identifikační protokol (interaktivní):</strong><ol>
+<li>Peggy zvolí náhodné r a pošle <strong>T = gʳ</strong> (závazek).</li>
+<li>Victor pošle náhodnou <strong>výzvu c</strong>.</li>
+<li>Peggy pošle <strong>s = r + c·x</strong>.</li>
+<li>Victor ověří <strong>gˢ = T·Yᶜ</strong>. Podvést nelze, protože Peggy nezná c předem (předpoklad: Victor generuje c opravdu náhodně); Victor se o x nic nedozví, protože r je náhodné.</li>
+</ol>
+</li>
+<li><strong>Schnorrův podpis:</strong> výzvu místo Victora vytvoří hashovací funkce: c = H(zpráva, T) (Fiat–Shamir) → základ EdDSA.</li>
+<li>Otázky lektora: <em>Pozná Victor, že je to Peggy, nebo jen „někdo, kdo zná x“?</em> (jen držitele x – identitu dodává certifikát/registrace klíče). <em>Jak server 4bis.vse.cz pozná uživatele přes SSH?</em> (podpis výzvy/relace privátním klíčem – stejný princip výzva–odpověď).</li>
+</ul>
+<h3 id="9-3-generatory-nahodnych-cisel">9.3 Generátory náhodných čísel</h3>
+<p>Náhodnost je v kryptografii zásadní: <strong>klíče</strong> (symetrické, soukromé), <strong>nonce</strong>, <strong>IV</strong>, <strong>soli</strong> (<em>salts</em>), <strong>ID relací, tokeny, CSRF tokeny</strong>, výzvy (<em>challenges</em>), padding, efemérní DH klíče, <strong>nonce k v ECDSA</strong> (opakované nebo předvídatelné k prozradí soukromý klíč – <strong>hack Sony PS3 2010</strong>), generování hesel. Slabá náhodnost = předvídatelné klíče = prolomený systém bez ohledu na algoritmus.</p>
+<p><strong>Typy:</strong></p>
+<ol>
+<li><strong>TRNG – True (hardwarový/fyzikální) Random Number Generator</strong> – založený na fyzikálních <strong>nedeterministických</strong> jevech: tepelný/elektronický šum, radioaktivní rozpad, jitter oscilátorů, lavinový šum, chování fotonů (kvantový RNG), časování vstupů uživatele, Lavarand (lávové lampy Cloudflare). Instrukce CPU <strong>Intel RDRAND/RDSEED</strong>, TPM, HSM. Vlastnosti: skutečně nepředvídatelný, ale <strong>pomalý</strong>, může být <strong>zkreslený</strong> (<em>biased</em>; potřebuje post-processing/whitening, testy zdraví), může tiše selhat, obtížně se audituje (důvěra ve výrobce hardwaru).</li>
+<li><strong>PRNG – Pseudo-Random Number Generator</strong> – <strong>deterministický algoritmus</strong>: z počáteční hodnoty (<strong>seed</strong>, semínko) generuje dlouhou posloupnost, která vypadá náhodně; stejné semínko → stejná posloupnost; periodický. Příklady: lineární kongruenční generátor, <strong>Mersenne Twister</strong> (<code>rand()</code>, Python <code>random</code>, JS <code>Math.random</code>) – rychlý a statisticky dobrý pro simulace, ale <strong>předvídatelný</strong> – pozorování dostatku výstupů odhalí vnitřní stav → <strong>v kryptografii se NESMÍ používat</strong>.</li>
+<li><strong>CSPRNG – Cryptographically Secure PRNG</strong> (také DRBG – <em>Deterministic Random Bit Generator</em>) – PRNG s dalšími vlastnostmi:<ul>
+<li><strong>next-bit test / nepředvídatelnost</strong>: při znalosti předchozích výstupů nelze další bit předpovědět s pravděpodobností lepší než 1/2;</li>
+<li><strong>odolnost proti zpětnému dohledání</strong> (<em>backtracking resistance</em>, forward secrecy): kompromitace aktuálního stavu neprozradí minulé výstupy;</li>
+<li><strong>odolnost proti predikci</strong> (<em>prediction resistance</em>): po opětovném naseedování čerstvou entropií jsou budoucí výstupy nepředvídatelné, i když byl stav kompromitován.</li>
+<li>Sestavené z primitiv: <strong>Hash_DRBG, HMAC_DRBG, CTR_DRBG</strong> (NIST SP 800-90A), založené na ChaCha20 (Linux), Fortuna, Yarrow. <strong>Dual_EC_DRBG</strong> – zadní vrátka NSA (Snowden 2013) – slavný příklad, proč používat důvěryhodné návrhy.</li>
+<li>Seedovaný ze <strong>zdroje entropie</strong> (TRNG, časování přerušení, události disku/sítě); pravidelně se přeseedovává.</li>
+</ul>
+</li>
+</ol>
+<ul>
+<li><p><strong>Hybridní řešení v praxi (správná odpověď):</strong> OS sbírá entropii z hardwaru do <strong>entropy poolu</strong> → ten seeduje CSPRNG → aplikace si žádají náhodné bajty.</p>
+<ul>
+<li>Linux: <code>/dev/random</code>, <code>/dev/urandom</code>, systémové volání <code>getrandom()</code> (od verze 5.6 oba používají stejný CSPRNG na bázi ChaCha20; <code>/dev/random</code> blokuje jen do prvotního naseedování).</li>
+<li>Windows: <code>BCryptGenRandom</code> / CryptGenRandom. Jazyky: Python <code>secrets</code>/<code>os.urandom</code>, Java <code>SecureRandom</code>, JS <code>crypto.getRandomValues()</code>.</li>
+</ul>
+</li>
+<li><p><strong>Entropie</strong> – míra nepředvídatelnosti v bitech; 128bitový klíč potřebuje ≥ 128 bitů entropie (Shannonova entropie H = −Σ p log₂ p).</p>
+</li>
+<li><p>Testování: sady statistických testů (NIST SP 800-22, Dieharder, TestU01) – úspěšné absolvování kryptografickou bezpečnost nedokazuje.</p>
+</li>
+<li><p>Slavná selhání: <strong>Debian OpenSSL 2006–2008</strong> (odstraněný řádek → jen 32 768 možných klíčů, všechny SSH/TLS klíče předvídatelné), Netscape SSL 1995 (seed z času a PID), PS3 ECDSA, slabé RSA klíče se sdílenými prvočísly na vestavěných zařízeních (málo entropie při startu → „Mining your Ps and Qs“ 2012), bitcoinové peněženky na Androidu 2013.</p>
+</li>
+</ul>
+<p><strong>Doplnění z přednášky 1:</strong></p>
+<ul>
+<li><strong>Použití RNG:</strong> pořadové číslo TCP, ASLR, klíče a IV, tajemství pro MAC, asymetrické klíče, podepisování, domlouvání klíčů.</li>
+<li><strong>Požadavky:</strong> rovnoměrné rozdělení; bez opakujících se vzorů (pragmatický test: posloupnost „nelze zkomprimovat“); <strong>nepredikovatelnost dopředu i zpětně</strong> (z n čísel nelze spočítat následující ani předchozí).</li>
+<li><strong>TRNG příklady:</strong> kostka, ruleta, losování Sazky, radioaktivní rozpad, tepelný šum, lavinová dioda, atmosférický šum, RDRAND; výstup je nutné upravovat (čistit) a monitorovat.</li>
+<li><strong>PRNG zevnitř:</strong> seed → interní stav → výstupní funkce (např. modulo). <strong>Interní stav musí být větší než výstup</strong> (stav 256 b → výstup 128 b → 2¹²⁸ možností). <code>java.util.Random</code> má stav 48 b a výstup 32 b; LCG v jazyce C používá konstanty 1 103 515 245 a 12 345, seed 2³²; periodicita – obrázek „Random vs. SecureRandom“ ukazuje viditelné vzory.</li>
+<li><strong>CSPRNG:</strong> bezpečné zdroje entropie pro seed + <strong>průběžné doplňování</strong> náhody; NIST SP 800-90A definuje 4 algoritmy, z toho 2 se nedoporučují (Dual_EC); Linux používá ChaCha20; <em>forward secrecy u PRNG</em> = ze stavu nelze spočítat dřívější čísla. <strong>CTR_DRBG:</strong> z klíče a seedu se šifrováním bloků a XORem s entropií vytvoří klíč a nonce → v CTR módu se šifrují nonce+1, nonce+2… → výstupem jsou náhodná čísla (max. 2⁴⁸ bloků na jedno naseedování).</li>
+<li><strong>Chyby z praxe<sup class="src"><a href="#zdroj-2" title="Přednáška">2</a></sup>:</strong> 1978 <code>crypt()</code> – počáteční hesla studentů z generátoru s vnitřním stavem jen 2¹⁶; <strong>Kaspersky Password Manager</strong> – seed = čas v sekundách (<del>2²⁵ s za rok; při znalosti času založení stačí ~100 pokusů; opraveno 2019/20); <strong>Debian 2006–2008</strong> – jako entropie zůstal jen PID (1–32 768); <strong>UUID v4</strong> duplicity (</del>1 milion denně, po roce provozu) kvůli špatnému generátoru.</li>
+</ul>
+<h3 id="osnova-odpovedi">Osnova odpovědi</h3>
+<p>Definice primitiva + výčet podle kategorií → definice protokolu, příklady, útoky na protokoly (MITM, replay, downgrade), bezpečná primitiva ≠ bezpečný protokol → proč na náhodnosti záleží (klíče, nonce, IV, sůl, k v ECDSA) → TRNG vs. PRNG vs. CSPRNG (vlastnosti) → implementace v OS (/dev/urandom) → selhání (Debian, Dual_EC, PS3).</p>
+<h3 id="pravdepodobne-doplnujici-otazky">Pravděpodobné doplňující otázky</h3>
+<ul>
+<li><em>Proč nestačí <code>Math.random()</code> / <code>java.util.Random</code> pro generování tokenu?</em> Je předvídatelný – ze sledovaných výstupů lze dopočítat stav.</li>
+<li><em>Proč musí být interní stav větší než výstup?</em> Jinak je počet možných posloupností omezen velikostí stavu.</li>
+<li><em>Co je forward secrecy u PRNG?</em> Ze současného stavu nelze odvodit minulé výstupy.</li>
+<li><em>Jak funguje důkaz s nulovou znalostí?</em> Schnorr – závazek, výzva, odpověď.</li>
+<li><em>Proč selhal Kaspersky Password Manager?</em> Seed z času.</li>
+</ul>
+
+<section class="sources" id="zdroje">
+<h2>Zdroje</h2>
+<p>Čísla v textu odkazují na tento seznam. Přednášky a cvičení: <a href="https://4bis.vse.cz/" rel="noopener">4bis.vse.cz</a>.</p>
+<ol>
+<li id="zdroj-1">Přednáška 4</li>
+<li id="zdroj-2">Přednáška</li>
+</ol>
+</section>
+<nav class="pager"><a class="prev" href="08-cile-kryptografie-steganografie.html"><small>← Předchozí</small>8. Cíle kryptografie, steganografie</a><a class="next" href="10-sifrovani-se-sdilenym-klicem.html"><small>Další →</small>10. Šifrování se sdíleným klíčem</a></nav>
+</main>
+<script>
+addEventListener('beforeprint',function(){document.querySelectorAll('details').forEach(function(d){if(!d.open){d.setAttribute('data-was-closed','');d.open=true}})});
+addEventListener('afterprint',function(){document.querySelectorAll('details[data-was-closed]').forEach(function(d){d.open=false;d.removeAttribute('data-was-closed')})});
+</script>
+</body>
+</html>

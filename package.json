@@ -2,6 +2,12 @@
   "name": "study-hub",
   "private": true,
   "description": "Studijní hub – generátor HTML stránek z Markdownu",
-  "scripts": { "build": "node tools/build.js" },
-  "devDependencies": { "marked": "^12.0.2" }
+  "scripts": {
+    "build": "node tools/build.js",
+    "score": "node tools/score.js"
+  },
+  "devDependencies": {
+    "lucide-static": "^1.94.0",
+    "marked": "^12.0.2"
+  }
 }

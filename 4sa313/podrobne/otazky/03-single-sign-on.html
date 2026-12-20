@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3. Single sign-on – 4SA313 (4BIS) – podrobně</title>
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body>
+<header class="topbar">
+<a href="../../../index.html">Studijní hub</a> › <a href="../../index.html">4SA313</a> › <span>Podrobná verze</span> › <span>Otázka 3</span> · <a href="../pruvodce.html#otazka-3">v celém průvodci</a>
+<span class="spacer"></span>
+<a class="btn fb" href="https://github.com/Lepirem/Study-Guide/issues/new?template=zpetna-vazba.yml&amp;title=%5B3.+Single+sign-on+%E2%80%93+4SA313+%284BIS%29+%E2%80%93+podrobn%C4%9B%5D+&amp;stranka=https%3A%2F%2Flepirem.github.io%2FStudy-Guide%2F4sa313%2Fpodrobne%2Fotazky%2F03-single-sign-on.html" target="_blank" rel="noopener" title="Nahlásit chybu, navrhnout zlepšení nebo poslat materiál k revizi (otevře GitHub)">💬 Zpětná vazba</a>
+<button class="pdf" type="button" onclick="window.print()" title="Otevře tisk – jako tiskárnu zvolte „Uložit jako PDF“">⤓ Uložit jako PDF</button>
+</header>
+<main>
+<p class="archive-note">📚 <strong>Podrobná verze (archiv).</strong> Obsahuje víc detailů, než je ke zkoušce potřeba – slouží k dohledání souvislostí. Na přípravu použij <a href="../../otazky/03-single-sign-on.html">zkrácenou verzi</a>.</p>
+<h2 id="otazka-3"><a class="toc-back" href="../../index.html#otazky" title="Zpět na seznam otázek">3. Single sign-on</a></h2>
+<blockquote>
+<p><em>SSO – základní vlastnosti, bezpečnost. SSO na webu – protokoly SAML, OAuth2, OpenID Connect.</em></p>
+</blockquote>
+<details class="terms"><summary>Vysvětlivky – pojmy a zkratky</summary>
+
+<ul>
+<li><strong>SSO</strong> (Single Sign-On) – jedno přihlášení pro více nezávislých, ale souvisejících systémů.</li>
+<li><strong>IdP</strong> (Identity Provider) – poskytovatel identity, ověřuje uživatele; <strong>SP</strong> (Service Provider) / <strong>RP</strong> (Relying Party) – aplikace, která IdP důvěřuje; <strong>OP</strong> (OpenID Provider) – IdP v OIDC.</li>
+<li><strong>SAML</strong> (Security Assertion Markup Language) – XML standard; <strong>assertion</strong> – podepsané tvrzení IdP o uživateli; <strong>ACS</strong> (Assertion Consumer Service) – URL u SP, kam se assertion posílá; <strong>metadata</strong> – popis IdP/SP včetně certifikátů.</li>
+<li><strong>OAuth 2.0</strong> – rámec pro delegaci oprávnění (autorizace); <strong>access token</strong>, <strong>refresh token</strong>, <strong>scope</strong> (rozsah oprávnění), <strong>PKCE</strong> (Proof Key for Code Exchange).</li>
+<li><strong>OIDC</strong> (OpenID Connect) – autentizace nad OAuth 2.0; <strong>ID token</strong> – <strong>JWT</strong> (JSON Web Token) s údaji o přihlášení; <strong>claims</strong> – položky tokenu.</li>
+<li><strong>Front channel</strong> (přes prohlížeč, přesměrováním) vs. <strong>back channel</strong> (přímé volání server–server).</li>
+<li><strong>Federace</strong> – skupina IdP a SP se vzájemnou důvěrou (eduID.cz, eduGAIN); <strong>Shibboleth</strong> – implementace SAML v akademické sféře; <strong>ADFS</strong> – SAML/WS-Fed od Microsoftu; <strong>Kerberos</strong> – SSO v lokální síti (tikety).</li>
+<li><strong>NIA</strong> – Národní bod pro identifikaci a autentizaci (Identita občana).</li>
+<li><strong>Bearer token</strong> – kdo token drží, ten ho může použít.</li>
+</ul>
+</details>
+
+<blockquote>
+<p><strong>Pozor – „InSIS NENÍ SSO !!!“</strong><sup class="src"><a href="#zdroj-1" title="Přednáška – slide">1</a></sup>. InSIS je aplikace (SP) s vlastní relací v cookies. SSO je až přihlášení do InSIS přes jiného poskytovatele identity (M365, NIA).</p>
+</blockquote>
+<h3 id="3-1-zakladni-vlastnosti">3.1 Základní vlastnosti</h3>
+<ul>
+<li><strong>SSO</strong> = uživatel se autentizuje <strong>jednou</strong> u <strong>poskytovatele identity</strong> (<em>Identity Provider, IdP</em>) a poté přistupuje k mnoha <strong>poskytovatelům služeb</strong> (<em>Service Providers, SP / Relying Parties, RP</em>) bez opětovného zadávání údajů. Aplikace <strong>nikdy nevidí heslo</strong>; dostávají podepsané <strong>tvrzení/token</strong> (<em>assertion/token</em>) o identitě uživatele.</li>
+<li>Odlište od <strong>centralizované autentizace</strong> (LDAP/RADIUS bez Kerbera): všude stejné heslo, ale každá aplikace si ho vyžádá a ověří proti centrálnímu adresáři → aplikace heslo <em>vidí</em> (viz <a href="19-ldap-centralizovana-autentizace.html">otázka 19</a>).</li>
+<li>Role: <strong>uživatel/subjekt</strong>, <strong>user agent (prohlížeč)</strong>, <strong>IdP</strong> (např. Shibboleth/ADFS na VŠE, Microsoft Entra ID, Google, NIA), <strong>SP/RP</strong> (InSIS, Moodle…). Důvěra mezi IdP a SP se nastavuje předem (výměna metadat, certifikáty, registrace klienta). <strong>Federace</strong> = mnoho IdP a SP, kteří si navzájem důvěřují (eduID.cz, eduGAIN, eduroam).</li>
+</ul>
+<p><strong>Výhody:</strong> jedno silné přihlášení (MFA lze vynutit centrálně), méně hesel → méně jejich opakovaného používání, heslo vidí jen IdP (menší plocha pro phishing, aplikace ho nemohou vyzradit), centrální správa účtů a jejich rušení (odcházejícímu zaměstnanci se účet zablokuje na jednom místě), audit, pohodlí uživatele.</p>
+<p><strong>Nevýhody / rizika:</strong> <strong>jediný bod selhání</strong> (výpadek IdP = nic nefunguje), <strong>jediný bod kompromitace</strong> („klíče od království“ – ukradená relace nebo účet u IdP dává přístup ke všemu), phishing přihlašovací stránky IdP, soukromí (IdP ví, kam se přihlašujete – sledování; zmírňují párové pseudonymní identifikátory), složitost implementace (chyby ve validaci podpisů, XML signature wrapping), jednotné odhlášení (<em>single logout</em>) je obtížné.</p>
+<p><strong>Výhody podle přednášky:</strong> oddělení provozu aplikace od správy autentizace; útok na jednu aplikaci neprozradí hesla; méně jmen a hesel; úspora času; méně podpory (reset hesel); v některých řešeních i cloud a autorizace API.</p>
+<h3 id="3-1a-tri-urovne-autentizace-v-aplikacich">3.1a Tři úrovně autentizace v aplikacích<sup class="src"><a href="#zdroj-2" title="Přednáška 7">2</a></sup></h3>
+<ol>
+<li><strong>Každá aplikace má vlastní účty</strong> – snadno se programuje a instaluje; ale mnoho jmen/hesel, rušení účtů (na kterém serveru všude?), obtížně se doplňuje MFA nebo certifikáty.</li>
+<li><strong>Centralizovaná autentizace</strong> (LDAP, viz <a href="19-ldap-centralizovana-autentizace.html">otázka 19</a>) – stejná identita i verifikátor, jednodušší zakládání a rušení; ale uživatel musí <strong>důvěřovat tvůrcům všech aplikací</strong> (vidí heslo), útok na jednu aplikaci kompromituje údaje pro všechny, obtížně použitelné mimo organizaci, <strong>nepoužitelné pro cloud a API</strong> ani pro služby pro veřejnost (e-shopy).</li>
+<li><strong>SSO.</strong></li>
+</ol>
+<ul>
+<li>Jak aplikace drží přihlášení: IMAP – login po navázání spojení, odhlášení koncem TCP/TLS spojení (problémy: rozhraní pro automatizované hádání hesel, jak přidat MFA?, aplikace má uložené heslo → řeší OAuth2). Web: spojení po celou dobu relace neexistuje → HTTP autentizace (jméno + heslo s každým požadavkem) nebo <strong>session cookie</strong> (InSIS).</li>
+<li><strong>Typy SSO:</strong> (a) „webové“ přes cookies v rámci domény – LemonLDAP::NG, CAS (handler zachytí požadavek → přesměruje na portál → autentizace → SSO cookie s klíčem relace → handler ji ověří a předá aplikaci údaje v HTTP hlavičkách); výhody: heslo neunikne v aplikacích, snadno MFA; nevýhody: nefunguje mimo organizaci (cookies jsou vázané na doménu), ne pro API, ne pro veřejnost, není standardizované. (b) <strong>federované protokoly</strong> – SAML, OpenID Connect. (c) <strong>Kerberos</strong> – lokální sítě (Unix, Active Directory).</li>
+</ul>
+<p><strong>Historie<sup class="src"><a href="#zdroj-3" title="Přednáška – tabulka">3</a></sup>:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Protokol</th>
+<th>Rok</th>
+<th>Poznámka</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>SAML 2.0</td>
+<td>2002–2005</td>
+<td>Komplexní, firmy, cloud; neřeší API</td>
+</tr>
+<tr>
+<td>WS-Federation</td>
+<td>2009</td>
+<td>WS-*, zjednodušený SAML (Microsoft)</td>
+</tr>
+<tr>
+<td>OpenID (2.0)</td>
+<td>2005 (2006)</td>
+<td>Pro zákazníky; AOL 2007, Yahoo/Google 2008; dnes téměř nepoužívaný</td>
+</tr>
+<tr>
+<td>OAuth 1.0</td>
+<td>2007</td>
+<td>Autorizace API</td>
+</tr>
+<tr>
+<td>OAuth 2.0</td>
+<td>2012</td>
+<td>Google, Facebook</td>
+</tr>
+<tr>
+<td>OpenID Connect</td>
+<td>2014</td>
+<td>Autentizace nad OAuth 2.0</td>
+</tr>
+</tbody></table>
+<h3 id="3-2-saml-2-0-security-assertion-markup-language">3.2 SAML 2.0 (Security Assertion Markup Language)</h3>
+<ul>
+<li>Standard OASIS (2005), <strong>založený na XML</strong>, typický ve firmách a akademické sféře (Shibboleth, eduID.cz, NIA, ADFS).</li>
+<li><strong>Assertion</strong> = XML dokument podepsaný IdP (XML Signature) obsahující: Issuer, Subject (NameID), Conditions (NotBefore/NotOnOrAfter, Audience), <strong>AuthnStatement</strong> (kdy a jak se uživatel autentizoval – AuthnContextClassRef), <strong>AttributeStatement</strong> (e-mail, jméno, příslušnost…). Může být šifrovaný (XML Encryption).</li>
+<li>Bindings: HTTP-Redirect, <strong>HTTP-POST</strong>, Artifact. Profily: Web Browser SSO.</li>
+<li><strong>Tok iniciovaný SP:</strong><ol>
+<li>Uživatel otevře SP (InSIS) → není přihlášen.</li>
+<li>SP vytvoří <code>AuthnRequest</code> a <strong>přesměruje</strong> prohlížeč na IdP (případně přes discovery service / WAYF – „where are you from“).</li>
+<li>IdP uživatele autentizuje (heslo + MFA) – nebo využije existující relaci u IdP (to je ta část „SSO“).</li>
+<li>IdP vytvoří <strong>podepsanou SAML Response s Assertion</strong> a pošle ji přes prohlížeč (automaticky odesílaný HTML formulář, HTTP POST) na URL <strong>Assertion Consumer Service</strong> u SP.</li>
+<li>SP ověří podpis (certifikát IdP z metadat), audience, platnost, InResponseTo a poté vytvoří vlastní lokální relaci.</li>
+</ol>
+</li>
+<li>Komunikace mezi IdP a SP probíhá <strong>přes prohlížeč</strong> (<em>front channel</em>) – přímé spojení není potřeba.</li>
+<li>Bezpečnostní problémy: útoky XML Signature Wrapping, replay (používat ID, krátkou platnost), podpisy je nutné správně validovat.</li>
+</ul>
+<h3 id="3-3-oauth-2-0">3.3 OAuth 2.0</h3>
+<ul>
+<li>RFC 6749 (2012). <strong>Jde o rámec pro AUTORIZACI (delegaci), NIKOLI o autentizační protokol!</strong> Klasická zkoušková past.</li>
+<li>Problém: aplikace (např. služba pro tisk fotek) chce přistupovat k vašim fotkám u Googlu, <strong>aniž by dostala vaše heslo ke Googlu</strong>. OAuth jí dá omezený <strong>přístupový token</strong> (<em>access token</em>) s <strong>rozsahy</strong> (<em>scopes</em>, např. <code>photos.read</code>) na omezenou dobu.</li>
+<li>Role: <strong>Resource Owner</strong> (uživatel), <strong>Client</strong> (aplikace), <strong>Authorization Server</strong> (vydává tokeny), <strong>Resource Server</strong> (API, které drží data).</li>
+<li><strong>Authorization Code Grant (+ PKCE)</strong> – doporučený tok:<ol>
+<li>Klient přesměruje uživatele na autorizační server <code>/authorize?response_type=code&amp;client_id=…&amp;redirect_uri=…&amp;scope=…&amp;state=…&amp;code_challenge=…</code>.</li>
+<li>Uživatel se přihlásí a <strong>udělí souhlas</strong> s rozsahy.</li>
+<li>AS přesměruje zpět na <code>redirect_uri</code> s krátkodobým <strong>autorizačním kódem</strong> (+ <code>state</code> jako ochrana proti CSRF).</li>
+<li>Klient vymění kód (+ client secret / <code>code_verifier</code> u PKCE) za <strong>access token</strong> (+ refresh token) na <code>/token</code> přímým voláním po zadním kanálu (<em>back channel</em>).</li>
+<li>Klient volá API s <code>Authorization: Bearer &lt;access_token&gt;</code>.</li>
+</ol>
+</li>
+<li>Další granty: Client Credentials (stroj–stroj), Device Code (televize), Refresh Token; <strong>granty Implicit a Password (ROPC) jsou zastaralé</strong> (OAuth 2.1 / Security BCP).</li>
+<li>Tokeny: <strong>bearer tokeny</strong> – kdokoli je drží, může je použít (je nutné je chránit, TLS, krátká životnost); mohou být neprůhledné (<em>opaque</em>) nebo <strong>JWT</strong>. Tokeny vázané na odesílatele: DPoP, mTLS.</li>
+<li><strong>PKCE</strong> (<em>Proof Key for Code Exchange</em>) brání zachycení autorizačního kódu (mobilní aplikace, SPA).</li>
+<li><strong>Příklad z přednášky – WriteAPaper.com:</strong> aplikace pro psaní článků volá (a) famousquotes.com – volání na základě registrace aplikace, bez souhlasu uživatele; (b) documents.com – volání <strong>jménem uživatele</strong>, který povolí jen některé operace (vypsat, otevřít, vytvořit, aktualizovat dokument), ale ne smazat, změnit heslo či zrušit účet; mobilní verze aplikace může mít jiná oprávnění. Špatná řešení: dát aplikaci heslo; univerzální klíč; obtížně spravovatelné: zvláštní heslo/token pro každou aplikaci. Reálné příklady: diagrams.net, coggle.it.</li>
+<li><strong>Thunderbird + Office 365:</strong> klient si token pamatuje (např. 3 měsíce, prodlužuje se) – „Čtete poštu na mobilu? Kdy jste naposledy zadali heslo?“ Klient je jednoduchý, složitost je na AS a RS; AS klasifikuje aplikace (whitelist / greylist / blacklist). Nevýhoda OAuth 2: mnoho volitelných částí → nesrozumitelnost a nekompatibilita implementací.</li>
+</ul>
+<h3 id="3-4-openid-connect-oidc">3.4 OpenID Connect (OIDC)</h3>
+<ul>
+<li>2014, <strong>autentizační vrstva nad OAuth 2.0</strong>. Přidává <strong>ID Token</strong> – <strong>JWT</strong> (JSON Web Token, podepsaný JWS) vydaný <strong>OpenID Providerem</strong>, obsahující tvrzení (<em>claims</em>) o autentizaci: <code>iss</code> (vydavatel), <code>sub</code> (stabilní ID uživatele), <code>aud</code> (client_id), <code>exp</code>, <code>iat</code>, <code>nonce</code>, <code>auth_time</code>, <code>acr</code>/<code>amr</code> (úroveň záruky / použité metody), volitelně e-mail, jméno.</li>
+<li>Scope <code>openid</code> spouští OIDC; standardní scopes <code>profile</code>, <code>email</code>; <strong>UserInfo endpoint</strong>; <strong>Discovery</strong> (<code>/.well-known/openid-configuration</code>) a <strong>JWKS</strong> (veřejné klíče pro ověření podpisu); dynamická registrace klientů.</li>
+<li>Používá ho „Přihlásit se přes Google/Microsoft/Apple“, Entra ID, Keycloak a podporuje ho i NIA.</li>
+<li>Struktura JWT: <code>base64url(header).base64url(payload).base64url(signature)</code> – podepsaný, <strong>nešifrovaný</strong> (přečíst ho může kdokoli!).</li>
+<li>Tok podle přednášky: klient (RP) → OP; OP uživatele autentizuje; vrátí <strong>ID token</strong> a obvykle i <strong>access token</strong>; klient s access tokenem požádá o další údaje (UserInfo). Konfigurace VŠE: <code>https://login.microsoftonline.com/vse.onmicrosoft.com/.well-known/openid-configuration</code>.</li>
+</ul>
+<h3 id="3-4a-saml-a-federace-na-vse">3.4a SAML a federace na VŠE<sup class="src"><a href="#zdroj-4" title="Přednáška – příklady">4</a></sup></h3>
+<ul>
+<li>SAML přes HTTP POST, XML, předává atributy (e-mail, skupiny), podnikové prostředí; volba IdP – Shibboleth (CESNET), M365, NIA; souhlas s předáním údajů. SP musí mít certifikát IdP a IdP certifikát SP; podepisují (a mohou šifrovat) požadavky i odpovědi. Nevýhoda: <strong>neřeší API</strong>.</li>
+<li><strong>Shibboleth</strong> = SAML 2.0 + definované atributy + výběr IdP (discovery service); akademická federace <strong>eduID.cz</strong>; mezi každým IdP a SP se domlouvá autentizace a atributy; <strong>eduGAIN</strong> – nadstavba mezi federacemi, základní atributy se nemusí domlouvat. <strong>ADFS</strong> = SAML od Microsoftu (cvičení: přihlášení na adobe.com školním účtem a sledování přesměrování v DevTools).</li>
+<li>Služby VŠE přes SAML: tcs.cesnet.cz (osobní certifikáty), owncloud, filesender (CESNET), eduroam.vse.cz/heslo (nastavení hesla), M365, NIA.</li>
+<li>SAMLRequest v URL = base64 + deflate <code>AuthnRequest</code>; odpověď = XHTML formulář s <code>SAMLResponse</code>, který JavaScript odešle metodou POST na ACS.</li>
+</ul>
+<h3 id="3-5-srovnani">3.5 Srovnání</h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>SAML 2.0</th>
+<th>OAuth 2.0</th>
+<th>OpenID Connect</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Účel</td>
+<td>Autentizace (+ atributy)</td>
+<td><strong>Autorizace / delegovaný přístup</strong></td>
+<td>Autentizace nad OAuth</td>
+</tr>
+<tr>
+<td>Formát</td>
+<td>XML, XML Signature</td>
+<td>Tokeny (často JWT), JSON</td>
+<td>JSON, JWT ID token</td>
+</tr>
+<tr>
+<td>Typické použití</td>
+<td>Firemní/akademické webové SSO, federace</td>
+<td>Přístup aplikací třetích stran k API</td>
+<td>Moderní přihlašování na webu a v mobilu</td>
+</tr>
+<tr>
+<td>Vhodnost pro mobil/SPA</td>
+<td>Slabá</td>
+<td>Dobrá</td>
+<td>Dobrá</td>
+</tr>
+</tbody></table>
+<p>Další SSO: <strong>Kerberos</strong> (doména Windows/AD – tikety, TGT, SSO v intranetu), CAS, WS-Federation.</p>
+<h3 id="osnova-odpovedi">Osnova odpovědi</h3>
+<p>Definice + role (IdP/SP, assertion) → výhody/nevýhody + bezpečnost (SPOF, MFA, phishing) → 3 úrovně (vlastní účty / centralizovaná / SSO), „InSIS není SSO“ → typy SSO (cookies, federace, Kerberos) → tok SAML (nakreslit) → OAuth2 (autorizace! role, code flow, tokeny, scopes, PKCE) → OIDC (ID token, claims v JWT) → srovnání → praxe: přihlášení na VŠE, NIA používá SAML.</p>
+<h3 id="pravdepodobne-doplnujici-otazky">Pravděpodobné doplňující otázky</h3>
+<ul>
+<li><em>Je OAuth2 autentizační protokol?</em> Ne – delegace autorizace; autentizaci přidává OIDC.</li>
+<li><em>Proč SAML assertion nese prohlížeč, a ne přímé volání mezi servery?</em> SP a IdP se nemusí navzájem vidět; front channel; integritu chrání podpis.</li>
+<li><em>Jaké je riziko bearer tokenu?</em> Krádež = vydávání se za uživatele.</li>
+<li><em>Je přihlášení přes NIA SSO?</em> Ano – federované SSO, SAML 2.0 (viz Příloha A).</li>
+<li><em>Je InSIS SSO?</em> Ne – je to aplikace; SSO je přihlášení do ní přes M365/NIA.</li>
+<li><em>Proč nestačí SSO přes cookies (LemonLDAP, CAS) pro cloud?</em> Cookies jsou vázané na doménu, nefunguje mimo organizaci ani pro API.</li>
+<li><em>Proč Thunderbird po přihlášení k O365 nepotřebuje heslo?</em> Má uložený OAuth 2 refresh token.</li>
+</ul>
+
+<section class="sources" id="zdroje">
+<h2>Zdroje</h2>
+<p>Čísla v textu odkazují na tento seznam. Přednášky a cvičení: <a href="https://4bis.vse.cz/" rel="noopener">4bis.vse.cz</a>.</p>
+<ol>
+<li id="zdroj-1">Přednáška – slide</li>
+<li id="zdroj-2">Přednáška 7</li>
+<li id="zdroj-3">Přednáška – tabulka</li>
+<li id="zdroj-4">Přednáška – příklady</li>
+</ol>
+</section>
+<nav class="pager"><a class="prev" href="02-distribuce-klicu.html"><small>← Předchozí</small>2. Distribuce klíčů</a><a class="next" href="04-proxy-servery-ids-a-ips.html"><small>Další →</small>4. Proxy servery, IDS a IPS</a></nav>
+</main>
+<script>
+addEventListener('beforeprint',function(){document.querySelectorAll('details').forEach(function(d){if(!d.open){d.setAttribute('data-was-closed','');d.open=true}})});
+addEventListener('afterprint',function(){document.querySelectorAll('details[data-was-closed]').forEach(function(d){d.open=false;d.removeAttribute('data-was-closed')})});
+</script>
+</body>
+</html>

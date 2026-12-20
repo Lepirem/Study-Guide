@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>11. Hašovací funkce, ověřování integrity zpráv – 4SA313 (4BIS) – podrobně</title>
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body>
+<header class="topbar">
+<a href="../../../index.html">Studijní hub</a> › <a href="../../index.html">4SA313</a> › <span>Podrobná verze</span> › <span>Otázka 11</span> · <a href="../pruvodce.html#otazka-11">v celém průvodci</a>
+<span class="spacer"></span>
+<a class="btn fb" href="https://github.com/Lepirem/Study-Guide/issues/new?template=zpetna-vazba.yml&amp;title=%5B11.+Ha%C5%A1ovac%C3%AD+funkce%2C+ov%C4%9B%C5%99ov%C3%A1n%C3%AD+integrity+zpr%C3%A1v+%E2%80%93+4SA313+%284BIS%29+%E2%80%93+podrobn%C4%9B%5D+&amp;stranka=https%3A%2F%2Flepirem.github.io%2FStudy-Guide%2F4sa313%2Fpodrobne%2Fotazky%2F11-hasovaci-funkce-overovani-integrity-zprav.html" target="_blank" rel="noopener" title="Nahlásit chybu, navrhnout zlepšení nebo poslat materiál k revizi (otevře GitHub)">💬 Zpětná vazba</a>
+<button class="pdf" type="button" onclick="window.print()" title="Otevře tisk – jako tiskárnu zvolte „Uložit jako PDF“">⤓ Uložit jako PDF</button>
+</header>
+<main>
+<p class="archive-note">📚 <strong>Podrobná verze (archiv).</strong> Obsahuje víc detailů, než je ke zkoušce potřeba – slouží k dohledání souvislostí. Na přípravu použij <a href="../../otazky/11-hasovaci-funkce-overovani-integrity-zprav.html">zkrácenou verzi</a>.</p>
+<h2 id="otazka-11"><a class="toc-back" href="../../index.html#otazky" title="Zpět na seznam otázek">11. Hašovací funkce, ověřování integrity zpráv</a></h2>
+<blockquote>
+<p><em>Kryptografické hašovací funkce – vlastnosti, používané protokoly. Integrita přenášených zpráv. Kód ověření zprávy (MAC). Integrita zašifrovaných zpráv. AEAD.</em></p>
+</blockquote>
+<details class="terms"><summary>Vysvětlivky – pojmy a zkratky</summary>
+
+<ul>
+<li><strong>Hash</strong> (otisk, digest) – výstup hashovací funkce pevné délky; <strong>kryptografická hashovací funkce</strong> – navíc jednosměrná a odolná proti kolizím.</li>
+<li><strong>Preimage / second preimage / collision resistance</strong> – odolnost proti nalezení vzoru / druhého vzoru / kolize.</li>
+<li><strong>Narozeninový paradox</strong> – kolize se najde už po cca √N pokusech.</li>
+<li><strong>MD5, SHA-1, SHA-2, SHA-3, BLAKE2, SHAKE</strong> – hashovací funkce; <strong>Merkle–Damgård / sponge</strong> – konstrukce.</li>
+<li><strong>Length extension</strong> – útok na <code>H(tajemství‖zpráva)</code>: útočník připojí data bez znalosti tajemství.</li>
+<li><strong>MAC</strong> (Message Authentication Code) – kontrolní kód s tajným klíčem; <strong>HMAC</strong> (hash-based MAC), <strong>CMAC</strong> (z blokové šifry), <strong>UMAC</strong>, <strong>Poly1305</strong>, <strong>GMAC</strong>.</li>
+<li><strong>EtM / MtE / E&amp;M</strong> – Encrypt-then-MAC / MAC-then-Encrypt / Encrypt-and-MAC.</li>
+<li><strong>AEAD</strong>, <strong>AD</strong> (associated data – autentizovaná, ale nešifrovaná data), <strong>tag</strong> (autentizační značka).</li>
+<li><strong>Commitment scheme</strong> – schéma závazku (zavážu se k hodnotě, prozradím ji později).</li>
+<li><strong>SRI</strong> (Subresource Integrity) – atribut <code>integrity</code> v HTML; <strong>CRC</strong> – kontrolní součet proti náhodným chybám.</li>
+</ul>
+</details>
+
+<h3 id="11-1-kryptograficke-hashovaci-funkce">11.1 Kryptografické hashovací funkce</h3>
+<p>Funkce <strong>h = H(m)</strong>, která zobrazuje vstup <strong>libovolné délky</strong> na výstup <strong>pevné délky</strong> (<em>digest</em>, otisk, hash); deterministická, rychle spočitatelná, <strong>bez klíče</strong>.</p>
+<p><strong>Bezpečnostní vlastnosti</strong> (znejte přesně všechny tři + cenu útoku):</p>
+<ol>
+<li><strong>Odolnost vůči nalezení vzoru</strong> (<em>preimage resistance</em>, jednosměrnost) – pro dané h je výpočetně nemožné najít jakékoli m takové, že H(m) = h. Cena obecného útoku ≈ <strong>2ⁿ</strong>.</li>
+<li><strong>Odolnost vůči nalezení druhého vzoru</strong> (<em>second preimage resistance</em>, slabá bezkoliznost) – pro dané m₁ je nemožné najít m₂ ≠ m₁ takové, že H(m₁) = H(m₂). ≈ <strong>2ⁿ</strong>.</li>
+<li><strong>Odolnost vůči kolizím</strong> (<em>collision resistance</em>, silná bezkoliznost) – je nemožné najít <strong>jakoukoli</strong> dvojici m₁ ≠ m₂ takovou, že H(m₁) = H(m₂). Kvůli <strong>narozeninovému paradoxu</strong> stojí obecný útok jen ≈ <strong>2ⁿ⁄²</strong> → SHA-256 dává 128bitovou bezpečnost proti kolizím.</li>
+</ol>
+<ul>
+<li>Navíc: <strong>lavinový efekt</strong> (změna 1 bitu → změní se cca 50 % výstupních bitů), pseudonáhodnost, pevná délka výstupu.</li>
+<li>Kolize vždy <em>existují</em> (Dirichletův princip – nekonečně mnoho vstupů, konečně mnoho výstupů); jde o to, že je nelze <em>najít</em>.</li>
+</ul>
+<p><strong>Narozeninový paradox</strong>: ve skupině 23 lidí je P(dva mají narozeniny ve stejný den) &gt; 50 %. Obecně stačí cca √N vzorků k nalezení kolize mezi N hodnotami.</p>
+<p><strong>Algoritmy:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Algoritmus</th>
+<th>Výstup</th>
+<th>Stav</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>MD5</td>
+<td>128 b</td>
+<td><strong>Prolomený</strong> – kolize za sekundy (malware Flame podvrhl certifikát Microsoftu 2012, falešná CA 2008). Nepoužívat.</td>
+</tr>
+<tr>
+<td>SHA-1</td>
+<td>160 b</td>
+<td><strong>Prolomený</strong> – SHAttered (Google 2017, první kolize – dva PDF soubory), kolize s volitelným prefixem 2020 („SHA-1 is a Shambles“). Zastaralý (git stále přechází jinam).</td>
+</tr>
+<tr>
+<td><strong>SHA-2</strong> (SHA-224/256/384/512)</td>
+<td>224–512 b</td>
+<td>Bezpečný, nejpoužívanější (TLS certifikáty, Bitcoin, podepisování kódu). Konstrukce Merkle–Damgård → <strong>length extension útok</strong> (proto nepoužívat <code>H(klíč‖zpráva)</code> jako MAC).</td>
+</tr>
+<tr>
+<td><strong>SHA-3</strong> (Keccak, 2015)</td>
+<td>224–512 b, + SHAKE XOF</td>
+<td>Bezpečný; <strong>houbová konstrukce</strong> (<em>sponge</em>), odlišný návrh → záloha za SHA-2, bez length extension.</td>
+</tr>
+<tr>
+<td>BLAKE2/BLAKE3</td>
+<td>proměnný</td>
+<td>Bezpečné, rychlé (WireGuard, Argon2).</td>
+</tr>
+</tbody></table>
+<p><strong>Tabulka podle přednášky:</strong> MD5 – 128 b, 1992, nedoporučuje se od 1996; SHA-1 – 160 b, 1995, nedoporučuje se od 2011; SHA-2 – 256/384/512 b, 2001, NIST; SHA-3 – 2015, NIST; SHAKE (volitelná délka výstupu) a cSHAKE (+ dodatečný vstup) – 2015; BLAKE2 – 256/512 b, 2012 (WireGuard); Whirlpool – 512 b, 2004, ISO (TrueCrypt). <strong>NÚKIB doporučuje SHA-2, SHA-3, BLAKE2, Whirlpool.</strong></p>
+<p><strong>Skutečná síla SHA-1<sup class="src"><a href="#zdroj-1" title="Přednáška">1</a></sup>:</strong> preimage ideálně 160 b, reálně ~150 b; second preimage reálně <strong>105–110 b</strong> (minimálně jako kolize, ideálně jako preimage); kolize ideálně 80 b, reálně <strong>61 b</strong> (<em>SHA-1 is a Shambles</em>, 2^61,2), kolize se zvoleným prefixem 63 b (2^63,4).</p>
+<p><strong>Proč jsou kolize nebezpečné<sup class="src"><a href="#zdroj-1" title="Přednáška">1</a></sup>:</strong> útočník připraví <strong>dvě žádosti o certifikát (CSR)</strong> se stejným hashem, ale různým jménem – např. <code>CN=bis121.vse.cz</code> (svůj server, CA ho ověří) a <code>CN=bis.vse.cz</code> → podpis CA na první platí i pro druhou. Tak vznikla v roce 2008 <strong>falešná CA</strong> díky kolizi MD5.</p>
+<p><strong>Použití:</strong> kontrola integrity (kontrolní součty stahovaných souborů – jen pokud hash pochází z důvěryhodného zdroje!), <strong>digitální podpisy</strong> (nejdřív hashovat, pak podepsat), <strong>HMAC</strong>, <strong>ukládání hesel</strong> (se solí + pomalou KDF – <a href="16-hesla.html">otázka 16</a>), <strong>KDF</strong>, commitmenty, <strong>Merkleovy stromy</strong> (git, blockchain, Certificate Transparency), proof-of-work, deduplikace, otisky klíčů/certifikátů (SSH fingerprint SHA256:…), digitální forenzní analýza, PRNG, <strong>časová razítka</strong> (TSA razítkuje hash), integrita souborů v HIDS.</p>
+<p>Další použití z přednášky: zjišťování změn souborů při zálohování; <strong>ID commitu</strong> v gitu a Mercurialu; BitTorrent magnet link; <strong>UUID typu 5</strong> (SHA-1 ze jména); rychlé vyhledávání (Java <code>hashCode()</code> – ta ale <strong>není</strong> kryptografická). Ukázka: <code>openssl dgst -sha256</code> pro „hello“ a „hellp“ – úplně jiné výstupy (lavinový/„motýlí“ efekt), výstup vypadá náhodně. SRI v HTML: <code>&lt;script src=&quot;…&quot; integrity=&quot;sha256-…&quot;&gt;</code>.</p>
+<h3 id="11-1a-schema-zavazku-commitment-scheme-prednaska-2">11.1a Schéma závazku (<em>commitment scheme</em>) – přednáška 2</h3>
+<p><strong>Házení mincí přes internet:</strong> (1) Alice se zaváže – pošle Bobovi <strong>hash své volby</strong> („orel“); (2) Bob hodí mincí a oznámí výsledek; (3) Alice odhalí volbu, Bob ověří hash.</p>
+<ul>
+<li>Bob může podvádět: spočítá hash „orel“ i „panna“ a porovná → Alice proto přidá <strong>náhodnou sůl</strong> a pošle ji až ve 3. kroku: H(sůl ‖ volba).</li>
+<li>Vazba na vlastnosti hashe: (1) <strong>preimage</strong> – u krátkého vstupu (2 možnosti) je nutná sůl, jinak se vzor najde zkoušením; (2) <strong>second preimage</strong> – Alice nemůže ve 3. kroku vytvořit jinou zprávu se stejným hashem; (3) <strong>kolize</strong> – Alice si nemůže předem připravit dvě zprávy (různé volby i soli) se stejným hashem.</li>
+<li>Další použití: kostky, karty, sázky, tajné hlasování, aukce. Otázka lektora: <em>Je přihlašování heslem schéma závazku?</em> (Uložený hash hesla se solí je vlastně „závazek“ k heslu – ověřuje se při odhalení; rozdíl je, že heslo se odhaluje opakovaně a serveru.)</li>
+</ul>
+<p><strong>Protokoly využívající hashe:</strong> TLS (hash přepisu handshaku, HKDF, podpisy, HMAC v ≤ 1.2), SSH (exchange hash, HMAC), IPsec, PGP, certifikáty X.509 (algoritmus podpisu sha256WithRSAEncryption), DNSSEC, Bitcoin, git, SRI (Subresource Integrity v HTML).</p>
+<h3 id="11-2-integrita-prenasenych-zprav">11.2 Integrita přenášených zpráv</h3>
+<ul>
+<li><strong>Náhodné chyby</strong> (šum) – kontrolní součty, <strong>CRC</strong>, parita – ty jsou ale lineární a <strong>bez klíče</strong>, útočník může data změnit a součet přepočítat (WEP používal CRC-32 – triviálně padělatelné).</li>
+<li><strong>Samotný hash proti aktivnímu útočníkovi nestačí</strong>: když Mallory zprávu změní, prostě hash přepočítá. Hash chrání integritu jen tehdy, je-li sám doručen <strong>autentickým kanálem</strong> (např. zveřejněn na webu s HTTPS, podepsán).</li>
+<li>Proti úmyslné změně je potřeba <strong>tajemství</strong> (MAC – symetrický klíč) nebo <strong>soukromý klíč</strong> (digitální podpis).</li>
+<li>Obrázky z přednášky: Alice pošle Bobovi dokument + hash; Eve dokument změní a hash přepočítá → „též se rovnají!“. MAC se sdíleným tajemstvím = integrita + autenticita; jinak digitální podpis; u šifrování AEAD. <strong>Notář nedokáže rozhodnout, který z držitelů sdíleného klíče je autor</strong> → MAC bez nepopiratelnosti.</li>
+<li>Otázky, na které musí odpovědět příjemce zašifrované zprávy<sup class="src"><a href="#zdroj-1" title="Přednáška">1</a></sup>: nepřepsala se část? nepromíchaly se bloky? přenesla se celá? nebyla zaměněna za jinou? dešifroval jsem správným klíčem (u binárních dat to nepoznám)? poslala ji oprávněná osoba? → řeší <strong>MAC / AEAD</strong>.</li>
+</ul>
+<h3 id="11-3-mac-kod-overeni-zpravy-message-authentication-code">11.3 MAC – kód ověření zprávy (<em>Message Authentication Code</em>)</h3>
+<ul>
+<li><strong>tag = MAC(K, m)</strong>; příjemce se stejným klíčem tag přepočítá a porovná (<strong>v konstantním čase</strong> – kvůli časovým útokům).</li>
+<li>Poskytuje <strong>integritu + autentizaci původu dat</strong> (tag mohl vytvořit jen někdo, kdo zná K).</li>
+<li><strong>Neposkytuje</strong> <strong>neodmítnutelnost</strong> (K mají obě strany) ani důvěrnost.</li>
+<li>Bezpečnostní vlastnost: <strong>nepadělatelnost</strong> (EUF-CMA) – bez K je nemožné vytvořit platný tag pro novou zprávu, ani po zhlédnutí mnoha dvojic zpráva–tag.</li>
+<li>Replay: samotný MAC opakovanému přehrání nebrání → přidat pořadová čísla / časová razítka / nonce.</li>
+<li>Konstrukce:<ul>
+<li><strong>HMAC</strong> (RFC 2104): <code>HMAC(K,m) = H((K ⊕ opad) ‖ H((K ⊕ ipad) ‖ m))</code> – vnořené hashování, odolné proti length extension; HMAC-SHA256 se používá v TLS 1.2, JWT (HS256), TOTP (dokonce HMAC-SHA1 je stále v pořádku – HMAC nepotřebuje odolnost vůči kolizím), IPsec, SSH.</li>
+<li><strong>CMAC / CBC-MAC</strong> – založené na blokové šifře (AES-CMAC).</li>
+<li><strong>GMAC</strong> (z GCM), <strong>Poly1305</strong> (jednorázový MAC spolu s ChaCha20), KMAC (SHA-3).</li>
+</ul>
+</li>
+<li>Proč ne <code>H(K‖m)</code>? Length extension u hashů typu Merkle–Damgård umožní útočníkovi připojit data a spočítat platný tag. Přednáška: týká se MD5, SHA-1, SHA-2; útočník zná H(secret ‖ m) a délku → spočítá H(secret ‖ m ‖ padding ‖ přílepek) – např. hash v URL nebo v session cookie; nástroj <em>hash_extender</em>. Obrana: schválené MAC (HMAC). „Don&#39;t create your own crypto.“</li>
+<li><strong>MAC algoritmy podle přednášky:</strong> HMAC; <strong>CMAC</strong> (z výstupů blokové šifry); <strong>UMAC</strong> (RFC 4418, univerzální hash); <strong>Poly1305</strong> (RFC 7905, 8439 – v TLS 1.2 i 1.3); AEAD módy.</li>
+</ul>
+<h3 id="11-4-integrita-zasifrovanych-zprav">11.4 Integrita zašifrovaných zpráv</h3>
+<p>Šifrování ≠ integrita (malleability, padding oracle). Kombinace šifrování + MAC – tři přístupy:</p>
+<ol>
+<li><strong>Encrypt-then-MAC (EtM)</strong>: C = E(K₁, P), T = MAC(K₂, C). Příjemce ověří tag <strong>před</strong> dešifrováním → upravený šifrový text odmítne, aniž by se ho dotkl. <strong>Prokazatelně bezpečné, doporučené</strong> (IPsec ESP, RFC 7366 pro TLS).</li>
+<li><strong>MAC-then-Encrypt (MtE)</strong>: T = MAC(P), C = E(P ‖ T). Používáno v TLS ≤ 1.2 (sady s CBC) → umožnilo <strong>padding oracle útoky</strong> (Lucky13, POODLE).</li>
+<li><strong>Encrypt-and-MAC (E&amp;M)</strong>: C = E(P), T = MAC(P) posílané zvlášť – MAC otevřeného textu může prozradit informace (deterministický MAC prozradí shodné zprávy). Původně používáno v SSH.</li>
+</ol>
+<ul>
+<li>Pro šifrování a MAC používejte <strong>oddělené klíče</strong>.</li>
+<li><strong>Podle přednášky:</strong> MtE = SSL/TLS &lt; 1.3, lze zneužít i k DoS (+ padding oracle); <strong>EtM = IPsec, SSH (MAC <code>…-etm</code>) – jediná varianta schválená NÚKIB</strong>; E&amp;M = SSH (původně). <strong>Současné doporučení: nepoužívat žádnou z kombinací, ale AEAD.</strong></li>
+</ul>
+<h3 id="11-5-aead-authenticated-encryption-with-associated-data">11.5 AEAD – Authenticated Encryption with Associated Data</h3>
+<ul>
+<li>Jediné primitivum/mód poskytující <strong>důvěrnost + integritu + autenticitu</strong>, navržené tak, aby se těžko používalo chybně.</li>
+<li>Rozhraní: <code>Encrypt(K, nonce, plaintext, AD) → (ciphertext, tag)</code>; <code>Decrypt(K, nonce, ciphertext, AD, tag) → plaintext nebo ⊥ (FAIL)</code>. Dešifrování <strong>celé selže</strong>, pokud bylo cokoli změněno.</li>
+<li><strong>Asociovaná data (AD)</strong> – data, která musí být <strong>autentizována, ale ne šifrována</strong> – např. hlavičky paketů, pořadová čísla, verze protokolu, směrovací informace (musí je umět číst routery, ale manipulace s nimi musí být odhalena).</li>
+<li>Algoritmy: <strong>AES-GCM</strong> (nejrozšířenější, HW akcelerace), <strong>ChaCha20-Poly1305</strong> (rychlý softwarově, mobily; TLS 1.3, WireGuard, SSH), AES-CCM (IoT, WPA2), AES-OCB, AES-GCM-SIV (odolný vůči chybnému použití nonce), AEGIS, Ascon (standard NIST pro lehkou kryptografii 2023).</li>
+<li><strong>TLS 1.3 povoluje jen AEAD šifry</strong>: TLS_AES_128_GCM_SHA256, TLS_AES_256_GCM_SHA384, TLS_CHACHA20_POLY1305_SHA256.</li>
+<li>Úskalí: <strong>unikátnost nonce</strong> je kritická.</li>
+<li><strong>GCM detailně<sup class="src"><a href="#zdroj-1" title="Přednáška">1</a></sup>:</strong> vstupy – klíč K (128/256 b), <strong>nonce 96 b</strong> (nesmí se opakovat), otevřený text, autentizovaná data; 32bitový čítač; autentizační klíč <strong>H = E_K(0¹²⁸)</strong> → není nutné přenášet dva klíče; výstup – šifrové bloky + <strong>authTag</strong>. <strong>CCM</strong> – IPsec, TLS 1.2. <strong>ChaCha20-Poly1305:</strong> klíč 256 b, nonce 96 b, čítač 32 b; jednorázový klíč pro Poly1305 se vezme z bloku keystreamu s čítačem 0; AD se předávají otevřeně.</li>
+</ul>
+<h3 id="osnova-odpovedi">Osnova odpovědi</h3>
+<p>Definice hashe → 3 vlastnosti (s cenami 2ⁿ / 2ⁿ⁄², narozeninový paradox) → algoritmy a jejich stav (MD5/SHA-1 prolomené, SHA-2, SHA-3) → použití a protokoly → integrita: CRC vs. hash vs. s klíčem → MAC (definice, vzorec HMAC, vlastnosti, žádná neodmítnutelnost) → kombinace se šifrováním (EtM nejlepší, MtE padding oracle) → AEAD (rozhraní, význam AD, GCM, ChaCha20-Poly1305, TLS 1.3).</p>
+<h3 id="pravdepodobne-doplnujici-otazky">Pravděpodobné doplňující otázky</h3>
+<ul>
+<li><em>Proč je cena nalezení kolize 2ⁿ⁄²?</em> Narozeninový paradox.</li>
+<li><em>Rozdíl mezi MAC a podpisem?</em> Symetrický vs. asymetrický; podpis = neodmítnutelnost, ověřit ho může kdokoli s veřejným klíčem.</li>
+<li><em>Co jsou asociovaná data v TLS?</em> Hlavička záznamu (typ, verze, délka) / pořadové číslo.</li>
+<li><em>Jak si zahrát „panna nebo orel“ přes internet?</em> Schéma závazku s náhodnou solí.</li>
+<li><em>Proč nestačí hash v URL jako ochrana parametrů?</em> Length extension → HMAC.</li>
+<li><em>Která kombinace šifrování a MAC je správná?</em> EtM (jediná schválená NÚKIB), ale dnes AEAD.</li>
+<li><em>Jak lze zneužít kolizi hashe u certifikátů?</em> Dvě CSR se stejným hashem (falešná CA 2008, MD5).</li>
+</ul>
+
+<section class="sources" id="zdroje">
+<h2>Zdroje</h2>
+<p>Čísla v textu odkazují na tento seznam. Přednášky a cvičení: <a href="https://4bis.vse.cz/" rel="noopener">4bis.vse.cz</a>.</p>
+<ol>
+<li id="zdroj-1">Přednáška</li>
+</ol>
+</section>
+<nav class="pager"><a class="prev" href="10-sifrovani-se-sdilenym-klicem.html"><small>← Předchozí</small>10. Šifrování se sdíleným klíčem</a><a class="next" href="12-asymetricka-kryptografie.html"><small>Další →</small>12. Asymetrická kryptografie</a></nav>
+</main>
+<script>
+addEventListener('beforeprint',function(){document.querySelectorAll('details').forEach(function(d){if(!d.open){d.setAttribute('data-was-closed','');d.open=true}})});
+addEventListener('afterprint',function(){document.querySelectorAll('details[data-was-closed]').forEach(function(d){d.open=false;d.removeAttribute('data-was-closed')})});
+</script>
+</body>
+</html>

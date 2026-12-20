@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>10. Šifrování se sdíleným klíčem – 4SA313 (4BIS) – podrobně</title>
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body>
+<header class="topbar">
+<a href="../../../index.html">Studijní hub</a> › <a href="../../index.html">4SA313</a> › <span>Podrobná verze</span> › <span>Otázka 10</span> · <a href="../pruvodce.html#otazka-10">v celém průvodci</a>
+<span class="spacer"></span>
+<a class="btn fb" href="https://github.com/Lepirem/Study-Guide/issues/new?template=zpetna-vazba.yml&amp;title=%5B10.+%C5%A0ifrov%C3%A1n%C3%AD+se+sd%C3%ADlen%C3%BDm+kl%C3%AD%C4%8Dem+%E2%80%93+4SA313+%284BIS%29+%E2%80%93+podrobn%C4%9B%5D+&amp;stranka=https%3A%2F%2Flepirem.github.io%2FStudy-Guide%2F4sa313%2Fpodrobne%2Fotazky%2F10-sifrovani-se-sdilenym-klicem.html" target="_blank" rel="noopener" title="Nahlásit chybu, navrhnout zlepšení nebo poslat materiál k revizi (otevře GitHub)">💬 Zpětná vazba</a>
+<button class="pdf" type="button" onclick="window.print()" title="Otevře tisk – jako tiskárnu zvolte „Uložit jako PDF“">⤓ Uložit jako PDF</button>
+</header>
+<main>
+<p class="archive-note">📚 <strong>Podrobná verze (archiv).</strong> Obsahuje víc detailů, než je ke zkoušce potřeba – slouží k dohledání souvislostí. Na přípravu použij <a href="../../otazky/10-sifrovani-se-sdilenym-klicem.html">zkrácenou verzi</a>.</p>
+<h2 id="otazka-10"><a class="toc-back" href="../../index.html#otazky" title="Zpět na seznam otázek">10. Šifrování se sdíleným klíčem</a></h2>
+<blockquote>
+<p><em>Proudové šifry, operace XOR, Vernamova šifra. Symetrické šifry blokové, substituce a permutace (transpozice). Módy blokových šifer, inicializační vektor.</em></p>
+</blockquote>
+<details class="terms"><summary>Vysvětlivky – pojmy a zkratky</summary>
+
+<ul>
+<li><strong>Symetrický / sdílený / tajný klíč</strong>, <strong>session key</strong> (klíč sezení).</li>
+<li><strong>XOR</strong> (⊕, exclusive OR) – sčítání bitů modulo 2.</li>
+<li><strong>OTP</strong> (One-Time Pad) – jednorázová tabulka; <strong>Vernamova šifra</strong>; <strong>perfect secrecy</strong> – dokonalá (informačně-teoretická) bezpečnost.</li>
+<li><strong>Keystream</strong> – proud klíče; <strong>proudová šifra</strong> (stream cipher) vs. <strong>bloková šifra</strong> (block cipher).</li>
+<li><strong>Konfuze / difuze</strong> (Shannon), <strong>S-box / P-box</strong>, <strong>runda</strong> (kolo), <strong>rundovní klíč</strong> (round key), <strong>Feistelova síť</strong>, <strong>SPN</strong> (substitučně-permutační síť).</li>
+<li><strong>DES / 3DES / AES</strong> – Data / Triple Data / Advanced Encryption Standard; <strong>AES-NI</strong> – instrukce CPU pro AES.</li>
+<li><strong>Mód</strong> (mode of operation): <strong>ECB, CBC, CFB, OFB, CTR, GCM, CCM, XTS</strong>.</li>
+<li><strong>IV</strong> (inicializační vektor), <strong>nonce</strong>, <strong>padding</strong> (výplň, PKCS#7).</li>
+<li><strong>AEAD</strong> – Authenticated Encryption with Associated Data (šifrování + integrita).</li>
+<li><strong>Malleability</strong> (tvárnost) – změnu šifrového textu lze předvídatelně promítnout do otevřeného textu.</li>
+</ul>
+</details>
+
+<h3 id="10-1-zaklady-symetricke-kryptografie">10.1 Základy symetrické kryptografie</h3>
+<p>Stejný klíč pro šifrování i dešifrování (sdílené tajemství). <strong>Rychlá</strong> (hardwarové AES-NI: GB/s), malé klíče (128/256 bitů), používá se pro objemná data. Problém: distribuce klíčů (<a href="02-distribuce-klicu.html">otázka 2</a>). Dvě rodiny: <strong>proudové</strong> a <strong>blokové</strong> šifry.</p>
+<ul>
+<li>Přednáška: požadavky – <strong>bezpečný a veřejný algoritmus</strong>, klíč známý jen oprávněným → potřeba <strong>tajného kanálu pro distribuci klíče</strong>. <strong>Doporučení dnes: používat JEN AEAD</strong> – <code>AES_128_GCM</code>, <code>AES_256_GCM</code>, <code>CHACHA20_POLY1305</code>, <code>AES_128_CCM</code>.</li>
+<li>Úvodní příklad přednášky 2: e-mail Microsoftu (září 2025) – od 20. 10. 2025 přijímá M365 jen TLS 1.3 (AES_256/128_GCM) a TLS 1.2 ECDHE_RSA s AES GCM/CBC a SHA256/384. Umějte ho „přečíst“: hash SHA-256/384, symetrická šifra AES-128/256 v GCM/CBC, asymetrická kryptografie pro autentizaci a výměnu klíčů. <em>„O kolik je 256 bezpečnější než 128?“</em> (o 2¹²⁸×, ale 128 už je za hranicí hrubé síly – viz 12.4).</li>
+</ul>
+<h3 id="10-2-xor">10.2 XOR</h3>
+<ul>
+<li>Výlučné NEBO (<em>exclusive OR</em>): <code>0⊕0=0, 0⊕1=1, 1⊕0=1, 1⊕1=0</code> (bitové sčítání modulo 2).</li>
+<li>Vlastnosti: <strong>sám sobě inverzí</strong> (A⊕K⊕K = A), komutativní, asociativní, A⊕0 = A, A⊕A = 0.</li>
+<li>Proč se používá: šifrování a dešifrování je <strong>stejná operace</strong> (C = P⊕K, P = C⊕K); je-li K rovnoměrně náhodný, je i C rovnoměrně náhodné a o P nic neprozrazuje (každý výstupní bit je stejně pravděpodobný bez ohledu na vstup).</li>
+<li>Nebezpečí: <strong>opakované použití klíče</strong>: C₁⊕C₂ = P₁⊕P₂ → klíč se vyruší, otevřené texty lze získat metodou crib-dragging (statistika jazyka). Také <strong>malleability</strong> (tvárnost): překlopení bitu v C překlopí stejný bit v P → útočník může otevřený text předvídatelně změnit bez znalosti klíče → je potřeba MAC/AEAD.</li>
+</ul>
+<h3 id="10-3-vernamova-sifra-a-jednorazova-tabulka-one-time-pad">10.3 Vernamova šifra a jednorázová tabulka (<em>One-Time Pad</em>)</h3>
+<ul>
+<li><strong>Gilbert Vernam (1917)</strong> – šifra pro dálnopis: bity otevřeného textu se XORují s bity klíčové pásky. <strong>Joseph Mauborgne</strong> doplnil: klíč musí být <strong>náhodný</strong> a <strong>použitý jen jednou</strong> → <strong>One-Time Pad (OTP)</strong>.</li>
+<li><strong>Claude Shannon (1949)</strong> dokázal, že OTP má <strong>dokonalou bezpečnost</strong> (<em>perfect secrecy</em>, informačně-teoretická bezpečnost): šifrový text neposkytuje o otevřeném textu žádnou informaci ani útočníkovi s neomezeným výpočetním výkonem – každý otevřený text stejné délky je stejně pravděpodobný.</li>
+<li>Podmínky (musí platit všechny!): klíč je <strong>skutečně náhodný</strong>, <strong>alespoň tak dlouhý jako zpráva</strong>, <strong>nikdy znovu nepoužitý</strong> (ani částečně), utajený.</li>
+<li>Nepraktické: distribuovat klíč dlouhý jako všechna data, která kdy pošlete – problém distribuce klíčů v nejčistší podobě. Historicky použito pro horkou linku Moskva–Washington, u špionů (číselné stanice). <strong>Projekt Venona</strong> – Sověti tabulky použili opakovaně → USA zprávy dešifrovaly.</li>
+<li>Shannon také ukázal, že dokonalá bezpečnost vyžaduje entropii klíče ≥ entropii zprávy.</li>
+</ul>
+<h3 id="10-4-proudove-sifry-stream-ciphers">10.4 Proudové šifry (<em>stream ciphers</em>)</h3>
+<ul>
+<li>Praktická aproximace OTP: krátký klíč (+ <strong>nonce/IV</strong>) seeduje <strong>generátor proudu klíče</strong> (<em>keystream generator</em>, CSPRNG), který produkuje pseudonáhodný proud klíče; <strong>C = P ⊕ keystream</strong>. Šifruje bit po bitu / bajt po bajtu; bez paddingu, délka šifrového textu = délka otevřeného textu, nízká latence, chyba v jednom bitu ovlivní jen tento bit.</li>
+<li><strong>Synchronní</strong> (proud klíče nezávisí na otevřeném textu – ChaCha20, AES-CTR) vs. samosynchronizující (CFB).</li>
+<li><strong>Nikdy znovu nepoužívejte dvojici klíč + nonce</strong> (stejný proud klíče → „two-time pad“). Integritu je nutné doplnit zvlášť (Poly1305 → ChaCha20-Poly1305).</li>
+<li>Příklady: <strong>ChaCha20</strong> (Bernstein, návrh ARX, 256bitový klíč, používá se v TLS 1.3, WireGuardu, SSH, linuxovém RNG) – aktuálně doporučená; Salsa20; <strong>RC4</strong> (WEP, rané TLS) – zkreslený proud klíče, <strong>prolomená, zakázaná</strong> (RFC 7465); A5/1 (GSM) prolomená; <strong>bloková šifra v režimu CTR</strong> funguje jako proudová šifra.</li>
+<li>LFSR (lineární posuvné registry se zpětnou vazbou) – staré hardwarové proudové šifry, lineární → samy o sobě nebezpečné.</li>
+<li>Přednáška: proudová šifra je v principu <strong>PRNG s klíčem jako seedem</strong>; kdo zná P i C, zná keystream → <strong>klíč (s nonce) se nesmí opakovat</strong>; keystream se po čase opakuje → klíč měnit (ChaCha20 standardně po 256 GB). Výhody: jednodušší SW/HW, nečeká na celý blok, rychlejší na procesorech bez AES-NI/SIMD.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Šifra</th>
+<th>Rok</th>
+<th>Klíč</th>
+<th>Použití / stav</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>A5/1</td>
+<td>1989</td>
+<td>54 b</td>
+<td>GSM, slabá (útoky od 2003)</td>
+</tr>
+<tr>
+<td>A5/2</td>
+<td>–</td>
+<td>–</td>
+<td>exportní verze, zrušena 2006</td>
+</tr>
+<tr>
+<td>RC4</td>
+<td>1987</td>
+<td>40–256 b</td>
+<td>SSL/TLS, WEP/WPA – od 2015 nepoužívat</td>
+</tr>
+<tr>
+<td>Salsa20</td>
+<td>2005</td>
+<td>256 b</td>
+<td>předchůdce ChaCha</td>
+</tr>
+<tr>
+<td><strong>ChaCha20</strong></td>
+<td>2008</td>
+<td>256 b</td>
+<td>TLS 1.2/1.3, SSH; 20 rund; XChaCha20 – delší nonce</td>
+</tr>
+<tr>
+<td>SNOW 3G</td>
+<td>2006</td>
+<td>128 b</td>
+<td>3GPP (UMTS, LTE); v LTE i ZUC (Čína, NÚKIB ho neschvaluje), v UMTS Kasumi</td>
+</tr>
+</tbody></table>
+<h3 id="10-5-blokove-sifry-block-ciphers">10.5 Blokové šifry (<em>block ciphers</em>)</h3>
+<ul>
+<li>Šifrují <strong>bloky</strong> pevné velikosti (AES: 128 bitů, DES/3DES: 64 bitů) pomocí klíče; bloková šifra je <strong>pseudonáhodná permutace s klíčem</strong> – každý klíč vybírá jednu permutaci z 2¹²⁸ možných bloků.</li>
+<li><strong>Shannonovy principy</strong>: <strong>konfuze</strong> (vztah mezi klíčem a šifrovým textem je složitý – dosahuje se <strong>substitucí</strong>, S-boxy, nelineární) a <strong>difuze</strong> (jeden bit otevřeného textu ovlivní mnoho bitů šifrového textu – lavinový efekt – dosahuje se <strong>permutací/transpozicí</strong> a lineárním mícháním).</li>
+<li><strong>Substituce</strong> – nahrazení každého symbolu/skupiny bitů jiným (Caesarův posun, monoalfabetická substituce – prolomí ji frekvenční analýza; S-boxy v AES/DES).</li>
+<li><strong>Permutace / transpozice</strong> – přeskupení pozic symbolů bez jejich změny (skytalé, sloupcová transpozice; P-boxy, ShiftRows/MixColumns v AES). Každá zvlášť je slabá; zkombinované v mnoha <strong>kolech</strong> jsou silné (<strong>součinová šifra</strong>, <em>product cipher</em>).</li>
+<li>Struktury:<ul>
+<li><strong>Feistelova síť</strong> (DES, 3DES, Blowfish, Camellia) – blok rozdělený na poloviny, funkce kola se aplikuje na jednu polovinu a XORuje se do druhé; dešifrování = stejná struktura s obráceným pořadím podklíčů; funkce kola nemusí být invertibilní.</li>
+<li><strong>SPN – substitučně-permutační síť</strong> (AES) – každé kolo: substituční vrstva + permutační vrstva + přičtení klíče.</li>
+</ul>
+</li>
+<li><strong>DES</strong> (1977, IBM/NSA): 64bitový blok, <strong>56bitový klíč</strong> → prolomen hrubou silou (EFF Deep Crack 1998, 56 h). <strong>3DES</strong> (EDE, efektivní bezpečnost 112 bitů, 64bitový blok → útok Sweet32) – zastaralý (NIST zakázal po roce 2023).</li>
+<li><strong>AES</strong> (Rijndael, Daemen a Rijmen, soutěž NIST 1997–2001): 128bitový blok, klíče <strong>128/192/256</strong> bitů, <strong>10/12/14 kol</strong> (slide přednášky to uvádí jako 9/11/13 rund + závěrečná runda, která vynechává MixColumns); kolo = SubBytes, ShiftRows, MixColumns, AddRoundKey. Žádné praktické útoky; hardwarová akcelerace (AES-NI). Další: Camellia, Twofish, Serpent – schválené NÚKIB, ale minimálně používané.</li>
+<li>Přednáška k DES/3DES: DES – návrh IBM na počátku 70. let, standard 1977, blok 64 b, klíč 56 b, 1999 úspěšně prolomen veřejně. 3DES (1995) – 2 klíče = 112 b, 3 klíče = 168 b; prostřední krok je dešifrování (<strong>EDE</strong>, kvůli zpětné kompatibilitě s DES) → <em>legacy</em>.</li>
+<li>Obecně podle přednášky: blok se šifruje samostatně (ne nezávisle – závislost řeší mód); zašifrování a dešifrování jsou obecně odlišné operace (volí se algoritmy, kde je HW stejný); <strong>každý bit výstupu závisí na každém bitu bloku</strong>; SP síť: blok rozdělit na části 8–16 b, substituce podle klíče, permutace mezi skupinami, opakovat v rundách; <strong>rundovní klíče</strong> (složitost se přesouvá do přípravy klíčů).</li>
+<li>Na velikosti bloku záleží: u 64bitových bloků vznikají kolize po cca 2³² blocích (32 GB) – narozeninová mez.</li>
+</ul>
+<h3 id="10-6-mody-blokovych-sifer-modes-of-operation">10.6 Módy blokových šifer (<em>modes of operation</em>)</h3>
+<p>Samotná bloková šifra zašifruje jen jeden blok; <strong>mód</strong> určuje, jak šifrovat zprávy libovolné délky.</p>
+<table>
+<thead>
+<tr>
+<th>Mód</th>
+<th>Jak</th>
+<th>Vlastnosti</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>ECB</strong> (Electronic Codebook)</td>
+<td>Každý blok šifrován nezávisle: Cᵢ = E(Pᵢ)</td>
+<td><strong>Stejný blok otevřeného textu → stejný blok šifrového textu</strong> → vzory jsou vidět (slavný <strong>ECB tučňák</strong> – obrázek linuxového Tuxe). Deterministický, bez IV. Pro data <strong>nikdy nepoužívat</strong>.</td>
+</tr>
+<tr>
+<td><strong>CBC</strong> (Cipher Block Chaining)</td>
+<td>Cᵢ = E(Pᵢ ⊕ Cᵢ₋₁), C₀ = <strong>IV</strong></td>
+<td>IV musí být <strong>náhodný a nepředvídatelný</strong> (útok BEAST na předvídatelný IV v TLS 1.0). Sekvenční šifrování, paralelní dešifrování, potřebuje <strong>padding</strong> (PKCS#7) → bez autentizace <strong>padding oracle útoky</strong> (Vaudenay, POODLE, Lucky13). Chyba bitu poškodí 1 blok + 1 bit v následujícím.</td>
+</tr>
+<tr>
+<td><strong>CFB</strong> (Cipher Feedback)</td>
+<td>Cᵢ = Pᵢ ⊕ E(Cᵢ₋₁)</td>
+<td>Samosynchronizující proudový mód, bez paddingu.</td>
+</tr>
+<tr>
+<td><strong>OFB</strong> (Output Feedback)</td>
+<td>Proud klíče Oᵢ = E(Oᵢ₋₁), Cᵢ = Pᵢ ⊕ Oᵢ</td>
+<td>Synchronní proudová šifra; IV se nesmí nikdy opakovat.</td>
+</tr>
+<tr>
+<td><strong>CTR</strong> (Counter)</td>
+<td>Proud klíče = E(nonce ‖ čítač), Cᵢ = Pᵢ ⊕ E(nonce‖i)</td>
+<td>Mění blokovou šifru na <strong>proudovou</strong>; <strong>paralelizovatelný</strong>, náhodný přístup, bez paddingu; <strong>nonce + čítač se pod stejným klíčem nesmí nikdy opakovat</strong>. Základ GCM.</td>
+</tr>
+<tr>
+<td><strong>GCM</strong> (Galois/Counter Mode)</td>
+<td>Šifrování CTR + autentizační tag GHASH</td>
+<td><strong>AEAD</strong> – důvěrnost + integrita + autenticita; standard v TLS 1.2/1.3; 96bitový nonce musí být unikátní (opakování nonce je katastrofa – prozradí autentizační klíč).</td>
+</tr>
+<tr>
+<td>Další</td>
+<td>CCM (CTR + CBC-MAC, AEAD, IoT/Wi-Fi WPA2), <strong>XTS</strong> (šifrování disků – BitLocker, LUKS, FileVault; „tweakable“, bez prodloužení dat), OCB, SIV (odolný vůči chybnému použití nonce)</td>
+<td></td>
+</tr>
+</tbody></table>
+<p><strong>Hodnocení módů podle přednášky:</strong> ECB – <strong>nikdy nedoporučován</strong> (útok opakováním, vzory uvnitř zprávy i mezi zprávami); CBC – dlouho používaný, šifrování jen v 1 vlákně, <strong>nyní se nedoporučuje</strong> (jen AEAD); OFB – šifrování i dešifrování je stejná operace, kombinaci klíč + IV použít jen jednou; CTR („čítačový mód“) – základ GCM i generátoru CTR_DRBG. Z blokové šifry lze postavit i další primitiva: proudovou šifru (CTR), MAC (CMAC), PRNG (CTR_DRBG), šifrování disků (XTS-AES, EME).</p>
+<h3 id="10-7-inicializacni-vektor-iv-nonce">10.7 Inicializační vektor (IV) / nonce</h3>
+<ul>
+<li>Doplňkový vstup módu, který zajistí, že <strong>dvojí zašifrování stejného otevřeného textu stejným klíčem dá různé šifrové texty</strong> (sémantická bezpečnost, IND-CPA) – skrývá opakované zprávy.</li>
+<li><strong>Není tajný</strong> – posílá se spolu se šifrovým textem (obvykle na jeho začátku).</li>
+<li>Požadavky závisí na módu: <strong>CBC → nepředvídatelný (náhodný)</strong>; <strong>CTR/GCM/ChaCha20 → unikátní (nonce = „number used once“)</strong>, může to být čítač, pro stejný klíč se nesmí nikdy opakovat; ECB nemá IV (proto je deterministický).</li>
+<li>Důsledky opakovaného IV: CBC → prozradí, zda zprávy sdílejí společný začátek; CTR/GCM/proudové → opakovaný proud klíče → únik P₁⊕P₂ (+ u GCM získání autentizačního klíče). <strong>WEP</strong> selhal mimo jiné kvůli 24bitovému IV, který se rychle opakuje, + slabinám RC4.</li>
+</ul>
+<h3 id="10-8-padding">10.8 Padding</h3>
+<p>Blokové módy ECB/CBC potřebují doplnit poslední blok: <strong>PKCS#7</strong> (připojí se n bajtů, každý s hodnotou n). Padding + neautentizované CBC → padding oracle. Proudové módy / CTR / GCM padding nepotřebují.</p>
+<h3 id="osnova-odpovedi">Osnova odpovědi</h3>
+<p>Základy symetrické kryptografie → vlastnosti XOR (+ opakované použití klíče, malleability) → Vernam/OTP, dokonalá bezpečnost, podmínky, Venona → proudové šifry (proud klíče, ChaCha20, prolomená RC4, nonce) → blokové šifry (konfuze/difuze pomocí substituce/permutace, Feistel vs. SPN, DES→3DES→AES) → tabulka módů (ECB tučňák, CBC + IV, CTR, GCM AEAD) → požadavky na IV a co se stane při jeho opakování.</p>
+<h3 id="pravdepodobne-doplnujici-otazky">Pravděpodobné doplňující otázky</h3>
+<ul>
+<li><em>Proč je ECB nebezpečný?</em> Je deterministický, prozrazuje vzory.</li>
+<li><em>Zaručuje šifrování integritu?</em> Ne – překlápění bitů u CTR/proudových šifer; je potřeba MAC/AEAD.</li>
+<li><em>Co se stane při opakování nonce v GCM?</em> Opakovaný proud klíče + možnost padělání.</li>
+<li><em>Proč se v 3DES uprostřed dešifruje?</em> EDE – se třemi stejnými klíči odpovídá obyčejnému DES (zpětná kompatibilita).</li>
+<li><em>Které symetrické algoritmy dnes doporučujete?</em> Jen AEAD – AES-GCM, ChaCha20-Poly1305 (AES-CCM).</li>
+<li><em>Je CBC bezpečný?</em> S náhodným IV a MAC (EtM) ano, ale dnes se nedoporučuje.</li>
+</ul>
+<nav class="pager"><a class="prev" href="09-kryptograficka-primitiva-nahodna-cisla.html"><small>← Předchozí</small>9. Kryptografická primitiva, náhodná čísla</a><a class="next" href="11-hasovaci-funkce-overovani-integrity-zprav.html"><small>Další →</small>11. Hašovací funkce, ověřování integrity zpráv</a></nav>
+</main>
+<script>
+addEventListener('beforeprint',function(){document.querySelectorAll('details').forEach(function(d){if(!d.open){d.setAttribute('data-was-closed','');d.open=true}})});
+addEventListener('afterprint',function(){document.querySelectorAll('details[data-was-closed]').forEach(function(d){d.open=false;d.removeAttribute('data-was-closed')})});
+</script>
+</body>
+</html>

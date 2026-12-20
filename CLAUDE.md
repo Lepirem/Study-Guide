@@ -6,7 +6,7 @@ The owner works from two computers (a laptop and a desktop) and syncs through gi
 
 ## Conventions
 - Study material is **in Czech only**, unless the owner asks for English. Keep established technical terms in their original form (hash, frame, cookie…). Don't write "haš".
-- Notes are for a ~15-minute oral exam: be correct, not exhaustive. Aim for at most ~50 A4 PDF pages per subject (≈ 600–800 words per question), bullets instead of text blocks, few examples, and explain in plain words what each thing is, what it does and why it matters. Put extra depth in a collapsible block or leave it out. Where the lecture and the standards disagree, mention both briefly.
+- Notes are for a ~15-minute oral exam: be correct, not exhaustive. Default length is **30–35 A4 PDF pages per subject, counted without collapsible blocks**, never more than 50. Harder questions may be longer than others. Explain in plain sentences what each thing is, what it does and why it matters; use bullets for details. Vysvětlivky hold only knowledge slightly beyond what the exam needs; explain the question's own terms in the text. Use analogies only where they help, and none is fine. Leave out dates and version numbers nobody needs to know, or keep a few as a "**Zajímavost:**" line or a collapsible block. Check a draft with `npm run score`. Where the lecture and the standards disagree, mention both briefly.
 - **Sources go outside the study text.** Don't write "(přednáška)" / "(cvičení)" into sentences; put a source mark right after the claim instead (see below). The build turns it into a small superscript number and lists the sources at the end of the page.
 - **No change logs on the pages.** The build writes "Poslední aktualizace: DD.MM.YYYY" on the hub and subject pages (date of the last commit touching `<subject>/src`, or today if uncommitted) and links to the commit history. The commit history is the public changelog.
 - **Never publish** lecture slides, assignments or other students' notes. Link to the course site (https://4bis.vse.cz) instead.
@@ -22,9 +22,12 @@ assets/style.css      shared styles (cards, Vysvětlivky boxes, print CSS)
   pruvodce.html       full guide (generated)
   otazky/*.html       one page per question + A-nia + B-tahak (generated)
   priklady.html       solved seminar examples (generated)
-  src/pruvodce.md     SOURCE of the guide – edit this
+  podrobne/           detailed archive version (generated from src/pruvodce-podrobny.md), linked only from the last card
+  src/pruvodce.md     SOURCE of the main (short) guide – edit this
+  src/pruvodce-podrobny.md  frozen original long guide – fix real errors only, don't extend
   src/priklady.md     SOURCE of the examples page
 tools/build.js        generator (Node + marked v12)
+tools/score.js        measures a guide (PDF pages via Edge/Chrome headless, bullets, glossary…): npm run score [-- file.md] [--no-pdf]
 4BIS_Exam_Study_Guide_CS.html   redirect stub for the old URL
 ```
 

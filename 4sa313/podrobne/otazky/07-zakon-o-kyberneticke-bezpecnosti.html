@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>7. Zákon o kybernetické bezpečnosti – 4SA313 (4BIS) – podrobně</title>
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body>
+<header class="topbar">
+<a href="../../../index.html">Studijní hub</a> › <a href="../../index.html">4SA313</a> › <span>Podrobná verze</span> › <span>Otázka 7</span> · <a href="../pruvodce.html#otazka-7">v celém průvodci</a>
+<span class="spacer"></span>
+<a class="btn fb" href="https://github.com/Lepirem/Study-Guide/issues/new?template=zpetna-vazba.yml&amp;title=%5B7.+Z%C3%A1kon+o+kybernetick%C3%A9+bezpe%C4%8Dnosti+%E2%80%93+4SA313+%284BIS%29+%E2%80%93+podrobn%C4%9B%5D+&amp;stranka=https%3A%2F%2Flepirem.github.io%2FStudy-Guide%2F4sa313%2Fpodrobne%2Fotazky%2F07-zakon-o-kyberneticke-bezpecnosti.html" target="_blank" rel="noopener" title="Nahlásit chybu, navrhnout zlepšení nebo poslat materiál k revizi (otevře GitHub)">💬 Zpětná vazba</a>
+<button class="pdf" type="button" onclick="window.print()" title="Otevře tisk – jako tiskárnu zvolte „Uložit jako PDF“">⤓ Uložit jako PDF</button>
+</header>
+<main>
+<p class="archive-note">📚 <strong>Podrobná verze (archiv).</strong> Obsahuje víc detailů, než je ke zkoušce potřeba – slouží k dohledání souvislostí. Na přípravu použij <a href="../../otazky/07-zakon-o-kyberneticke-bezpecnosti.html">zkrácenou verzi</a>.</p>
+<h2 id="otazka-7"><a class="toc-back" href="../../index.html#otazky" title="Zpět na seznam otázek">7. Zákon o kybernetické bezpečnosti</a></h2>
+<blockquote>
+<p><em>Zákon o kybernetické bezpečnosti a související vyhlášky. Kybernetická bezpečnostní událost a kybernetický bezpečnostní incident.</em></p>
+</blockquote>
+<details class="terms"><summary>Vysvětlivky – pojmy a zkratky</summary>
+
+<ul>
+<li><strong>ZoKB</strong> – zákon o kybernetické bezpečnosti (nový <strong>264/2025 Sb.</strong>, starý 181/2014 Sb.).</li>
+<li><strong>NIS2</strong> – směrnice EU 2022/2555 o opatřeních k zajištění vysoké úrovně kybernetické bezpečnosti; NIS1 = 2016/1148.</li>
+<li><strong>NÚKIB</strong> – Národní úřad pro kybernetickou a informační bezpečnost; <strong>NBÚ</strong> – Národní bezpečnostní úřad.</li>
+<li><strong>CERT / CSIRT</strong> – tým pro reakci na incidenty; <strong>GovCERT.CZ</strong> (vládní, NÚKIB), <strong>CSIRT.CZ</strong> (národní, CZ.NIC), <strong>CESNET-CERTS</strong> (akademická síť).</li>
+<li><strong>Regulovaná služba</strong>, <strong>režim vyšších / nižších povinností</strong>, <strong>strategicky významná služba</strong>.</li>
+<li><strong>KII</strong> (kritická informační infrastruktura), <strong>VIS</strong> (významný informační systém), <strong>OZS</strong> (provozovatel základní služby) – pojmy starého zákona.</li>
+<li><strong>Kybernetická bezpečnostní událost</strong> (potenciální narušení) vs. <strong>incident</strong> (skutečné narušení); <strong>významný incident</strong> – povinně hlášený.</li>
+<li><strong>Reaktivní / ochranné opatření, varování</strong> – nástroje NÚKIB.</li>
+</ul>
+</details>
+
+<blockquote>
+<p>⚠️ <strong>Důležité – zákon se nedávno změnil.</strong> Původní zákon <strong>181/2014 Sb.</strong> (účinný od 1. 1. 2015) byl nahrazen <strong>novým zákonem o kybernetické bezpečnosti, který implementuje směrnici EU NIS2 (2022/2555)</strong>. Vyšel jako <strong>č. 264/2025 Sb.</strong> a nabyl účinnosti <strong>1. 11. 2025</strong> spolu s novými prováděcími vyhláškami. Znejte oba (zkoušející se může ptát na kterýkoli). Hlavní prováděcí vyhlášky: <strong>408/2025 Sb.</strong> (regulované služby), <strong>409/2025 Sb.</strong> (bezpečnostní opatření – režim vyšších povinností), <strong>410/2025 Sb.</strong> (bezpečnostní opatření – režim nižších povinností). Na zavedení opatření je přechodné období 1 rok.</p>
+</blockquote>
+<h3 id="7-1-ucel-a-organy">7.1 Účel a orgány</h3>
+<ul>
+<li>Zákon upravuje povinnosti vybraných organizací zajišťovat <strong>kybernetickou bezpečnost</strong> jejich sítí a informačních systémů a vymezuje pravomoci státu.</li>
+<li><strong>NÚKIB</strong> – <em>Národní úřad pro kybernetickou a informační bezpečnost</em> (Brno; samostatný od roku 2017, předtím součást NBÚ). Regulátor a dozorový orgán, provozuje <strong>GovCERT.CZ</strong> (vládní CERT), vydává <strong>varování</strong>, <strong>reaktivní opatření</strong> a <strong>ochranná opatření</strong>, provádí kontroly, ukládá pokuty, může vyhlásit <strong>stav kybernetického nebezpečí</strong>.</li>
+<li><strong>Národní CERT</strong> – provozuje ho <strong>CZ.NIC (CSIRT.CZ)</strong> na základě smlouvy s NÚKIB – pro soukromý / neregulovaný sektor.</li>
+<li><strong>Další týmy CERT/CSIRT</strong> – sektorové, firemní, univerzitní (CESNET-CERTS).</li>
+</ul>
+<h3 id="7-2-stary-zakon-181-2014-sb-pro-kontext">7.2 Starý zákon 181/2014 Sb. (pro kontext)</h3>
+<p>Povinné osoby: poskytovatelé služeb elektronických komunikací, správci <strong>kritické informační infrastruktury (KII)</strong>, <strong>významných informačních systémů (VIS)</strong> (důležité IS veřejné správy), <strong>provozovatelé základních služeb (OZS)</strong> (ze směrnice NIS1), poskytovatelé digitálních služeb.</p>
+<p>Prováděcí předpisy (staré):</p>
+<ul>
+<li><strong>Vyhláška 82/2018 Sb.</strong> – <em>o kybernetické bezpečnosti</em> – bezpečnostní opatření (organizační a technická), typy incidentů a jejich hlášení, reaktivní opatření, dokumentace (hlavní vyhláška; obsahuje metodiku analýzy rizik a stupnice aktiv/hrozeb/zranitelností, přílohy se seznamem hrozeb a zranitelností).</li>
+<li><strong>Vyhláška 317/2014 Sb.</strong> – o významných informačních systémech a jejich určujících kritériích.</li>
+<li><strong>Vyhláška 437/2017 Sb.</strong> – kritéria pro provozovatele základních služeb.</li>
+<li><strong>Nařízení vlády 432/2010 Sb.</strong> – kritéria pro určení prvků kritické infrastruktury.</li>
+</ul>
+<h3 id="7-3-novy-zakon-nis2-hlavni-myslenky">7.3 Nový zákon (NIS2) – hlavní myšlenky</h3>
+<ul>
+<li>Mnohem širší působnost: tisíce organizací (odhadem 6 000+, dříve cca 400) v <strong>mnoha odvětvích</strong> (energetika, doprava, bankovnictví, zdravotnictví, vodárenství, digitální infrastruktura, řízení služeb ICT, veřejná správa, vesmír, pošta, odpady, chemie, potraviny, výroba, poskytovatelé digitálních služeb, výzkum…).</li>
+<li>Subjekty poskytují <strong>regulované služby</strong> a spadají do dvou režimů podle odvětví a velikosti (kritéria střední/velké firmy – 50+ zaměstnanců nebo obrat &gt; 10 mil. €; velká 250+ / 50 mil. €):<ul>
+<li><strong>Režim vyšších povinností</strong> (≈ „essential entities“ v NIS2) – podrobná bezpečnostní opatření podobná staré vyhlášce.</li>
+<li><strong>Režim nižších povinností</strong> (≈ „important entities“) – jednodušší, základní opatření.</li>
+</ul>
+</li>
+<li><strong>Samoidentifikace</strong>: organizace musí samy posoudit, zda pod zákon spadají, a ve stanovené lhůtě se <strong>zaregistrovat u NÚKIB</strong> (přes portál).</li>
+<li><strong>Odpovědnost vedení</strong> – za kybernetickou bezpečnost odpovídá vrcholové vedení (<em>statutární orgán</em>), musí absolvovat školení; osobní odpovědnost.</li>
+<li><strong>Bezpečnost dodavatelského řetězce</strong> – hodnocení dodavatelů; NÚKIB může omezit rizikové dodavatele (mechanismus „high-risk vendors“, např. kvůli vlivu cizího státu).</li>
+<li><strong>Hlášení</strong> <strong>významného kybernetického bezpečnostního incidentu</strong>: <strong>prvotní hlášení do 24 h</strong> (<em>early warning</em>), <strong>hlášení incidentu do 72 h</strong>, <strong>závěrečná zpráva do 1 měsíce</strong>. Hlásí se NÚKIB (v nižším režimu případně národnímu CERT).</li>
+<li><strong>Sankce</strong> – pokuty až <strong>10 mil. € nebo 2 % celosvětového obratu</strong> (vyšší režim) a <strong>7 mil. € nebo 1,4 %</strong> (nižší režim).</li>
+</ul>
+<p><strong>Kdo spadá pod zákon – podle přednášky (11):</strong></p>
+<ul>
+<li>organizace v <strong>regulovaných odvětvích</strong> – oproti NIS2 rozšířeno; v zákoně nejasně, upřesňují vyhlášky NÚKIB; většinou s podmínkou <strong>50 zaměstnanců</strong>;</li>
+<li><strong>služby kritické infrastruktury</strong> podle krizového zákona;</li>
+<li>služby, jejichž výpadek může způsobit závažný zásah do života <strong>125 000 osob</strong>.</li>
+</ul>
+<p><strong>Povinnosti:</strong> ohlásit se u NÚKIB; zavést bezpečnostní opatření podle vyhlášky; hlásit kybernetické bezpečnostní incidenty; provádět protiopatření určená NÚKIB (organizaci nebo obecně). Režim <strong>vyšších povinností</strong> má podskupinu <strong>strategicky významné služby</strong> – ty musí navíc <strong>prověřovat dodavatele bezpečnostně významných dodávek</strong>. Ve vyšším režimu je více povinných opatření a větší rozsah hlášení.</p>
+<p><strong>Opatření v režimu nižších povinností (vyhláška 410/2025 Sb.) – 4 kategorie povinné vždy (z celkem 13):</strong></p>
+<ol>
+<li><strong>Zajišťování kybernetické bezpečnosti</strong> – přehled bezpečnostních opatření (roční vyhodnocení účinnosti, uchovat 4 roky), osoba odpovědná za KB, bezpečnostní politika a dokumentace a jejich dodržování, pravidla ochrany a přípustného užití aktiv, bezpečnostní požadavky v dodavatelských smlouvách.</li>
+<li><strong>Povinnosti vrcholného vedení</strong> – je poučeno o povinnostech a odpovědnosti, zajistí zdroje, prokazatelně se seznamuje s plněním opatření.</li>
+<li><strong>Bezpečnost lidských zdrojů</strong> – politika bezpečného chování uživatelů, pravidla bezpečnostního povědomí a <strong>tvorby hesel</strong>, vstupní a pravidelná školení, školení administrátorů a odpovědných osob, kontrola dodržování, řešení porušení.</li>
+<li><strong>Řešení incidentů</strong> – hlášení neobvyklého chování aktiv a podezření na zranitelnosti, metodika posuzování událostí a incidentů, proces řešení, hlášení významných incidentů NÚKIB, závěrečná zpráva, detekce událostí (analýza logů, monitorování).</li>
+</ol>
+<p>Dalších 5 politik v nižším režimu: <strong>kontinuita činností a plán obnovy</strong> (zálohování, testování obnovy, informování uživatelů a zákazníků, smluvní zajištění dodávek při obnově; § 6: priorita aktiv, pořadí a postupy obnovy, odpovědnosti osob, pravidelné zálohy dat i konfigurací), <strong>řízení přístupu</strong> (pravidla autentizace – hesla, MFA; řízení identit; přidělování a odebírání práv – viz <a href="16-hesla.html">otázka 16</a>), <strong>bezpečnost komunikační sítě</strong> (segmentace, firewally, bezpečné protokoly, VPN), <strong>aplikační bezpečnost</strong> (aktualizace, pravidelné skenování zranitelností), <strong>evidence aktiv a evidence nepodporovaných aktiv</strong> („větší část analýzy rizik“).</p>
+<ul>
+<li>Prováděcí vyhlášky (nové, 2025): vyhláška o <strong>regulovaných službách</strong> (kritéria, které služby jsou regulované), vyhláška o <strong>bezpečnostních opatřeních pro režim vyšších povinností</strong>, vyhláška o <strong>bezpečnostních opatřeních pro režim nižších povinností</strong> (poslední dvě nahrazují 82/2018) – postupně <strong>408/2025, 409/2025 a 410/2025 Sb.</strong>; dále 411/2025 Sb. (bezpečnostní úrovně informačních systémů veřejné správy) a 412/2025 Sb. (cloud computing ve veřejné správě).</li>
+</ul>
+<h3 id="7-4-pozadovana-bezpecnostni-opatreni-obecne-ve-starem-i-novem-zakone">7.4 Požadovaná bezpečnostní opatření (obecně, ve starém i novém zákoně)</h3>
+<p><strong>Organizační:</strong> ISMS, řízení rizik (hodnocení aktiv, analýza rizik), bezpečnostní politika a dokumentace, organizační bezpečnost (role – <em>manažer kybernetické bezpečnosti, architekt, auditor, garant aktiva</em>, výbor), řízení dodavatelů, bezpečnost lidských zdrojů a školení, řízení změn, řízení přístupu, akvizice/vývoj/údržba, zvládání incidentů, kontinuita činností, audity.
+<strong>Technická:</strong> fyzická bezpečnost, bezpečnost sítě (segmentace), ochrana komunikace mezi sítěmi, ověřování identity (MFA), správa přístupových oprávnění, ochrana před malwarem, zaznamenávání činností (logování), detekce kybernetických bezpečnostních událostí (IDS), sběr a vyhodnocování událostí (SIEM), bezpečnost aplikací, kryptografické prostředky, zajištění dostupnosti (zálohy, redundance), bezpečnost průmyslových a řídicích systémů.</p>
+<h3 id="7-5-udalost-vs-incident-definice-naucte-se-zpameti">7.5 Událost vs. incident (definice – naučte se zpaměti!)</h3>
+<ul>
+<li><strong>Kybernetická bezpečnostní událost</strong> (<em>cyber security event</em>) – událost, která <strong>může způsobit</strong> narušení bezpečnosti informací v informačních systémech nebo narušení bezpečnosti služeb anebo bezpečnosti a integrity sítí elektronických komunikací. → <em>potenciální</em> (např. skenování portů, neúspěšné pokusy o přihlášení, zachycený a zablokovaný malware, podezřelý záznam v logu).</li>
+<li><strong>Kybernetický bezpečnostní incident</strong> (<em>cyber security incident</em>) – <strong>narušení</strong> bezpečnosti informací v informačních systémech nebo bezpečnosti služeb či sítí <strong>v důsledku kybernetické bezpečnostní události</strong> → <em>skutečná</em> kompromitace C, I nebo A (např. úspěšné zašifrování ransomwarem, únik dat, úspěšný DDoS, který vyřadí službu, převzetí účtu).</li>
+<li>Nový zákon: <strong>incident</strong> = událost, která <strong>narušila</strong> bezpečnost (dostupnost, integritu nebo důvěrnost) dat nebo služeb. Pozor: směrnice NIS2 uvádí i <strong>autenticitu</strong>, ale podle poznámek lektora ji NÚKIB do české implementace <strong>nepřevzal</strong> – zmiňte obojí; <strong>významný incident</strong> = způsobil nebo může způsobit závažné narušení provozu či finanční ztrátu, nebo zasáhl jiné osoby se značnou hmotnou či nehmotnou újmou → povinné hlášení.</li>
+<li>Každý incident začíná jako událost; ne každá událost je incident. <strong>Detekce</strong> událostí (IDS, SIEM, logy) → <strong>vyhodnocení</strong> → pokud jde o incident → <strong>zvládání</strong> (klasifikace, omezení šíření, odstranění, obnova, poučení) a <strong>hlášení</strong>.</li>
+<li>Typy incidentů podle starého zákona (vyhláška 82/2018): neoprávněný přístup, škodlivý kód, DoS/DDoS, získávání informací, narušení bezpečnosti informací (únik), podvod, nedostupnost způsobená neúmyslnými faktory atd.</li>
+</ul>
+<h3 id="osnova-odpovedi">Osnova odpovědi</h3>
+<p>Účel zákona → NÚKIB + CERTy (GovCERT, národní CERT CZ.NIC) → starý zákon 181/2014 (povinné osoby, vyhláška 82/2018) → nový zákon NIS2 (264/2025, kdo – odvětví/50 zaměstnanců/kritická infrastruktura/125 000 osob, režimy + strategicky významné služby, samoidentifikace, odpovědnost vedení, hlášení 24 h / 72 h / 1 měsíc, pokuty) → 4 povinné kategorie opatření v nižším režimu + politiky → požadovaná opatření (organizační/technická) → definice události vs. incidentu s příklady → reaktivní opatření / varování.</p>
+<h3 id="pravdepodobne-doplnujici-otazky">Pravděpodobné doplňující otázky</h3>
+<ul>
+<li><em>Příklad události, která není incidentem.</em> Zablokované brute-force pokusy o SSH přihlášení na váš server bisXXX.</li>
+<li><em>Kdo vydává varování a reaktivní opatření?</em> NÚKIB (např. varování před Huawei/ZTE v roce 2018, Kaspersky 2022).</li>
+<li><em>Spadá VŠE pod zákon?</em> Vysoké školy mohou (výzkum/vysoké školství je v nějaké podobě v působnosti NIS2) – odpovídejte opatrně.</li>
+<li><em>Jaké 4 kategorie opatření jsou povinné v režimu nižších povinností?</em> Zajišťování KB, povinnosti vedení, bezpečnost lidských zdrojů, řešení incidentů.</li>
+<li><em>Co navíc musí strategicky významné služby?</em> Prověřovat dodavatele bezpečnostně významných dodávek.</li>
+<li><em>Je autenticita součástí definice incidentu?</em> V NIS2 ano, v české implementaci podle lektora ne.</li>
+</ul>
+<nav class="pager"><a class="prev" href="06-bezpecnost-informaci-analyza-rizik.html"><small>← Předchozí</small>6. Bezpečnost informací, analýza rizik</a><a class="next" href="08-cile-kryptografie-steganografie.html"><small>Další →</small>8. Cíle kryptografie, steganografie</a></nav>
+</main>
+<script>
+addEventListener('beforeprint',function(){document.querySelectorAll('details').forEach(function(d){if(!d.open){d.setAttribute('data-was-closed','');d.open=true}})});
+addEventListener('afterprint',function(){document.querySelectorAll('details[data-was-closed]').forEach(function(d){d.open=false;d.removeAttribute('data-was-closed')})});
+</script>
+</body>
+</html>

@@ -75,3 +75,9 @@ footer{margin-top:3rem;font-size:.85rem;color:var(--muted)}
   details.terms{background:none}
   pre,table,blockquote{page-break-inside:avoid}
 }
+/* podrobná verze (archiv): nenápadná karta, upozornění nahoře, odkaz na konci otázky */
+div.card.archive{border-style:dashed;background:transparent}
+div.card.archive strong{color:var(--muted)}
+.archive-note{border-left:4px solid var(--muted);background:var(--panel);padding:.6rem .9rem;margin:0 0 1.2rem;font-size:.95rem}
+.more-detail{margin:2rem 0 1rem;font-size:.92rem}
+@media print{.archive-note,.more-detail{display:none}}
