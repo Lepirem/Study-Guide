@@ -21,103 +21,136 @@
 <details class="terms"><summary>Vysvětlivky – pojmy a zkratky</summary>
 
 <ul>
-<li><strong>Session key</strong> (relační klíč, klíč sezení) – náhodný symetrický klíč pro jednu relaci/zprávu.</li>
-<li><strong>KDC</strong> (Key Distribution Center) – důvěryhodný server, který sdílí klíč s každým účastníkem a vydává relační klíče (Kerberos, Active Directory).</li>
-<li><strong>Key transport</strong> (přenos klíče) vs. <strong>key agreement / key exchange</strong> (domlouvání klíče – obě strany klíč spočítají, nepřenáší se).</li>
-<li><strong>DH / DHE / ECDHE</strong> – Diffie–Hellman; „E“ na konci = ephemeral (dočasné klíče pro každé spojení); EC = nad eliptickými křivkami.</li>
-<li><strong>Pre-master / master secret</strong> – sdílené tajemství z výměny klíčů; z něj <strong>KDF</strong> (Key Derivation Function, např. HKDF) odvodí klíče pro šifru, MAC a IV.</li>
-<li><strong>FS / PFS</strong> (Forward Secrecy / Perfect Forward Secrecy) – únik dlouhodobého klíče neodhalí minulé relace.</li>
-<li><strong>MitM</strong> – útočník mezi stranami; <strong>fingerprint</strong> (otisk) – hash veřejného klíče pro ruční porovnání.</li>
-<li><strong>TOFU</strong> (Trust On First Use), <strong>WoT</strong> (Web of Trust), <strong>PKI</strong> (Public Key Infrastructure), <strong>CA</strong> (certifikační autorita).</li>
-<li><strong>Trust</strong> (důvěra ve vlastníka klíče, že dobře ověřuje cizí klíče) vs. <strong>validity</strong> (platnost – klíč opravdu patří uvedené osobě).</li>
-<li><strong>KEM</strong> (Key Encapsulation Mechanism), <strong>ML-KEM</strong> – postkvantový KEM (dříve Kyber).</li>
+<li><strong>KDF</strong> (Key Derivation Function, např. HKDF) – ze sdíleného tajemství odvodí klíče pro šifru, MAC a IV; v TLS ≤ 1.2 se jí říká PRF.</li>
+<li><strong>PAKE</strong> – domluva klíče autentizovaná heslem.</li>
+<li><strong>Double ratchet</strong> (Signal) – klíč se mění s každou zprávou; <strong>MLS</strong> – totéž efektivně pro skupiny.</li>
+<li><strong>ML-KEM</strong> (dříve Kyber) – postkvantový mechanismus zapouzdření klíče; hybridně X25519+ML-KEM je už výchozí v prohlížečích a OpenSSH.</li>
+<li><strong>DANE</strong> – veřejné klíče/certifikáty v DNS chráněném DNSSEC; <strong>key transparency</strong> – veřejné logy klíčů, do kterých lze jen přidávat.</li>
+<li><strong>lsign / nrsign</strong> – lokální (neexportovatelný) / neodvolatelný podpis klíče v GPG.</li>
 </ul>
+<p><strong>Zkratky:</strong> <strong>AES</strong> Advanced Encryption Standard (symetrická bloková šifra) · <strong>CA</strong> Certification Authority (certifikační autorita) · <strong>CAA</strong> Certification Authority Authorization (DNS záznam, které CA smí vydat certifikát) · <strong>CT</strong> Certificate Transparency (veřejné logy vydaných certifikátů) · <strong>DH</strong> Diffie–Hellman (výměna klíčů) · <strong>DHE</strong> Diffie–Hellman Ephemeral (DH s jednorázovými klíči) · <strong>EC</strong> Elliptic Curve (eliptická křivka) · <strong>ECDH</strong> Elliptic Curve Diffie–Hellman (výměna klíčů na eliptických křivkách) · <strong>ECDHE</strong> ECDH Ephemeral (ECDH s jednorázovými klíči) · <strong>FS</strong> Forward Secrecy (dopředná bezpečnost) · <strong>HTTPS</strong> HTTP Secure (HTTP přes TLS) · <strong>IV</strong> Initialization Vector (inicializační vektor) · <strong>KDC</strong> Key Distribution Center (centrum distribuce klíčů, Kerberos) · <strong>KDF</strong> Key Derivation Function (funkce pro odvození klíče) · <strong>MAC</strong> Message Authentication Code (kód pro ověření integrity); Mandatory Access Control (povinné řízení přístupu); MAC adresa · <strong>MIME</strong> Multipurpose Internet Mail Extensions (formát e-mailových zpráv; S/MIME) · <strong>PGP</strong> Pretty Good Privacy (šifrování a podpis e-mailu) · <strong>PKI</strong> Public Key Infrastructure (infrastruktura veřejných klíčů) · <strong>RSA</strong> Rivest–Shamir–Adleman (asymetrický algoritmus) · <strong>SSH</strong> Secure Shell · <strong>SSHFP</strong> SSH Fingerprint (otisk klíče SSH serveru v DNS) · <strong>TLS</strong> Transport Layer Security · <strong>TOFU</strong> Trust On First Use (důvěra při prvním použití) · <strong>X25519</strong> výměna klíčů ECDH na křivce Curve25519</p>
 </details>
 
-<h3 id="2-1-problem-distribuce-klicu">2.1 Problém distribuce klíčů</h3>
+<h3 id="distribuce-klicu-pro-symetrickou-kryptografii">Distribuce klíčů pro symetrickou kryptografii</h3>
 <ul>
-<li><strong>Symetrická kryptografie</strong> (AES, ChaCha20) je rychlá, ale obě strany potřebují <strong>stejný tajný klíč</strong> – jak ho bezpečně získají? Při <em>n</em> účastnících je pro párové klíče potřeba <strong>n(n−1)/2</strong> klíčů (1000 uživatelů → cca 500 000 klíčů).</li>
-<li>Klasická řešení: fyzické doručení (kurýr, diplomatické zavazadlo), předem sdílené klíče, <strong>důvěryhodná třetí strana / KDC</strong> (<em>Key Distribution Center</em> – např. <strong>Kerberos</strong>: každý uživatel sdílí klíč jen s KDC, KDC vydává relační klíče/tikety; jediný bod selhání i důvěry).</li>
-<li>„Bezpečný kanál“ podle přednášky: jiný nezávislý kanál (heslo k souboru přes SMS – ne vždy bezpečné), osobní setkání, existující zašifrovaný kanál, odvození z dříve sdíleného tajemství (KDF), důvěryhodný prostředník (kurýr), KDC.</li>
-<li><strong>KDC podle Needhama–Schroedera</strong> (základ Kerbera): KDC sdílí klíč s každým; Alice požádá KDC o relační klíč pro komunikaci s Bobem → dostane ho zašifrovaný svým klíčem + <strong>ticket</strong> (relační klíč zašifrovaný Bobovým klíčem) → ticket pošle Bobovi.</li>
-<li><strong>Asymetrická kryptografie</strong> problém řeší: každý má pár klíčů; veřejný klíč lze zveřejnit. Asymetrická kryptografie je ale pomalá a vytváří nový problém: <strong>autenticitu veřejného klíče</strong> (je to opravdu Alicin klíč?).</li>
-</ul>
-<h3 id="2-2-hybridni-sifrovani-hybrid-encryption">2.2 Hybridní šifrování (<em>hybrid encryption</em>)</h3>
-<p>Kombinuje rychlost symetrické kryptografie s výhodami správy klíčů u asymetrické:</p>
-<ol>
-<li>Odesílatel vygeneruje náhodný <strong>relační klíč</strong> (<em>session key</em>) K (např. AES-256).</li>
-<li>Data zašifruje klíčem K (symetricky, rychle, libovolná velikost).</li>
-<li>Klíč K zašifruje <strong>veřejným klíčem</strong> příjemce (RSA-OAEP) – „zapouzdření klíče“ (<em>key encapsulation</em>, KEM).</li>
-<li>Odešle <code>E_pub(K) || E_K(data)</code>. Příjemce dešifruje K svým soukromým klíčem a poté data.</li>
+<li><strong>problém:</strong> symetrická šifra (AES) je rychlá, ale obě strany potřebují <strong>stejný tajný klíč</strong> =&gt; jak ho bezpečně předat?</li>
+<li>párové klíče pro <em>n</em> lidí: <strong>n(n−1)/2</strong> (1000 lidí =&gt; cca 500 000 klíčů) =&gt; neškáluje</li>
+<li><strong>bezpečný kanál</strong><sup class="src"><a href="#zdroj-1" title="Přednáška 4">1</a></sup> = osobní setkání, jiný nezávislý kanál (SMS – ne vždy bezpečné), už existující šifrovaný kanál, odvození z dříve sdíleného tajemství, kurýr</li>
+<li><strong>KDC</strong> (Key Distribution Center) = důvěryhodný server, který sdílí klíč s každým účastníkem (Kerberos)<ol>
+<li>Alice požádá KDC o klíč pro komunikaci s Bobem</li>
+<li>KDC vrátí <strong>relační klíč</strong> zašifrovaný klíčem Alice + <strong>ticket</strong> = tentýž relační klíč zašifrovaný klíčem Boba</li>
+<li>Alice pošle ticket Bobovi =&gt; oba mají relační klíč</li>
 </ol>
 <ul>
-<li>Používá se v <strong>OpenPGP / GPG, S/MIME</strong> (pro více příjemců: K se šifruje zvlášť veřejným klíčem každého příjemce), ve starém TLS s RSA přenosem klíče, v JWE, age, HPKE.</li>
-<li>Moderní podoba: <strong>KEM/DEM</strong> (<em>Key Encapsulation Mechanism</em> + <em>Data Encapsulation Mechanism</em>), HPKE (RFC 9180).</li>
-<li>Slabiny podle přednášky: <strong>hybridní šifrování nesplňuje dopřednou bezpečnost</strong> (únik privátního klíče příjemce = dešifrování všech minulých zpráv) a samo neřeší <strong>podvržení odesílatele</strong> – Eve vytvoří vlastní relační klíč a zašifruje ho Bobovým veřejným klíčem → řešení: Alice zprávu <strong>podepíše</strong>. Pro každé šifrování nový klíč; pro více příjemců se relační klíč šifruje zvlášť pro každého.</li>
-</ul>
-<h3 id="2-3-vymena-klicu-domlouvani-klicu-key-exchange-key-agreement">2.3 Výměna klíčů / domlouvání klíčů (<em>key exchange / key agreement</em>)</h3>
-<ul>
-<li><strong>Přenos klíče</strong> (<em>key transport</em>): jedna strana klíč vytvoří a pošle ho zašifrovaný (RSA key transport v TLS ≤ 1.2).</li>
-<li><strong>Domlouvání klíče</strong> (<em>key agreement</em>): obě strany přispějí a <strong>odvodí</strong> stejný klíč; samotný klíč se nikdy nepřenáší. <strong>Diffie–Hellman (1976)</strong>:<ul>
-<li>Veřejné parametry: velké prvočíslo <em>p</em>, generátor <em>g</em>.</li>
-<li>Alice zvolí tajné <em>a</em>, pošle A = gᵃ mod p. Bob zvolí tajné <em>b</em>, pošle B = gᵇ mod p.</li>
-<li>Oba spočítají K = Bᵃ = Aᵇ = gᵃᵇ mod p. Odposlouchávající vidí g, p, A, B, ale výpočet gᵃᵇ vyžaduje vyřešit <strong>problém diskrétního logaritmu</strong> (Diffie–Hellmanův problém).</li>
-<li><strong>ECDH</strong> – totéž na eliptických křivkách (X25519, P-256); menší klíče.</li>
-<li>Samotný DH je <strong>neautentizovaný → zranitelný vůči MITM</strong> (Mallory provede DH s oběma stranami). Řešení: výměnu autentizovat – podepsat DH hodnoty (TLS: server podepisuje klíčem z certifikátu; SSH: klíč hostitele podepisuje hash výměny), nebo použít předsdílené klíče / hesla (PAKE).</li>
+<li>nevýhoda: jediný bod selhání i důvěry</li>
 </ul>
 </li>
-<li>Odvozené tajemství prochází <strong>KDF</strong> (HKDF), která z něj vytvoří skutečné klíče pro šifrování/MAC. Postup: DHE/ECDHE → (pre-)master secret → KDF (+ nonce/random obou stran) → klíče a IV pro šifru (zvlášť klient→server a server→klient) a klíč pro MAC. V TLS se místo KDF říká PRF.</li>
-<li>Doporučení přednášky: zprávy DH podepsat dlouhodobými klíči; klíče <strong>často obnovovat</strong> (menší škoda, méně šifrového textu pro kryptoanalýzu); po skončení komunikace dočasné klíče <strong>smazat</strong> (v TLS je konec snadno poznat).</li>
-<li>Domácí úkol z přednášky: <em>stačí, aby podepisovala jen jedna strana?</em> → v TLS stačí server (klient je pak jistý, s kým mluví), klient se autentizuje jinak (heslem v aplikaci, certifikátem).</li>
-<li>Kde je FS obtížná: <strong>offline komunikace</strong> (e-mail – rozšířené řešení není); <strong>messengery</strong> – kdy končí komunikace? Signal řeší <strong>double ratchet</strong> (klíč se mění s každou zprávou); <strong>skupiny</strong> – nový člen nemá číst staré zprávy, odešlý nové: Signal O(N), <strong>MLS</strong> (RFC 9420) O(log N) a podporuje offline členy; Matrix E2EE prakticky do ~40 členů.</li>
-<li>Postkvantová kryptografie: <strong>ML-KEM (Kyber, FIPS 203)</strong>, hybridní X25519+ML-KEM-768 je již výchozí v TLS 1.3 v Chrome/Firefoxu a v OpenSSH (sntrup761x25519, mlkem768x25519).</li>
+<li><strong>asymetrická kryptografie</strong> problém řeší (veřejný klíč lze zveřejnit), ale je pomalá a přináší nový problém =&gt; <strong>autenticita veřejného klíče</strong></li>
 </ul>
-<h3 id="2-4-dopredna-bezpecnost-forward-secrecy-pfs">2.4 Dopředná bezpečnost (<em>forward secrecy</em>, PFS)</h3>
+<h3 id="hybridni-sifrovani">Hybridní šifrování</h3>
 <ul>
-<li>Vlastnost: <strong>kompromitace dlouhodobých klíčů (např. soukromého RSA klíče serveru) neumožní dešifrovat dříve zaznamenané relace.</strong></li>
-<li>Problém, který řeší: při RSA přenosu klíče útočník roky nahrává provoz („harvest now, decrypt later“); jakmile klíč serveru unikne (Heartbleed, soudní příkaz, ukradená záloha), dešifruje všechny minulé relace.</li>
-<li>Dosahuje se jí pomocí <strong>efemérního Diffie–Hellmana (DHE, ECDHE)</strong>: nový náhodný DH pár klíčů pro každou relaci, po použití smazán. Dlouhodobý klíč se používá <strong>pouze k podpisu/autentizaci</strong>, nikdy k šifrování relačního klíče.</li>
-<li>TLS 1.3 (EC)DHE <strong>vyžaduje</strong> → vždy dopředně bezpečné (kromě obnovení relace jen s PSK). V TLS 1.2 sady <code>ECDHE-RSA-…</code> PFS poskytují, <code>RSA-…</code> (statická RSA výměna) ne. SSH používá vždy efemérní DH.</li>
-<li>Související pojem: <strong>post-compromise security / future secrecy</strong> (double ratchet v Signalu se po kompromitaci „zahojí“).</li>
+<li><strong>hybridní šifrování</strong> = rychlost symetrické šifry + snadná správa klíčů asymetrické<ol>
+<li>odesílatel vygeneruje náhodný <strong>relační klíč</strong> K (např. AES-256)</li>
+<li>data zašifruje klíčem K</li>
+<li>klíč K zašifruje <strong>veřejným klíčem příjemce</strong> (zapouzdření klíče)</li>
+<li>pošle <code>E_pub(K) ‖ E_K(data)</code> =&gt; příjemce rozšifruje K svým soukromým klíčem, pak data</li>
+</ol>
+</li>
+<li>více příjemců =&gt; K se šifruje zvlášť pro každého; použití: <strong>PGP/GPG, S/MIME</strong>, starší TLS s RSA přenosem klíče</li>
+<li>slabiny<sup class="src"><a href="#zdroj-1" title="Přednáška 4">1</a></sup>:<ul>
+<li><strong>nemá dopřednou bezpečnost</strong> =&gt; únik soukromého klíče příjemce = přečtení všech minulých zpráv</li>
+<li>neověřuje odesílatele =&gt; Eve zašifruje vlastní K Bobovým veřejným klíčem =&gt; řešení: Alice zprávu <strong>podepíše</strong></li>
 </ul>
-<h3 id="2-5-distribuce-verejnych-klicu-problem">2.5 Distribuce veřejných klíčů – problém</h3>
-<p>Veřejné klíče jsou veřejné, ale <strong>příjemce si musí být jistý, že klíč patří deklarovanému vlastníkovi</strong> – jinak hrozí MITM: Mallory vám dá svůj klíč označený jako „Alice“. Důvěrnost není potřeba, potřeba je <strong>autenticita a integrita</strong>.</p>
-<p><strong>Příklady útoků na distribuci veřejných klíčů<sup class="src"><a href="#zdroj-1" title="Přednáška 4">1</a></sup>:</strong></p>
-<ol>
-<li><strong>S/MIME:</strong> Mallory si založí soukromou CA, vydá certifikát s <code>alice@example.com</code>, upraví e-mail a podepíše ho. Jednodušší varianta: pošle e-mail bez podpisu – Bob si nemůže nastavit „vše od Alice musí být podepsané“ a Alice nemůže nikde zveřejnit, že podepisuje vše.</li>
-<li><strong>HTTPS:</strong> MitM (podvržená brána, DNS, falešná Wi-Fi) + vlastní CA a certifikát pro <code>insis.vse.cz</code> – podpisy sedí, ale prohlížeč CA nezná → varování; downgrade na HTTP dnes většinou nefunguje (HSTS); platný certifikát pro jiné jméno; obrana CT logy.</li>
-<li><strong>SSH:</strong> podvržený DNS / provoz přes útočníka → útočník pošle svůj veřejný klíč → klient zobrazí upozornění („kolik % studentů potvrdí nový klíč pro bis.vse.cz?“).</li>
-<li><strong>PGP:</strong> útočník nahraje na keyserver klíč se jménem „Luboš Pavlíček <a href="mailto:pavlicek@vse.cz">pavlicek@vse.cz</a>“ a podepíše e-mail s podvrženým odesílatelem.</li>
-</ol>
-<p>Způsoby distribuce: osobní předání, ověření otisku (<em>fingerprint</em>) jiným kanálem (telefon, vizitka, QR kód), keyservery (keys.openpgp.org, vlastní keyserver předmětu), DNS (DANE/TLSA, SSHFP, OPENPGPKEY), WKD (Web Key Directory), certifikáty.</p>
-<h3 id="2-6-modely-duvery-trust-models">2.6 Modely důvěry (<em>trust models</em>)</h3>
-<ol>
-<li><strong>Přímá důvěra / ruční ověření</strong> – otisk ověříte osobně. Neškáluje.</li>
-<li><strong>TOFU – Trust On First Use</strong> – klíč přijmete napoprvé, zapamatujete si ho a při změně dostanete varování. <strong>SSH</strong> <code>known_hosts</code>, bezpečnostní čísla v Signalu. Slabé při prvním kontaktu. Přednáška: problémy TOFU – jak ověřit klíč při 1. přihlášení? a na změnu klíče uživatelé obvykle reagují tak, že ji bez ověření přijmou. TOFU v OpenPGP e-mailu: uloží se pár klíč–e-mail (zatím neplatný), s počtem vyměněných e-mailů roste důvěra; jiný klíč pro stejnou adresu → budovat od začátku nebo odmítnout jako MitM. Analogie: seznámíte se s Alicí – který účet na Facebooku je ten její?</li>
-</ol>
-<p><em>Model důvěry</em><sup class="src"><a href="#zdroj-2" title="Přednáška – definice">2</a></sup> = skupina pravidel pro rozhodnutí, zda veřejný klíč je platný a patří uvedenému subjektu. Přednáška uvádí tři: TOFU (SSH), Web of Trust (PGP), certifikáty a PKI.
-3. <strong>Hierarchický model – PKI s certifikačními autoritami</strong> – důvěryhodná třetí strana (CA) podepíše <strong>certifikát</strong> svazující identitu ↔ veřejný klíč; kotvy důvěry (<em>trust anchors</em>) = kořenové CA předinstalované v OS/prohlížeči. Škáluje, ale důvěřujete <em>každé</em> CA (kterákoli CA může vydat certifikát pro jakoukoli doménu → zmírňuje <strong>Certificate Transparency</strong>, DNS záznamy CAA). X.509, TLS, eIDAS.
-4. <strong>Síť důvěry</strong> (<em>Web of Trust</em>) – <strong>PGP</strong>: uživatelé si navzájem podepisují klíče (key signing parties); důvěra je tranzitivní a má úrovně (owner trust: full/marginal; klíč je platný, je-li podepsán 1 plně nebo 3 částečně důvěryhodnými). Decentralizované, bez jediné autority, ale pro běžné uživatele obtížné, prozrazuje sociální graf, špatná revokace.</p>
+</li>
+</ul>
+<h3 id="vymena-klicu-domlouvani-klicu">Výměna klíčů (domlouvání klíčů)</h3>
 <ul>
-<li><strong>Detail OpenPGP<sup class="src"><a href="#zdroj-3" title="Cvičení 10">3</a></sup>:</strong> u každého klíče se rozlišuje <strong>trust</strong> (důvěra ve vlastníka při ověřování dalších klíčů): unknown / never / marginal / full / ultimate (ultimate jen vlastní klíč) a <strong>validity</strong> (platnost klíče): klíč je platný, pokud ho podepíšete sami, nebo je podepsán <strong>1 plně</strong> nebo <strong>≥ 3 částečně</strong> důvěryhodnými klíči a cesta není delší než <strong>5 kroků</strong> (výchozí trust-model, lze měnit). <code>gpg --check-trustdb</code> vypíše úrovně depth 0, 1, 2… Podpis klíče má úroveň ověření 0–3 (jen podpůrný význam) a varianty <code>lsign</code> (lokální, neexportovatelný) a <code>nrsign</code> (neodvolatelný).</li>
-<li><strong>Kontaktní ověření (key signing) v 8 krocích:</strong> Bob vytiskne štítek s údaji klíče (fingerprint) → setkání, Alice převezme štítek → ověří jméno proti úřednímu dokladu → doma získá Bobův klíč (e-mail, keyserver) a porovná ho se štítkem → klíč podepíše, podpis <strong>zašifruje Bobovým klíčem</strong> a pošle na e-mail uvedený v klíči → Bob podpis dešifruje (dokáže, že má e-mail i privátní klíč), uloží ho do klíčenky a pošle Alici / na keyserver → Alice ho uloží. Ověří se tak jméno, e-mailová adresa i držení privátního klíče.</li>
-<li>Útok z poznámek lektora: uživatel si nechá podepsat klíč a pak k němu přidá další uid <code>president@whitehouse.gov</code> → podpisy se vztahují <strong>ke konkrétnímu uid</strong>, nové uid podepsané není.</li>
-<li>Model WoT podle lektora „vede k CA“ – v praxi lidé důvěřují několika uzlům, které ověřují mnoho klíčů.</li>
+<li><strong>přenos klíče</strong> (key transport) = jedna strana klíč vytvoří a pošle zašifrovaný (RSA v TLS ≤ 1.2)</li>
+<li><strong>domlouvání klíče</strong> (key agreement) = obě strany přispějí a <strong>klíč spočítají</strong>; nikdy se nepřenáší</li>
 </ul>
-<ol start="5">
-<li>Další: <strong>bridge CA / křížová certifikace</strong>, <strong>DANE</strong> (DNSSEC jako kotva důvěry), <strong>key transparency</strong> (logy, do kterých lze jen přidávat – WhatsApp, CONIKS), řešení na bázi blockchainu.</li>
-</ol>
+<p><strong>Diffie-Hellman</strong></p>
+<ul>
+<li>veřejné parametry: prvočíslo <strong>p</strong>, generátor <strong>g</strong></li>
+<li>Alice zvolí tajné <strong>a</strong>, pošle <code>A = gᵃ mod p</code>; Bob zvolí tajné <strong>b</strong>, pošle <code>B = gᵇ mod p</code></li>
+<li>oba spočítají <strong><code>K = Bᵃ = Aᵇ = gᵃᵇ mod p</code></strong><ul>
+<li><em>p, g</em> = veřejné parametry; <em>a, b</em> = tajná čísla stran; <em>A, B</em> = veřejné hodnoty poslané sítí; <em>K</em> = sdílené tajemství</li>
+</ul>
+</li>
+<li>odposlech vidí <em>g, p, A, B</em> =&gt; získat <em>K</em> by vyžadovalo spočítat <strong>diskrétní logaritmus</strong> =&gt; prakticky nemožné</li>
+<li><strong>ECDH</strong> = totéž na eliptických křivkách (X25519) =&gt; kratší klíče</li>
+<li>samotný DH je <strong>neautentizovaný =&gt; MitM</strong>: Mallory udělá DH zvlášť s každou stranou<ul>
+<li>=&gt; DH hodnoty je nutné <strong>podepsat</strong> dlouhodobým klíčem (TLS: server klíčem z certifikátu; SSH: klíč serveru podepíše hash výměny)</li>
+<li>stačí podpis jedné strany (v TLS serveru); klient se ověří jinak (heslo, certifikát)</li>
+</ul>
+</li>
+<li>postup: (EC)DHE =&gt; sdílené tajemství =&gt; <strong>KDF</strong> (+ náhodné hodnoty obou stran) =&gt; klíče a IV pro každý směr + klíč pro MAC</li>
+</ul>
+<h3 id="dopredna-bezpecnost-forward-secrecy">Dopředná bezpečnost (forward secrecy)</h3>
+<ul>
+<li><strong>dopředná bezpečnost</strong> = únik dlouhodobého klíče (např. soukromého klíče serveru) <strong>neumožní rozšifrovat dříve zaznamenané relace</strong></li>
+<li>proč: útočník roky nahrává provoz („harvest now, decrypt later“) =&gt; při RSA přenosu klíče stačí později získat klíč serveru (únik, soudní příkaz) =&gt; přečte vše</li>
+<li>jak: <strong>efemérní DH (DHE, ECDHE)</strong> =&gt; pro každou relaci nový pár DH klíčů =&gt; po použití smazán =&gt; dlouhodobý klíč jen <strong>podepisuje</strong>, nikdy nešifruje relační klíč</li>
+<li><strong>TLS 1.3</strong> = vždy ECDHE =&gt; vždy dopředná bezpečnost; TLS 1.2 jen se sadami <code>ECDHE-…</code>; SSH vždy</li>
+</ul>
+<h3 id="distribuce-verejnych-klicu-a-jeji-problem">Distribuce veřejných klíčů a její problém</h3>
+<ul>
+<li>veřejný klíč nemusí být tajný, ale musí být <strong>autentický</strong> =&gt; jinak MitM: Mallory podstrčí svůj klíč pod jménem „Alice“</li>
+<li><strong>příklady útoků</strong><sup class="src"><a href="#zdroj-1" title="Přednáška 4">1</a></sup>:<ul>
+<li><strong>HTTPS:</strong> MitM + vlastní CA a certifikát pro insis.vse.cz =&gt; prohlížeč CA nezná =&gt; varování</li>
+<li><strong>SSH:</strong> podvržené DNS =&gt; útočník pošle svůj klíč serveru =&gt; kolik studentů potvrdí nový klíč?</li>
+<li><strong>PGP:</strong> na keyserver se nahraje klíč se jménem vyučujícího =&gt; podepsaný podvržený e-mail</li>
+</ul>
+</li>
+<li>způsoby distribuce: osobně, <strong>otisk</strong> (fingerprint = hash klíče) ověřený jiným kanálem, keyserver, DNS (DANE, SSHFP), certifikát</li>
+</ul>
+<h3 id="modely-duvery">Modely důvěry</h3>
+<ul>
+<li><strong>model důvěry</strong> = pravidla, podle kterých rozhodnu, zda veřejný klíč patří uvedenému subjektu<sup class="src"><a href="#zdroj-1" title="Přednáška 4">1</a></sup></li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Jak funguje</th>
+<th>Kde</th>
+<th>Slabina</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>TOFU</strong> (Trust On First Use)</td>
+<td>klíč přijmu napoprvé, zapamatuji si ho, při změně varování</td>
+<td>SSH <code>known_hosts</code>, Signal</td>
+<td>první kontakt; uživatelé změnu klíče odklikají</td>
+</tr>
+<tr>
+<td><strong>PKI</strong> (hierarchický)</td>
+<td>CA podepíše <strong>certifikát</strong> (identita ↔ klíč); kořenové CA předinstalované v OS</td>
+<td>TLS, S/MIME, eIDAS</td>
+<td>věříte <em>každé</em> CA =&gt; CT logy, CAA (viz <a href="13-certifikaty-infrastruktura-verejnych-klicu-pki.html">otázka 13</a>)</td>
+</tr>
+<tr>
+<td><strong>Web of Trust</strong></td>
+<td>uživatelé si navzájem podepisují klíče</td>
+<td>PGP/GPG</td>
+<td>složité, prozradí sociální graf, špatná revokace</td>
+</tr>
+</tbody></table>
+<p><strong>Web of Trust v GPG</strong><sup class="src"><a href="#zdroj-2" title="Cvičení 10">2</a></sup></p>
+<ul>
+<li><strong>trust</strong> = jak věřím vlastníkovi, že dobře ověřuje cizí klíče (unknown / never / marginal / full / ultimate)</li>
+<li><strong>validity</strong> = klíč opravdu patří uvedené osobě</li>
+<li>klíč je platný =&gt; podepsal jsem ho sám, nebo ho podepsal <strong>1 plně</strong> nebo <strong>≥ 3 částečně</strong> důvěryhodné klíče (cesta max. 5 kroků)</li>
+<li><strong>ověření klíče při setkání:</strong> otisk na štítku =&gt; kontrola dokladu =&gt; doma porovnat klíč se štítkem =&gt; podepsat =&gt; podpis <strong>zašifrovat Bobovým klíčem</strong> a poslat na e-mail z klíče =&gt; Bob tím prokáže e-mail i soukromý klíč</li>
+<li>podpis platí pro konkrétní <strong>uid</strong> =&gt; nově přidaná adresa (<a href="mailto:president@whitehouse.gov">president@whitehouse.gov</a>) podepsaná není</li>
+</ul>
 <h3 id="osnova-odpovedi">Osnova odpovědi</h3>
-<p>Problém (n²) → KDC → asymetrická kryptografie → hybridní šifrování (kroky, PGP) → přenos klíče vs. domlouvání klíče → DH (matematika, MITM, autentizace) → dopředná bezpečnost (efemérní klíče, TLS 1.3) → problém autenticity veřejného klíče → modely důvěry (přímá, TOFU, PKI, WoT, DANE).</p>
+<p>Problém n² a bezpečný kanál → KDC (ticket) → hybridní šifrování (4 kroky, chybí FS a ověření odesílatele) → přenos × domlouvání → DH (vzorec, MitM, podpis) → dopředná bezpečnost (efemérní klíče, TLS 1.3) → autenticita veřejného klíče (příklady útoků) → TOFU, PKI, WoT (trust × validity).</p>
 <h3 id="pravdepodobne-doplnujici-otazky">Pravděpodobné doplňující otázky</h3>
 <ul>
-<li><em>Proč nešifrujeme data přímo pomocí RSA?</em> Pomalé, omezená velikost (&lt; velikost klíče), bez paddingu deterministické.</li>
-<li><em>Je samotný DH bezpečný proti MITM?</em> Ne – potřebuje autentizaci.</li>
-<li><em>Má TLS 1.2 dopřednou bezpečnost?</em> Jen se sadami ECDHE/DHE.</li>
-<li><em>Splňuje hybridní šifrování (PGP) dopřednou bezpečnost?</em> Ne.</li>
-<li><em>Jaký je rozdíl mezi trust a validity v PGP?</em> Viz 2.6.</li>
-<li><em>Jak se do PGP klíče podepsaného jinými dá podvrhnout nová e-mailová adresa?</em> Přidá se nové uid – to ale podepsané není.</li>
-<li><em>Zašifruji e-mail PGP pro <a href="mailto:abc@vse.cz">abc@vse.cz</a>, příjemce si ho přepošle na gmail – půjde dešifrovat?</em> Ano, šifruje se pro klíč, ne pro adresu.</li>
+<li><em>Proč nešifrujeme data přímo RSA?</em> Pomalé, data omezená velikostí klíče.</li>
+<li><em>Je samotný DH odolný proti MitM?</em> Ne, výměnu je třeba podepsat.</li>
+<li><em>Má PGP dopřednou bezpečnost?</em> Ne.</li>
+<li><em>Rozdíl trust × validity?</em> Viz výše.</li>
 </ul>
 <p class="more-detail"><a href="../podrobne/otazky/02-distribuce-klicu.html">📚 Chceš víc souvislostí? Podrobná verze této otázky →</a></p>
 
@@ -126,8 +159,7 @@
 <p>Čísla v textu odkazují na tento seznam. Přednášky a cvičení: <a href="https://4bis.vse.cz/" rel="noopener">4bis.vse.cz</a>.</p>
 <ol>
 <li id="zdroj-1">Přednáška 4</li>
-<li id="zdroj-2">Přednáška – definice</li>
-<li id="zdroj-3">Cvičení 10</li>
+<li id="zdroj-2">Cvičení 10</li>
 </ol>
 </section>
 <nav class="pager"><a class="prev" href="01-utoky-na-weby-a-bezpecnostni-hlavicky-http.html"><small>← Předchozí</small>1. Útoky na weby a bezpečnostní hlavičky HTTP</a><a class="next" href="03-single-sign-on.html"><small>Další →</small>3. Single sign-on</a></nav>

@@ -21,41 +21,39 @@
 <details class="terms"><summary>Vysvětlivky – pojmy a zkratky</summary>
 
 <ul>
-<li><strong>Forward proxy</strong> (dopředná, klientská) – zastupuje klienty směrem do internetu; <strong>reverse proxy</strong> (reverzní) – stojí před servery a zastupuje je.</li>
-<li><strong>SOCKS</strong> – obecný proxy protokol (nerozlišuje aplikační protokol); <strong>HTTP CONNECT</strong> – vytvoření TCP tunelu přes HTTP proxy; <strong>WPAD / PAC</strong> – automatické nastavení proxy (JavaScript s pravidly).</li>
-<li><strong>NAT</strong> (Network Address Translation) – přepis adres (a portů – PAT) v hlavičkách paketů; <strong>SNAT/masquerade</strong>, <strong>DNAT/port forwarding</strong>.</li>
-<li><strong>IDS / IPS</strong> (Intrusion Detection / Prevention System) – detekce / detekce + automatická reakce; <strong>NIDS</strong> (síťový), <strong>HIDS/HIPS</strong> (na hostiteli).</li>
-<li><strong>WAF</strong> (Web Application Firewall); <strong>RASP</strong> (Runtime Application Self-Protection) – ochrana uvnitř běžící aplikace.</li>
-<li><strong>FIM</strong> (File Integrity Monitoring) – kontrola hashů souborů; <strong>EDR/XDR</strong> (Endpoint / Extended Detection and Response); <strong>SIEM</strong> (Security Information and Event Management) – sběr a korelace logů; <strong>SOC</strong> – bezpečnostní dohledové centrum.</li>
-<li><strong>Signatura</strong> – vzor známého útoku; <strong>anomálie</strong> – odchylka od běžného chování (baseline); <strong>threat intelligence</strong> – informace o hrozbách (reputace IP, C2 servery).</li>
-<li><strong>C2</strong> (Command and Control) – řídicí server malwaru; <strong>exfiltrace</strong> – vynášení dat; <strong>fileless malware</strong> – běží jen v paměti; <strong>process injection</strong> – vložení kódu do jiného procesu.</li>
-<li><strong>False positive</strong> (falešný poplach) / <strong>false negative</strong> (přehlédnutý útok); <strong>SPAN/mirror port, TAP</strong> – kopie provozu pro sondu.</li>
-<li><strong>Karanténa</strong> – izolace podezřelého souboru antivirem.</li>
+<li><strong>SOCKS</strong> – obecný proxy protokol (nerozlišuje aplikační protokol); <code>ssh -D</code> i Tor ho nabízejí.</li>
+<li><strong>WPAD / PAC</strong> – automatické nastavení proxy (JavaScript s pravidly).</li>
+<li><strong>SNAT / DNAT</strong> – přepis zdrojové adresy (mnoho počítačů za jednou IP) / cílové adresy (přesměrování portu na interní server).</li>
+<li><strong>EDR / XDR</strong> – moderní nástupce antiviru se sběrem událostí a reakcí; <strong>SIEM</strong> – centrální sběr a korelace logů; <strong>SOC</strong> – dohledové centrum.</li>
+<li><strong>C2</strong> (Command and Control) – řídicí server malwaru; <strong>fileless malware</strong> – běží jen v paměti.</li>
+<li><strong>AMSI</strong> – rozhraní Windows, přes které antivir kontroluje skripty po deobfuskaci.</li>
+<li><strong>SPAN / TAP</strong> – kopie síťového provozu pro sondu.</li>
 </ul>
+<p><strong>Zkratky:</strong> <strong>AIDE</strong> Advanced Intrusion Detection Environment (kontrola integrity souborů) · <strong>CA</strong> Certification Authority (certifikační autorita) · <strong>CDN</strong> Content Delivery Network (síť serverů pro doručování obsahu) · <strong>FN</strong> False Negative (nezachycený útok) · <strong>FP</strong> False Positive (falešný poplach) · <strong>HIDS</strong> Host-based IDS (IDS na hostiteli) · <strong>HIPS</strong> Host-based IPS (IPS na hostiteli) · <strong>HTTP</strong> Hypertext Transfer Protocol · <strong>HTTPS</strong> HTTP Secure (HTTP přes TLS) · <strong>IDS</strong> Intrusion Detection System (systém detekce průniku) · <strong>IPS</strong> Intrusion Prevention System (systém prevence průniku) · <strong>L3</strong> vrstva 3 (síťová) modelu OSI; L4 transportní, L7 aplikační · <strong>L4</strong> vrstva 4 (transportní) modelu OSI · <strong>L7</strong> vrstva 7 (aplikační) modelu OSI · <strong>NAT</strong> Network Address Translation (překlad adres) · <strong>NIDS</strong> Network-based IDS (síťové IDS) · <strong>OSSEC</strong> Open Source HIDS · <strong>PHP</strong> PHP: Hypertext Preprocessor (skriptovací jazyk webů) · <strong>SMTP</strong> Simple Mail Transfer Protocol (přenos pošty) · <strong>SNI</strong> Server Name Indication (jméno serveru v ClientHello) · <strong>SSO</strong> Single Sign-On (jednotné přihlášení) · <strong>TCP</strong> Transmission Control Protocol · <strong>TLS</strong> Transport Layer Security · <strong>URL</strong> Uniform Resource Locator (webová adresa) · <strong>WAF</strong> Web Application Firewall (firewall pro webové aplikace) · <strong>XSS</strong> Cross-Site Scripting (vložení skriptu do cizí stránky)</p>
 </details>
 
-<h3 id="4-1-proxy-server">4.1 Proxy server</h3>
-<p>Prostředník, který <strong>ukončí spojení</strong> od klienta a jeho jménem <strong>otevře nové spojení</strong> k cíli; pracuje na <strong>aplikační vrstvě</strong> (L7) – rozumí protokolu (HTTP, SMTP, DNS…).</p>
-<p><strong>Dopředná proxy</strong> (<em>forward proxy</em>) – stojí před <strong>klienty</strong> (firemní/školní síť), klienti se přes ni připojují do internetu.</p>
+<h3 id="forwarding-a-reverse-proxy">Forwarding a reverse proxy</h3>
 <ul>
-<li>Použití: filtrování obsahu (blokování kategorií, webů s malwarem), <strong>cachování</strong> (Squid), řízení přístupu a autentizace uživatelů, logování/audit, <strong>skrytí interních adres</strong>, řízení šířky pásma, DLP, antivirová kontrola stahovaných souborů.</li>
-<li>Explicitní (nastavená v prohlížeči/PAC/WPAD) vs. <strong>transparentní</strong> (provoz přesměruje router/firewall).</li>
-<li>HTTPS: proxy vidí jen <code>CONNECT host:443</code> (doménu přes SNI), pokud neprovádí <strong>TLS interception</strong> (MITM s firemní kořenovou CA nainstalovanou na klientech) – kompromis mezi soukromím a bezpečností.</li>
-<li>Anonymizační proxy (skrývají IP klienta před serverem).</li>
-<li><strong>Podle přednášky:</strong> požadavek na forward proxy obsahuje <strong>celé URL</strong> (ne jen cestu), proxy otevře <strong>nové TCP spojení ze své IP adresy</strong>. Klient musí mít nastavený protokol a adresu proxy – ručně (aplikace, OS) nebo přes <strong>WPAD</strong> (stáhne JavaScript s pravidly → lze zneužít k MitM: kdo podvrhne WPAD, směruje provoz přes sebe).</li>
-<li><strong>HTTP proxy protokol</strong> (porty 3128/8080, odvozený z HTTP; pro HTTP i HTTPS) vs. <strong>SOCKS</strong> (obecný, nerozlišuje protokoly, aplikace ho musí podporovat; <code>ssh -D</code> vytvoří SOCKS proxy; <strong>Tor</strong> poskytuje SOCKS rozhraní).</li>
-<li>HTTPS přes forward proxy: <strong>TCP tunel</strong> (<code>CONNECT</code> – TLS spojení je mezi prohlížečem a cílem, proxy do obsahu nevidí) nebo <strong>inspekce obsahu</strong> (MitM s firemní CA).</li>
-<li>Kdy forward proxy<sup class="src"><a href="#zdroj-1" title="Přednáška">1</a></sup>: filtrování přístupu, filtrování obsahu (reklamy – Privoxy, sociální sítě), urychlení (někdy), prokázání souladu, skrytí interní sítě (částečně, obvykle to dělá NAT), anonymizace (vhodnější je VPN). <strong>Na VŠE</strong> forward proxy pro některé servery a IoT – povolené jen aktualizace, zbytek blokován.</li>
-<li><strong>Webové proxy</strong> (proxyium, croxyproxy, kproxy…) – anonymní procházení, test přístupu „ze světa“; stránky se mohou rozbít; <strong>provozovatel vidí vše včetně hesel</strong> – „kdo provozuje free proxy a z čeho to financuje?“</li>
+<li><strong>proxy</strong> = prostředník, který <strong>ukončí spojení</strong> od klienta a jeho jménem <strong>otevře nové</strong> k cíli; pracuje na <strong>aplikační vrstvě</strong> =&gt; rozumí protokolu (HTTP, SMTP…)</li>
 </ul>
-<p><strong>Reverzní proxy</strong> (<em>reverse proxy</em>) – stojí před <strong>servery</strong>, klienti z internetu si myslí, že komunikují přímo se serverem.</p>
+<p><strong>Forward proxy</strong> (dopředná) = stojí před <strong>klienty</strong> a zastupuje je směrem do internetu</p>
 <ul>
-<li>Použití: <strong>ukončení TLS</strong> (certifikáty na jednom místě), <strong>rozkládání zátěže</strong> (<em>load balancing</em>), cachování/CDN (Cloudflare, Akamai), <strong>WAF</strong> (web application firewall – ModSecurity), skrytí topologie backendu, komprese, zmírnění DDoS, jediný vstupní bod pro mnoho backendových aplikací (směrování podle cesty/hostitele), autentizační brána.</li>
-<li>Příklady: nginx, HAProxy, Apache mod_proxy, Traefik, Cloudflare.</li>
-<li>Přednáška: load balancing (TCP multiplexing), TLS (SSL offload / acceleration), caching, <strong>sloučení obsahu více aplikací</strong> pod jedno jméno, aplikační firewall, autentizace/SSO. Součástí proxy bývá cache.</li>
-<li><strong>Ze cvičení (Apache):</strong> <code>ProxyPass /sks/ http://localhost:11371/</code> (keyserver pod cestou webu), <code>ProxyPass /jenkins/ ajp://localhost:8009/jenkins/</code> (Java), PHP přes <strong>php-fpm</strong> (<code>proxy_fcgi</code>), <code>ProxyPassReverse</code> přepisuje hlavičky (Location). <strong><code>ProxyRequests Off</code></strong> – jinak by server fungoval jako otevřená forward proxy pro kohokoli.</li>
+<li>jak funguje<sup class="src"><a href="#zdroj-1" title="Přednáška">1</a></sup>: požadavek na proxy obsahuje <strong>celé URL</strong> =&gt; proxy otevře nové TCP spojení <strong>ze své IP</strong></li>
+<li>klient ji musí znát: ručně v aplikaci/OS, nebo automaticky přes <strong>WPAD</strong> =&gt; kdo WPAD podvrhne, pošle provoz přes sebe (MitM)</li>
+<li><strong>transparentní</strong> proxy = provoz na ni přesměruje router, klient nic nenastavuje</li>
+<li>HTTPS: <code>CONNECT host:443</code> =&gt; <strong>TCP tunel</strong>, TLS je mezi prohlížečem a cílem, proxy vidí jen doménu; nebo <strong>inspekce</strong> =&gt; MitM s firemní CA nainstalovanou na klientech</li>
+<li>použití: filtrování (weby, reklamy), cache, autentizace a logování uživatelů, antivirová kontrola stahování; na VŠE pro servery a IoT (povolené jen aktualizace)</li>
+<li><strong>webová proxy zdarma</strong> =&gt; provozovatel vidí vše včetně hesel</li>
 </ul>
-<h3 id="4-2-proxy-vs-nat">4.2 Proxy vs. NAT</h3>
+<p><strong>Reverse proxy</strong> (reverzní) = stojí před <strong>servery</strong>; klient si myslí, že mluví přímo se serverem</p>
+<ul>
+<li>použití: <strong>ukončení TLS</strong> (certifikáty na jednom místě), <strong>load balancing</strong>, cache/CDN, <strong>WAF</strong>, více aplikací pod jedním jménem, autentizace/SSO</li>
+<li>ze cvičení (Apache)<sup class="src"><a href="#zdroj-2" title="Cvičení">2</a></sup>: <code>ProxyPass /jenkins/ ajp://localhost:8009/jenkins/</code>, PHP přes php-fpm; <strong><code>ProxyRequests Off</code></strong> =&gt; jinak by server byl otevřená forward proxy pro kohokoli</li>
+</ul>
+<h3 id="rozdil-mezi-proxy-a-nat">Rozdíl mezi proxy a NAT</h3>
+<ul>
+<li><strong>NAT</strong> = přepis IP adres (a portů) v hlavičkách paketů; hlavně úspora IPv4</li>
+</ul>
 <table>
 <thead>
 <tr>
@@ -66,128 +64,82 @@
 </thead>
 <tbody><tr>
 <td>Vrstva</td>
-<td>Aplikační (L7) (SOCKS ≈ relační L5)</td>
-<td>Síťová/transportní (L3/L4)</td>
+<td>aplikační (L7)</td>
+<td>síťová/transportní (L3/L4)</td>
 </tr>
 <tr>
 <td>Spojení</td>
-<td><strong>Dvě samostatná spojení</strong> (klient–proxy, proxy–server); proxy ukončuje TCP</td>
-<td><strong>Jedno spojení</strong>, pakety se jen přepisují (IP adresy/porty v hlavičkách)</td>
+<td><strong>dvě</strong> (klient–proxy, proxy–server)</td>
+<td><strong>jedno</strong>, pakety se jen přepíšou</td>
 </tr>
 <tr>
-<td>Znalost protokolu</td>
-<td>Rozumí protokolu, může zkoumat/měnit obsah, cachovat, autentizovat uživatele, logovat URL</td>
-<td>Obsahu nerozumí (kromě pomocníků ALG, např. pro FTP)</td>
+<td>Obsah</td>
+<td>rozumí mu: filtruje, cachuje, loguje URL, ověřuje uživatele</td>
+<td>nerozumí mu</td>
 </tr>
 <tr>
-<td>Konfigurace klienta</td>
-<td>Často explicitní konfigurace</td>
-<td>Pro klienty transparentní</td>
-</tr>
-<tr>
-<td>Účel</td>
-<td>Bezpečnost, filtrování, cachování</td>
-<td>Hlavně šetření adres (nedostatek IPv4), vedlejším efektem je skrytí interních hostitelů</td>
-</tr>
-<tr>
-<td>Výkon</td>
-<td>Náročnější</td>
-<td>Velmi rychlý</td>
+<td>Klient</td>
+<td>často musí proxy znát</td>
+<td>nic nenastavuje</td>
 </tr>
 </tbody></table>
-<p>Typy NAT: SNAT/maškaráda (mnoho interních → jedna veřejná IP, PAT), DNAT/přesměrování portů (zpřístupnění interního serveru). <strong>NAT není ze své podstaty bezpečnostní mechanismus</strong>, i když vedlejším efektem blokuje nevyžádaná příchozí spojení (stavové sledování).</p>
-<p><strong>NAT podle přednášky:</strong> primárně úspora IPv4; server vidí jen externí adresu; obvykle se mění i zdrojový port; částečná anonymizace/skrytí; částečně filtruje příchozí provoz; NAT lze detekovat. Otázky lektora: <em>Jak povolit příchozí spojení na server za NATem?</em> (statické/dynamické přesměrování portu – DNAT, UPnP). <em>Jak spolu komunikují dva počítače v různých privátních sítích?</em> (prostupování NATem – STUN/TURN, prostředník). <em>Pozná ulozto.cz s limitem 1 stahování na PC počítače za jedním NATem?</em> (ne podle IP, jen podle cookies/účtu). <em>Jak se liší NAT, proxy a firewall?</em> – NAT přepisuje adresy (jedno spojení), proxy ukončuje spojení a otevírá nové (rozumí protokolu), firewall rozhoduje, zda komunikaci povolit.</p>
-<h3 id="4-3-ids-ips">4.3 IDS / IPS</h3>
 <ul>
-<li><strong>IDS – Intrusion Detection System</strong>: <em>monitoruje</em> a <strong>upozorňuje</strong> (pasivní). Dostává kopii provozu (SPAN/mirror port, TAP) → při jeho selhání nemá dopad na síť, ale útok zastavit nedokáže.</li>
-<li><strong>IPS – Intrusion Prevention System</strong>: <strong>inline</strong>, může <strong>blokovat/zahazovat</strong> pakety, resetovat spojení, blokovat IP. Riziko: falešné poplachy blokují legitimní provoz, latence, musí být vysoce dostupný (fail-open vs. fail-closed).</li>
-<li>Přednáška: IDS = detekce a notifikace („alarm“, sonda, obvykle nezpomaluje provoz); IPS = detekce + <strong>automatická reakce</strong> (zahodí pakety, ukončí komunikaci, zablokuje IP, restartuje proces), trochu zvyšuje latenci, může blokovat legitimní provoz. <strong>Čisté IDS je dnes vzácné – obvykle kombinace.</strong></li>
+<li><strong>NAT není bezpečnostní mechanismus</strong> =&gt; jen vedlejším efektem nepustí nevyžádaná příchozí spojení</li>
+<li>příchozí spojení na server za NATem =&gt; <strong>přesměrování portu</strong> (DNAT)</li>
+<li><strong>firewall</strong> = rozhoduje, zda komunikaci povolit; NAT přepisuje; proxy spojení ukončuje a otevírá nové<sup class="src"><a href="#zdroj-1" title="Přednáška">1</a></sup></li>
 </ul>
-<p><strong>Co se detekuje<sup class="src"><a href="#zdroj-2" title="Přednáška – výčet">2</a></sup>:</strong> skenování portů, DDoS / neobvyklé množství požadavků, zneužití známé zranitelnosti, komunikace s podezřelým serverem (malware, phishing, <strong>C2</strong>), neobvyklý odliv dat (exfiltrace), hromadné šifrování souborů (ransomware), spuštění příkazového řádku z aplikace, vkládání kódu do jiného procesu, neoprávněná úprava systémových souborů, krádež přihlašovacích údajů z paměti, eskalace oprávnění, XSS, SQL injection, hádání hesel.</p>
-<p><strong>Umístění<sup class="src"><a href="#zdroj-3" title="Přednáška – tabulka">3</a></sup>:</strong></p>
-<table>
-<thead>
-<tr>
-<th>Kde</th>
-<th>Jak</th>
-<th>Co vidí / příklady</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>Síť – firewall</td>
-<td>Hraniční firewally, routery</td>
-<td>Fortinet, Cisco FirePower (NGFW s IPS)</td>
-</tr>
-<tr>
-<td>Síť – sonda</td>
-<td>Průchozí (inline) nebo mirroring portu</td>
-<td>Suricata, Snort, Zeek</td>
-</tr>
-<tr>
-<td>Operační systém – HIDS/HIPS</td>
-<td>Agent na hostiteli</td>
-<td>Systémová volání, registry, soubory, procesy, lokální spojení – Wazuh, OSSEC</td>
-</tr>
-<tr>
-<td>Aplikace – WAF</td>
-<td>Reverse proxy nebo modul v aplikaci</td>
-<td>SQLi, XSS, API – ModSecurity, Cloudflare WAF</td>
-</tr>
-</tbody></table>
-<p><strong>Podle umístění:</strong></p>
+<h3 id="ids-a-ips">IDS a IPS</h3>
 <ul>
-<li><strong>NIDS</strong> (síťový) – analyzuje síťový provoz v segmentu (Snort, <strong>Suricata</strong>, Zeek/Bro). Do šifrovaného provozu nevidí (jen metadata, otisky TLS JA3/JA4, SNI).</li>
-<li><strong>HIDS</strong> (hostitelský) – běží na hostiteli: sleduje logy, <strong>integritu souborů</strong> (hashe systémových souborů – AIDE, Tripwire, OSSEC/Wazuh), systémová volání, procesy, registry, pokusy o přihlášení. Vidí dešifrovaná data a lokální události. Příklad ze cvičení: <strong>fail2ban</strong> (čte autentizační logy, banuje IP s mnoha neúspěšnými SSH přihlášeními – vlastně jednoduchý HIPS).</li>
-<li>Moderní: <strong>EDR/XDR</strong> (Endpoint Detection &amp; Response), <strong>SIEM</strong> (centrální korelace logů – Splunk, Elastic, Wazuh), SOC.</li>
+<li><strong>IDS</strong> (Intrusion Detection System) = <strong>detekce a upozornění</strong>; dostává kopii provozu (SPAN/TAP) =&gt; při výpadku síť běží, útok ale nezastaví</li>
+<li><strong>IPS</strong> (Intrusion Prevention System) = detekce + <strong>automatická reakce</strong> (zahodí pakety, ukončí spojení, zablokuje IP); stojí <strong>inline</strong> =&gt; mírně zvyšuje latenci, falešný poplach zablokuje legitimní provoz</li>
+<li>čisté IDS je dnes vzácné =&gt; obvykle kombinace<sup class="src"><a href="#zdroj-1" title="Přednáška">1</a></sup></li>
+<li>co detekují: skenování portů, DDoS, zneužití známé zranitelnosti, komunikaci s C2, odliv dat, hromadné šifrování souborů (ransomware), Word spouštějící PowerShell, hádání hesel, SQLi/XSS</li>
 </ul>
-<p><strong>Metody detekce:</strong></p>
+<p><strong>Umístění</strong></p>
+<ul>
+<li><strong>NIDS</strong> (síťový) = sonda nebo součást firewallu (Suricata, Snort, Zeek) =&gt; do šifrovaného provozu nevidí, jen metadata (SNI, otisk TLS)</li>
+<li><strong>HIDS / HIPS</strong> (na hostiteli) = agent (Wazuh, OSSEC) =&gt; vidí logy, procesy, systémová volání, registry, <strong>integritu souborů</strong> (AIDE, Tripwire – porovnává hashe systémových souborů) a dešifrovaná data</li>
+<li><strong>WAF</strong> = před webovou aplikací =&gt; SQLi, XSS</li>
+</ul>
+<p><strong>Metody detekce</strong></p>
 <ol>
-<li><strong>Na základě signatur</strong> (<em>misuse detection</em>) – vzory známých útoků (sekvence bajtů, regulární výrazy, pravidla Snortu). Přesné, málo falešných poplachů, ale nedetekuje <strong>zero-day</strong> / upravené útoky; vyžaduje aktualizace.</li>
-<li><strong>Na základě anomálií</strong> (behaviorální) – naučí se základní úroveň normálního chování (objemy provozu, protokoly, časy) a upozorní na odchylky (statistika, ML). Odhalí neznámé útoky, ale <strong>mnoho falešných poplachů</strong>, období učení, útočník může základní úroveň pomalu „otrávit“.</li>
-<li><strong>Stavová analýza protokolů / na základě specifikace</strong> – kontroluje soulad se specifikacemi protokolů.</li>
-<li><strong>Na základě reputace</strong> – blocklisty IP/domén (přednáška: reputace IP, AbuseIPDB, Spamhaus).</li>
+<li><strong>signatury</strong> = vzory známých útoků (bajty, regulární výrazy) =&gt; přesné, ale <strong>nezachytí zero-day</strong>, nutné aktualizace</li>
+<li><strong>anomálie</strong> = naučí se běžné chování (baseline) =&gt; upozorní na odchylku =&gt; odhalí i neznámé útoky, ale <strong>hodně falešných poplachů</strong></li>
+<li><strong>stavová analýza protokolů</strong> = provoz odporující specifikaci (nesmyslné TCP příznaky)</li>
+<li><strong>reputace</strong> = známé škodlivé IP a domény (AbuseIPDB, nerd.cesnet.cz)</li>
 </ol>
 <ul>
-<li>Chyby: <strong>false positive</strong> (poplach bez útoku), <strong>false negative</strong> (přehlédnutý útok – horší). Obcházení detekce: fragmentace, šifrování, obfuskace, „low-and-slow“.</li>
+<li><strong>false positive</strong> = poplach bez útoku; <strong>false negative</strong> = přehlédnutý útok (horší)</li>
 </ul>
-<p><strong>Metody detekce podle typu<sup class="src"><a href="#zdroj-1" title="Přednáška">1</a></sup>:</strong></p>
+<p><strong>fail2ban ze cvičení</strong><sup class="src"><a href="#zdroj-2" title="Cvičení">2</a></sup> = jednoduchý HIPS</p>
 <ul>
-<li><strong>Síťové (NIDS/NIPS):</strong> signatury (pattern matching – sekvence bajtů, hlavičky, řetězce), stavová analýza protokolů (soulad s RFC, nesmyslné kombinace TCP příznaků, chyby HTTP/DNS/SMB), statistická detekce anomálií (baseline → DDoS, skeny, exfiltrace), threat intelligence (reputace IP, známé C2).</li>
-<li><strong>HIDS/HIPS:</strong> signatury, <strong>FIM</strong> (hashe kritických souborů, konfigurací, registrů), analýza systémových volání a procesů (Word spustí PowerShell), heuristika a chování v paměti (fileless malware, process injection), analýza logů (korelační pravidla).</li>
-<li><strong>WAF:</strong> syntaktická/lexikální analýza vstupů, <strong>pozitivní model</strong> (whitelisting povolených vstupů), behaviorální analýza a ochrana proti botům (fingerprinting, credential stuffing), kontextová analýza za běhu (<strong>RASP</strong>).</li>
+<li>čte logy =&gt; regulární výraz najde neúspěšná přihlášení =&gt; po <strong>5 pokusech za 10 min zablokuje IP na 15 min</strong> (pravidlo ve firewallu)</li>
+<li><strong>jail</strong> = log + filtr + akce + <code>maxretry</code>, <code>findtime</code>, <code>bantime</code></li>
 </ul>
-<p><strong>Nástroje:</strong></p>
-<ul>
-<li>HIDS: <strong>OSSEC</strong> (logy, integrita, registry, rootkity; centrální server + agenti), Wazuh; integrita <strong>AIDE, Tripwire, Samhain</strong>; audit <strong>Lynis</strong>; rootkity <strong>chkrootkit, rkhunter</strong>. Otázka lektora: <em>Je antivir HIDS/HIPS?</em> (v podstatě ano – hostitelská detekce s reakcí).</li>
-<li><strong>fail2ban:</strong> analyzuje logy a např. po <strong>5 neúspěšných pokusech za 10 minut zablokuje IP na 15 minut</strong> (úprava iptables/nftables). <em>Jail</em> = log + filtr (regulární výraz) + akce + parametry <code>maxretry</code>, <code>findtime</code>, <code>bantime</code>. Architektura: fail2ban-server, jaily, filtry, FailTicket → BanTicket → akce.</li>
-<li>NIDS: <strong>Zeek</strong> (dříve Bro; analýza provozu, skriptovatelný), <strong>Suricata</strong> (signatury, IPS), <strong>Snort</strong> (i ukládání provozu, aktivní detekce OS/portů), Sagan (anomálie z logů). Ukázkový stack (rocknsm.io): Stenographer + Docket (záznam paketů), Zeek, Suricata, FSF (analýza souborů), Kafka, Logstash, Elasticsearch, Kibana.</li>
-<li><strong>Reputace IP:</strong> skóre podle minulého chování; použití – blokování na firewallu, detekce spamu, vynucení MFA. Zdroje: VirusTotal, multirbl.valli.org, AbuseIPDB, blocklist.de (sbírá data z fail2ban), <strong>nerd.cesnet.cz</strong>.</li>
-<li><strong>VŠE:</strong> hraniční NGFW má IPS – denně 200–500 zdrojových IP a 20–40 typů útoků na vstupu, 2–10 podezřelých stanic na výstupu (botnety, hlavně eduroam a koleje); události se hlásí do nerd.cesnet.cz a AbuseIPDB (viz <a href="20-firewally-zero-trust-network.html">otázka 20</a>).</li>
-</ul>
-<h3 id="4-4-jak-pracuje-antivirovy-program">4.4 Jak pracuje antivirový program?</h3>
+<h3 id="jak-pracuje-antivirovy-program">Jak pracuje antivirový program?</h3>
+<p><strong>Jak detekuje</strong></p>
 <ol>
-<li><strong>Detekce signatur</strong> – databáze hashů/bajtových vzorů známého malwaru; kontrola souborů při přístupu (on-access/real-time), na vyžádání, plánovaně; rychlé a spolehlivé u známých vzorků, bezmocné proti novému nebo <strong>polymorfnímu/metamorfnímu</strong> malwaru (při každé infekci mění svůj kód; zašifrované tělo s měnícím se dešifrátorem).</li>
-<li><strong>Heuristická analýza</strong> – statická: hledá podezřelé struktury kódu, instrukce, packery, importy (např. kód, který zapisuje do jiných spustitelných souborů, vypíná zabezpečení); generické signatury pro rodiny malwaru.</li>
-<li><strong>Behaviorální / dynamická analýza</strong> – sleduje běžící programy (volání API: hromadné šifrování souborů → ransomware, vkládání kódu do procesů, změny klíčů autorun v registrech, keyloggerové hooky); může proces zastavit a změny vrátit.</li>
-<li><strong>Sandboxing / emulace</strong> – spustí podezřelý soubor v izolovaném virtuálním prostředí a před povolením sleduje jeho chování.</li>
-<li><strong>Cloudová reputace a ML</strong> – hash souboru se pošle do cloudu výrobce, reputace podle rozšířenosti/stáří, klasifikátory strojového učení; <strong>AMSI</strong> kontroluje skripty (PowerShell) po deobfuskaci.</li>
-<li>Akce: karanténa, léčení/dezinfekce, smazání; kontroluje také e-maily, webový provoz, výměnná média, paměť, boot sektory.</li>
+<li><strong>signatury</strong> = databáze hashů a vzorů známého malwaru =&gt; rychlé, ale bezmocné proti novému a <strong>polymorfnímu</strong> malwaru (mění kód při každé infekci)</li>
+<li><strong>heuristika</strong> = podezřelé struktury v kódu (zápis do jiných spustitelných souborů, packery, vypínání ochrany)</li>
+<li><strong>behaviorální analýza</strong> = sleduje běžící program (hromadné šifrování souborů =&gt; ransomware; vkládání kódu do procesů) =&gt; proces zastaví, změny vrátí</li>
+<li><strong>sandbox / emulace</strong> = spustí soubor v izolovaném prostředí a sleduje ho</li>
+<li><strong>cloud</strong> = hash souboru =&gt; reputace u výrobce, strojové učení</li>
 </ol>
+<p><strong>Kdy:</strong> v reálném čase (při uložení, otevření, spuštění) nebo kontrola na vyžádání (soubory, paměť)</p>
+<p><strong>Co udělá:</strong> <strong>karanténa</strong>, vyléčení, smazání</p>
 <ul>
-<li>Omezení: zero-day útoky, bezsouborový (<em>fileless</em>) malware, falešné poplachy, samotný AV má vysoká oprávnění → útočná plocha; malware se ho snaží vypnout. Moderní nástupce = <strong>EDR</strong>.</li>
-<li><strong>Struktura podle přednášky (dobré jako kostra odpovědi):</strong> <em>jak detekuje</em> – skenování (databáze virů), heuristika (podezřelé struktury), behaviorální analýza (chování za běhu); <em>kdy</em> – v reálném čase (při ukládání, otevírání, spouštění) nebo jednorázová kontrola (soubory, paměť); <em>co udělá</em> – izoluje (karanténa), odstraní, opraví; komerční AV navíc přidávají firewall, reputaci IP/webů, VPN, správce hesel.</li>
+<li>omezení: zero-day, fileless malware, falešné poplachy; antivir má vysoká oprávnění =&gt; sám je útočná plocha</li>
+<li>antivir = v podstatě HIDS/HIPS</li>
 </ul>
 <h3 id="osnova-odpovedi">Osnova odpovědi</h3>
-<p>Definice proxy (L7, dvě spojení) → dopředná (použití, transparentní, TLS interception) → reverzní (ukončení TLS, LB, WAF) → tabulka proxy vs. NAT → IDS vs. IPS (pasivní/inline) → NIDS/HIDS (+ příklady, fail2ban) → metody detekce + FP/FN → metody antiviru.</p>
+<p>Proxy = dvě spojení, L7 → forward (celé URL, WPAD, CONNECT × inspekce) → reverse (TLS, load balancing, WAF, ProxyRequests Off) → tabulka proxy × NAT, NAT není bezpečnost → IDS × IPS → NIDS/HIDS/WAF → metody detekce, FP/FN, fail2ban → antivir: jak / kdy / co udělá.</p>
 <h3 id="pravdepodobne-doplnujici-otazky">Pravděpodobné doplňující otázky</h3>
 <ul>
-<li><em>Dokáže IDS analyzovat HTTPS?</em> Jen metadata, pokud se TLS nezachytává / IDS neběží na hostiteli.</li>
-<li><em>Proč je falešný poplach u IPS horší než u IDS?</em> Blokuje legitimní provoz.</li>
-<li><em>Je NAT firewall?</em> Ne, ale poskytuje implicitní filtrování příchozího provozu.</li>
-<li><em>Jak můžete zneužít WPAD?</em> Podvržený soubor s pravidly pošle provoz přes útočníkovu proxy.</li>
-<li><em>Je antivir HIDS/HIPS?</em> V podstatě ano.</li>
-<li><em>Co dělá fail2ban a jaké parametry má jail?</em> Viz 4.3.</li>
-<li><em>Proč provozovatel webové proxy zdarma?</em> Vidí veškerý provoz včetně hesel – data jsou platidlem.</li>
+<li><em>Vidí IDS do HTTPS?</em> Jen metadata, pokud neběží na hostiteli nebo bez TLS inspekce.</li>
+<li><em>Proč je falešný poplach horší u IPS?</em> Blokuje legitimní provoz.</li>
+<li><em>Je NAT firewall?</em> Ne.</li>
+<li><em>Jak zneužít WPAD?</em> Podvržená pravidla pošlou provoz přes útočníkovu proxy.</li>
+<li><em>Je antivir HIDS?</em> V podstatě ano.</li>
 </ul>
 <p class="more-detail"><a href="../podrobne/otazky/04-proxy-servery-ids-a-ips.html">📚 Chceš víc souvislostí? Podrobná verze této otázky →</a></p>
 
@@ -196,8 +148,7 @@
 <p>Čísla v textu odkazují na tento seznam. Přednášky a cvičení: <a href="https://4bis.vse.cz/" rel="noopener">4bis.vse.cz</a>.</p>
 <ol>
 <li id="zdroj-1">Přednáška</li>
-<li id="zdroj-2">Přednáška – výčet</li>
-<li id="zdroj-3">Přednáška – tabulka</li>
+<li id="zdroj-2">Cvičení</li>
 </ol>
 </section>
 <nav class="pager"><a class="prev" href="03-single-sign-on.html"><small>← Předchozí</small>3. Single sign-on</a><a class="next" href="05-vpn.html"><small>Další →</small>5. VPN</a></nav>

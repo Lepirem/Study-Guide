@@ -21,39 +21,41 @@
 <details class="terms"><summary>Vysvětlivky – pojmy a zkratky</summary>
 
 <ul>
-<li><strong>LDAP</strong> (Lightweight Directory Access Protocol), port <strong>389</strong> (StartTLS) / <strong>636</strong> (LDAPS); <strong>X.500</strong> – standard adresářů (DAP).</li>
-<li><strong>DIT</strong> (Directory Information Tree), <strong>entry</strong> (záznam), <strong>atribut</strong>, <strong>DN</strong> (Distinguished Name), <strong>RDN</strong> (Relative DN).</li>
-<li><strong>dc, o, ou, c, cn, sn, uid</strong> – domain component, organization, organizational unit, country, common name, surname, user ID.</li>
-<li><strong>objectClass</strong>, <strong>schéma</strong>, <strong>MUST / MAY</strong> atributy, <strong>OID</strong>.</li>
-<li><strong>LDIF</strong> – textový formát pro výměnu záznamů; <strong>ASN.1 / BER</strong> – kódování zpráv.</li>
-<li><strong>Bind</strong> (anonymní / simple / SASL), <strong>search</strong> (base, scope, filtr), <strong>compare, add, modify, modRDN, delete</strong>.</li>
-<li><strong>bindDN</strong> – servisní účet aplikace; <strong>mod_authnz_ldap</strong> – LDAP autentizace v Apache.</li>
-<li><strong>AD</strong> (Active Directory), <strong>OpenLDAP (slapd)</strong>, <strong>RADIUS</strong>, <strong>Kerberos</strong>, <strong>PAM / NSS / sssd</strong>.</li>
-<li><strong>SSO</strong> (Single Sign-On), <strong>IdP / SP</strong> – poskytovatel identity / služby.</li>
-<li><strong>LDAP injection</strong> – vložení znaků filtru do neescapovaného vstupu.</li>
+<li><strong>DAP / DSP</strong> – původní protokoly X.500 pro přístup k adresáři / mezi servery (zásobník OSI).</li>
+<li><strong>ASN.1 / BER</strong> – kódování zpráv LDAP.</li>
+<li><strong>OpenLDAP (slapd), Active Directory, FreeIPA</strong> – implementace adresáře.</li>
+<li><strong>PAM / NSS / sssd</strong> – přihlášení do Linuxu proti LDAPu.</li>
+<li><strong>RADIUS / TACACS+</strong> – centrální autentizace pro Wi-Fi a VPN / síťová zařízení.</li>
+<li><strong>eduPerson</strong> – schéma akademických federací (eduPersonAffiliation: student/faculty/staff).</li>
+<li><strong>LAM, phpLDAPadmin, Apache Directory Studio</strong> – nástroje pro správu adresáře.</li>
 </ul>
+<p><strong>Zkratky:</strong> <strong>AD</strong> Active Directory (adresářová služba Microsoftu); u AEAD Associated Data · <strong>API</strong> Application Programming Interface (programové rozhraní) · <strong>DIT</strong> Directory Information Tree (strom adresáře LDAP) · <strong>DN</strong> Distinguished Name (jednoznačné jméno v X.500/LDAP) · <strong>DNS</strong> Domain Name System (překlad doménových jmen) · <strong>GSSAPI</strong> Generic Security Services API (obecné rozhraní pro Kerberos) · <strong>LDAPS</strong> LDAP přes TLS · <strong>LDIF</strong> LDAP Data Interchange Format (textový formát záznamů LDAP) · <strong>MFA</strong> Multi-Factor Authentication (vícefaktorová autentizace) · <strong>OID</strong> Object Identifier (číselný identifikátor objektu, např. 2.5.4.3) · <strong>OU</strong> Organizational Unit (organizační jednotka v LDAP) · <strong>RBAC</strong> Role-Based Access Control (řízení přístupu podle rolí) · <strong>RDN</strong> Relative Distinguished Name (poslední část DN) · <strong>SASL</strong> Simple Authentication and Security Layer (rozšiřitelná autentizace, např. v LDAP) · <strong>SSO</strong> Single Sign-On (jednotné přihlášení) · <strong>TCP</strong> Transmission Control Protocol · <strong>TLS</strong> Transport Layer Security · <strong>URL</strong> Uniform Resource Locator (webová adresa)</p>
 </details>
 
-<h3 id="19-1-adresarove-sluzby-a-x-500">19.1 Adresářové služby a X.500</h3>
+<h3 id="adresarova-sluzba-x-500">Adresářová služba X.500</h3>
 <ul>
-<li><p><strong>Adresářová služba</strong> (<em>directory service</em>) – specializovaná distribuovaná databáze optimalizovaná pro <strong>čtení/vyhledávání</strong> (mnoho čtení, málo zápisů), která uchovává informace o <strong>objektech</strong> organizace: uživatelích, skupinách, počítačích, tiskárnách, organizačních jednotkách, certifikátech, kontaktních údajích. „Telefonní seznam“ organizace + centrální úložiště identit.</p>
+<li><strong>adresářová služba</strong> = databáze optimalizovaná pro <strong>čtení a vyhledávání</strong> (mnoho čtení, málo zápisů) s údaji o uživatelích, skupinách, počítačích, tiskárnách =&gt; „telefonní seznam“ organizace a centrální úložiště identit</li>
+<li><strong>X.500</strong> = standardy pro globální hierarchický adresář: datový model (strom, DN, třídy objektů) + těžkopádný protokol DAP<ul>
+<li>vychází z něj <strong>X.509</strong> =&gt; proto mají certifikáty jména jako <code>CN=…, O=…, C=CZ</code></li>
+</ul>
 </li>
-<li><p><strong>X.500</strong> – řada standardů ITU-T/ISO (1988) pro globální distribuované adresáře: datový model (Directory Information Tree, DN, třídy objektů), <strong>DAP</strong> (Directory Access Protocol – těžkopádný, zásobník OSI), DSP (mezi servery), DISP (replikace); vychází z něj i <strong>X.509</strong> (certifikáty svazují klíče se jmény X.500 – proto mají certifikáty DN jako <code>CN=…, O=…, C=CZ</code>).</p>
-</li>
-<li><p><strong>LDAP – Lightweight Directory Access Protocol</strong> – zjednodušená verze DAP běžící nad <strong>TCP/IP</strong>; aktuálně <strong>LDAPv3 (RFC 4510–4519)</strong>; port <strong>389</strong> (bez šifrování nebo se <strong>StartTLS</strong>), <strong>636 – LDAPS</strong> (LDAP přes TLS). Implementace: <strong>OpenLDAP</strong>, <strong>Microsoft Active Directory</strong> (LDAP + Kerberos + DNS + Group Policy), 389 Directory Server/FreeIPA, Apache DS, Novell eDirectory, Oracle; cloud: Entra ID (nativně ne LDAP), JumpCloud.</p>
-</li>
-<li><p><strong>Podle cvičení 7:</strong> LDAP je aplikační protokol, <strong>389/tcp</strong>, <strong>636/tcp</strong> (ldaps); adresář = množina objektů s podobnými vlastnostmi uspořádaná hierarchicky (jako telefonní seznam); LDAPv3 RFC 4510; zprávy v ASN.1/BER; X.500 (CCITT 1988, ISO 9594). Strom: kořen → country (<code>c=cz</code>) → organizace (<code>o=vse</code>) → OU (<code>ou=fis</code>) → osoby, tiskárny. Příklad DN: <code>uid=pavlicek,ou=People,dc=vse,dc=cz</code>; atributy mohou být vícehodnotové (<code>mail</code>) a mít volby (<code>;lang-…</code>). Nástroje: ldap-utils (<code>ldapsearch</code>), Apache Directory Studio, LAM, phpLDAPadmin; server <code>slapd</code>.</p>
+<li><strong>LDAP</strong> = zjednodušený přístup k adresáři <strong>nad TCP/IP</strong>, aktuálně <strong>LDAPv3</strong><ul>
+<li>port <strong>389</strong> (bez šifrování nebo se <strong>StartTLS</strong>), <strong>636</strong> = <strong>LDAPS</strong> (přes TLS)<sup class="src"><a href="#zdroj-1" title="Cvičení">1</a></sup></li>
+<li>implementace: OpenLDAP, <strong>Active Directory</strong> (LDAP + Kerberos + DNS)</li>
+</ul>
 </li>
 </ul>
-<h3 id="19-2-struktura-datovy-model">19.2 Struktura (datový model)</h3>
+<h3 id="struktura">Struktura</h3>
 <ul>
-<li>Data jsou uspořádána do hierarchického stromu – <strong>DIT (Directory Information Tree)</strong>.</li>
-<li><strong>Záznam</strong> (<em>entry</em>) = uzel, soubor <strong>atributů</strong> (jméno: jedna nebo více hodnot) – např. <code>cn: Jan Novák</code>, <code>mail: jan.novak@vse.cz</code>, <code>uid: novj00</code>, <code>userPassword: {SSHA}…</code>, <code>memberOf</code>.</li>
-<li><strong>DN – Distinguished Name</strong> – jedinečná úplná cesta k záznamu od listu ke kořeni: <code>uid=novj00,ou=students,ou=people,dc=vse,dc=cz</code>.</li>
-<li><strong>RDN – Relative DN</strong> – komponenta nejvíce vlevo (<code>uid=novj00</code>), jedinečná mezi sourozenci.</li>
-<li>Běžné typy atributů: <code>dc</code> (domain component), <code>o</code> (organizace), <code>ou</code> (organizační jednotka), <code>c</code> (země), <code>cn</code> (common name), <code>sn</code> (příjmení), <code>givenName</code>, <code>uid</code> (ID uživatele), <code>mail</code>, <code>telephoneNumber</code>, <code>objectClass</code>, <code>member</code>.</li>
-<li>Návrh stromu: podle DNS domény (<code>dc=vse,dc=cz</code>) nebo geografie/organizace (<code>o=VSE,c=CZ</code>); větve pro osoby, skupiny, služby, počítače.</li>
-<li>Formát pro výměnu dat: <strong>LDIF</strong> (LDAP Data Interchange Format):</li>
+<li><strong>DIT</strong> (Directory Information Tree) = hierarchický strom záznamů<ul>
+<li>kořen =&gt; země (<code>c=cz</code>) / doména (<code>dc=vse,dc=cz</code>) =&gt; organizace =&gt; <strong>ou</strong> (organizační jednotky) =&gt; osoby, skupiny, tiskárny</li>
+</ul>
+</li>
+<li><strong>záznam</strong> (entry) = uzel stromu = sada <strong>atributů</strong> (jméno: jedna nebo více hodnot)</li>
+<li><strong>DN</strong> (Distinguished Name) = jedinečná cesta od záznamu ke kořeni: <code>uid=novj00,ou=people,dc=vse,dc=cz</code></li>
+<li><strong>RDN</strong> (Relative DN) = komponenta nejvíce vlevo (<code>uid=novj00</code>), jedinečná mezi sourozenci</li>
+<li>běžné atributy: <code>dc</code>, <code>o</code>, <code>ou</code>, <code>c</code>, <code>cn</code> (celé jméno), <code>sn</code> (příjmení), <code>uid</code>, <code>mail</code>, <code>member</code>, <code>objectClass</code>, <code>userPassword</code></li>
+<li>výměna dat ve formátu <strong>LDIF</strong>:</li>
 </ul>
 <pre><code>dn: uid=novj00,ou=people,dc=vse,dc=cz
 objectClass: inetOrgPerson
@@ -63,90 +65,90 @@ cn: Jan Novák
 sn: Novák
 mail: jan.novak@vse.cz
 uidNumber: 10001
-gidNumber: 100
 homeDirectory: /home/novj00
 </code></pre>
-<h3 id="19-3-schema">19.3 Schéma</h3>
+<h3 id="schema">Schéma</h3>
 <ul>
-<li>Definuje, <strong>jaké třídy objektů a typy atributů existují</strong>, jejich syntaxi a pravidla (jako schéma databáze).</li>
-<li><strong>Typy atributů</strong>: jméno, OID (jedinečný identifikátor objektu, např. 2.5.4.3 = cn), syntaxe (řetězec, celé číslo, DN, binární…), pravidla porovnávání (rovnost bez ohledu na velikost písmen, podřetězec, řazení), jedno-/vícehodnotové.</li>
-<li><strong>Třídy objektů</strong>: množina atributů <strong>MUST</strong> (povinných) a <strong>MAY</strong> (volitelných); typy: <strong>strukturální</strong> (definuje základní druh záznamu – person, organizationalUnit; každý záznam má právě jeden strukturální řetězec), <strong>pomocné</strong> (<em>auxiliary</em>; přidávají atributy – posixAccount, shadowAccount), <strong>abstraktní</strong> (<code>top</code>).<ul>
-<li>Dědičnost: <code>top → person → organizationalPerson → inetOrgPerson</code>.</li>
+<li><strong>schéma</strong> = jaké <strong>třídy objektů</strong> a <strong>typy atributů</strong> existují a jaká mají pravidla (obdoba schématu databáze)</li>
+<li><strong>typ atributu</strong> = jméno, <strong>OID</strong> (např. 2.5.4.3 = cn), syntaxe (řetězec, číslo, DN), pravidla porovnávání (bez ohledu na velikost písmen), jedno- / vícehodnotový</li>
+<li><strong>třída objektů</strong> = atributy <strong>MUST</strong> (povinné) a <strong>MAY</strong> (volitelné)<ul>
+<li><strong>strukturální</strong> = základní druh záznamu (<code>person</code>, <code>organizationalUnit</code>)</li>
+<li><strong>pomocná</strong> (auxiliary) = přidá atributy (<code>posixAccount</code> pro přihlášení do Unixu)</li>
+<li><strong>abstraktní</strong> = <code>top</code></li>
+<li>dědičnost: <code>top =&gt; person =&gt; organizationalPerson =&gt; inetOrgPerson</code></li>
 </ul>
 </li>
-<li>Standardní schémata: core, cosine, inetorgperson, nis (posixAccount pro přihlášení do Unixu), schéma AD (user, group, computer); rozšiřitelné o vlastní schéma (např. eduPerson pro akademické federace – eduPersonAffiliation: student/faculty/staff).</li>
-<li>Kontrola schématu – server odmítne záznamy, které ho porušují.</li>
+<li>server <strong>odmítne záznam, který schéma porušuje</strong></li>
 </ul>
-<h3 id="19-4-operace">19.4 Operace</h3>
+<h3 id="operace">Operace</h3>
 <ul>
-<li><strong>Bind</strong> – autentizace k adresáři: <strong>anonymní</strong>, <strong>simple bind</strong> (DN + heslo – <strong>bez TLS se posílá v otevřené podobě!</strong>), <strong>SASL</strong> (GSSAPI/Kerberos, EXTERNAL = klientský certifikát, DIGEST-MD5 zastaralé). <strong>Unbind</strong> – ukončení relace.</li>
-<li><strong>Search</strong> – parametry: <strong>base DN</strong> (kde začít), <strong>scope</strong> (base – jen daný záznam; one – jedna úroveň; sub – celý podstrom), <strong>filtr</strong> (prefixová notace, RFC 4515: <code>(&amp;(objectClass=person)(|(uid=novj00)(mail=jan*)))</code>, operátory <code>&amp; | ! = ~= &gt;= &lt;= *</code> přítomnost/podřetězec), atributy, které se mají vrátit, limity velikosti/času.</li>
-<li><strong>Filtry<sup class="src"><a href="#zdroj-1" title="Cvičení">1</a></sup>:</strong> <code>(givenName=John)</code>, <code>(&amp;(…)(…))</code> – a zároveň, <code>(|(…)(…))</code> – nebo, <code>(!(…))</code> – negace, wildcard <code>*</code> (<code>(cn=Jan*)</code>).</li>
-<li><strong>Compare</strong> – ověří, zda má záznam atribut = hodnota (např. kontrola hesla bez jeho čtení).</li>
-<li><strong>Add</strong>, <strong>Delete</strong>, <strong>Modify</strong> (přidání/odebrání/nahrazení hodnot atributů), <strong>ModifyDN / ModRDN</strong> (přejmenování/přesun záznamu).</li>
-<li><strong>Abandon</strong> (zrušení požadavku), <strong>Extended operations</strong> – <strong>StartTLS</strong>, Password Modify, WhoAmI.</li>
-<li>Nástroje: <code>ldapsearch -x -H ldaps://ldap.vse.cz -b &quot;dc=vse,dc=cz&quot; &quot;(uid=novj00)&quot; cn mail</code>, <code>ldapadd</code>, <code>ldapmodify</code>, Apache Directory Studio.</li>
-<li><strong>Řízení přístupu</strong> uvnitř adresáře (ACI/olcAccess): kdo smí číst které atributy (např. <code>userPassword</code> jen sám uživatel a správci – jen pro autentizaci).</li>
-<li><strong>Replikace</strong> (multi-master, master–slave) kvůli dostupnosti, odkazy (<em>referrals</em>).</li>
-<li>Bezpečnostní problémy: <strong>LDAP injection</strong> (neescapovaný uživatelský vstup ve filtrech, např. <code>*)(uid=*))(|(uid=*</code>), anonymní bind prozrazující seznamy uživatelů, simple bind v otevřené podobě (používat LDAPS/StartTLS), formát ukládání hesel (<code>{SSHA}</code> je slabý → lépe <code>{ARGON2}</code>/<code>{CRYPT}</code>).</li>
+<li><strong>Bind</strong> = přihlášení k adresáři:<ul>
+<li><strong>anonymní</strong></li>
+<li><strong>simple</strong> = DN + heslo =&gt; <strong>bez TLS jde heslo čitelně!</strong></li>
+<li><strong>SASL</strong> = Kerberos (GSSAPI), klientský certifikát (EXTERNAL)</li>
 </ul>
-<h3 id="19-5-centralizovana-autentizace">19.5 Centralizovaná autentizace</h3>
+</li>
+<li><strong>Search</strong> = parametry:<ul>
+<li><strong>base DN</strong> = kde začít</li>
+<li><strong>scope</strong> = <code>base</code> (jen záznam), <code>one</code> (jedna úroveň), <code>sub</code> (celý podstrom)</li>
+<li><strong>filtr</strong> v prefixové notaci: <code>(&amp;(objectClass=person)(|(uid=novj00)(mail=jan*)))</code> =&gt; <code>&amp;</code> a, <code>|</code> nebo, <code>!</code> ne, <code>*</code> zástupný znak</li>
+<li>které atributy vrátit</li>
+</ul>
+</li>
+<li><strong>Compare</strong> = má záznam atribut s hodnotou? (bez čtení hodnoty)</li>
+<li><strong>Add, Delete, Modify</strong> (přidat / odebrat / nahradit hodnoty), <strong>ModifyDN</strong> (přejmenovat / přesunout)</li>
+<li><strong>Extended:</strong> <strong>StartTLS</strong>, Password Modify, WhoAmI; <strong>Unbind</strong> = konec</li>
+<li><strong>Příklad:</strong> <code>ldapsearch -x -H ldaps://ldap.vse.cz -b &quot;dc=vse,dc=cz&quot; &quot;(uid=novj00)&quot; cn mail</code></li>
+<li>bezpečnost: přístupová pravidla v adresáři (<code>userPassword</code> jen pro autentizaci); <strong>LDAP injection</strong> = neescapovaný vstup ve filtru (<code>*)(uid=*</code>); anonymní bind prozradí seznam uživatelů</li>
+</ul>
+<h3 id="centralizovana-autentizace">Centralizovaná autentizace</h3>
 <ul>
-<li><strong>Jedno centrální úložiště identit</strong> (LDAP/AD, RADIUS, Kerberos KDC, TACACS+) s uživatelskými účty a přihlašovacími údaji; <strong>mnoho aplikací/systémů proti němu ověřuje uživatele</strong> – všude stejné uživatelské jméno a heslo.</li>
-<li>Typický průběh LDAP autentizace v aplikaci: (1) uživatel zadá jméno + heslo <strong>do aplikace</strong>; (2) aplikace se připojí (bind) servisním účtem a <strong>vyhledá</strong> DN uživatele (<code>(uid=novj00)</code>); (3) aplikace zkusí <strong>bind jako toto DN s heslem uživatele</strong> → úspěch = autentizován; (4) volitelně načte členství ve skupinách pro autorizaci.</li>
-<li><strong>Tři varianty autentizace vůči LDAP (cvičení – znát):</strong><ol>
-<li><strong>Bind servisním účtem</strong> (<code>bindDN</code>, <code>bindPWD</code>) → vyhledat uživatele podle <code>uid</code> → <strong>bind jeho DN a zadaným heslem</strong>.</li>
-<li><strong>Anonymní bind</strong> → vyhledat → bind uživatelem (adresář ale musí anonymně prozrazovat DN).</li>
-<li><strong>Přímý bind</strong> s DN sestaveným z username (<code>uid=&lt;jméno&gt;,ou=People,dc=vse,dc=cz</code>) – funguje jen, když jsou všichni uživatelé ve stejné OU.</li>
+<li><strong>centralizovaná autentizace</strong> = <strong>jedno úložiště identit</strong> (LDAP/AD, RADIUS, Kerberos) =&gt; mnoho aplikací ověřuje proti němu =&gt; <strong>všude stejné jméno a heslo</strong></li>
+</ul>
+<p><strong>Jak aplikace ověří heslo proti LDAPu – 3 varianty</strong><sup class="src"><a href="#zdroj-1" title="Cvičení">1</a></sup></p>
+<ol>
+<li><strong>bind servisním účtem</strong> (bindDN + heslo aplikace) =&gt; <strong>vyhledat</strong> DN uživatele podle <code>uid</code> =&gt; <strong>bind jako to DN se zadaným heslem</strong> =&gt; úspěch = přihlášen</li>
+<li><strong>anonymní bind</strong> =&gt; vyhledat =&gt; bind uživatelem (adresář musí anonymně prozrazovat DN)</li>
+<li><strong>přímý bind</strong> s DN složeným z jména (<code>uid=&lt;jméno&gt;,ou=People,dc=vse,dc=cz</code>) =&gt; jen když jsou všichni ve stejné OU</li>
 </ol>
-</li>
-<li><strong>Apache mod_authnz_ldap<sup class="src"><a href="#zdroj-1" title="Cvičení">1</a></sup>:</strong></li>
+<ul>
+<li>=&gt; volitelně načíst skupiny pro autorizaci</li>
 </ul>
+<p><strong>Apache mod_authnz_ldap ze cvičení</strong><sup class="src"><a href="#zdroj-1" title="Cvičení">1</a></sup></p>
 <pre><code>AuthType Basic
 AuthBasicProvider ldap
 AuthLDAPURL ldaps://ldap3.vse.cz/ou=People,dc=vse,dc=cz?uid?base
-Require valid-user
-# nebo: Require ldap-filter (employeeType=staff)
-# nebo: Require ldap-group cn=ucitele,ou=teams,dc=vse,dc=cz
+Require ldap-group cn=ucitele,ou=teams,dc=vse,dc=cz
 </code></pre>
-<p>  URL = protokol, server, base DN, atribut s uživatelským jménem, scope.</p>
 <ul>
-<li>Otázky ze cvičení: <em>Musí být uživatel v LDAPu i v aplikaci? Které atributy aplikace potřebuje? Mohou být lokální účty vedle LDAPu? Jak ověříte, že se opravdu autentizujete vůči LDAPu? Je bindDN nutné? localhost vs. bisXXX, port, ldaps?</em></li>
-<li>Přihlášení do Linuxu přes LDAP: PAM + NSS (<code>sssd</code>, <code>nslcd</code>); Wi-Fi/VPN přes <strong>RADIUS</strong> (eduroam: hierarchie RADIUS serverů + EAP); síťová zařízení přes TACACS+; doména Windows přes Kerberos/AD.</li>
+<li>URL = protokol, server, base DN, atribut se jménem, scope; místo skupiny i <code>Require valid-user</code> nebo <code>Require ldap-filter (employeeType=staff)</code></li>
+<li>Linux přes LDAP: PAM + sssd; Wi-Fi a VPN přes <strong>RADIUS</strong> (eduroam)</li>
 </ul>
-<p><strong>Přínosy:</strong></p>
+<p><strong>Přínosy</strong></p>
 <ul>
-<li><strong>Jeden účet a heslo pro každého uživatele</strong> – méně hesel → méně opakovaného používání / zapisování.</li>
-<li><strong>Centrální správa</strong> – vytváření, změny a <strong>blokování</strong> účtů na jednom místě (okamžité zrušení přístupu odcházejícím zaměstnancům/studentům); centrální politika hesel (délka, blocklist, zablokování).</li>
-<li>Konzistentní identitní data (jména, e-maily, skupiny) napříč systémy; autorizace podle skupin (RBAC).</li>
-<li><strong>Centrální audit/logování</strong> autentizace; snazší soulad s předpisy.</li>
-<li>Změna hesla na jednom místě platí všude.</li>
+<li><strong>jeden účet a heslo</strong> =&gt; méně hesel, méně jejich opakování</li>
+<li><strong>centrální správa</strong> =&gt; zakládání, změny a hlavně <strong>zablokování</strong> na jednom místě (odchod zaměstnance)</li>
+<li>centrální politika hesel, konzistentní data, skupiny pro RBAC, <strong>centrální audit</strong></li>
 </ul>
-<p><strong>Nevýhody oproti SSO:</strong></p>
+<p><strong>Nevýhody proti SSO</strong></p>
 <ul>
-<li><strong>Každá aplikace dostává heslo uživatele v otevřené podobě</strong> (uživatel ho zadává do každé aplikace a ta ho předává LDAPu) → kompromitovaná/škodlivá aplikace nebo log může ukrást údaje platné pro <strong>všechny</strong> systémy; větší plocha pro phishing (uživatelé jsou zvyklí zadávat stejné heslo všude).</li>
-<li><strong>Uživatel se musí přihlašovat do každé aplikace zvlášť</strong> (stejné heslo, ale opakovaná autentizace) – žádné „přihlas se jednou“.</li>
-<li><strong>MFA se přidává obtížně</strong> – LDAP bind podporuje jen heslo; každá aplikace by potřebovala vlastní integraci MFA; SSO může MFA vynutit centrálně u IdP.</li>
-<li>Aplikace musí na adresář dosáhnout přímo (síťový přístup k LDAPu, pravidla firewallu, údaje servisního účtu uložené v každé aplikaci) – nevhodné napříč organizacemi / přes internet; SSO funguje přes prohlížeč a federuje napříč organizacemi (SAML/OIDC).</li>
-<li>Změny hesel / zablokování se projeví všude (brute-force na jednu aplikaci může zablokovat účet všude).</li>
-<li><strong>Společné nevýhody obou</strong>: centrální bod selhání (výpadek adresáře = nikdo se nepřihlásí → replikace), centrální cíl útočníků.</li>
-<li>Poznámka: SSO obvykle centralizovanou autentizaci za IdP <em>využívá</em> (IdP ověřuje proti LDAP/AD) – vzájemně se doplňují.</li>
-</ul>
-<p><strong>Tři úrovně podle přednášky 7 (viz též 3.1a):</strong></p>
-<ul>
-<li><strong>(a) Účty v každé aplikaci zvlášť</strong> – snadno se programuje a instaluje; ale mnoho jmen a hesel, rušení účtů (na kterém serveru?), obtížně se doplňuje MFA/certifikáty.</li>
-<li><strong>(b) Centralizovaná autentizace</strong> (LDAP, firmy) – stejná identita a verifikátor, jednodušší správa, zakládání a rušení; ale <strong>důvěra v tvůrce aplikací</strong> (mohou heslo zcizit), <strong>útok na 1 aplikaci kompromituje údaje pro všechny</strong>, obtížně mimo organizaci, <strong>nepoužitelné pro cloud a API</strong> ani pro služby pro jednotlivce (e-shopy).</li>
-<li><strong>(c) SSO</strong> – aplikace heslo vůbec nevidí; specializovaná přihlašovací stránka → snadno MFA. <strong>LDAP autentizace ≠ SSO.</strong></li>
+<li><strong>každá aplikace vidí heslo</strong> (uživatel ho zadá do aplikace, ta ho pošle LDAPu) =&gt; <strong>útok na jednu aplikaci = údaje pro všechny</strong>; uživatelé zvyklí dávat heslo všude =&gt; phishing</li>
+<li><strong>přihlášení do každé aplikace zvlášť</strong> =&gt; žádné „jednou“</li>
+<li><strong>MFA se přidává těžko</strong> =&gt; LDAP bind zná jen heslo; SSO vynutí MFA na jednom místě u IdP</li>
+<li>aplikace musí na adresář vidět po síti =&gt; <strong>nepoužitelné pro cloud a API</strong>, mezi organizacemi ani pro veřejnost (e-shopy)</li>
+<li>útok hádáním na jednu aplikaci může zablokovat účet všude</li>
+<li>společné obema: centrální bod selhání (=&gt; replikace) a cíl útočníků</li>
+<li><strong>LDAP autentizace ≠ SSO</strong>; SSO ale za IdP často LDAP <strong>používá</strong> =&gt; doplňují se (viz <a href="03-single-sign-on.html">otázka 3</a>)</li>
 </ul>
 <h3 id="osnova-odpovedi">Osnova odpovědi</h3>
-<p>Definice adresářové služby → X.500 (DAP, vztah k X.509) → LDAP (v3, porty, implementace, AD) → struktura (DIT, záznam, atribut, DN/RDN, příklad LDIF) → schéma (třídy objektů MUST/MAY, strukturální/pomocné, typy atributů, OID) → operace (typy bind, search base/scope/filtr, add/modify/delete/modrdn/compare, StartTLS) → bezpečnost (bind v otevřené podobě, LDAP injection) → centralizovaná autentizace (průběh, PAM/sssd, RADIUS) → přínosy → nevýhody oproti SSO (heslo každé aplikaci, žádné jednotné přihlášení, MFA).</p>
+<p>Adresářová služba → X.500 (vztah k X.509) → LDAP (v3, 389/636, StartTLS, AD) → struktura (DIT, záznam, DN/RDN, LDIF) → schéma (atribut s OID, třídy MUST/MAY, strukturální/pomocné) → operace (bind 3 typy, search base/scope/filtr, modify…) → bezpečnost (simple bind bez TLS, injection) → 3 způsoby ověření hesla, Apache → přínosy × nevýhody proti SSO.</p>
 <h3 id="pravdepodobne-doplnujici-otazky">Pravděpodobné doplňující otázky</h3>
 <ul>
-<li><em>Jaké jsou tři způsoby, jak aplikace ověří heslo proti LDAPu?</em> Servisní bind + search + bind; anonymní bind + search + bind; přímý bind z DN.</li>
-<li><em>Proč nepoužívat simple bind bez TLS?</em> Heslo jde v otevřené podobě → LDAPS / StartTLS.</li>
-<li><em>Čím je LDAP autentizace horší než SSO?</em> Heslo vidí každá aplikace; MFA se těžko doplňuje; nepoužitelné pro cloud a API.</li>
-<li><em>Co je DN a RDN?</em> Úplná cesta ke kořeni / komponenta nejvíce vlevo.</li>
-<li><em>Jak omezit přístup do adresáře Apache jen pro učitele?</em> <code>Require ldap-group cn=ucitele,…</code>.</li>
+<li><em>Tři způsoby ověření hesla proti LDAPu?</em> Servisní bind + hledání + bind; anonymní + hledání + bind; přímý bind.</li>
+<li><em>Proč ne simple bind bez TLS?</em> Heslo jde čitelně.</li>
+<li><em>Čím je LDAP horší než SSO?</em> Heslo vidí každá aplikace, MFA obtížně, nejde pro cloud.</li>
+<li><em>DN × RDN?</em> Celá cesta × komponenta vlevo.</li>
+<li><em>Jak pustit do adresáře Apache jen učitele?</em> <code>Require ldap-group …</code>.</li>
 </ul>
 <p class="more-detail"><a href="../podrobne/otazky/19-ldap-centralizovana-autentizace.html">📚 Chceš víc souvislostí? Podrobná verze této otázky →</a></p>
 

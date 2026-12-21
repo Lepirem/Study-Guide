@@ -35,6 +35,376 @@
 <li><strong>BLP</strong>: no read up, no write down (důvěrnost); prověrky Přísně tajné / Tajné / Důvěrné / žádná (+ Veřejné u objektů). <strong>Biba</strong>: no read down, no write up (integrita).</li>
 <li><strong>Úrovně záruky eIDAS</strong>: nízká / značná / vysoká. <strong>NIST</strong>: IAL/AAL/FAL 1–3.</li>
 </ul>
+<h3 id="zkratky">Zkratky</h3>
+<p>Všechny zkratky z průvodce na jednom místě (u každé otázky jsou ty její v bloku Vysvětlivky).</p>
+<div class="abbr-list">
+
+<ul>
+<li><strong>AAL</strong> – Authenticator Assurance Level (úroveň autentizace podle NIST; AAL1–AAL3)</li>
+<li><strong>ABAC</strong> – Attribute-Based Access Control (řízení přístupu podle atributů)</li>
+<li><strong>ACE</strong> – Access Control Entry (položka ACL)</li>
+<li><strong>ACK</strong> – Acknowledgement (příznak potvrzení v TCP)</li>
+<li><strong>ACL</strong> – Access Control List (seznam řízení přístupu)</li>
+<li><strong>ACME</strong> – Automatic Certificate Management Environment (automatické vydávání certifikátů, Let&#39;s Encrypt)</li>
+<li><strong>ACS</strong> – Assertion Consumer Service (adresa SP, kam IdP posílá SAML odpověď)</li>
+<li><strong>AD</strong> – Active Directory (adresářová služba Microsoftu); u AEAD Associated Data</li>
+<li><strong>ADFS</strong> – Active Directory Federation Services (federační služba Microsoftu)</li>
+<li><strong>AEAD</strong> – Authenticated Encryption with Associated Data (šifrování s ověřením integrity)</li>
+<li><strong>AES</strong> – Advanced Encryption Standard (symetrická bloková šifra)</li>
+<li><strong>AH</strong> – Authentication Header (protokol IPsec jen pro integritu)</li>
+<li><strong>AIA</strong> – Authority Information Access (rozšíření certifikátu s odkazem na vydavatele a OCSP)</li>
+<li><strong>AIDE</strong> – Advanced Intrusion Detection Environment (kontrola integrity souborů)</li>
+<li><strong>AIFO</strong> – agendový identifikátor fyzické osoby</li>
+<li><strong>AKI</strong> – Authority Key Identifier (identifikátor klíče vydavatele v certifikátu)</li>
+<li><strong>ALE</strong> – Annualized Loss Expectancy (očekávaná roční ztráta)</li>
+<li><strong>ALPN</strong> – Application-Layer Protocol Negotiation (výběr aplikačního protokolu v TLS)</li>
+<li><strong>AMSI</strong> – Antimalware Scan Interface (rozhraní Windows pro antivirovou kontrolu skriptů)</li>
+<li><strong>AP</strong> – Access Point (přístupový bod Wi-Fi)</li>
+<li><strong>API</strong> – Application Programming Interface (programové rozhraní)</li>
+<li><strong>ARO</strong> – Annualized Rate of Occurrence (očekávaný počet událostí za rok)</li>
+<li><strong>ARP</strong> – Address Resolution Protocol (převod IP na MAC adresu)</li>
+<li><strong>AS</strong> – Authorization Server (autorizační server v OAuth); Authentication Server (Kerberos)</li>
+<li><strong>ASCII</strong> – American Standard Code for Information Interchange (základní kódování znaků)</li>
+<li><strong>ASIC</strong> – Application-Specific Integrated Circuit (jednoúčelový čip, např. na lámání hesel)</li>
+<li><strong>ASLR</strong> – Address Space Layout Randomization (náhodné rozmístění paměti procesu)</li>
+<li><strong>ASN</strong> – Abstract Syntax Notation (ASN.1 – zápis datových struktur, např. certifikátů)</li>
+<li><strong>BEAST</strong> – Browser Exploit Against SSL/TLS (útok na CBC v TLS 1.0)</li>
+<li><strong>BER</strong> – Basic Encoding Rules (kódování ASN.1, např. ve zprávách LDAP)</li>
+<li><strong>BIA</strong> – Business Impact Analysis (analýza dopadů na činnost organizace)</li>
+<li><strong>BLAKE2</strong> – kryptografická hashovací funkce (nástupce kandidáta SHA-3 BLAKE)</li>
+<li><strong>BLP</strong> – Bell-LaPadula (bezpečnostní model pro důvěrnost)</li>
+<li><strong>BSI</strong> – Bundesamt für Sicherheit in der Informationstechnik (německý úřad pro kybernetickou bezpečnost)</li>
+<li><strong>C2</strong> – Command and Control (řídicí server malwaru)</li>
+<li><strong>CA</strong> – Certification Authority (certifikační autorita)</li>
+<li><strong>CAA</strong> – Certification Authority Authorization (DNS záznam, které CA smí vydat certifikát)</li>
+<li><strong>CAPTCHA</strong> – Completely Automated Public Turing test to tell Computers and Humans Apart (test „nejsem robot“)</li>
+<li><strong>CAS</strong> – Central Authentication Service (webové SSO, vzniklo na univerzitách)</li>
+<li><strong>CBC</strong> – Cipher Block Chaining (režim blokové šifry se zřetězením)</li>
+<li><strong>CCADB</strong> – Common CA Database (společná databáze CA prohlížečů)</li>
+<li><strong>CCM</strong> – Counter with CBC-MAC (AEAD režim AES)</li>
+<li><strong>CDN</strong> – Content Delivery Network (síť serverů pro doručování obsahu)</li>
+<li><strong>CERT</strong> – Computer Emergency Response Team (tým pro řešení incidentů)</li>
+<li><strong>CESNET</strong> – české sdružení provozující akademickou síť</li>
+<li><strong>CFB</strong> – Cipher Feedback (režim blokové šifry)</li>
+<li><strong>CIA</strong> – Confidentiality, Integrity, Availability (důvěrnost, integrita, dostupnost)</li>
+<li><strong>CMAC</strong> – Cipher-based MAC (MAC z blokové šifry)</li>
+<li><strong>CMS</strong> – Cryptographic Message Syntax (formát podepsaných a šifrovaných zpráv); jinde Content Management System</li>
+<li><strong>COEP</strong> – Cross-Origin-Embedder-Policy (bezpečnostní hlavička HTTP)</li>
+<li><strong>COOP</strong> – Cross-Origin-Opener-Policy (bezpečnostní hlavička HTTP)</li>
+<li><strong>CORP</strong> – Cross-Origin-Resource-Policy (bezpečnostní hlavička HTTP)</li>
+<li><strong>CORS</strong> – Cross-Origin Resource Sharing (povolení přístupu z jiného originu)</li>
+<li><strong>CP</strong> – Certificate Policy (certifikační politika)</li>
+<li><strong>CPS</strong> – Certification Practice Statement (certifikační prováděcí pravidla)</li>
+<li><strong>CPU</strong> – Central Processing Unit (procesor)</li>
+<li><strong>CRC</strong> – Cyclic Redundancy Check (kontrolní součet proti náhodným chybám)</li>
+<li><strong>CRL</strong> – Certificate Revocation List (seznam zneplatněných certifikátů)</li>
+<li><strong>CSF</strong> – Cybersecurity Framework (rámec kybernetické bezpečnosti NIST)</li>
+<li><strong>CSIRT</strong> – Computer Security Incident Response Team (tým pro řešení incidentů)</li>
+<li><strong>CSP</strong> – Content Security Policy (hlavička HTTP proti XSS)</li>
+<li><strong>CSPRNG</strong> – Cryptographically Secure Pseudo-Random Number Generator (kryptograficky bezpečný generátor)</li>
+<li><strong>CSR</strong> – Certificate Signing Request (žádost o certifikát)</li>
+<li><strong>CSRF</strong> – Cross-Site Request Forgery (podvržení požadavku z cizího webu)</li>
+<li><strong>CSS</strong> – Cascading Style Sheets (styly webu); u DVD Content Scramble System</li>
+<li><strong>CT</strong> – Certificate Transparency (veřejné logy vydaných certifikátů)</li>
+<li><strong>CTAP2</strong> – Client to Authenticator Protocol (komunikace prohlížeče s klíčem FIDO2)</li>
+<li><strong>CTR</strong> – Counter mode (čítačový režim blokové šifry)</li>
+<li><strong>CVE</strong> – Common Vulnerabilities and Exposures (katalog zranitelností)</li>
+<li><strong>CVSS</strong> – Common Vulnerability Scoring System (bodování závažnosti zranitelností)</li>
+<li><strong>DAC</strong> – Discretionary Access Control (volitelné řízení přístupu)</li>
+<li><strong>DANE</strong> – DNS-Based Authentication of Named Entities (otisk certifikátu v DNSSEC)</li>
+<li><strong>DAP</strong> – Directory Access Protocol (přístupový protokol X.500)</li>
+<li><strong>DB</strong> – databáze</li>
+<li><strong>DER</strong> – Distinguished Encoding Rules (binární kódování ASN.1, např. certifikátů)</li>
+<li><strong>DES</strong> – Data Encryption Standard (starší bloková šifra, 56b klíč)</li>
+<li><strong>DH</strong> – Diffie–Hellman (výměna klíčů)</li>
+<li><strong>DHCP</strong> – Dynamic Host Configuration Protocol (automatické přidělení IP adresy)</li>
+<li><strong>DHE</strong> – Diffie–Hellman Ephemeral (DH s jednorázovými klíči)</li>
+<li><strong>DIA</strong> – Digitální a informační agentura</li>
+<li><strong>DIT</strong> – Directory Information Tree (strom adresáře LDAP)</li>
+<li><strong>DLP</strong> – Discrete Logarithm Problem (problém diskrétního logaritmu); jinde Data Loss Prevention</li>
+<li><strong>DMZ</strong> – Demilitarized Zone (demilitarizovaná zóna pro veřejné servery)</li>
+<li><strong>DN</strong> – Distinguished Name (jednoznačné jméno v X.500/LDAP)</li>
+<li><strong>DNAT</strong> – Destination NAT (překlad cílové adresy)</li>
+<li><strong>DNS</strong> – Domain Name System (překlad doménových jmen)</li>
+<li><strong>DNSSEC</strong> – DNS Security Extensions (podepsané záznamy DNS)</li>
+<li><strong>DOM</strong> – Document Object Model (stromová reprezentace webové stránky)</li>
+<li><strong>DPI</strong> – Deep Packet Inspection (hloubková inspekce paketů)</li>
+<li><strong>DRBG</strong> – Deterministic Random Bit Generator (deterministický generátor náhodných bitů)</li>
+<li><strong>DSA</strong> – Digital Signature Algorithm (podpisový algoritmus)</li>
+<li><strong>DSP</strong> – Directory System Protocol (komunikace mezi servery X.500)</li>
+<li><strong>DSS</strong> – Digital Signature Standard (standard podpisů NIST)</li>
+<li><strong>DTLS</strong> – Datagram TLS (TLS nad UDP)</li>
+<li><strong>DV</strong> – Domain Validated (certifikát s ověřením jen domény)</li>
+<li><strong>DVD</strong> – Digital Versatile Disc</li>
+<li><strong>EAP</strong> – Extensible Authentication Protocol (autentizace ve Wi-Fi a VPN)</li>
+<li><strong>EC</strong> – Elliptic Curve (eliptická křivka)</li>
+<li><strong>ECB</strong> – Electronic Codebook (režim blokové šifry bez zřetězení)</li>
+<li><strong>ECC</strong> – Elliptic Curve Cryptography (kryptografie na eliptických křivkách)</li>
+<li><strong>ECDH</strong> – Elliptic Curve Diffie–Hellman (výměna klíčů na eliptických křivkách)</li>
+<li><strong>ECDHE</strong> – ECDH Ephemeral (ECDH s jednorázovými klíči)</li>
+<li><strong>ECDLP</strong> – Elliptic Curve Discrete Logarithm Problem (diskrétní logaritmus na eliptické křivce)</li>
+<li><strong>ECDSA</strong> – Elliptic Curve DSA (podpis na eliptických křivkách)</li>
+<li><strong>EDE</strong> – Encrypt–Decrypt–Encrypt (postup 3DES)</li>
+<li><strong>EDR</strong> – Endpoint Detection and Response (detekce útoků na koncových stanicích)</li>
+<li><strong>EF</strong> – Exposure Factor (podíl hodnoty aktiva ztracený při události)</li>
+<li><strong>ECH</strong> – Encrypted Client Hello (šifrované ClientHello v TLS)</li>
+<li><strong>EKU</strong> – Extended Key Usage (rozšířené užití klíče v certifikátu)</li>
+<li><strong>ERS</strong> – Evidence Record Syntax (formát archivních časových razítek)</li>
+<li><strong>ESP</strong> – Encapsulating Security Payload (protokol IPsec se šifrováním)</li>
+<li><strong>EUDI</strong> – European Digital Identity (evropská peněženka digitální identity)</li>
+<li><strong>EUF</strong> – Existential Unforgeability (EUF-CMA – formální definice bezpečnosti podpisu)</li>
+<li><strong>EV</strong> – Extended Validation (certifikát s rozšířeným ověřením organizace)</li>
+<li><strong>EXIF</strong> – Exchangeable Image File Format (metadata fotografií)</li>
+<li><strong>FAL</strong> – Federation Assurance Level (úroveň federace podle NIST)</li>
+<li><strong>FAR</strong> – False Acceptance Rate (míra chybného přijetí v biometrii)</li>
+<li><strong>FIDO</strong> – Fast IDentity Online (aliance a standardy pro autentizaci bez hesla)</li>
+<li><strong>FIDO2</strong> – standard FIDO = WebAuthn + CTAP2</li>
+<li><strong>FIN</strong> – Finish (příznak ukončení spojení v TCP)</li>
+<li><strong>FIPS</strong> – Federal Information Processing Standards (americké federální standardy, např. FIPS 140)</li>
+<li><strong>FN</strong> – False Negative (nezachycený útok)</li>
+<li><strong>FP</strong> – False Positive (falešný poplach)</li>
+<li><strong>FREAK</strong> – Factoring RSA Export Keys (downgrade útok na exportní RSA)</li>
+<li><strong>FRR</strong> – False Rejection Rate (míra chybného odmítnutí v biometrii)</li>
+<li><strong>FS</strong> – Forward Secrecy (dopředná bezpečnost)</li>
+<li><strong>FTP</strong> – File Transfer Protocol (přenos souborů)</li>
+<li><strong>GB</strong> – gigabajt</li>
+<li><strong>GCM</strong> – Galois/Counter Mode (AEAD režim AES)</li>
+<li><strong>GHASH</strong> – autentizační funkce režimu GCM</li>
+<li><strong>GMAC</strong> – Galois MAC (MAC z režimu GCM)</li>
+<li><strong>GNFS</strong> – General Number Field Sieve (obecné číselné síto, faktorizace)</li>
+<li><strong>GPG</strong> – GNU Privacy Guard (implementace OpenPGP)</li>
+<li><strong>GPU</strong> – Graphics Processing Unit (grafický procesor)</li>
+<li><strong>GSM</strong> – Global System for Mobile Communications (mobilní síť 2G)</li>
+<li><strong>GSSAPI</strong> – Generic Security Services API (obecné rozhraní pro Kerberos)</li>
+<li><strong>HIBP</strong> – Have I Been Pwned (služba pro kontrolu uniklých hesel)</li>
+<li><strong>HIDS</strong> – Host-based IDS (IDS na hostiteli)</li>
+<li><strong>HIPS</strong> – Host-based IPS (IPS na hostiteli)</li>
+<li><strong>HKDF</strong> – HMAC-based Key Derivation Function (odvození klíčů)</li>
+<li><strong>HMAC</strong> – Hash-based MAC (MAC z hashovací funkce)</li>
+<li><strong>HOTP</strong> – HMAC-based One-Time Password (jednorázové heslo podle čítače)</li>
+<li><strong>HPKP</strong> – HTTP Public Key Pinning (zrušená hlavička pro připnutí klíče)</li>
+<li><strong>HS256</strong> – HMAC-SHA256 (algoritmus podpisu JWT)</li>
+<li><strong>HSM</strong> – Hardware Security Module (hardwarový modul pro klíče)</li>
+<li><strong>HSTS</strong> – HTTP Strict Transport Security (hlavička: jen HTTPS)</li>
+<li><strong>HTTP</strong> – Hypertext Transfer Protocol</li>
+<li><strong>HTTPS</strong> – HTTP Secure (HTTP přes TLS)</li>
+<li><strong>I2P</strong> – Invisible Internet Project (anonymizační síť)</li>
+<li><strong>IAAA</strong> – Identifikace, Autentizace, Autorizace, Accounting (audit)</li>
+<li><strong>IAL</strong> – Identity Assurance Level (úroveň ověření identity podle NIST; IAL1–IAL3)</li>
+<li><strong>IAM</strong> – Identity and Access Management (správa identit a přístupů)</li>
+<li><strong>ICMP</strong> – Internet Control Message Protocol (řídicí zprávy IP, ping)</li>
+<li><strong>IDS</strong> – Intrusion Detection System (systém detekce průniku)</li>
+<li><strong>IEC</strong> – International Electrotechnical Commission (normalizační organizace)</li>
+<li><strong>IETF</strong> – Internet Engineering Task Force (vydává standardy RFC)</li>
+<li><strong>IKE</strong> – Internet Key Exchange (výměna klíčů v IPsec)</li>
+<li><strong>IMAP</strong> – Internet Message Access Protocol (přístup k poště)</li>
+<li><strong>IMAPS</strong> – IMAP přes TLS</li>
+<li><strong>IND</strong> – Indistinguishability (IND-CPA – formální definice bezpečnosti šifry)</li>
+<li><strong>IPS</strong> – Intrusion Prevention System (systém prevence průniku)</li>
+<li><strong>ISMS</strong> – Information Security Management System (systém řízení bezpečnosti informací)</li>
+<li><strong>ISO</strong> – International Organization for Standardization (normalizační organizace)</li>
+<li><strong>ISP</strong> – Internet Service Provider (poskytovatel internetu)</li>
+<li><strong>IV</strong> – Initialization Vector (inicializační vektor)</li>
+<li><strong>JS</strong> – JavaScript</li>
+<li><strong>JSON</strong> – JavaScript Object Notation (textový formát dat)</li>
+<li><strong>JWKS</strong> – JSON Web Key Set (zveřejněné klíče pro ověření JWT)</li>
+<li><strong>JWT</strong> – JSON Web Token</li>
+<li><strong>KB</strong> – kybernetická bezpečnost</li>
+<li><strong>KDC</strong> – Key Distribution Center (centrum distribuce klíčů, Kerberos)</li>
+<li><strong>KDF</strong> – Key Derivation Function (funkce pro odvození klíče)</li>
+<li><strong>KEM</strong> – Key Encapsulation Mechanism (zapouzdření klíče)</li>
+<li><strong>KII</strong> – kritická informační infrastruktura</li>
+<li><strong>KMAC</strong> – Keccak MAC (MAC postavený na SHA-3)</li>
+<li><strong>KU</strong> – Key Usage (užití klíče v certifikátu)</li>
+<li><strong>L2TP</strong> – Layer 2 Tunneling Protocol (tunelovací protokol, obvykle s IPsec)</li>
+<li><strong>L3</strong> – vrstva 3 (síťová) modelu OSI; L4 transportní, L7 aplikační</li>
+<li><strong>L4</strong> – vrstva 4 (transportní) modelu OSI</li>
+<li><strong>L7</strong> – vrstva 7 (aplikační) modelu OSI</li>
+<li><strong>LAM</strong> – LDAP Account Manager (webová správa účtů v LDAP)</li>
+<li><strong>LAN</strong> – Local Area Network (lokální síť)</li>
+<li><strong>LCG</strong> – Linear Congruential Generator (lineární kongruenční generátor, nebezpečný)</li>
+<li><strong>LDAP</strong> – Lightweight Directory Access Protocol</li>
+<li><strong>LDAPS</strong> – LDAP přes TLS</li>
+<li><strong>LDIF</strong> – LDAP Data Interchange Format (textový formát záznamů LDAP)</li>
+<li><strong>LM</strong> – LAN Manager (starý hash hesel Windows)</li>
+<li><strong>LSB</strong> – Least Significant Bit (nejméně významný bit – steganografie)</li>
+<li><strong>LT</strong> – Long-Term (úroveň podpisu PAdES/XAdES s ověřovacími daty)</li>
+<li><strong>LTA</strong> – Long-Term with Archive timestamps (úroveň podpisu s archivními razítky)</li>
+<li><strong>LUKS</strong> – Linux Unified Key Setup (šifrování disku v Linuxu)</li>
+<li><strong>M365</strong> – Microsoft 365</li>
+<li><strong>MAC</strong> – Message Authentication Code (kód pro ověření integrity); Mandatory Access Control (povinné řízení přístupu); MAC adresa</li>
+<li><strong>MD5</strong> – Message Digest 5 (prolomená hashovací funkce)</li>
+<li><strong>MDM</strong> – Mobile Device Management (správa zařízení)</li>
+<li><strong>MFA</strong> – Multi-Factor Authentication (vícefaktorová autentizace)</li>
+<li><strong>MIC</strong> – Mandatory Integrity Control (úrovně integrity ve Windows)</li>
+<li><strong>MIME</strong> – Multipurpose Internet Mail Extensions (formát e-mailových zpráv; S/MIME)</li>
+<li><strong>ML</strong> – Module Lattice (ML-KEM, ML-DSA – postkvantové algoritmy na mřížkách)</li>
+<li><strong>MLS</strong> – Messaging Layer Security (end-to-end šifrování skupinových zpráv)</li>
+<li><strong>MTA</strong> – Mail Transfer Agent (poštovní server; MTA-STS)</li>
+<li><strong>NAT</strong> – Network Address Translation (překlad adres)</li>
+<li><strong>NCSC</strong> – National Cyber Security Centre (britský úřad pro kybernetickou bezpečnost)</li>
+<li><strong>NFC</strong> – Near Field Communication (bezkontaktní komunikace)</li>
+<li><strong>NGFW</strong> – Next-Generation Firewall (firewall nové generace)</li>
+<li><strong>NIA</strong> – Národní identitní autorita (Národní bod pro identifikaci a autentizaci)</li>
+<li><strong>NIC</strong> – Network Interface Card (síťová karta); u domén Network Information Center</li>
+<li><strong>NIDS</strong> – Network-based IDS (síťové IDS)</li>
+<li><strong>NIS1</strong> – první směrnice EU o bezpečnosti sítí a informací (2016)</li>
+<li><strong>NIS2</strong> – směrnice EU 2022/2555 o kybernetické bezpečnosti</li>
+<li><strong>NIST</strong> – National Institute of Standards and Technology (americký standardizační úřad)</li>
+<li><strong>NSA</strong> – National Security Agency (americká zpravodajská služba)</li>
+<li><strong>NSS</strong> – Name Service Switch (zdroje uživatelů v Linuxu); jinde Network Security Services (knihovna Mozilly)</li>
+<li><strong>NT</strong> – NT hash (hash hesel Windows, MD4)</li>
+<li><strong>NTFS</strong> – New Technology File System (souborový systém Windows)</li>
+<li><strong>NTP</strong> – Network Time Protocol (synchronizace času)</li>
+<li><strong>O365</strong> – Office 365 (dnes Microsoft 365)</li>
+<li><strong>OAEP</strong> – Optimal Asymmetric Encryption Padding (bezpečné doplnění pro šifrování RSA)</li>
+<li><strong>OCSP</strong> – Online Certificate Status Protocol (online dotaz na revokaci certifikátu)</li>
+<li><strong>OFB</strong> – Output Feedback (režim blokové šifry)</li>
+<li><strong>OID</strong> – Object Identifier (číselný identifikátor objektu, např. 2.5.4.3)</li>
+<li><strong>OIDC</strong> – OpenID Connect (autentizace nad OAuth 2.0)</li>
+<li><strong>OP</strong> – OpenID Provider (poskytovatel identity v OIDC); OP = občanský průkaz</li>
+<li><strong>OPAQUE</strong> – asymetrický PAKE protokol (server nevidí heslo)</li>
+<li><strong>OSI</strong> – Open Systems Interconnection (referenční síťový model)</li>
+<li><strong>OSSEC</strong> – Open Source HIDS</li>
+<li><strong>OTP</strong> – One-Time Password (jednorázové heslo); One-Time Pad (jednorázová tabulka)</li>
+<li><strong>OTR</strong> – Off-the-Record Messaging (šifrování chatu s dopřednou bezpečností)</li>
+<li><strong>OU</strong> – Organizational Unit (organizační jednotka v LDAP)</li>
+<li><strong>OV</strong> – Organization Validated (certifikát s ověřením organizace)</li>
+<li><strong>OWASP</strong> – Open Worldwide Application Security Project (projekt webové bezpečnosti, Top 10)</li>
+<li><strong>OZS</strong> – orgán a osoba podle zákona o kybernetické bezpečnosti (dřívější kategorie povinných osob)</li>
+<li><strong>PAC</strong> – Proxy Auto-Config (skript pro automatické nastavení proxy)</li>
+<li><strong>PAKE</strong> – Password-Authenticated Key Exchange (výměna klíčů ověřená heslem)</li>
+<li><strong>PAM</strong> – Pluggable Authentication Modules (modulární autentizace v Linuxu)</li>
+<li><strong>PBKDF2</strong> – Password-Based Key Derivation Function 2 (odvození klíče z hesla)</li>
+<li><strong>PDCA</strong> – Plan–Do–Check–Act (cyklus řízení bezpečnosti)</li>
+<li><strong>PDP</strong> – Policy Decision Point (bod rozhodnutí o přístupu)</li>
+<li><strong>PEAP</strong> – Protected EAP (EAP uvnitř TLS tunelu)</li>
+<li><strong>PEM</strong> – Privacy-Enhanced Mail (textový formát certifikátů a klíčů v Base64)</li>
+<li><strong>PEP</strong> – Policy Enforcement Point (bod vynucení přístupu)</li>
+<li><strong>PGP</strong> – Pretty Good Privacy (šifrování a podpis e-mailu)</li>
+<li><strong>PHP</strong> – PHP: Hypertext Preprocessor (skriptovací jazyk webů)</li>
+<li><strong>PID</strong> – Process ID (číslo procesu)</li>
+<li><strong>PKCE</strong> – Proof Key for Code Exchange (ochrana autorizačního kódu v OAuth)</li>
+<li><strong>PKCS</strong> – Public-Key Cryptography Standards (standardy RSA Labs, např. PKCS#1, #11, #12)</li>
+<li><strong>PKI</strong> – Public Key Infrastructure (infrastruktura veřejných klíčů)</li>
+<li><strong>PKINIT</strong> – Public Key Initial Authentication (přihlášení do Kerbera certifikátem)</li>
+<li><strong>POODLE</strong> – Padding Oracle On Downgraded Legacy Encryption (útok na SSL 3.0)</li>
+<li><strong>POP3</strong> – Post Office Protocol 3 (stahování pošty)</li>
+<li><strong>POP3S</strong> – POP3 přes TLS</li>
+<li><strong>POSIX</strong> – Portable Operating System Interface (standard unixových systémů)</li>
+<li><strong>PPTP</strong> – Point-to-Point Tunneling Protocol (zastaralá VPN)</li>
+<li><strong>PQ</strong> – post-quantum (postkvantový)</li>
+<li><strong>PQC</strong> – Post-Quantum Cryptography (postkvantová kryptografie)</li>
+<li><strong>PRF</strong> – Pseudo-Random Function (pseudonáhodná funkce; odvození klíčů v TLS 1.2)</li>
+<li><strong>PRNG</strong> – Pseudo-Random Number Generator (pseudonáhodný generátor)</li>
+<li><strong>PSK</strong> – Pre-Shared Key (předem sdílený klíč)</li>
+<li><strong>PSS</strong> – Probabilistic Signature Scheme (bezpečné doplnění pro podpis RSA)</li>
+<li><strong>QES</strong> – Qualified Electronic Signature (kvalifikovaný elektronický podpis)</li>
+<li><strong>QSCD</strong> – Qualified Signature Creation Device (kvalifikovaný prostředek pro vytváření podpisu)</li>
+<li><strong>QTSP</strong> – Qualified Trust Service Provider (kvalifikovaný poskytovatel služeb vytvářejících důvěru)</li>
+<li><strong>QUIC</strong> – transportní protokol nad UDP pro HTTP/3 (původně Quick UDP Internet Connections)</li>
+<li><strong>QWAC</strong> – Qualified Website Authentication Certificate (kvalifikovaný certifikát webu)</li>
+<li><strong>RA</strong> – Registration Authority (registrační autorita)</li>
+<li><strong>RADIUS</strong> – Remote Authentication Dial-In User Service (centrální autentizace pro Wi-Fi a VPN)</li>
+<li><strong>RBAC</strong> – Role-Based Access Control (řízení přístupu podle rolí)</li>
+<li><strong>RC4</strong> – Rivest Cipher 4 (prolomená proudová šifra)</li>
+<li><strong>RDN</strong> – Relative Distinguished Name (poslední část DN)</li>
+<li><strong>RDP</strong> – Remote Desktop Protocol (vzdálená plocha)</li>
+<li><strong>RDRAND</strong> – instrukce procesoru Intel pro hardwarová náhodná čísla</li>
+<li><strong>RFC</strong> – Request for Comments (standardy IETF)</li>
+<li><strong>RNG</strong> – Random Number Generator (generátor náhodných čísel)</li>
+<li><strong>ROB</strong> – základní registr obyvatel</li>
+<li><strong>ROBOT</strong> – Return Of Bleichenbacher&#39;s Oracle Threat (útok na RSA padding v TLS)</li>
+<li><strong>RP</strong> – Relying Party (spoléhající strana, aplikace v SSO)</li>
+<li><strong>RPO</strong> – Recovery Point Objective (kolik dat smí být ztraceno)</li>
+<li><strong>RSA</strong> – Rivest–Shamir–Adleman (asymetrický algoritmus)</li>
+<li><strong>RST</strong> – Reset (příznak ukončení spojení resetem v TCP)</li>
+<li><strong>RTO</strong> – Recovery Time Objective (do kdy musí být služba obnovena)</li>
+<li><strong>RTT</strong> – Round-Trip Time (doba cesty tam a zpět)</li>
+<li><strong>SA</strong> – Security Association (domluvené parametry IPsec)</li>
+<li><strong>SAML</strong> – Security Assertion Markup Language (federované SSO pomocí XML)</li>
+<li><strong>SAN</strong> – Subject Alternative Name (jména v certifikátu)</li>
+<li><strong>SASE</strong> – Secure Access Service Edge (síťová bezpečnost jako cloudová služba)</li>
+<li><strong>SASL</strong> – Simple Authentication and Security Layer (rozšiřitelná autentizace, např. v LDAP)</li>
+<li><strong>SCEP</strong> – Simple Certificate Enrollment Protocol (automatické vydávání certifikátů zařízením)</li>
+<li><strong>SCP</strong> – Secure Copy (kopírování souborů přes SSH)</li>
+<li><strong>SCT</strong> – Signed Certificate Timestamp (potvrzení zápisu do CT logu)</li>
+<li><strong>SD</strong> – Software-Defined (SD-WAN – softwarově řízená WAN)</li>
+<li><strong>SFTP</strong> – SSH File Transfer Protocol</li>
+<li><strong>SGID</strong> – Set Group ID (spuštění s právy skupiny souboru)</li>
+<li><strong>SHA</strong> – Secure Hash Algorithm (hashovací funkce SHA-1, SHA-2, SHA-3)</li>
+<li><strong>SIEM</strong> – Security Information and Event Management (centrální sběr a analýza logů)</li>
+<li><strong>SIM</strong> – Subscriber Identity Module (karta mobilního operátora)</li>
+<li><strong>SIP</strong> – Session Initiation Protocol (signalizace IP telefonie)</li>
+<li><strong>SKI</strong> – Subject Key Identifier (identifikátor klíče subjektu v certifikátu)</li>
+<li><strong>SLE</strong> – Single Loss Expectancy (očekávaná škoda z jedné události)</li>
+<li><strong>SLH</strong> – Stateless Hash-based (SLH-DSA – postkvantový podpis z hashů)</li>
+<li><strong>SMTP</strong> – Simple Mail Transfer Protocol (přenos pošty)</li>
+<li><strong>SMTPS</strong> – SMTP přes TLS</li>
+<li><strong>SNAT</strong> – Source NAT (překlad zdrojové adresy)</li>
+<li><strong>SNI</strong> – Server Name Indication (jméno serveru v ClientHello)</li>
+<li><strong>SOC</strong> – Security Operations Center (bezpečnostní dohledové centrum)</li>
+<li><strong>SOCKS</strong> – Socket Secure (obecný protokol proxy)</li>
+<li><strong>SP</strong> – Service Provider (poskytovatel služby v SAML); NIST SP = Special Publication</li>
+<li><strong>SPAN</strong> – Switched Port Analyzer (zrcadlení portu přepínače)</li>
+<li><strong>SPN</strong> – Substitution–Permutation Network (substitučně-permutační síť, AES)</li>
+<li><strong>SQL</strong> – Structured Query Language (dotazovací jazyk databází)</li>
+<li><strong>SRP</strong> – Secure Remote Password (PAKE protokol)</li>
+<li><strong>SS7</strong> – Signalling System No. 7 (signalizační síť operátorů)</li>
+<li><strong>SSE</strong> – Security Service Edge (bezpečnostní část SASE)</li>
+<li><strong>SSH</strong> – Secure Shell</li>
+<li><strong>SSHFP</strong> – SSH Fingerprint (otisk klíče SSH serveru v DNS)</li>
+<li><strong>SSID</strong> – Service Set Identifier (jméno Wi-Fi sítě)</li>
+<li><strong>SSL</strong> – Secure Sockets Layer (předchůdce TLS)</li>
+<li><strong>SSO</strong> – Single Sign-On (jednotné přihlášení)</li>
+<li><strong>STORK</strong> – Secure idenTity acrOss boRders linKed (projekt EU propojení identit)</li>
+<li><strong>STUN</strong> – Session Traversal Utilities for NAT (zjištění veřejné adresy za NATem)</li>
+<li><strong>SUID</strong> – Set User ID (spuštění s právy vlastníka souboru)</li>
+<li><strong>SYN</strong> – Synchronize (příznak navázání spojení v TCP)</li>
+<li><strong>TACACS</strong> – Terminal Access Controller Access-Control System (centrální autentizace síťových zařízení)</li>
+<li><strong>TAP</strong> – Test Access Point (odbočka pro kopii síťového provozu)</li>
+<li><strong>TCB</strong> – Trusted Computing Base (důvěryhodná výpočetní základna)</li>
+<li><strong>TCP</strong> – Transmission Control Protocol</li>
+<li><strong>TLS</strong> – Transport Layer Security</li>
+<li><strong>TLSA</strong> – DNS záznam s otiskem certifikátu pro DANE</li>
+<li><strong>TOFU</strong> – Trust On First Use (důvěra při prvním použití)</li>
+<li><strong>TOTP</strong> – Time-based One-Time Password (jednorázové heslo podle času)</li>
+<li><strong>TPM</strong> – Trusted Platform Module (bezpečnostní čip počítače)</li>
+<li><strong>TRNG</strong> – True Random Number Generator (skutečný generátor náhodných čísel)</li>
+<li><strong>TSA</strong> – Time-Stamping Authority (autorita časových razítek)</li>
+<li><strong>TURN</strong> – Traversal Using Relays around NAT (přenos přes relay za NATem)</li>
+<li><strong>TXT</strong> – textový DNS záznam</li>
+<li><strong>UAC</strong> – User Account Control (omezení práv administrátora ve Windows)</li>
+<li><strong>UDP</strong> – User Datagram Protocol</li>
+<li><strong>UID</strong> – User ID (číslo uživatele)</li>
+<li><strong>UMAC</strong> – Universal hashing MAC</li>
+<li><strong>URL</strong> – Uniform Resource Locator (webová adresa)</li>
+<li><strong>USA</strong> – Spojené státy americké</li>
+<li><strong>USD</strong> – americký dolar</li>
+<li><strong>UTC</strong> – Coordinated Universal Time (koordinovaný světový čas)</li>
+<li><strong>UTF</strong> – Unicode Transformation Format (UTF-8 – kódování znaků)</li>
+<li><strong>UTM</strong> – Unified Threat Management (bezpečnostní zařízení „vše v jednom“)</li>
+<li><strong>UUID</strong> – Universally Unique Identifier (náhodný jednoznačný identifikátor)</li>
+<li><strong>VIS</strong> – významný informační systém</li>
+<li><strong>VPN</strong> – Virtual Private Network (virtuální privátní síť)</li>
+<li><strong>VXLAN</strong> – Virtual Extensible LAN (virtuální síť L2 nad IP)</li>
+<li><strong>WAF</strong> – Web Application Firewall (firewall pro webové aplikace)</li>
+<li><strong>WAYF</strong> – Where Are You From (výběr domovské organizace ve federaci)</li>
+<li><strong>WEP</strong> – Wired Equivalent Privacy (prolomené šifrování Wi-Fi)</li>
+<li><strong>WPA2</strong> – Wi-Fi Protected Access 2 (zabezpečení Wi-Fi)</li>
+<li><strong>WPAD</strong> – Web Proxy Auto-Discovery (automatické nalezení proxy)</li>
+<li><strong>X25519</strong> – výměna klíčů ECDH na křivce Curve25519</li>
+<li><strong>XACML</strong> – eXtensible Access Control Markup Language (jazyk politik ABAC)</li>
+<li><strong>XDR</strong> – Extended Detection and Response (detekce útoků napříč zdroji)</li>
+<li><strong>XML</strong> – eXtensible Markup Language</li>
+<li><strong>XOR</strong> – exclusive or (výlučné nebo)</li>
+<li><strong>XSS</strong> – Cross-Site Scripting (vložení skriptu do cizí stránky)</li>
+<li><strong>XTS</strong> – XEX-based Tweaked-codebook with ciphertext Stealing (režim šifrování disků)</li>
+<li><strong>ZKB</strong> – zákon o kybernetické bezpečnosti</li>
+<li><strong>ZTNA</strong> – Zero Trust Network Access (přístup k aplikacím podle zero trust)</li>
+</ul>
+</div>
+
 <p><em>Hodně štěstí u zkoušky!</em></p>
 <p class="more-detail"><a href="../podrobne/otazky/B-tahak.html">📚 Chceš víc souvislostí? Podrobná verze této otázky →</a></p>
 

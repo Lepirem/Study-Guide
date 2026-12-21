@@ -13,6 +13,9 @@ const { execSync } = require('child_process');
 
 // GitHub repo a web (pro tlačítko Zpětná vazba a historii změn)
 const REPO = 'https://github.com/Lepirem/Study-Guide';
+// verze hubu (semver) z package.json: MAJOR = přestavba struktury, MINOR = nový obsah / předmět, PATCH = opravy
+const VERSION = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'package.json'), 'utf8')).version;
+const VERSION_HTML = `<a href="${REPO}/releases/tag/v${VERSION}" rel="noopener">verze ${VERSION}</a>`;
 const SITE = 'https://lepirem.github.io/Study-Guide/';
 const HISTORY = REPO + '/commits/main';
 
@@ -285,7 +288,7 @@ ${qCards}
 </div>
 
 <p class="note">Neoficiální studentský materiál – nejde o oficiální podklady předmětu. V případě rozporu mají přednost přednášky a materiály vyučujících.</p>
-<p class="updated">Poslední aktualizace: ${SUBJ_UPDATED} · <a href="${REPO}/commits/main/4sa313" rel="noopener">historie změn</a> · <a href="${REPO}/issues" rel="noopener">hlášení a návrhy</a></p>`;
+<p class="updated">Poslední aktualizace: ${SUBJ_UPDATED} · ${VERSION_HTML} · <a href="${REPO}/commits/main/4sa313" rel="noopener">historie změn</a> · <a href="${REPO}/issues" rel="noopener">hlášení a návrhy</a></p>`;
   write(path.join(SUBJ, 'index.html'), page({
     rel: '4sa313/index.html',
     title: '4SA313 (4BIS) – Bezpečnost informačních systémů',
@@ -301,7 +304,8 @@ ${qCards}
   const f = path.join(ROOT, 'index.html');
   let html = fs.readFileSync(f, 'utf8');
   html = html.replace(/<!--updated:4sa313-->[\s\S]*?<!--\/updated-->/, `<!--updated:4sa313-->${SUBJ_UPDATED}<!--/updated-->`)
-             .replace(/<!--updated:hub-->[\s\S]*?<!--\/updated-->/, `<!--updated:hub-->${lastUpdated(['4sa313/src', 'assets'])}<!--/updated-->`);
+             .replace(/<!--updated:hub-->[\s\S]*?<!--\/updated-->/, `<!--updated:hub-->${lastUpdated(['4sa313/src', 'assets'])}<!--/updated-->`)
+             .replace(/<!--version-->[\s\S]*?<!--\/version-->/, `<!--version-->${VERSION_HTML}<!--/version-->`);
   write(f, html);
 }
 

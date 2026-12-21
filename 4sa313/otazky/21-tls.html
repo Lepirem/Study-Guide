@@ -21,174 +21,134 @@
 <details class="terms"><summary>Vysvětlivky – pojmy a zkratky</summary>
 
 <ul>
-<li><strong>SSL / TLS</strong> – Secure Sockets Layer / Transport Layer Security; <strong>DTLS</strong> – TLS nad UDP; <strong>QUIC</strong> – transport HTTP/3 s vestavěným TLS 1.3.</li>
-<li><strong>Handshake / Record / Alert protocol</strong> – podprotokoly TLS; <strong>cipher suite</strong> – šifrovací sada.</li>
-<li><strong>ClientHello / ServerHello / EncryptedExtensions / Certificate / CertificateVerify / Finished</strong> – zprávy handshaku.</li>
-<li><strong>key_share</strong> – efemérní veřejný klíč (EC)DHE; <strong>(pre)master secret</strong>, <strong>HKDF / PRF</strong> – odvození klíčů.</li>
-<li><strong>RTT</strong> (Round-Trip Time), <strong>0-RTT / 1-RTT</strong>; <strong>PSK</strong> (Pre-Shared Key), <strong>session ticket</strong> – obnovení relace.</li>
-<li><strong>PFS / FS</strong> – (Perfect) Forward Secrecy, dopředná bezpečnost.</li>
-<li><strong>SNI</strong> (Server Name Indication), <strong>ECH</strong> (Encrypted Client Hello), <strong>ALPN</strong> – vyjednání aplikačního protokolu (h2, http/1.1).</li>
-<li><strong>STARTTLS</strong> – povýšení nešifrovaného spojení na TLS; <strong>MTA-STS</strong>, <strong>DANE / TLSA</strong>.</li>
-<li><strong>mTLS</strong> – vzájemná (klientská) autentizace certifikáty.</li>
-<li><strong>OCSP stapling</strong>, <strong>HSTS</strong>; <strong>BEAST, POODLE, Heartbleed, ROBOT, DROWN, Logjam, FREAK</strong> – známé útoky.</li>
-<li><strong>ssllabs, testssl.sh, openssl s_client</strong> – nástroje pro testování.</li>
+<li><strong>DTLS / QUIC</strong> – TLS nad UDP / transport pro HTTP/3 s vestavěným TLS 1.3.</li>
+<li><strong>ALPN</strong> – vyjednání aplikačního protokolu v handshaku (h2, http/1.1).</li>
+<li><strong>HKDF</strong> – odvození klíčů ze sdíleného tajemství (v TLS 1.2 PRF).</li>
+<li><strong>ECH</strong> (Encrypted Client Hello) – šifrované ClientHello včetně SNI, klíč zveřejněný v DNS.</li>
+<li><strong>MTA-STS / DANE / TLS-RPT</strong> – vynucení TLS pro poštu přes HTTPS politiku / DNSSEC / hlášení chyb.</li>
+<li><strong>Útoky:</strong> POODLE (SSL 3.0), BEAST (CBC IV), Heartbleed (chyba OpenSSL, únik paměti), FREAK/Logjam (downgrade na exportní šifry), ROBOT (RSA padding).</li>
 </ul>
+<p><strong>Zkratky:</strong> <strong>AEAD</strong> Authenticated Encryption with Associated Data (šifrování s ověřením integrity) · <strong>AES</strong> Advanced Encryption Standard (symetrická bloková šifra) · <strong>API</strong> Application Programming Interface (programové rozhraní) · <strong>CA</strong> Certification Authority (certifikační autorita) · <strong>CBC</strong> Cipher Block Chaining (režim blokové šifry se zřetězením) · <strong>CT</strong> Certificate Transparency (veřejné logy vydaných certifikátů) · <strong>DH</strong> Diffie–Hellman (výměna klíčů) · <strong>DHE</strong> Diffie–Hellman Ephemeral (DH s jednorázovými klíči) · <strong>DN</strong> Distinguished Name (jednoznačné jméno v X.500/LDAP) · <strong>DNS</strong> Domain Name System (překlad doménových jmen) · <strong>EAP</strong> Extensible Authentication Protocol (autentizace ve Wi-Fi a VPN) · <strong>EC</strong> Elliptic Curve (eliptická křivka) · <strong>ECDHE</strong> ECDH Ephemeral (ECDH s jednorázovými klíči) · <strong>ECH</strong> Encrypted Client Hello (šifrované ClientHello v TLS) · <strong>EKU</strong> Extended Key Usage (rozšířené užití klíče v certifikátu) · <strong>HMAC</strong> Hash-based MAC (MAC z hashovací funkce) · <strong>HSTS</strong> HTTP Strict Transport Security (hlavička: jen HTTPS) · <strong>IMAP</strong> Internet Message Access Protocol (přístup k poště) · <strong>IMAPS</strong> IMAP přes TLS · <strong>ISP</strong> Internet Service Provider (poskytovatel internetu) · <strong>IV</strong> Initialization Vector (inicializační vektor) · <strong>LDAP</strong> Lightweight Directory Access Protocol · <strong>LDAPS</strong> LDAP přes TLS · <strong>NGFW</strong> Next-Generation Firewall (firewall nové generace) · <strong>OCSP</strong> Online Certificate Status Protocol (online dotaz na revokaci certifikátu) · <strong>PEAP</strong> Protected EAP (EAP uvnitř TLS tunelu) · <strong>PKI</strong> Public Key Infrastructure (infrastruktura veřejných klíčů) · <strong>POODLE</strong> Padding Oracle On Downgraded Legacy Encryption (útok na SSL 3.0) · <strong>POP3</strong> Post Office Protocol 3 (stahování pošty) · <strong>PSK</strong> Pre-Shared Key (předem sdílený klíč) · <strong>RC4</strong> Rivest Cipher 4 (prolomená proudová šifra) · <strong>RDP</strong> Remote Desktop Protocol (vzdálená plocha) · <strong>RSA</strong> Rivest–Shamir–Adleman (asymetrický algoritmus) · <strong>RTT</strong> Round-Trip Time (doba cesty tam a zpět) · <strong>SAN</strong> Subject Alternative Name (jména v certifikátu) · <strong>SCT</strong> Signed Certificate Timestamp (potvrzení zápisu do CT logu) · <strong>SHA</strong> Secure Hash Algorithm (hashovací funkce SHA-1, SHA-2, SHA-3) · <strong>SMTP</strong> Simple Mail Transfer Protocol (přenos pošty) · <strong>SMTPS</strong> SMTP přes TLS · <strong>SNI</strong> Server Name Indication (jméno serveru v ClientHello) · <strong>SSL</strong> Secure Sockets Layer (předchůdce TLS) · <strong>TCP</strong> Transmission Control Protocol · <strong>VPN</strong> Virtual Private Network (virtuální privátní síť) · <strong>X25519</strong> výměna klíčů ECDH na křivce Curve25519</p>
 </details>
 
-<h3 id="21-1-historie">21.1 Historie</h3>
+<h3 id="historie">Historie</h3>
 <table>
 <thead>
 <tr>
 <th>Verze</th>
-<th>Rok</th>
 <th>Stav</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>SSL 1.0</td>
-<td>Netscape, nikdy nevydáno</td>
-<td>–</td>
+<td>SSL 2.0 (1994/95)</td>
+<td>prolomené, zakázané</td>
 </tr>
 <tr>
-<td>SSL 2.0</td>
-<td>1995 (přednáška: <strong>1994</strong> – vznik v Netscape, veřejně 1995)</td>
-<td>Prolomené (DROWN) – zakázané (RFC 6176)</td>
+<td>SSL 3.0 (1995/96)</td>
+<td>prolomené (<strong>POODLE</strong>), zakázané</td>
 </tr>
 <tr>
-<td>SSL 3.0</td>
-<td>1996 (přednáška: <strong>1995</strong> – návrh, RFC 6101 popisuje verzi z 1996)</td>
-<td>Prolomené – <strong>POODLE</strong> (2014) – zakázané (RFC 7568)</td>
+<td>TLS 1.0 / 1.1</td>
+<td><strong>zastaralé</strong> (od 2021)</td>
 </tr>
 <tr>
-<td>TLS 1.0</td>
-<td>1999 (RFC 2246)</td>
-<td>IETF přejmenovala SSL; BEAST (CBC IV); <strong>zastaralé od 2021 (RFC 8996)</strong></td>
+<td><strong>TLS 1.2</strong> (2008)</td>
+<td>bezpečné <strong>při správném nastavení</strong> (ECDHE + AEAD)</td>
 </tr>
 <tr>
-<td>TLS 1.1</td>
-<td>2006</td>
-<td>Explicitní IV; <strong>zastaralé od 2021</strong></td>
-</tr>
-<tr>
-<td><strong>TLS 1.2</strong></td>
-<td>2008 (RFC 5246)</td>
-<td>AEAD (GCM), SHA-256, flexibilní – stále hojně používané, bezpečné <strong>při správné konfiguraci</strong> (ECDHE + AEAD)</td>
-</tr>
-<tr>
-<td><strong>TLS 1.3</strong></td>
-<td><strong>2018 (RFC 8446)</strong></td>
-<td>Zásadní přepracování: handshake na 1-RTT, možnost 0-RTT, pouze (EC)DHE → <strong>dopředná bezpečnost povinná</strong>, jen AEAD šifry, odstraněn RSA přenos klíče, CBC, RC4, SHA-1, komprese, renegociace, statický DH; většina handshaku <strong>šifrovaná</strong> (certifikát je skrytý); formálně ověřené</td>
+<td><strong>TLS 1.3</strong> (2018)</td>
+<td>přepracované: <strong>1-RTT</strong> handshake, <strong>jen (EC)DHE =&gt; povinná dopředná bezpečnost</strong>, <strong>jen AEAD</strong>, odstraněn RSA přenos klíče, CBC, RC4, SHA-1, komprese; <strong>certifikát se posílá šifrovaně</strong></td>
 </tr>
 </tbody></table>
-<p>Útoky, které je dobré znát (jménem): BEAST, CRIME/BREACH (komprese), Lucky13, POODLE, <strong>Heartbleed</strong> (2014 – chyba v OpenSSL vyzrazující paměť včetně soukromých klíčů – chyba implementace, ne protokolu), FREAK/Logjam (downgrade na exportní šifry), DROWN, ROBOT (RSA padding), Sweet32 (64bitové bloky).</p>
 <ul>
-<li>Podle slidu dále: 1999 TLS 1.0, 2006 1.1, 2008 1.2, 2018 1.3, <strong>2021 QUIC (HTTP/3)</strong>. Souhrn útoků na SSL 2/3 a TLS: <strong>RFC 7457</strong>. Statistiky nasazení – Cloudflare Radar; <strong>na VŠE žádný server nepodporuje QUIC, www a InSIS ani HTTP/2</strong><sup class="src"><a href="#zdroj-1" title="Přednáška">1</a></sup>.</li>
+<li>na VŠE žádný server nepodporuje QUIC, www a InSIS ani HTTP/2<sup class="src"><a href="#zdroj-1" title="Přednáška">1</a></sup></li>
 </ul>
-<h3 id="21-2-pouziti">21.2 Použití</h3>
+<h3 id="pouziti">Použití</h3>
 <ul>
-<li><strong>Zabezpečený kanál</strong> nad TCP (DTLS nad UDP, QUIC uvnitř používá TLS 1.3 pro HTTP/3), který poskytuje <strong>důvěrnost</strong> (symetrické šifrování), <strong>integritu</strong> (AEAD/MAC), <strong>autentizaci serveru</strong> (certifikáty), volitelně <strong>autentizaci klienta</strong>.</li>
-<li><strong>HTTPS</strong> (port 443), e-mail: SMTPS (465), odesílání přes SMTP se STARTTLS (587), SMTP mezi servery (25 + STARTTLS), IMAPS (993), POP3S (995); LDAPS (636), FTPS, <strong>VPN</strong> (OpenVPN, SSL VPN), DNS over TLS (853) / DNS over HTTPS, MQTT, připojení k databázím, XMPP, RDP, SIP/TLS.</li>
-<li><strong>Podle přednášky:</strong> bezpečný „tunel“ – HTTP→HTTPS, IMAP→IMAPS, LDAP→LDAPS; nad TCP, nad UDP DTLS a QUIC; autentizace serveru a volitelně klienta; certifikáty (PKI), sdílené tajemství (PSK) se téměř nepoužívá. Další užití: IMAP, SMTP, <strong>eduroam</strong> (EAP-TLS/PEAP – autentizace ve firemní Wi-Fi), databáze (MySQL, PostgreSQL), RDP, VPN (Cisco, OpenVPN – často nad UDP).</li>
-<li><strong>Klient</strong> zná verze, algoritmy a cíl (jméno/IP + port) a vytvoří session – v Go stačí <code>tls.Dial(&quot;tcp&quot;, &quot;google.com:443&quot;, &amp;tls.Config{})</code>: snadné, ale <strong>používejte aktuální knihovny!</strong> <strong>Server:</strong> zapnout TLS, soukromý klíč + řetězec (certifikát + mezilehlé), konfigurace např. z configurator.tlsref.org / Mozilla generátoru:</li>
+<li><strong>TLS</strong> = zabezpečený kanál nad TCP =&gt; <strong>důvěrnost</strong> (symetrická šifra), <strong>integrita</strong> (AEAD), <strong>autentizace serveru</strong> (certifikát), volitelně <strong>klienta</strong></li>
+<li>HTTP =&gt; <strong>HTTPS</strong> (443), IMAP =&gt; <strong>IMAPS</strong> (993), LDAP =&gt; <strong>LDAPS</strong> (636), SMTP (465 / STARTTLS 587, 25), DNS over TLS (853), <strong>eduroam</strong> (EAP-TLS/PEAP), databáze, RDP, VPN (OpenVPN)</li>
+<li>vrstva mezi TCP a aplikací: <strong>Handshake protocol</strong> (domluva) + <strong>Record protocol</strong> (šifrování dat) + Alert</li>
 </ul>
-<pre><code>&lt;VirtualHost _default_:8443&gt;
-  SSLEngine on
-  SSLProtocol all -SSLv3 -TLSv1 -TLSv1.1
-  SSLCertificateFile    /etc/ssl/certs/server.pem
-  SSLCertificateKeyFile /etc/ssl/private/server.key
-  SSLCertificateChainFile /etc/ssl/certs/chain.pem
-&lt;/VirtualHost&gt;
+<h3 id="handshake-protokol">Handshake protokol</h3>
+<p><strong>Cíle</strong><sup class="src"><a href="#zdroj-1" title="Přednáška">1</a></sup>: domluvit parametry, ověřit server (+ klienta), dohodnout <strong>sdílené tajemství</strong>, <strong>odhalit změnu zpráv třetí stranou</strong>, umožnit obnovení spojení</p>
+<p><strong>TLS 1.3 krok za krokem (nakreslit)</strong></p>
+<pre><code>Klient                                         Server
+ |--- TCP SYN / SYN-ACK / ACK ------------------|
+ |--- ClientHello (verze, šifry, skupiny,  ----&gt;|
+ |     key_share, random, SNI, ALPN)            |
+ |&lt;-- ServerHello (šifra, key_share, random) ---|
+ |&lt;-- {EncryptedExtensions, Certificate, -------|
+ |     CertificateVerify, Finished}             |
+ |--- {Finished} + HTTP GET -------------------&gt;|
+ |&lt;-- HTTP odpověď, NewSessionTicket -----------|
 </code></pre>
-<p>  Pravidelně aktualizovat software a testovat (platnost certifikátu, parametry).</p>
-<ul>
-<li>Vrstva: mezi transportní (TCP) a aplikační – podprotokoly: <strong>Handshake protocol</strong>, <strong>Record protocol</strong> (fragmentuje, šifruje a autentizuje aplikační data), Alert protocol, (ChangeCipherSpec v ≤ 1.2).</li>
-</ul>
-<h3 id="21-3-handshake-protokol">21.3 Handshake protokol</h3>
-<p><strong>Cíle handshaku<sup class="src"><a href="#zdroj-1" title="Přednáška">1</a></sup>:</strong> domluvit parametry; autentizovat server (+ klienta); dohodnout master secret; detekovat změny třetí stranou; umožnit obnovu spojení.</p>
-<p><strong>Diagram z přednášky (TLS 1.3 nad TCP):</strong></p>
-<pre><code>Klient                                        Server
-  |--- TCP SYN -------------------------------&gt;|
-  |&lt;-- SYN-ACK --------------------------------|
-  |--- ACK -----------------------------------&gt;|
-  |--- ClientHello (šifry, skupiny, podpisy, ---&gt;|
-  |               key share, random)            |
-  |&lt;-- ServerHello (šifra, key share) ----------|
-  |&lt;-- {Certifikát, podpis, Finished} ----------|
-  |--- {Finished} + HTTP GET ------------------&gt;|
-  |&lt;-- HTTP odpověď, Session Ticket ------------|
-</code></pre>
-<ul>
-<li><strong>Domlouvání klíčů:</strong> ClientHello nabízí x25519, x448, ECDH P-256/384/521, FFDH 2048+; klient <strong>spekulativně</strong> jednu skupinu vybere a rovnou pošle key share; server potvrdí a pošle svůj (podepsaný) key share. Premaster K + hash zpráv → master key → šifrovací klíče klient/server, IV klient/server (MAC klíč u starších sad). Parametry DH (g, p) jsou definované v RFC – Alice je negeneruje.</li>
-<li><strong>Autentizace serveru:</strong> server podepíše soukromým klíčem údaje z ClientHello (key share + random) a ServerHello (key share), pošle certifikát + podpis; klient ověří certifikát i podpis.</li>
-<li><strong>Obnova:</strong> Session Ticket (Session-ID, resumption PSK, lifetime např. 300 s); příště ClientHello + ticket → ServerHello, Finished.</li>
-</ul>
-<p><strong>Úplný handshake TLS 1.3 (1-RTT):</strong></p>
 <ol>
-<li><strong>ClientHello</strong> → podporované verze, <strong>šifrovací sady</strong> (<em>cipher suites</em>, např. TLS_AES_128_GCM_SHA256), náhodná hodnota klienta, <strong>key_share</strong> (efemérní veřejný klíč/klíče ECDHE klienta, např. X25519 / X25519MLKEM768), signature_algorithms, <strong>SNI</strong> (jméno serveru), <strong>ALPN</strong> (h2, http/1.1), PSK pro obnovení relace.</li>
-<li><strong>ServerHello</strong> ← zvolená verze a šifrovací sada, náhodná hodnota serveru, <strong>key_share</strong> serveru → obě strany spočítají <strong>sdílené tajemství (EC)DHE</strong> → odvodí klíče pro handshake pomocí <strong>HKDF</strong> (key schedule).
-<em>Vše po ServerHello je šifrované:</em></li>
-<li><strong>EncryptedExtensions</strong> (ALPN atd.)</li>
-<li>(<strong>CertificateRequest</strong> – jen pokud je vyžadována autentizace klienta)</li>
-<li><strong>Certificate</strong> – řetězec certifikátů serveru.</li>
-<li><strong>CertificateVerify</strong> – <strong>podpis hashe celého přepisu handshaku</strong> <strong>soukromým klíčem</strong> serveru → prokazuje držení soukromého klíče odpovídajícího certifikátu a svazuje výměnu DH (brání MITM).</li>
-<li><strong>Finished</strong> – HMAC nad přepisem s klíčem odvozeným z tajemství handshaku → integrita celého handshaku (chrání proti downgradu/manipulaci).</li>
-<li>Klient ověří řetězec certifikátů (<a href="13-certifikaty-infrastruktura-verejnych-klicu-pki.html">otázka 13</a>), podpis CertificateVerify, Finished; (pošle svůj Certificate + CertificateVerify, pokud byly vyžádány), pošle <strong>Finished</strong>.</li>
-<li><strong>Aplikační data</strong> šifrovaná klíči pro provoz odvozenými z master secret.</li>
+<li><strong>ClientHello</strong> – podporované verze, <strong>šifrovací sady</strong> (<code>TLS_AES_128_GCM_SHA256</code>), skupiny (X25519, P-256, X25519MLKEM768), algoritmy podpisu, náhodná hodnota, <strong>key_share</strong> = efemérní veřejný DH klíč (klient skupinu <strong>spekulativně</strong> zvolí předem =&gt; ušetří 1 RTT), <strong>SNI</strong>, ALPN</li>
+<li><strong>ServerHello</strong> – zvolená šifra, <strong>key_share</strong> serveru =&gt; <strong>obě strany spočítají (EC)DHE tajemství</strong> =&gt; <strong>HKDF</strong> odvodí klíče pro handshake =&gt; <strong>vše další je šifrované</strong></li>
+<li><strong>EncryptedExtensions</strong> (ALPN…), případně <strong>CertificateRequest</strong> (autentizace klienta)</li>
+<li><strong>Certificate</strong> = řetězec certifikátů serveru</li>
+<li><strong>CertificateVerify</strong> = <strong>podpis hashe celého dosavadního průběhu</strong> soukromým klíčem serveru =&gt; prokáže držení klíče z certifikátu a <strong>sváže DH výměnu s certifikátem</strong> =&gt; brání MitM</li>
+<li><strong>Finished</strong> = HMAC nad celým průběhem =&gt; odhalí jakoukoli změnu (downgrade)</li>
+<li>klient ověří certifikát (viz <a href="13-certifikaty-infrastruktura-verejnych-klicu-pki.html">otázka 13</a>), CertificateVerify a Finished =&gt; pošle svůj <strong>Finished</strong> (+ případně certifikát klienta)</li>
+<li>aplikační data šifrovaná klíči odvozenými z tajemství</li>
 </ol>
 <ul>
-<li><strong>Obnovení relace</strong> (<em>session resumption</em>): PSK / session tickets (NewSessionTicket) → zkrácený handshake; <strong>0-RTT early data</strong> – klient posílá data už v prvním letu (rychlejší, ale <strong>lze je přehrát</strong> → jen pro idempotentní požadavky).</li>
-<li>Ochrana proti downgradu: speciální bajty v náhodné hodnotě ServerHello, pokud server podporuje 1.3, ale vyjednává nižší verzi.</li>
+<li><strong>odvození klíčů:</strong> sdílené tajemství + hash zpráv =&gt; master secret =&gt; klíče a IV zvlášť pro směr klient→server a server→klient</li>
+<li><strong>obnovení relace:</strong> <strong>session ticket</strong> (PSK) =&gt; zkrácený handshake; <strong>0-RTT</strong> = data už v prvním letu =&gt; <strong>lze přehrát</strong> =&gt; jen pro idempotentní požadavky</li>
 </ul>
-<p><strong>Handshake TLS 1.2 (2-RTT)</strong> pro srovnání: ClientHello → ServerHello, Certificate, ServerKeyExchange (podepsané parametry ECDHE), ServerHelloDone → ClientKeyExchange (veřejná hodnota ECDHE klienta, nebo RSA zašifrované premaster secret u RSA výměny – bez PFS), ChangeCipherSpec, Finished → ChangeCipherSpec, Finished. Certifikát se posílá v otevřené podobě. Názvy šifrovacích sad obsahují výměnu klíčů i autentizaci: <code>TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256</code> (= výměna klíčů ECDHE, autentizace RSA, šifra AES-128-GCM, hash pro PRF SHA-256).</p>
-<h3 id="21-4-autentizace-serveru">21.4 Autentizace serveru</h3>
+<p><strong>TLS 1.2 pro srovnání (2-RTT)</strong></p>
 <ul>
-<li>Server předloží <strong>certifikát X.509</strong> (řetězec) pro svou doménu, vydaný CA, které klient důvěřuje.</li>
-<li>Klient ověří: řetězec k důvěryhodnému kořeni, podpisy, data platnosti, revokaci (OCSP stapling/CRL), <strong>shodu hostname se SAN</strong>, key usage/EKU (serverAuth), SCT z CT (<a href="13-certifikaty-infrastruktura-verejnych-klicu-pki.html">otázka 13</a>).</li>
-<li>Server prokazuje držení soukromého klíče: TLS 1.3 – podpis <strong>CertificateVerify</strong> nad přepisem; TLS 1.2 ECDHE – podpis v ServerKeyExchange; TLS 1.2 s RSA výměnou – implicitně (premaster secret dokáže dešifrovat jen držitel soukromého klíče).</li>
-<li>Bez ověření (např. proklikání varování, <code>curl -k</code>) → MITM je možný. HSTS proklikání znemožní.</li>
-<li>Alternativy: DANE (záznamy TLSA v DNSSEC), certificate pinning v aplikacích, raw public keys, PSK.</li>
+<li>ClientHello =&gt; ServerHello, <strong>Certificate</strong> (čitelně), ServerKeyExchange (podepsané ECDHE parametry) =&gt; ClientKeyExchange =&gt; ChangeCipherSpec, Finished (obě strany)</li>
+<li>s RSA přenosem klíče klient zašifruje tajemství veřejným klíčem serveru =&gt; <strong>bez dopředné bezpečnosti</strong></li>
+<li>název sady: <code>TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256</code> = výměna ECDHE, autentizace RSA, šifra AES-128-GCM, hash SHA-256</li>
 </ul>
-<h3 id="21-5-autentizace-klienta">21.5 Autentizace klienta</h3>
+<h3 id="autentizace-serveru">Autentizace serveru</h3>
 <ul>
-<li>Volitelná; server pošle <strong>CertificateRequest</strong> (se seznamem přijatelných CA); klient odpoví svým <strong>Certificate</strong> a <strong>CertificateVerify</strong> (podpis nad přepisem svým soukromým klíčem – prokazuje držení); server ověří klientský certifikát proti důvěryhodné CA (CA) a namapuje identitu (DN subjektu, e-mail v SAN) na účet. = <strong>mutual TLS (mTLS)</strong>.</li>
-<li>Použití: firemní/státní portály s čipovými kartami nebo certifikáty (předmět: přihlášení osobním certifikátem na <a href="https://4bis.vse.cz:8443/">https://4bis.vse.cz:8443/</a>), autentizace API / mezi službami (service mesh, zero trust), IoT zařízení, bankovnictví.</li>
-<li>Výhody: silná, odolná proti phishingu, bez hesla. Nevýhody: distribuce certifikátů a správa PKI, špatné uživatelské rozhraní prohlížečů (dialog pro výběr certifikátu), soukromí v TLS 1.2 (klientský certifikát se posílá v otevřené podobě – v 1.3 opraveno), revokace.</li>
-<li>Pro uživatele je běžnější: autentizace serveru v TLS + autentizace na aplikační úrovni (heslo/MFA/passkeys) uvnitř šifrovaného kanálu.</li>
+<li>server pošle <strong>certifikát X.509</strong> (+ mezilehlé) pro svou doménu</li>
+<li>klient ověří: řetězec k důvěryhodnému kořeni, podpisy, platnost, <strong>shodu jména se SAN</strong>, EKU serverAuth, SCT z CT, (revokaci)</li>
+<li>držení soukromého klíče prokáže: TLS 1.3 <strong>CertificateVerify</strong>; TLS 1.2 podpis v ServerKeyExchange (nebo nepřímo rozšifrováním tajemství u RSA výměny)</li>
+<li>odkliknuté varování nebo <code>curl -k</code> =&gt; <strong>MitM možný</strong>; HSTS odkliknutí zakáže</li>
 </ul>
-<h3 id="21-6-sni-server-name-indication">21.6 SNI – Server Name Indication</h3>
+<h3 id="autentizace-klienta">Autentizace klienta</h3>
 <ul>
-<li>Rozšíření TLS (RFC 6066) – klient pošle <strong>hostname, který chce, už v ClientHello</strong>.</li>
-<li>Problém, který řeší: <strong>virtuální hosting</strong> – mnoho HTTPS webů na jedné IP adrese; server musí vybrat správný certifikát <strong>dříve</strong>, než je k dispozici HTTP hlavička Host (ta přichází šifrovaná až po handshaku). Bez SNI → jeden certifikát na IP adresu (nedostatek IPv4).</li>
-<li>Problém se soukromím: SNI se posílá v <strong>otevřené podobě</strong> → pozorovatelé v síti (ISP, firewally, cenzoři) vidí, který web navštěvujete (používá se k filtrování/cenzuře, kategoriím v NGFW). Řešení: <strong>ECH – Encrypted Client Hello</strong> (dříve ESNI) – šifruje vnitřní ClientHello veřejným klíčem zveřejněným v DNS (záznamy HTTPS); nasazeno u Cloudflare, ve Firefoxu, Chrome; RFC vydáno 2025.</li>
+<li>server pošle <strong>CertificateRequest</strong> (se seznamem přijatelných CA) =&gt; klient pošle <strong>Certificate</strong> + <strong>CertificateVerify</strong> (podpis průběhu svým klíčem) =&gt; server ověří certifikát a namapuje identitu (DN, e-mail) na účet =&gt; <strong>mTLS</strong></li>
+<li>použití: přihlášení osobním certifikátem na <strong>4bis.vse.cz:8443</strong>, VPN, čipové karty, API mezi službami (zero trust), IoT</li>
+<li>výhody: silná, bez hesla, odolná proti phishingu × nevýhody: správa PKI, špatné rozhraní prohlížečů, v TLS 1.2 se certifikát posílá čitelně</li>
 </ul>
-<h3 id="21-7-starttls">21.7 STARTTLS</h3>
+<h3 id="rozsireni-sni">Rozšíření SNI</h3>
 <ul>
-<li>Mechanismus pro <strong>povýšení existujícího nešifrovaného spojení</strong> na TLS na <strong>stejném portu</strong> pomocí příkazu protokolu: SMTP (<code>EHLO</code> → server nabídne <code>250-STARTTLS</code> → klient pošle <code>STARTTLS</code> → TLS handshake → restart SMTP), IMAP (<code>STARTTLS</code>), POP3 (<code>STLS</code>), LDAP (rozšířená operace StartTLS), XMPP, FTP (<code>AUTH TLS</code>).</li>
-<li>vs. <strong>implicitní TLS</strong> – vyhrazený port, kde TLS začíná okamžitě (HTTPS 443, SMTPS 465, IMAPS 993, LDAPS 636). RFC 8314 doporučuje pro odesílání a přístup k poště implicitní TLS.</li>
-<li>Slabina: <strong>STARTTLS stripping</strong> – aktivní MITM odstraní schopnost <code>STARTTLS</code> z nešifrované odpovědi serveru (nebo příkaz zablokuje) → klient pokračuje bez šifrování (<strong>oportunistické šifrování</strong> bez vynucení); také zranitelnosti typu command injection (nešifrované příkazy v bufferu vložené před TLS). SMTP mezi servery certifikáty obvykle neověřuje.</li>
-<li>Řešení: vyžadovat TLS v konfiguraci klienta, <strong>MTA-STS</strong> (RFC 8461 – politika přes HTTPS, že doména vyžaduje TLS s platným certifikátem), <strong>DANE pro SMTP</strong> (záznamy TLSA s DNSSEC), reportování TLS-RPT.</li>
+<li><strong>SNI</strong> = klient pošle <strong>jméno serveru už v ClientHello</strong></li>
+<li>proč: <strong>virtuální hosting</strong> =&gt; mnoho HTTPS webů na jedné IP =&gt; server musí vybrat certifikát <strong>dřív</strong>, než přijde hlavička Host (ta je až v šifrovaném HTTP)</li>
+<li>problém: SNI jde <strong>čitelně</strong> =&gt; ISP, firewall i cenzor vidí, který web navštěvujete (NGFW podle něj filtruje)</li>
+<li>řešení: <strong>ECH</strong> =&gt; vnitřní ClientHello zašifrované klíčem z DNS</li>
 </ul>
-<h3 id="21-8-testovani-nastaveni-tls">21.8 Testování nastavení TLS</h3>
+<h3 id="starttls">STARTTLS</h3>
 <ul>
-<li><strong>Qualys SSL Labs Server Test</strong> (ssllabs.com/ssltest) – hodnocení A+…F: verze protokolů, šifrovací sady, síla výměny klíčů, řetězec certifikátů, známé zranitelnosti, HSTS, OCSP stapling, simulace klientů.</li>
-<li><strong>testssl.sh</strong> (CLI, i pro lokální/interní servery), <strong>sslyze</strong>, <strong>nmap</strong> <code>--script ssl-enum-ciphers -p 443 host</code>, <strong>openssl s_client</strong> (<code>openssl s_client -connect host:443 -servername host -tls1_2 -showcerts</code>, <code>openssl s_client -starttls smtp -connect mail:25</code>), Hardenize/internet.nl (kontroluje i DNSSEC, MTA-STS, DANE), Mozilla Observatory (hlavičky), crt.sh (logy CT), záložka Security ve vývojářských nástrojích prohlížeče.</li>
-<li>Doporučení pro konfiguraci: <strong>Mozilla SSL Configuration Generator</strong> (profily: Modern – jen TLS 1.3; Intermediate – TLS 1.2 + 1.3 s ECDHE + AEAD; Old), BSI TR-02102-2, NIST SP 800-52r2, doporučení NÚKIB.</li>
-<li><strong>Nástroje podle cvičení 6:</strong> ssllabs (cíl <strong>A / A+</strong>), cryptcheck, internet.nl, webbkoll, immuniweb, hardenize, <code>testssl --starttls smtp vse.vse.cz:25</code>; prohlížeč: SSL Labs client test, badssl.com. <code>curl --head --verbose --insecure</code>.</li>
-<li><strong>openssl s_client – přepínače:</strong> <code>-connect host:port</code>, <code>-servername</code> (SNI – při zadání IP nutné), <code>-starttls smtp|imap|pop3|ftp</code>, <code>-showcerts</code> (celý řetězec), <code>-cipher</code>, <code>-tls1_2</code> / <code>-tls1_3</code>, <code>-status</code> (OCSP stapling), <code>-msg</code> (zprávy handshaku). Výpis certifikátu: <code>openssl s_client -connect www.vse.cz:443 &lt; /dev/null | openssl x509 -text</code>.</li>
-<li><strong>Úkoly ze cvičení (typické doplňující otázky):</strong> Podporuje server TLS 1.0 / 1.2 / 1.3? Vrací mezilehlé certifikáty? Je certifikát kořenový/self-signed? Má OCSP stapling? Forward secrecy (ECDHE)? HSTS? Expect-CT (zastaralé)? HTTP/2? – pro 146.102.18.5:443, bis.vse.cz:443, :993 (IMAPS), vse.vse.cz:25 (STARTTLS).</li>
-<li>Co kontrolovat: povolené jen TLS 1.2/1.3; žádné SSLv2/3, TLS 1.0/1.1; silné šifrovací sady (ECDHE, AES-GCM/ChaCha20), žádné RC4, 3DES, jen-CBC, exportní, NULL, anonymní; dopředná bezpečnost; platný certifikát, úplný řetězec, RSA ≥ 2048 / ECDSA P-256, podpis SHA-256, správné SAN; OCSP stapling; HSTS; bezpečná renegociace; žádná komprese; automatická obnova certifikátu (certbot).</li>
+<li><strong>STARTTLS</strong> = <strong>povýšení nešifrovaného spojení na TLS na stejném portu</strong> příkazem protokolu<ul>
+<li>SMTP: <code>EHLO</code> =&gt; server nabídne <code>250-STARTTLS</code> =&gt; klient pošle <code>STARTTLS</code> =&gt; TLS handshake =&gt; SMTP znovu od začátku</li>
+<li>IMAP <code>STARTTLS</code>, POP3 <code>STLS</code>, LDAP StartTLS</li>
+</ul>
+</li>
+<li>× <strong>implicitní TLS</strong> = TLS hned od začátku na vlastním portu (443, 465, 993, 636) =&gt; pro poštu doporučené</li>
+<li>slabina: <strong>STARTTLS stripping</strong> =&gt; aktivní MitM odstraní <code>STARTTLS</code> z nešifrované odpovědi serveru =&gt; klient pokračuje bez šifrování =&gt; obrana: vyžadovat TLS, <strong>MTA-STS</strong>, <strong>DANE</strong></li>
+</ul>
+<h3 id="testovani-nastaveni-tls">Testování nastavení TLS</h3>
+<ul>
+<li><strong>SSL Labs</strong> (ssllabs.com, cíl <strong>A/A+</strong>), <strong>testssl.sh</strong> (i pro interní servery a <code>--starttls smtp</code>), internet.nl, hardenize, badssl.com (reakce prohlížeče)<sup class="src"><a href="#zdroj-2" title="Cvičení">2</a></sup></li>
+<li><strong>openssl s_client:</strong> <code>-connect host:port</code>, <code>-servername</code> (SNI, nutné při zadání IP), <code>-starttls smtp</code>, <code>-showcerts</code> (celý řetězec), <code>-tls1_2</code>/<code>-tls1_3</code>, <code>-status</code> (OCSP stapling)<ul>
+<li><strong>Příklad:</strong> <code>openssl s_client -starttls smtp -connect vse.vse.cz:25</code></li>
+</ul>
+</li>
+<li><strong>co kontrolovat:</strong> jen TLS 1.2 + 1.3; žádné SSL, TLS 1.0/1.1, RC4, 3DES, exportní a NULL šifry; <strong>ECDHE</strong> (dopředná bezpečnost) + <strong>AEAD</strong>; platný certifikát s <strong>úplným řetězcem</strong> a správným SAN; RSA ≥ 2048 / P-256; OCSP stapling; HSTS; automatická obnova certifikátu</li>
 </ul>
 <h3 id="osnova-odpovedi">Osnova odpovědi</h3>
-<p>Tabulka historie (SSL → TLS 1.3, ukončení podpory, hlavní útoky) → použití a porty, podprotokoly → handshake TLS 1.3 krok za krokem (nakreslit!), key_share/ECDHE → PFS, CertificateVerify, Finished; 0-RTT; srovnání s TLS 1.2 + název šifrovací sady → autentizace serveru (co klient kontroluje) → autentizace klienta (mTLS, použití, výhody/nevýhody) → SNI (proč, otevřená podoba, ECH) → STARTTLS (vs. implicitní TLS, stripping, MTA-STS/DANE) → nástroje pro testování a jak vypadá dobrá konfigurace.</p>
+<p>Historie (SSL → TLS 1.3, co 1.3 odstranilo) → použití, porty, podprotokoly → handshake 1.3 nakreslit: ClientHello s key_share → ServerHello → ECDHE + HKDF → Certificate, <strong>CertificateVerify</strong>, Finished; 0-RTT; srovnání s 1.2 a název sady → autentizace serveru → klienta (mTLS) → SNI (proč, čitelné, ECH) → STARTTLS (× implicitní, stripping) → testování (ssllabs, testssl, s_client) a dobrá konfigurace.</p>
 <h3 id="pravdepodobne-doplnujici-otazky">Pravděpodobné doplňující otázky</h3>
 <ul>
-<li><em>Co přesně se podepisuje v CertificateVerify a proč?</em> Hash přepisu → svazuje výměnu klíčů s certifikátem, brání MITM.</li>
-<li><em>Proč byla v TLS 1.3 odstraněna RSA výměna klíčů?</em> Žádná dopředná bezpečnost, útoky Bleichenbacherova typu.</li>
-<li><em>Jak může firewall blokovat weby pod HTTPS?</em> SNI (dokud není ECH) / DNS / IP.</li>
-<li><em>Rozdíl mezi STARTTLS a SMTPS?</em> Povýšení na stejném portu (587/25) vs. TLS hned od začátku (465); STARTTLS lze „ostripovat“.</li>
-<li><em>Proč klient posílá key share už v ClientHello?</em> Spekulativně – ušetří jeden RTT (1-RTT handshake).</li>
-<li><em>Jak otestujete STARTTLS na poštovním serveru?</em> <code>openssl s_client -starttls smtp -connect vse.vse.cz:25</code> nebo <code>testssl --starttls smtp</code>.</li>
-<li><em>Kdy byla SSL 2.0 / 3.0?</em> Podle přednášky 1994 / 1995 (veřejně 1995 / 1996).</li>
+<li><em>Co se podepisuje v CertificateVerify a proč?</em> Hash průběhu =&gt; sváže výměnu klíčů s certifikátem.</li>
+<li><em>Proč TLS 1.3 odstranilo RSA výměnu klíčů?</em> Žádná dopředná bezpečnost, útoky na padding.</li>
+<li><em>Jak firewall blokuje weby pod HTTPS?</em> Podle SNI (dokud není ECH), DNS, IP.</li>
+<li><em>STARTTLS × SMTPS?</em> Povýšení na stejném portu × TLS od začátku; STARTTLS jde odstranit.</li>
 </ul>
 <p class="more-detail"><a href="../podrobne/otazky/21-tls.html">📚 Chceš víc souvislostí? Podrobná verze této otázky →</a></p>
 
@@ -197,6 +157,7 @@
 <p>Čísla v textu odkazují na tento seznam. Přednášky a cvičení: <a href="https://4bis.vse.cz/" rel="noopener">4bis.vse.cz</a>.</p>
 <ol>
 <li id="zdroj-1">Přednáška</li>
+<li id="zdroj-2">Cvičení</li>
 </ol>
 </section>
 <nav class="pager"><a class="prev" href="20-firewally-zero-trust-network.html"><small>← Předchozí</small>20. Firewally, zero trust network</a><a class="next" href="22-ssh.html"><small>Další →</small>22. SSH</a></nav>

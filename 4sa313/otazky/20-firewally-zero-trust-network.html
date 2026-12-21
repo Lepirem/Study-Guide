@@ -21,141 +21,143 @@
 <details class="terms"><summary>Vysvětlivky – pojmy a zkratky</summary>
 
 <ul>
-<li><strong>Firewall</strong> – filtr provozu podle pravidel; <strong>drop / reject / TCP RST</strong> – zahodit potichu / odmítnout s ICMP / ukončit resetem.</li>
-<li><strong>Bezstavový / stavový / aplikační</strong> firewall; <strong>NGFW</strong> (Next-Generation Firewall); <strong>UTM</strong> (Unified Threat Management).</li>
-<li><strong>ACL</strong> – seznam pravidel na routeru; <strong>connection tracking (conntrack)</strong> – sledování spojení; stavy <strong>NEW, ESTABLISHED, RELATED, INVALID</strong>.</li>
-<li><strong>DPI</strong> (Deep Packet Inspection), <strong>TLS inspection</strong> (MitM na firewallu), <strong>App-ID</strong>.</li>
-<li><strong>WAF</strong> (Web Application Firewall), <strong>IPS</strong> (Intrusion Prevention System).</li>
-<li><strong>DMZ</strong> (demilitarizovaná zóna), <strong>VLAN</strong>, <strong>segmentace / mikrosegmentace</strong>, <strong>perimetr</strong>.</li>
-<li><strong>netfilter, iptables, nftables, ufw, firewalld</strong> – firewall v Linuxu; hooky <strong>prerouting, input, forward, output, postrouting</strong>.</li>
-<li><strong>Zero trust</strong>, <strong>ZTNA</strong> (Zero Trust Network Access), <strong>SASE / SSE</strong>, <strong>NIST SP 800-207</strong>, <strong>PDP / PEP / PE / PA</strong>.</li>
-<li><strong>MDM</strong> (Mobile Device Management), <strong>EDR</strong> (Endpoint Detection and Response), <strong>device posture</strong> (stav zařízení).</li>
-<li><strong>BeyondCorp</strong> (Google), <strong>Jericho Forum</strong> (de-perimetrizace).</li>
+<li><strong>netfilter, iptables, nftables, ufw, firewalld</strong> – firewall v Linuxu; hooky prerouting, input, forward, output, postrouting.</li>
+<li><strong>UTM</strong> – „vše v jednom“ bezpečnostní zařízení pro menší firmy.</li>
+<li><strong>SASE / SSE / FWaaS</strong> – bezpečnostní funkce (firewall, ZTNA) jako cloudová služba.</li>
+<li><strong>BeyondCorp</strong> – zero trust model Googlu; <strong>Jericho Forum</strong> – skupina, která začala mluvit o „de-perimetrizaci“.</li>
+<li><strong>MDM / EDR</strong> – správa zařízení / detekce na koncových stanicích (zdroje stavu zařízení pro zero trust).</li>
+<li><strong>mTLS, service mesh</strong> – vzájemně ověřené šifrování i uvnitř sítě.</li>
+<li><strong>nerd.cesnet.cz, AbuseIPDB</strong> – databáze reputace IP, kam VŠE hlásí útoky.</li>
 </ul>
+<p><strong>Zkratky:</strong> <strong>ABAC</strong> Attribute-Based Access Control (řízení přístupu podle atributů) · <strong>ACK</strong> Acknowledgement (příznak potvrzení v TCP) · <strong>AD</strong> Active Directory (adresářová služba Microsoftu); u AEAD Associated Data · <strong>CA</strong> Certification Authority (certifikační autorita) · <strong>DMZ</strong> Demilitarized Zone (demilitarizovaná zóna pro veřejné servery) · <strong>DNS</strong> Domain Name System (překlad doménových jmen) · <strong>DPI</strong> Deep Packet Inspection (hloubková inspekce paketů) · <strong>FIN</strong> Finish (příznak ukončení spojení v TCP) · <strong>FTP</strong> File Transfer Protocol (přenos souborů) · <strong>HTTP</strong> Hypertext Transfer Protocol · <strong>HTTPS</strong> HTTP Secure (HTTP přes TLS) · <strong>ICMP</strong> Internet Control Message Protocol (řídicí zprávy IP, ping) · <strong>IPS</strong> Intrusion Prevention System (systém prevence průniku) · <strong>L3</strong> vrstva 3 (síťová) modelu OSI; L4 transportní, L7 aplikační · <strong>L4</strong> vrstva 4 (transportní) modelu OSI · <strong>L7</strong> vrstva 7 (aplikační) modelu OSI · <strong>LAN</strong> Local Area Network (lokální síť) · <strong>LDAP</strong> Lightweight Directory Access Protocol · <strong>M365</strong> Microsoft 365 · <strong>MFA</strong> Multi-Factor Authentication (vícefaktorová autentizace) · <strong>NGFW</strong> Next-Generation Firewall (firewall nové generace) · <strong>NIST</strong> National Institute of Standards and Technology (americký standardizační úřad) · <strong>NTP</strong> Network Time Protocol (synchronizace času) · <strong>PDP</strong> Policy Decision Point (bod rozhodnutí o přístupu) · <strong>PEP</strong> Policy Enforcement Point (bod vynucení přístupu) · <strong>RST</strong> Reset (příznak ukončení spojení resetem v TCP) · <strong>SIP</strong> Session Initiation Protocol (signalizace IP telefonie) · <strong>SMTP</strong> Simple Mail Transfer Protocol (přenos pošty) · <strong>SP</strong> Service Provider (poskytovatel služby v SAML); NIST SP = Special Publication · <strong>SSH</strong> Secure Shell · <strong>SYN</strong> Synchronize (příznak navázání spojení v TCP) · <strong>TCP</strong> Transmission Control Protocol · <strong>TLS</strong> Transport Layer Security · <strong>UDP</strong> User Datagram Protocol · <strong>URL</strong> Uniform Resource Locator (webová adresa) · <strong>VPN</strong> Virtual Private Network (virtuální privátní síť) · <strong>WAF</strong> Web Application Firewall (firewall pro webové aplikace) · <strong>XSS</strong> Cross-Site Scripting (vložení skriptu do cizí stránky)</p>
 </details>
 
-<h3 id="20-1-firewall">20.1 Firewall</h3>
+<h3 id="firewall">Firewall</h3>
 <ul>
-<li><p>Zařízení/software, které <strong>řídí síťový provoz mezi zónami s různou mírou důvěry</strong> podle <strong>bezpečnostní politiky (pravidel)</strong> – pakety/spojení povolí, zakáže (drop – potichu / reject – s ICMP/TCP RST) nebo zaloguje.</p>
-</li>
-<li><p>Dobrá praxe: <strong>výchozí zákaz</strong> (<em>default deny</em>; whitelist – zakázat vše, co není výslovně povoleno), minimální oprávnění, pořadí pravidel (první shoda), logování, pravidelná revize pravidel, filtrování i odchozího provozu (<em>egress</em>), nejen příchozího.</p>
-</li>
-<li><p>Linux: <strong>netfilter</strong> – iptables/<strong>nftables</strong>, ufw, firewalld; BSD: pf; Windows Defender Firewall; komerční: Palo Alto, Fortinet, Check Point, Cisco.</p>
-</li>
-<li><p><strong>Definice přednášky:</strong> firewall blokuje/povoluje navazovanou komunikaci podle předdefinovaných nebo dynamických pravidel a politik; chrání zařízení za sebou. Techniky blokování: <strong>drop</strong>, <strong>reject</strong> (ICMP), <strong>TCP reset</strong> (RST); dále přesměrování na jiný port, zpomalení provozu. Proxy/aplikační brány se někdy řadí k firewallům, ale mají odlišné síťové chování.</p>
-</li>
+<li><strong>firewall</strong> = blokuje nebo povoluje navazovanou komunikaci podle pravidel a politik =&gt; chrání zařízení za sebou<sup class="src"><a href="#zdroj-1" title="Přednáška">1</a></sup></li>
+<li>reakce: <strong>drop</strong> (potichu zahodit), <strong>reject</strong> (odmítnout s ICMP), <strong>TCP RST</strong>; dobrá praxe = <strong>výchozí zákaz</strong>, filtrovat i odchozí provoz</li>
 </ul>
-<h3 id="20-2-podle-funkci">20.2 Podle funkcí</h3>
-<p><strong>1. Bezstavový paketový filtr</strong> (<em>stateless packet filter</em>) – L3/L4</p>
+<h3 id="firewally-dle-funkci">Firewally dle funkcí</h3>
+<p><strong>Bezstavový paketový filtr</strong> (L3/L4)</p>
 <ul>
-<li>Každý paket se vyhodnocuje <strong>samostatně</strong> podle polí hlavičky: zdrojová/cílová IP, protokol (TCP/UDP/ICMP), zdrojový/cílový port, TCP příznaky, rozhraní.</li>
-<li>Např. ACL na routeru: <code>permit tcp any host 10.0.0.5 eq 443</code>.</li>
-<li><strong>Příklad z přednášky (Cisco, síť kamer):</strong></li>
+<li>každý paket <strong>zvlášť</strong> podle hlavičky: IP adresy, protokol, porty, TCP příznaky (SYN/ACK/RST), rozhraní</li>
+<li><strong>Příklad z přednášky (síť kamer, Cisco):</strong><sup class="src"><a href="#zdroj-1" title="Přednáška">1</a></sup></li>
 </ul>
 <pre><code>ip access-list extended kamery
  permit tcp any any established
  permit ip 146.102.42.32 0.0.0.15 any
  permit udp host 146.102.41.10 eq 123 any
 </code></pre>
-<p>  (<code>established</code> = pakety s ACK/RST – „odpovědi“; správci kamer; NTP pro kamery.) Bezstavový filtr na levném HW (routery, switche), zvlášť pro příchozí a odchozí směr; filtruje IP, porty, příznaky SYN/ACK/RST, ICMP typ a kód.</p>
 <ul>
-<li><strong>Problém DNS:</strong> bezstavový filtr musí povolit <code>permit udp any eq 53 any</code> → projde i nevyžádaný paket se zdrojovým portem 53 (útočník si port zvolí); nebo omezit na vybrané DNS servery.</li>
-<li>Výhody: velmi rychlý, jednoduchý, levný, implementovatelný v hardwaru. Nevýhody: <strong>žádný kontext</strong> → zpětný provoz je nutné povolit široce (např. veškeré TCP s příznakem ACK z portu 80, nebo vysoké porty) → lze ho oklamat (ACK skeny, podvržené pakety); obtížné u dynamických protokolů (FTP, SIP); žádná kontrola aplikací.</li>
+<li><code>established</code> = pakety s ACK/RST („odpovědi“); druhý řádek = správci kamer; třetí = NTP server</li>
+<li><strong>problém DNS:</strong> odpovědi je nutné pustit pravidlem <code>permit udp any eq 53 any</code> =&gt; projde <strong>i nevyžádaný paket</strong>, kterému útočník nastaví zdrojový port 53</li>
+<li>rychlý, levný, v hardwaru (routery, switche) × <strong>nemá kontext</strong> =&gt; zpětný provoz se povoluje široce, nezvládá dynamické protokoly</li>
 </ul>
-<p><strong>2. Stavový firewall</strong> (<em>stateful firewall</em>) – L3/L4 + sledování spojení</p>
+<p><strong>Stavový firewall</strong> (+ sledování spojení)</p>
 <ul>
-<li>Udržuje <strong>tabulku stavů (spojení)</strong> – sleduje spojení (TCP handshake SYN → SYN/ACK → ACK, pořadová čísla, UDP pseudo-relace s časovými limity). Pravidla obvykle určují, kdo smí spojení <strong>navázat</strong>; pakety patřící ke spojení ve stavu <strong>ESTABLISHED/RELATED</strong> jsou automaticky povoleny zpět.</li>
-<li><code>iptables -A INPUT -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT</code>; <code>-A INPUT -p tcp --dport 22 --ctstate NEW -j ACCEPT</code>.</li>
-<li>Výhody: mnohem bezpečnější než bezstavový (nevyžádané příchozí pakety se zahazují), jednodušší pravidla, zvládá související spojení (datové spojení FTP přes pomocníky). Nevýhody: tabulku stavů lze vyčerpat (DoS pomocí SYN flood), stále <strong>nerozumí obsahu aplikací</strong> – povolí jakýkoli provoz na portu 443 (malware tunelující přes HTTPS).</li>
-<li>Dnes standardní základ (domácí routery, firewally v OS, security groups v cloudu).</li>
-<li><strong>Podle přednášky:</strong> pravidla jen pro jeden směr; omezuje podvržené UDP, skenování, SYN flood (část útoků by odvrátily i aplikace, ale za cenu CPU); záznamy se mažou po TCP FIN nebo po čase (UDP); potřebuje paměť. <strong>Příklad DNS:</strong> klient → 8.8.8.8, sport 42288, dport 53 → <em>new</em>, povoleno; odpověď ze 8.8.8.8:53 na 42288 → <em>established/related</em> → allow; nevyžádaný paket z 192.0.2.10 se sport 53 → <em>new</em> → <strong>drop</strong>.</li>
-</ul>
-<p><strong>3. Aplikační firewall / aplikační brána / proxy firewall</strong> – L7</p>
-<ul>
-<li>Rozumí <strong>aplikačnímu protokolu</strong> (HTTP, SMTP, DNS, FTP); typicky implementován jako <strong>proxy</strong> (ukončí spojení, zkontroluje obsah, otevře nové spojení).</li>
-<li>Může filtrovat podle URL, HTTP metod, hlaviček, typů souborů, příkazů (zakázat FTP <code>DELETE</code>), kontrolovat malware, vynucovat správnost protokolu, autentizovat uživatele.</li>
-<li><strong>WAF – Web Application Firewall</strong> (ModSecurity + OWASP Core Rule Set, Cloudflare WAF, AWS WAF) – chrání webové aplikace proti SQLi, XSS, path traversal…, virtuální záplatování (<em>virtual patching</em>).</li>
-<li><strong>Podle přednášky:</strong> rozumí protokolům FTP, TFTP, IRC, SIP, H.323; u HTTP obvykle jen typy požadavků, délka GET parametrů; <strong>nerozumí šifrované komunikaci</strong>. <strong>FTP aktivní režim:</strong> klient na řídicím kanálu (port 21) pošle <code>PORT 4243</code>, server se připojí ze svého portu 20 na port 4243 klienta → firewall musí číst řídicí kanál a dočasně povolit spojení (dnes kvůli šifrování spíše historické).</li>
-<li>Výhody: hloubková kontrola, jemné řízení, logování na úrovni aplikace, skrývá interní hostitele. Nevýhody: pomalejší, více prostředků, potřebuje podporu každého protokolu, <strong>šifrovaný provoz</strong> je nutné dešifrovat (TLS interception), složitější; může rozbít aplikace.</li>
-</ul>
-<p><strong>4. Firewall nové generace – NGFW</strong> (<em>Next-Generation Firewall</em>)</p>
-<ul>
-<li><p>Kombinuje stavový firewall + <strong>hloubkovou inspekci paketů</strong> (<em>deep packet inspection</em>) + znalost aplikací v jedné platformě:</p>
-<ul>
-<li><strong>Identifikace aplikací</strong> bez ohledu na port/protokol (rozpozná Facebook, BitTorrent, Teams i na portu 443) → pravidla typu „povol Teams, zakaž hry na Facebooku“.</li>
-<li><strong>Znalost identity uživatele</strong> (integrace s AD/LDAP – pravidla pro uživatele/skupiny místo IP).</li>
-<li>Integrované <strong>IPS</strong>, antivirus/anti-malware, <strong>sandboxing</strong> souborů, filtrování URL/kategorií, <strong>TLS inspekce</strong>, zdroje threat intelligence, reputace IP/domén, zabezpečení DNS, VPN.</li>
+<li>udržuje <strong>tabulku spojení</strong> =&gt; pravidlo určí, kdo smí spojení <strong>navázat</strong> (NEW); pakety patřící ke spojení (<strong>ESTABLISHED/RELATED</strong>) projdou automaticky zpět</li>
+<li><strong>Příklad DNS:</strong><sup class="src"><a href="#zdroj-1" title="Přednáška">1</a></sup><ul>
+<li>klient =&gt; 8.8.8.8, zdrojový port 42288, cíl 53 =&gt; <strong>NEW</strong>, povoleno =&gt; záznam do tabulky</li>
+<li>odpověď 8.8.8.8:53 =&gt; 42288 =&gt; <strong>ESTABLISHED</strong> =&gt; projde</li>
+<li>nevyžádaný paket z 192.0.2.10 se zdrojovým portem 53 =&gt; <strong>NEW</strong> =&gt; <strong>drop</strong></li>
 </ul>
 </li>
-<li><p><strong>Podle přednášky:</strong> analýza hlaviček TLS (certifikáty) a DNS provozu; reputace IP a DNS jmen; pravidla podle autentizovaných uživatelů; <strong>analýza HTTPS</strong> (MitM na TLS – před servery mají firewally soukromé klíče serverů, před klienty se na klienty instaluje firemní CA); filtrování webu (rodičovská kontrola, malware/phishing URL, AV kontrola souborů); IPS; centralizovaná správa a logování.</p>
-</li>
-<li><p>Výrobci: Palo Alto Networks (pojem zavedl kolem roku 2007; <em>poznámky lektora uvádějí pojem NGFW kolem roku 2012 – zmiňte obojí</em>), Fortinet FortiGate, Check Point, Cisco Firepower. UTM (Unified Threat Management) = podobné řešení „vše v jednom“ pro menší firmy.</p>
-</li>
-<li><p>Výhody: přehled o aplikacích/uživatelích a jejich řízení, konsolidace. Nevýhody: drahé, pokles výkonu při zapnutí všech funkcí + TLS inspekce, složitost, jediný bod selhání, otázky soukromí.</p>
-</li>
-<li><p><strong>Hraniční NGFW na VŠE<sup class="src"><a href="#zdroj-1" title="Přednáška – praktický příklad">1</a></sup>:</strong> <em>příchozí</em> – detekce anomálií/DoS (2–5 tis. případů denně), analýza TLS handshake, blokování skenování portů, blokování Toru, IPS (200–500 zdrojových IP denně, 20–40 typů útoků); <em>odchozí</em> – analýza TLS handshake, blokování závadných stránek (stahovaný seznam), P2P, těžby kryptoměn, IPS (2–10 podezřelých IP denně – botnety; eduroam, koleje). Pravidla: VŠE blocklist ~29 tis. IP → DENY; kategorie malicious/phishing/botnet/scanner (Shodan, Censys) → porty 1024–65535 a SMB, TELNET, FTP, IMAP, POP3 DENY; na stanice a management DENY; nepoužité subnety vše kromě 80/443/ping DENY; InSIS s ochranou proti DoS. Architektura: internet – hraniční FW – interní FW – ~30 segmentů; logy → nerd.cesnet.cz, AbuseIPDB.</p>
-</li>
+<li>záznam zmizí po TCP FIN nebo po čase (UDP); potřebuje paměť =&gt; tabulku lze zahltit (SYN flood)</li>
+<li><strong>nerozumí obsahu</strong> =&gt; povolí cokoli na portu 443</li>
 </ul>
-<h3 id="20-3-podle-umisteni">20.3 Podle umístění</h3>
-<p><strong>Rozdělení podle přednášky:</strong> na <strong>hranici sítě</strong>, <strong>mezi subnety</strong> (interní firewall – segmentace), <strong>v OS</strong> (hostitelský), <strong>v aplikaci</strong> (např. Apache povolí přístup jen ze školních IP; kam zařadit WAF? – před aplikací jako reverse proxy, nebo v ní).</p>
-<p><strong>Síťový (perimetrový) firewall</strong> – na hranici mezi internetem a interní sítí (nebo mezi interními segmenty).</p>
+<p><strong>Aplikační firewall / aplikační brána</strong> (L7)</p>
 <ul>
-<li>Topologie: <strong>jeden firewall</strong> (internet | FW | LAN); <strong>DMZ (demilitarizovaná zóna)</strong> – samostatný segment pro veřejně dostupné servery (web, pošta, DNS) – firewall se třemi rozhraními nebo <strong>dva firewally (screened subnet)</strong> od různých výrobců (ochrana do hloubky); interní segmentační firewally mezi VLAN (uživatelé, servery, OT, hosté); <strong>mikrosegmentace</strong> v datových centrech/cloudu (pro jednotlivé workloady).</li>
-<li>Výhody: centrální správa a politika, chrání mnoho hostitelů včetně těch, které nemohou provozovat vlastní firewall (tiskárny, IoT), dedikovaný hardware/výkon, jediné místo logování. Nevýhody: <strong>žádná ochrana proti interním hrozbám</strong> (provoz uvnitř segmentu, laterální pohyb, jakmile je útočník uvnitř), perimetr se rozpouští (notebooky mimo síť, cloud, VPN, BYOD), jediný bod selhání / úzké hrdlo, nevidí kontext hostitele (který proces).</li>
+<li><strong>rozumí protokolu</strong> (HTTP, SMTP, FTP, SIP), často jako <strong>proxy</strong> =&gt; filtruje URL, metody, příkazy, soubory</li>
+<li><strong>FTP aktivní režim:</strong> klient v řídicím kanálu (port 21) pošle <code>PORT 4243</code> =&gt; server se připojí ze svého portu 20 na port 4243 klienta =&gt; firewall musí <strong>číst řídicí kanál</strong> a spojení dočasně povolit<sup class="src"><a href="#zdroj-1" title="Přednáška">1</a></sup></li>
+<li><strong>WAF</strong> = pro webové aplikace (SQLi, XSS; ModSecurity)</li>
+<li><strong>nerozumí šifrované komunikaci</strong> =&gt; bez TLS inspekce nevidí dovnitř; pomalejší</li>
 </ul>
-<p><strong>Hostitelský (osobní) firewall</strong> – běží na každém koncovém zařízení/serveru (Windows Defender Firewall, iptables/nftables/ufw na vašem serveru bisXXX, firewall v macOS).</p>
+<p><strong>NGFW (firewall nové generace)</strong></p>
 <ul>
-<li>Výhody: chrání hostitele <strong>kdekoli</strong> (Wi-Fi v kavárně), i před ostatními hostiteli ve stejné LAN; <strong>zná aplikaci/proces</strong> (naslouchat smí jen <code>sshd</code>); jemná politika pro každého hostitele; součást ochrany do hloubky a zero trust. Nevýhody: decentralizovaná správa (potřebuje nástroje pro centrální politiku – GPO, Ansible), může ho vypnout malware/uživatel s administrátorskými právy, spotřebovává prostředky hostitele, nekonzistentní konfigurace.</li>
+<li>= stavový firewall + <strong>hloubková inspekce</strong> (DPI) + v jednom zařízení:<ul>
+<li><strong>rozpoznání aplikací</strong> bez ohledu na port (Teams, BitTorrent i na 443)</li>
+<li><strong>pravidla podle uživatelů</strong> (napojení na AD/LDAP) místo IP</li>
+<li><strong>IPS</strong>, antivirus, sandbox, filtrování URL, <strong>reputace IP a domén</strong></li>
+<li><strong>TLS inspekce</strong> =&gt; před servery má soukromé klíče serverů, před klienty firemní CA na klientech</li>
 </ul>
-<p><strong>Cloudové firewally / Firewall-as-a-Service</strong> – security groups v cloudu (AWS SG, Azure NSG), FWaaS jako součást <strong>SASE/SSE</strong> (Zscaler, Cloudflare); <strong>síťové politiky kontejnerů/Kubernetes</strong>.</p>
-<p>Rozlišujte i podle formy: <strong>hardwarová appliance vs. software vs. virtuální</strong>.</p>
-<p><strong>Segmentace<sup class="src"><a href="#zdroj-2" title="Přednáška">2</a></sup>:</strong> firewall/router odděluje VLAN. Cíle: omezit útoky na linkové vrstvě, kompromitace jednoho prvku ≠ kompromitace celé sítě, jednodušší pravidla. Techniky: uživatelé podle oprávnění (zaměstnanci, učebny, eduroam, koleje), servery podle služeb (studijní, knihovní), <strong>IoT zvlášť</strong> (IP telefony, kamery, ústředny, switche, sondy, kotelny), pravidla podle oprávnění (Wi-Fi, VPN, proxy a firewally s autentizací). <strong>VŠE: ~120 subnetů, ~30–40 segmentů</strong> (segmentů je méně – např. 6 kancelářských subnetů má stejná pravidla).</p>
-<p><strong>Problém perimetru<sup class="src"><a href="#zdroj-2" title="Přednáška">2</a></sup>:</strong> Je M365 tenant součástí sítě? Studenti jiných škol na eduroamu? Zařízení studentů na kolejích? Učitelé s administrátorskými právy? Mají mít všichni přístup ke kamerám a IP telefonům? Pravidla VŠE jsou téměř stejná od pol. 90. let: na stanice nelze otevírat spojení zvenku; na servery jen povolené služby; SMTP ven jen z poštovních serverů; blokování MS Network a P2P; stavový firewall; nově blokování phishing/malware webů.</p>
-<p><strong>Firewall v Linuxu<sup class="src"><a href="#zdroj-2" title="Přednáška">2</a></sup>:</strong> historie 2.0 IP masquerading → 2.2 ipchains → 2.4/2.6 iptables (+ ebtables, arptables) → <strong>nftables</strong> (sloučení, přehlednější syntaxe; Docker ho zatím nepodporuje); nadstavby firewalld, ufw; distribuce IPFire, OPNsense, OpenWrt. Netfilter hooky: <strong>prerouting/postrouting</strong> (NAT, Docker), <strong>forward</strong> (router), <strong>input</strong> (k lokálním procesům), <strong>output</strong>. Příklad <code>/etc/nftables.conf</code> (Debian, chain input):</p>
-<pre><code>iif lo accept
-ct state established,related accept
-ct state invalid drop
-tcp dport 22 jump SSH_LIMIT
-tcp dport {80, 443} accept
-ip saddr 146.102.0.0/16 tcp dport {8080} accept
-limit rate 10/minute log prefix &quot;ipv4_denied &quot;
-reject with icmp type admin-prohibited
-</code></pre>
-<h3 id="20-4-zero-trust-network-zero-trust-architecture">20.4 Zero Trust Network / Zero Trust Architecture</h3>
+</li>
+<li>drahé, pomalejší se vším zapnutým, jediný bod selhání, otázky soukromí</li>
+</ul>
+<h3 id="firewally-dle-umisteni">Firewally dle umístění</h3>
 <ul>
-<li>Tradiční <strong>perimetrový model („hrad s příkopem“)</strong>: uvnitř firemní sítě = důvěryhodné, venku = nedůvěryhodné. Problémy: jakmile útočník prolomí perimetr (phishing, přihlašovací údaje k VPN), pohybuje se <strong>laterálně</strong> bez omezení; práce na dálku, cloud, mobilní zařízení, partneři a BYOD perimetr rozpustily; interní hrozby.</li>
-<li><strong>Zero trust</strong> (John Kindervag, Forrester 2010; Google <strong>BeyondCorp</strong> 2014; <strong>NIST SP 800-207</strong> 2020): <strong>„Nikdy nedůvěřuj, vždy ověřuj.“</strong> Žádná implicitní důvěra založená na umístění v síti; každý požadavek na přístup je autentizován, autorizován a šifrován bez ohledu na to, odkud přichází.</li>
-<li><strong>Principy (NIST SP 800-207):</strong><ol>
-<li>Všechny datové zdroje a výpočetní služby jsou <strong>zdroje</strong> (<em>resources</em>).</li>
-<li><strong>Veškerá komunikace je zabezpečena bez ohledu na umístění v síti</strong> (šifruje se i interní provoz – mTLS).</li>
-<li>Přístup se uděluje <strong>pro každou relaci zvlášť</strong> s <strong>minimálním oprávněním</strong>.</li>
-<li>O přístupu rozhoduje <strong>dynamická politika</strong> – identita uživatele, <strong>stav zařízení</strong> (<em>device posture</em>; spravované, aktualizované, běží EDR, šifrovaný disk), aplikace, místo, čas, signály chování/rizika.</li>
-<li>Organizace průběžně <strong>sleduje a měří integritu a bezpečnostní stav</strong> všech aktiv.</li>
-<li><strong>Autentizace a autorizace jsou dynamické a před přístupem striktně vynucované</strong> (silné MFA, průběžné přehodnocování).</li>
-<li>Sbírat co nejvíce informací o aktivech, síti a komunikaci → zlepšovat bezpečnostní stav.</li>
+<li><strong>rozdělení podle přednášky:</strong> na <strong>hranici sítě</strong>, <strong>mezi subnety</strong> (segmentace), <strong>v OS</strong> (hostitelský), <strong>v aplikaci</strong> (Apache povolí přístup jen ze školních IP; WAF před aplikací nebo v ní)<sup class="src"><a href="#zdroj-1" title="Přednáška">1</a></sup></li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Umístění</th>
+<th>Výhody</th>
+<th>Nevýhody</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>perimetr</strong> (hranice sítě, DMZ)</td>
+<td>centrální správa a log, chrání i zařízení bez vlastního firewallu (tiskárny, IoT), výkon</td>
+<td><strong>nechrání proti útočníkovi uvnitř</strong> (laterální pohyb), perimetr mizí (notebooky, cloud), úzké hrdlo</td>
+</tr>
+<tr>
+<td><strong>interní / segmentace</strong></td>
+<td>omezí šíření útoku, kompromitace jednoho prvku ≠ celé sítě</td>
+<td>víc pravidel a správy</td>
+</tr>
+<tr>
+<td><strong>hostitelský</strong> (v OS)</td>
+<td>chrání <strong>kdekoli</strong> (kavárna), i proti sousedům v LAN, <strong>zná proces</strong> (naslouchat smí jen sshd)</td>
+<td>decentralizovaná správa, malware s právy admina ho vypne, nekonzistence</td>
+</tr>
+<tr>
+<td><strong>v aplikaci / WAF</strong></td>
+<td>rozumí aplikaci</td>
+<td>jen pro tu aplikaci</td>
+</tr>
+</tbody></table>
+<ul>
+<li><strong>DMZ</strong> = samostatný segment pro veřejné servery (web, pošta) =&gt; firewall se 3 rozhraními nebo 2 firewally</li>
+<li><strong>segmentace VŠE:</strong> ~120 subnetů, ~30–40 segmentů; uživatelé podle oprávnění (zaměstnanci, učebny, eduroam, koleje), servery podle služeb, <strong>IoT zvlášť</strong> (kamery, IP telefony, kotelny)<sup class="src"><a href="#zdroj-1" title="Přednáška">1</a></sup></li>
+<li><strong>problém perimetru:</strong> je M365 tenant součást sítě? studenti cizích škol na eduroamu? zařízení na kolejích? =&gt; nelze definovat důvěryhodné „uvnitř“ =&gt; zero trust</li>
+</ul>
+<h3 id="zero-trust-network">Zero trust network</h3>
+<ul>
+<li>tradiční model <strong>„hrad s příkopem“</strong> = uvnitř důvěryhodné, venku ne =&gt; útočník za perimetrem (phishing, ukradená VPN) se pohybuje <strong>laterálně</strong> bez omezení</li>
+<li><strong>zero trust</strong> = <strong>„nikdy nedůvěřuj, vždy ověřuj“</strong> =&gt; žádná důvěra jen kvůli umístění v síti; každý požadavek se ověří, autorizuje a šifruje</li>
+<li>podle přednášky „módní pojem s mnoha výklady“; myšlenka <strong>de-perimetrizace</strong> (Jericho Forum), pojem Forrester, rozšíření od cca 2016<sup class="src"><a href="#zdroj-1" title="Přednáška">1</a></sup></li>
+</ul>
+<p><strong>Principy (NIST SP 800-207)</strong></p>
+<ol>
+<li>všechna data a služby jsou <strong>zdroje</strong></li>
+<li><strong>veškerá komunikace zabezpečená bez ohledu na síť</strong> (šifruje se i interní provoz)</li>
+<li>přístup <strong>pro každou relaci zvlášť</strong> a s <strong>minimálním oprávněním</strong></li>
+<li>rozhoduje <strong>dynamická politika</strong>: identita, <strong>stav zařízení</strong> (spravované, aktualizované, běží EDR, šifrovaný disk), místo, čas, riziko</li>
+<li>průběžné <strong>sledování stavu</strong> všech aktiv</li>
+<li>autentizace a autorizace <strong>před každým přístupem</strong>, silné MFA, průběžné přehodnocení</li>
+<li>sbírat informace (logy) a zlepšovat</li>
 </ol>
 <ul>
-<li>Navíc: <strong>předpokládej narušení</strong> (<em>assume breach</em>), <strong>mikrosegmentace</strong>, explicitní ověřování.</li>
+<li><ul>
+<li><strong>předpokládej narušení</strong> (assume breach), <strong>mikrosegmentace</strong></li>
 </ul>
 </li>
-<li><strong>Architektura</strong>: <strong>Policy Engine (PE)</strong> + <strong>Policy Administrator (PA)</strong> = <strong>Policy Decision Point (PDP)</strong>; <strong>Policy Enforcement Point (PEP)</strong> – brána/proxy před každým zdrojem; vstupy: poskytovatel identity (SSO + MFA), správa zařízení (MDM/EDR), threat intelligence, logy ze SIEM, klasifikace dat.</li>
-<li>Technologie: <strong>ZTNA (Zero Trust Network Access)</strong> nahrazující VPN – proxy znalá identity uděluje přístup ke konkrétním aplikacím, ne k celé síti (Cloudflare Access, Zscaler Private Access, Google IAP); SSO + MFA odolné proti phishingu; shoda zařízení s politikou (Intune) + podmíněný přístup (Entra ID); mikrosegmentace; service mesh s mTLS (Istio); průběžný monitoring (SIEM/UEBA); politiky ABAC; mesh VPN (ACL v Tailscale).</li>
-<li>Výhody: omezuje laterální pohyb a rozsah škod, podporuje práci na dálku / v cloudu, detailní přehled, lepší proti ukradeným přihlašovacím údajům (kontroly zařízení + kontextu). Nevýhody: složitá a drahá migrace (cesta, ne produkt), starší aplikace, závislost na dostupnosti IdP (centrální PDP = kritický), komplikace pro uživatele, vyžaduje dobrou evidenci aktiv a identit.</li>
-<li>Český kontext: opatření NÚKIB/NIS2 (segmentace, MFA, řízení přístupu) jsou v souladu s myšlenkami zero trust.</li>
-<li><strong>Podle přednášky:</strong> „módní pojem, mnoho protichůdných výkladů“; začátky <strong>~2004 (Jericho Forum – de-perimetrizace)</strong>, pojem <strong>2010</strong> (Forrester), medializace <strong>od 2016</strong>. Problém: nelze definovat vnitřní důvěryhodnou síť. Mindset: neexistuje bezpečná síť; vše je dostupné z internetu / v cloudu; více zdrojů důvěry (autentizace, místo, registrované zařízení); předpokládat narušení; základem jsou standardy; chybí bezpečnostní odborníci.</li>
-<li><strong>Pilíře Microsoftu:</strong> identity (SSO, MFA), zařízení (MDM, Intune), data (klasifikace, šifrování), aplikace (testování, monitorování), infrastruktura, síť (mikrosegmentace, detekce anomálií). <strong>Fortinet:</strong> firewall a mikrosegmentace, monitoring, řízení přístupu + MFA + ověření zařízení, filtrování obsahu, IPS.</li>
-<li><strong>Otázky NIST 800-207:</strong> Má uživatel autorizaci? Je zařízení v souladu s politikou? Pokud ne, jak ho dát do karantény během nápravy? <strong>Vstupy PDP:</strong> žádost o přístup, databáze subjektů (role, minulé chování), databáze aktiv (zařízení), politika zdroje (minimální požadavky), threat intelligence (IP láme SSH hesla, posílá SPAM, je to public VPN, signatury).</li>
+</ul>
+<p><strong>Architektura</strong></p>
+<ul>
+<li><strong>PDP</strong> (Policy Decision Point = Policy Engine + Policy Administrator) =&gt; rozhodne</li>
+<li><strong>PEP</strong> (Policy Enforcement Point) = brána / proxy před každým zdrojem =&gt; vynutí</li>
+<li>vstupy PDP: žádost, databáze subjektů (role, minulé chování), databáze zařízení, politika zdroje, <strong>threat intelligence</strong> (IP láme SSH hesla, je to veřejná VPN)</li>
+<li>technologie: <strong>ZTNA</strong> místo VPN (přístup ke konkrétní aplikaci, ne k celé síti), MFA, podmíněný přístup, mikrosegmentace, ABAC (viz <a href="18-autorizace-modely-pristupu-acl.html">otázka 18</a>)</li>
 </ul>
 <h3 id="osnova-odpovedi">Osnova odpovědi</h3>
-<p>Definice firewallu, výchozí zákaz → bezstavový (pole hlavičky, výhody/nevýhody) → stavový (tabulka spojení, ESTABLISHED, příklad pravidla) → aplikační/proxy a WAF → NGFW (app-ID, user-ID, IPS, TLS inspekce) → umístění: perimetr/DMZ/interní segmentace vs. hostitelský (výhody/nevýhody každého) + cloud → zero trust: problém perimetru, nikdy nedůvěřuj – vždy ověřuj, principy NIST 800-207, PDP/PEP, ZTNA vs. VPN, stav zařízení, výhody/nevýhody.</p>
+<p>Definice, drop/reject, výchozí zákaz → bezstavový (hlavičky, Cisco kamery, problém DNS) → stavový (tabulka, NEW/ESTABLISHED, DNS příklad) → aplikační (FTP PORT, WAF, šifrování) → NGFW (aplikace, uživatelé, IPS, TLS inspekce; VŠE) → tabulka podle umístění, DMZ, segmentace VŠE, problém perimetru → zero trust: proč, 7 principů, PDP/PEP, ZTNA × VPN.</p>
 <h3 id="pravdepodobne-doplnujici-otazky">Pravděpodobné doplňující otázky</h3>
 <ul>
 <li><em>Proč bezstavový filtr neochrání DNS klienta?</em> Musí povolit vše se zdrojovým portem 53.</li>
-<li><em>Jak stavový firewall pozná odpověď?</em> Tabulka spojení – stav ESTABLISHED/RELATED.</li>
-<li><em>Proč musí aplikační firewall rozumět FTP?</em> Datové spojení se dojednává příkazem PORT v řídicím kanálu.</li>
-<li><em>Jak NGFW kontroluje HTTPS?</em> MitM – firemní CA na klientech / klíče serverů na FW.</li>
-<li><em>Proč segmentovat síť a kolik segmentů má VŠE?</em> Omezení šíření útoku; ~120 subnetů, ~30–40 segmentů.</li>
-<li><em>Je zero trust produkt?</em> Ne – přístup/architektura; předpokládá narušení, ověřuje každý požadavek.</li>
+<li><em>Jak stavový firewall pozná odpověď?</em> Tabulka spojení, ESTABLISHED.</li>
+<li><em>Proč musí firewall rozumět FTP?</em> Datové spojení se domlouvá příkazem PORT.</li>
+<li><em>Jak NGFW kontroluje HTTPS?</em> MitM s firemní CA / klíči serverů.</li>
 </ul>
 <p class="more-detail"><a href="../podrobne/otazky/20-firewally-zero-trust-network.html">📚 Chceš víc souvislostí? Podrobná verze této otázky →</a></p>
 
@@ -163,8 +165,7 @@ reject with icmp type admin-prohibited
 <h2>Zdroje</h2>
 <p>Čísla v textu odkazují na tento seznam. Přednášky a cvičení: <a href="https://4bis.vse.cz/" rel="noopener">4bis.vse.cz</a>.</p>
 <ol>
-<li id="zdroj-1">Přednáška – praktický příklad</li>
-<li id="zdroj-2">Přednáška</li>
+<li id="zdroj-1">Přednáška</li>
 </ol>
 </section>
 <nav class="pager"><a class="prev" href="19-ldap-centralizovana-autentizace.html"><small>← Předchozí</small>19. LDAP, centralizovaná autentizace</a><a class="next" href="21-tls.html"><small>Další →</small>21. TLS</a></nav>

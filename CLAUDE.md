@@ -6,8 +6,9 @@ The owner works from two computers (a laptop and a desktop) and syncs through gi
 
 ## Conventions
 - Study material is **in Czech only**, unless the owner asks for English. Keep established technical terms in their original form (hash, frame, cookie…). Don't write "haš".
-- Notes are for a ~15-minute oral exam: be correct, not exhaustive. Default length is **30–35 A4 PDF pages per subject, counted without collapsible blocks**, never more than 50. Harder questions may be longer than others. Explain in plain sentences what each thing is, what it does and why it matters; use bullets for details. Vysvětlivky hold only knowledge slightly beyond what the exam needs; explain the question's own terms in the text. Use analogies only where they help, and none is fine. Leave out dates and version numbers nobody needs to know, or keep a few as a "**Zajímavost:**" line or a collapsible block. Check a draft with `npm run score`. Where the lecture and the standards disagree, mention both briefly.
+- Notes are for a ~15-minute oral exam: be correct, not exhaustive. Length: **at most 3 A4 PDF pages per question, counted without collapsible blocks** (no total page target). Harder questions may be longer than others. Explain in plain sentences what each thing is, what it does and why it matters; use bullets for details. Vysvětlivky hold only knowledge slightly beyond what the exam needs; explain the question's own terms in the text. Use analogies only where they help, and none is fine. Leave out dates and version numbers nobody needs to know, or keep a few as a "**Zajímavost:**" line or a collapsible block. Check a draft with `npm run score`. Where the lecture and the standards disagree, mention both briefly.
 - **Sources go outside the study text.** Don't write "(přednáška)" / "(cvičení)" into sentences; put a source mark right after the claim instead (see below). The build turns it into a small superscript number and lists the sources at the end of the page.
+- **Version (semver)** is in `package.json` and the build shows it next to "Poslední aktualizace" on the hub and subject pages. MAJOR = restructuring of a guide, MINOR = new content or a new subject, PATCH = fixes and wording. Bump it in the same commit as the change and tag it (`git tag vX.Y.Z`, pushed with the commit).
 - **No change logs on the pages.** The build writes "Poslední aktualizace: DD.MM.YYYY" on the hub and subject pages (date of the last commit touching `<subject>/src`, or today if uncommitted) and links to the commit history. The commit history is the public changelog.
 - **Never publish** lecture slides, assignments or other students' notes. Link to the course site (https://4bis.vse.cz) instead.
 - Don't put personal data (e-mail, local paths, names) in published files.
@@ -27,6 +28,7 @@ assets/style.css      shared styles (cards, Vysvětlivky boxes, print CSS)
   src/pruvodce-podrobny.md  frozen original long guide – fix real errors only, don't extend
   src/priklady.md     SOURCE of the examples page
 tools/build.js        generator (Node + marked v12)
+tools/zkratky.js      fills the Zkratky lines and the list in Příloha B from tools/zkratky.tsv
 tools/score.js        measures a guide (PDF pages via Edge/Chrome headless, bullets, glossary…): npm run score [-- file.md] [--no-pdf]
 4BIS_Exam_Study_Guide_CS.html   redirect stub for the old URL
 ```
@@ -47,6 +49,7 @@ Markdown conventions that the build relies on:
 
   </details>
   ```
+- Abbreviations: the last line of each Vysvětlivky block is `**Zkratky:** **AES** Advanced Encryption Standard (…) · …`, and Příloha B ends with the full list in `<div class="abbr-list">`. Both are generated: add a new abbreviation to `tools/zkratky.tsv`, then run `npm run zkratky` (rewrites both, safe to rerun) and `npm run build`. The score counts them as explained; they do not count toward the page limit (the Zkratky line is in a collapsible block).
 - The text "otázka 16" (and its declined forms) becomes a link automatically.
 - Source marks: `[[P5]]` = lecture 5, `[[C1]]` = seminar 1, `[[P]]` / `[[C]]` = unnumbered (prefer a number), `[[P5: slide 12]]` = with a note, `[[https://…]]` = a URL, `[[any text]]` = free text. Identical marks share one number. On question pages the list is at the end of the page; in the full guide it is at the very end of the file.
 - Every page has a "💬 Zpětná vazba" button that opens a pre-filled GitHub issue (form: `.github/ISSUE_TEMPLATE/zpetna-vazba.yml`, field `stranka` gets the page URL). The root `index.html` is hand-written; the build only fills the `<!--updated:…-->` markers in it.

@@ -21,128 +21,108 @@
 <details class="terms"><summary>Vysvětlivky – pojmy a zkratky</summary>
 
 <ul>
-<li><strong>eIDAS</strong> – nařízení EU 910/2014 (electronic IDentification, Authentication and trust Services); <strong>eIDAS 2.0</strong> – 2024/1183.</li>
-<li><strong>QTSP</strong> (Qualified Trust Service Provider) – kvalifikovaný poskytovatel služeb vytvářejících důvěru; <strong>EU Trusted List</strong> – důvěryhodný seznam.</li>
-<li><strong>AdES / QES</strong> – zaručený / kvalifikovaný elektronický podpis; <strong>uznávaný podpis</strong> – kategorie českého práva.</li>
-<li><strong>QSCD</strong> – kvalifikovaný prostředek pro vytváření podpisů/pečetí (čipová karta, token, HSM).</li>
-<li><strong>Elektronická pečeť</strong> – „podpis“ právnické osoby; <strong>QWAC</strong> – kvalifikovaný certifikát pro webové stránky.</li>
-<li><strong>TSA</strong> (Time Stamping Authority), <strong>časové razítko</strong> (časová značka, time stamp), <strong>RFC 3161</strong>.</li>
-<li><strong>PAdES / XAdES / CAdES / JAdES / ASiC</strong> – formáty podpisu pro PDF / XML / CMS / JSON / kontejner; úrovně <strong>B, T, LT, LTA</strong>.</li>
-<li><strong>LTV</strong> (Long-Term Validation), <strong>POE</strong> (Proof of Existence), <strong>DSS</strong> – knihovna EU pro validaci.</li>
-<li><strong>EUDI Wallet</strong> – evropská peněženka digitální identity.</li>
-<li><strong>Digital vs. electronic signature</strong> – „počítaný“ kryptografický vs. jakýkoli elektronický (sken, text, biometrika).</li>
+<li><strong>QTSP</strong> – kvalifikovaný poskytovatel služeb vytvářejících důvěru; <strong>EU Trusted List</strong> – seznam QTSP (stahuje ho např. Adobe Acrobat).</li>
+<li><strong>DIA</strong> – Digitální a informační agentura, český dozorový orgán.</li>
+<li><strong>PAdES / XAdES / CAdES / ASiC</strong> – formáty podpisu pro PDF / XML / CMS / kontejner.</li>
+<li><strong>QWAC</strong> – kvalifikovaný certifikát pro webové stránky.</li>
+<li><strong>EUDI Wallet</strong> – evropská peněženka digitální identity (eIDAS 2.0, nařízení 2024/1183).</li>
+<li><strong>DSS</strong> – knihovna EU pro validaci podpisů; <strong>validator.eidas.cesnet.cz</strong> – validátor, který používá VŠE.</li>
+<li><strong>ERS</strong> (Evidence Record Syntax) – formát pro řetězení archivních razítek.</li>
 </ul>
+<p><strong>Zkratky:</strong> <strong>CA</strong> Certification Authority (certifikační autorita) · <strong>CESNET</strong> české sdružení provozující akademickou síť · <strong>CRL</strong> Certificate Revocation List (seznam zneplatněných certifikátů) · <strong>HSM</strong> Hardware Security Module (hardwarový modul pro klíče) · <strong>LT</strong> Long-Term (úroveň podpisu PAdES/XAdES s ověřovacími daty) · <strong>LTA</strong> Long-Term with Archive timestamps (úroveň podpisu s archivními razítky) · <strong>OCSP</strong> Online Certificate Status Protocol (online dotaz na revokaci certifikátu) · <strong>QES</strong> Qualified Electronic Signature (kvalifikovaný elektronický podpis) · <strong>QSCD</strong> Qualified Signature Creation Device (kvalifikovaný prostředek pro vytváření podpisu) · <strong>RFC</strong> Request for Comments (standardy IETF) · <strong>TSA</strong> Time-Stamping Authority (autorita časových razítek) · <strong>UTC</strong> Coordinated Universal Time (koordinovaný světový čas)</p>
 </details>
 
-<h3 id="14-1-eidas">14.1 eIDAS</h3>
+<h3 id="eidas">eIDAS</h3>
 <ul>
-<li><strong>Nařízení (EU) č. 910/2014</strong> o <strong>e</strong>lektronické <strong>id</strong>entifikaci a službách vytvářejících důvěru pro elektronické transakce na vnitřním trhu (<em>electronic identification and trust services</em>); přímo použitelné od <strong>1. 7. 2016</strong>; nahradilo směrnici 1999/93/ES.</li>
-<li>Dva pilíře: (1) <strong>vzájemné uznávání elektronické identifikace (eID)</strong> mezi členskými státy (notifikované systémy eID, úrovně záruky – <a href="15-identita-a-identifikace.html">otázky 15</a>/17); (2) <strong>služby vytvářející důvěru</strong> (<em>trust services</em>): elektronické podpisy, pečetě, časová razítka, služby elektronického doporučeného doručování, certifikáty pro autentizaci internetových stránek (QWAC), a jejich <strong>kvalifikované</strong> verze poskytované <strong>kvalifikovanými poskytovateli služeb vytvářejících důvěru (QTSP)</strong> uvedenými na <strong>důvěryhodném seznamu EU</strong> (<em>EU Trusted List</em>; dozor – v ČR <strong>Digitální a informační agentura (DIA)</strong>, dříve Ministerstvo vnitra).</li>
-<li>Český adaptační zákon: <strong>zákon č. 297/2016 Sb., o službách vytvářejících důvěru pro elektronické transakce</strong>; elektronická identifikace: <strong>zákon 250/2017 Sb., o elektronické identifikaci</strong>.</li>
-<li><strong>Oblasti podle přednášky:</strong> e-Signature (kvalifikované certifikáty a pečetě, podepisování včetně časových razítek, validační služby), e-ID, e-Delivery, webové certifikáty (QWAC – lektor se zdráhavým „?“), EUDI Wallet, elektronická archivace, elektronické knihy záznamů (ledgers). Služby: CA, TSA, vytváření podpisů a pečetí, validace, <strong>dlouhodobé uchování</strong> (preservation), elektronické doručování.</li>
-<li><strong>Kvalifikovaní poskytovatelé v ČR<sup class="src"><a href="#zdroj-1" title="Přednáška">1</a></sup>:</strong> kvalifikované CA a TSA – <strong>Česká pošta (PostSignum), I.CA, eIdentity, Komerční banka, Správa státních služeb vytvářejících důvěru (DIA)</strong> – poslední dvě neposkytují služby veřejnosti. Další eIDAS služby: Software602 (validace, uchování), SEFIRA, Techniserv, Seyfor (validace). EU trust list stahuje např. Adobe Acrobat.</li>
-<li><strong>eIDAS 2.0 – nařízení (EU) 2024/1183</strong> (v platnosti od května 2024): <strong>evropská peněženka digitální identity (EUDI Wallet)</strong>, kterou musí každý členský stát nabídnout (zhruba do konce roku 2026), nové služby vytvářející důvěru – elektronické ověřování atributů, elektronická archivace, elektronické knihy záznamů, vzdálená správa QSCD; uznávání QWAC prohlížeči.</li>
+<li><strong>eIDAS</strong> = nařízení EU <strong>910/2014</strong> o elektronické identifikaci a <strong>službách vytvářejících důvěru</strong>; platí přímo ve všech státech EU</li>
+<li><strong>dva pilíře:</strong><ol>
+<li><strong>vzájemné uznávání elektronické identifikace</strong> mezi státy (úrovně záruky – viz <a href="15-identita-a-identifikace.html">otázka 15</a>)</li>
+<li><strong>služby vytvářející důvěru:</strong> podpisy, <strong>pečetě</strong>, <strong>časová razítka</strong>, validace, dlouhodobé uchování, doporučené doručování, certifikáty pro weby</li>
+</ol>
+</li>
+<li>kvalifikované služby poskytují <strong>QTSP</strong> z <strong>důvěryhodného seznamu EU</strong>; v ČR dozor <strong>DIA</strong></li>
+<li>český zákon <strong>297/2016 Sb.</strong> o službách vytvářejících důvěru</li>
+<li>kvalifikovaní poskytovatelé v ČR<sup class="src"><a href="#zdroj-1" title="Přednáška">1</a></sup>: <strong>PostSignum (Česká pošta), I.CA, eIdentity</strong> (+ Komerční banka a DIA neveřejně)</li>
 </ul>
-<h3 id="14-2-typy-elektronickych-podpisu">14.2 Typy elektronických podpisů</h3>
-<ol>
-<li><strong>Elektronický podpis (prostý)</strong> – „data v elektronické podobě, která jsou připojena k jiným datům v elektronické podobě nebo jsou s nimi logicky spojena a která podepisující osoba používá k podepsání“. Může to být napsané jméno na konci e-mailu, naskenovaný obrázek podpisu, zaškrtávací políčko. Právně přípustný, ale slabý důkaz.</li>
-<li><strong>Zaručený elektronický podpis – AdES</strong> (<em>advanced electronic signature</em>) – musí splňovat 4 požadavky (čl. 26):<ul>
-<li>(a) je <strong>jednoznačně spojen</strong> s podepisující osobou;</li>
-<li>(b) <strong>umožňuje identifikaci</strong> podepisující osoby;</li>
-<li>(c) je vytvořen pomocí dat pro vytváření elektronických podpisů, která podepisující osoba může s vysokou úrovní důvěry použít <strong>pod svou výhradní kontrolou</strong>;</li>
-<li>(d) je k podepsaným datům připojen takovým způsobem, že <strong>jakoukoli následnou změnu lze zjistit</strong>.
-→ V praxi kryptografický digitální podpis (soukromý klíč + certifikát).</li>
+<h3 id="typy-elektronickych-podpisu">Typy elektronických podpisů</h3>
+<ul>
+<li><strong>elektronický podpis (prostý)</strong> = jakákoli data připojená k dokumentu a použitá k podpisu (jméno pod e-mailem, sken podpisu) =&gt; slabý důkaz</li>
+<li><strong>zaručený (AdES)</strong> = splňuje <strong>4 požadavky</strong>:<ol>
+<li><strong>jednoznačně spojen</strong> s podepisující osobou</li>
+<li><strong>umožňuje ji identifikovat</strong></li>
+<li>vytvořen daty, která má podepisující <strong>pod výhradní kontrolou</strong> (soukromý klíč)</li>
+<li><strong>jakoukoli pozdější změnu dat lze zjistit</strong></li>
+</ol>
+<ul>
+<li>=&gt; v praxi kryptografický podpis (soukromý klíč + certifikát)</li>
 </ul>
 </li>
-<li><em>(kategorie českého práva)</em> <strong>Uznávaný elektronický podpis</strong> = zaručený podpis založený na kvalifikovaném certifikátu <strong>nebo</strong> kvalifikovaný podpis – český zákon 297/2016 Sb. vyžaduje <strong>uznávaný podpis</strong> pro komunikaci s orgány veřejné moci (státem).</li>
-<li><strong>Kvalifikovaný elektronický podpis – QES</strong> = zaručený podpis <strong>vytvořený kvalifikovaným prostředkem pro vytváření elektronických podpisů (QSCD)</strong> <strong>a založený na kvalifikovaném certifikátu</strong> pro elektronické podpisy. <strong>Má stejný právní účinek jako vlastnoruční podpis</strong> ve všech členských státech EU (čl. 25 odst. 2) a je vzájemně uznáván.</li>
-</ol>
-<p><strong>Tabulka přednášky (znát!):</strong></p>
+<li><strong>uznávaný</strong> (jen české právo) = zaručený s kvalifikovaným certifikátem, nebo kvalifikovaný =&gt; vyžaduje se při komunikaci se státem</li>
+<li><strong>kvalifikovaný (QES)</strong> = zaručený + <strong>kvalifikovaný certifikát</strong> + <strong>kvalifikovaný prostředek (QSCD)</strong> =&gt; <strong>stejný účinek jako vlastnoruční podpis v celé EU</strong></li>
+</ul>
 <table>
 <thead>
 <tr>
-<th>Druh podpisu</th>
-<th>Kvalita certifikátu</th>
-<th>Uložení soukromého klíče</th>
+<th>Podpis</th>
+<th>Certifikát</th>
+<th>Kde je klíč</th>
 <th>Právní účinek</th>
 </tr>
 </thead>
 <tbody><tr>
-<td><strong>Kvalifikovaný</strong></td>
+<td><strong>kvalifikovaný</strong></td>
 <td>kvalifikovaný</td>
-<td>kvalifikovaný prostředek (QSCD)</td>
-<td>rovnocenný vlastnoručnímu (celá EU)</td>
+<td><strong>QSCD</strong></td>
+<td>= vlastnoruční v celé EU</td>
 </tr>
 <tr>
-<td><strong>Uznávaný</strong> (ČR)</td>
+<td><strong>uznávaný</strong> (ČR)</td>
 <td>kvalifikovaný</td>
-<td>žádný požadavek</td>
-<td>v ČR rovnocenný vlastnoručnímu; vyšší riziko zcizení klíče, problematický mimo ČR</td>
+<td>kdekoli</td>
+<td>= vlastnoruční v ČR; vyšší riziko krádeže klíče</td>
 </tr>
 <tr>
-<td><strong>Zaručený</strong></td>
-<td>žádný požadavek</td>
-<td>žádný požadavek</td>
-<td>jednoznačně spojen, umožňuje identifikaci, ale <strong>nemá automaticky účinek vlastnoručního</strong>; ve sporu se zkoumá politika CA</td>
+<td><strong>zaručený</strong></td>
+<td>jakýkoli</td>
+<td>kdekoli</td>
+<td><strong>ne automaticky</strong>; ve sporu se zkoumá politika CA</td>
 </tr>
 <tr>
-<td><strong>Prostý</strong></td>
-<td>bez certifikátu</td>
+<td><strong>prostý</strong></td>
+<td>žádný</td>
 <td>–</td>
 <td>slabý důkaz</td>
 </tr>
 </tbody></table>
 <ul>
-<li><strong>Kvalifikovaný certifikát</strong> = vydala ho kvalifikovaná CA (důvěřuje jí stát/EU) a obsah je pravdivý (garantuje stát). <strong>Kvalifikovaný prostředek</strong> = nelze z něj získat soukromý klíč, má atestaci EU.</li>
-<li>Otázka lektora: <em>Jaký podpis vytvoříte osobním certifikátem od CESNET?</em> <strong>Zaručený.</strong> <em>Kdo ho musí uznávat?</em> <strong>Nikdo automaticky.</strong> (Srovnání: komerční certifikát PostSignum vs. osobní přes CESNET vs. interní CA.)</li>
-<li><strong>Terminologie:</strong> <em>digital signature</em> = „počítaný“ (kryptografický) podpis; <em>electronic signature</em> = i „nepočítaný“ (sken, biometrický, vložený text); „digitální vlastnoruční podpis“ = biometrický podpis na tabletu.</li>
+<li>otázka lektora: <em>Jaký podpis vytvoříte osobním certifikátem od CESNET?</em> =&gt; <strong>zaručený</strong> =&gt; <strong>nikdo ho nemusí automaticky uznat</strong><sup class="src"><a href="#zdroj-1" title="Přednáška">1</a></sup></li>
+<li><strong>digital signature</strong> = kryptografický („počítaný“) × <strong>electronic signature</strong> = i sken nebo podpis na tabletu</li>
 </ul>
-<p><strong>Zaručený elektronický vs. vlastnoruční podpis<sup class="src"><a href="#zdroj-1" title="Přednáška">1</a></sup>:</strong></p>
-<table>
-<thead>
-<tr>
-<th>Zaručený elektronický</th>
-<th>Vlastnoruční</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>unikátní je soukromý klíč</td>
-<td>unikátní je podpis</td>
-</tr>
-<tr>
-<td>chrání proti změně dokumentu</td>
-<td>nechrání</td>
-</tr>
-<tr>
-<td>nepotřebuje utajení (podpis je veřejný)</td>
-<td>lze zfalšovat napodobením</td>
-</tr>
-<tr>
-<td>lze revokovat</td>
-<td>nelze</td>
-</tr>
-<tr>
-<td>časová pojistka – nový certifikát</td>
-<td>padělatel není časově omezen</td>
-</tr>
-<tr>
-<td>časově odolný (s razítky)</td>
-<td>–</td>
-</tr>
-</tbody></table>
+<p><strong>Zaručený elektronický × vlastnoruční podpis</strong><sup class="src"><a href="#zdroj-1" title="Přednáška">1</a></sup></p>
 <ul>
-<li><strong>Ověřování:</strong> vlastnoruční – nemusí vypovídat o identitě (nečitelný), důvěra napoprvé, ověřuje se až ve sporu (drahé, pomalé, statistické); zaručený – něco o identitě, závisí na politice CA, s více vzorky jednoznačný; uznávaný/kvalifikovaný – lze spoléhat na identitu, stačí 1 podpis, ověřuje se už před sporem.</li>
-<li><strong>Ztotožnění:</strong> školní kvalifikovaný certifikát obsahuje např. <code>serialNumber=P728935, G=Luboš, SN=Pavlíček, CN=Ing. Luboš Pavlíček, OU=11259, O=VŠE, organizationIdentifier=NTRCZ-61384399, C=CZ</code>; soukromý <code>serialNumber=ICA10621718</code>. <em>Jak úřad pozná, že nejsem jmenovec?</em> Zeptat se CA může jen policie/soud; certifikát lze nahrát na <strong>identitaobcana.cz</strong> (od 2022, úřady to obvykle neumí využít); v CN může být jen přezdívka.</li>
+<li>unikátní je <strong>soukromý klíč</strong> (ne vzhled podpisu) =&gt; podpis je veřejný, nemusí se tajit</li>
+<li><strong>chrání dokument proti změně</strong> (vlastnoruční ne)</li>
+<li>klíč lze <strong>revokovat</strong>; padělatel vlastnoručního podpisu není časově omezen</li>
+<li>kvalifikovaný =&gt; identita se ověřuje <strong>už před sporem</strong>, ne až soudním znalcem</li>
 </ul>
-<p>Formáty: <strong>PAdES</strong> (PDF), <strong>XAdES</strong> (XML), <strong>CAdES</strong> (CMS/PKCS#7), <strong>ASiC</strong> (kontejner) – s úrovněmi B (základní), T (s časovým razítkem), LT (dlouhodobá – obsahuje validační data: certifikáty, CRL/OCSP), LTA (dlouhodobá s archivními časovými razítky).</p>
-<h3 id="14-3-kvalifikovany-certifikat-qscd-kvalifikovana-pecet">14.3 Kvalifikovaný certifikát, QSCD, kvalifikovaná pečeť</h3>
+<h3 id="kvalifikovany-certifikat-kvalifikovany-prostredek-kvalifikovana-pecet">Kvalifikovaný certifikát, kvalifikovaný prostředek, kvalifikovaná pečeť</h3>
 <ul>
-<li><strong>Kvalifikovaný certifikát pro elektronický podpis</strong> – vydává se <strong>pouze fyzické osobě</strong>, a to <strong>kvalifikovaným poskytovatelem služeb vytvářejících důvěru</strong>, a splňuje požadavky přílohy I: údaj, že jde o kvalifikovaný certifikát (QCStatement), identifikace QTSP, jméno/pseudonym podepisující osoby, data pro ověření (veřejný klíč), doba platnosti, identifikační kód, zaručený podpis/pečeť QTSP, umístění služby pro zjištění stavu (CRL/OCSP)… Vydání vyžaduje <strong>ověření totožnosti</strong> – fyzickou přítomnost nebo rovnocennou záruku (např. eID s úrovní vysoká/značná). Čeští QTSP: <strong>PostSignum, I.CA, eIdentity</strong> (veřejně), dále Komerční banka a DIA (neveřejně).</li>
-<li><strong>Kvalifikovaný prostředek pro vytváření elektronických podpisů – QSCD</strong> (<em>qualified electronic signature creation device</em>) – certifikovaný hardware (čipová karta, USB token, HSM), který zajišťuje, že soukromý klíč je <strong>jedinečný</strong>, <strong>utajený</strong>, <strong>nelze ho odvodit ani vyexportovat</strong>, je chráněn proti padělání, použít ho může jen oprávněná podepisující osoba (PIN) a prostředek nemění podepisovaná data. Certifikovaný podle Common Criteria (ochranné profily EAL4+ EN 419211); seznam vede Komise. Od eIDAS existuje i <strong>vzdálený QSCD</strong> – klíč je v HSM poskytovatele, podepisující autorizuje podpis vzdáleně (cloudové podepisování, např. s 2FA) – nabývá na významu (peněženky eIDAS 2.0).</li>
-<li><strong>Elektronická pečeť</strong> (<em>electronic seal</em>) – jako podpis, ale pro <strong>právnickou osobu</strong> (organizaci) – zaručuje <strong>původ a integritu</strong> dokumentů (faktury, úřední rozhodnutí, automatizované výstupy z IS), aniž by podepisoval konkrétní člověk. Úrovně: pečeť, <strong>zaručená pečeť</strong>, <strong>kvalifikovaná elektronická pečeť</strong> = zaručená pečeť vytvořená <strong>kvalifikovaným prostředkem pro vytváření pečetí (QSCD)</strong> s <strong>kvalifikovaným certifikátem pro elektronickou pečeť</strong> → domněnka integrity a správnosti původu. V ČR: <em>uznávaná elektronická pečeť</em> pro orgány veřejné moci (např. dokumenty vydávané úřady, výstupy z datových schránek).</li>
-<li><strong>QWAC</strong> – kvalifikovaný certifikát pro autentizaci internetových stránek.</li>
+<li><strong>kvalifikovaný certifikát</strong> = vydává <strong>QTSP</strong>, <strong>jen fyzické osobě</strong>, po <strong>ověření totožnosti</strong> (osobně nebo silnou eID); obsahuje označení „kvalifikovaný“ (<strong>qcStatements</strong>), jméno, veřejný klíč, platnost, odkaz na CRL/OCSP<ul>
+<li>poznáte ho podle <strong>qcStatements</strong> a Certificate Policies odkazujících na nařízení EU (rozbor certifikátu z potvrzení o studiu na cvičení)<sup class="src"><a href="#zdroj-2" title="Cvičení">2</a></sup></li>
 </ul>
-<p><strong>Podpis vs. pečeť<sup class="src"><a href="#zdroj-1" title="Přednáška">1</a></sup>:</strong> technicky shodné; úrovně kvalifikovaná, uznávaná, zaručená, elektronická; certifikát obsahuje jméno organizace; pečeť ≈ fyzické razítko.</p>
+</li>
+<li><strong>QSCD</strong> (kvalifikovaný prostředek) = certifikovaný hardware (čipová karta, token, HSM):<ul>
+<li>soukromý klíč je <strong>jedinečný, utajený, nejde vyexportovat ani odvodit</strong></li>
+<li>použít ho může jen držitel (PIN); prostředek nemění podepisovaná data</li>
+<li><strong>vzdálený QSCD</strong> = klíč v HSM poskytovatele, podpis se schválí na dálku (cloudové podepisování)</li>
+</ul>
+</li>
+<li><strong>elektronická pečeť</strong> = „podpis“ <strong>právnické osoby</strong> =&gt; zaručuje <strong>původ a integritu</strong> (faktury, potvrzení o studiu, rozhodnutí úřadů)<ul>
+<li><strong>kvalifikovaná pečeť</strong> = zaručená pečeť + QSCD + kvalifikovaný certifikát pro pečeť</li>
+<li>technicky stejná jako podpis, jen certifikát obsahuje jméno organizace</li>
+</ul>
+</li>
+</ul>
 <table>
 <thead>
 <tr>
@@ -151,67 +131,65 @@
 </tr>
 </thead>
 <tbody><tr>
-<td>jen fyzické osoby</td>
-<td>jen právnické osoby</td>
+<td>fyzická osoba</td>
+<td>právnická osoba</td>
 </tr>
 <tr>
-<td>projev vůle</td>
-<td>vyjádření původu</td>
+<td><strong>projev vůle</strong></td>
+<td><strong>vyjádření původu</strong></td>
 </tr>
 <tr>
 <td>lze podepsat i cizí dokument</td>
-<td>pečetit jen vlastní dokument</td>
+<td>pečetí se jen vlastní dokument</td>
 </tr>
 <tr>
-<td>podepisuje se „ručně“</td>
-<td>pečetí se strojově</td>
+<td>„ručně“</td>
+<td>strojově, automaticky</td>
 </tr>
 </tbody></table>
-<p>Příklady na VŠE: potvrzení o studiu, potvrzení o zahájení správního řízení (přihláška), duplikát diplomu.</p>
-<h3 id="14-4-casova-razitka-elektronicke-casove-znacky-time-stamps">14.4 Časová razítka (<em>elektronické časové značky, time stamps</em>)</h3>
-<p><strong>Co to je:</strong> datová struktura podepsaná <strong>autoritou časových razítek (TSA)</strong>, která dokazuje, že <strong>určitá data existovala v určitém čase</strong> (a od té doby se nezměnila). Protokol <strong>RFC 3161 (TSP)</strong>:</p>
+<h3 id="casove-znacky-a-proc-se-pouzivaji">Časové značky a proč se používají</h3>
+<ul>
+<li><strong>časové razítko</strong> = data podepsaná <strong>autoritou časových razítek (TSA)</strong> =&gt; dokazuje, že <strong>data existovala v daném čase</strong> a od té doby se nezměnila</li>
+</ul>
+<p><strong>Jak funguje (RFC 3161)</strong></p>
 <ol>
-<li>Klient spočítá <strong>hash</strong> dokumentu (nebo podpisu) a pošle ho TSA (TSA dokument nikdy nevidí → důvěrnost).</li>
-<li>TSA připojí <strong>důvěryhodný čas</strong> (synchronizovaný s UTC, např. NTP/GPS, auditovaný), sériové číslo, politiku a <strong>podepíše</strong> to svým soukromým klíčem.</li>
-<li>Klient uloží <strong>token časového razítka</strong> spolu s dokumentem.</li>
+<li>klient spočítá <strong>hash</strong> dokumentu (nebo podpisu) a pošle ho TSA =&gt; TSA dokument <strong>nevidí</strong> (důvěrnost, velikost)</li>
+<li>TSA přidá <strong>důvěryhodný čas</strong> (synchronizovaný s UTC) a pořadové číslo =&gt; celek <strong>podepíše</strong> svým klíčem</li>
+<li>klient uloží razítko k dokumentu</li>
 </ol>
 <ul>
-<li><strong>Kvalifikované elektronické časové razítko</strong> – od QTSP; domněnka přesnosti data a času a integrity dat (čl. 41).</li>
+<li><strong>kvalifikované razítko</strong> (od QTSP) =&gt; právní domněnka přesnosti času a integrity</li>
 </ul>
-<p><strong>Příběh z přednášky:</strong> Alice pošle Bobovi pojistnou smlouvu, Bob čeká; nastane pojistná událost; Bob vrátí čas na počítači, podepíše a tvrdí, že podepsal před událostí. → <strong>TSA</strong> (nezávislá třetí strana) k otisku přidá časovou značku a pořadové číslo a celek podepíše.</p>
-<p><strong>Proč se používají / jaké problémy řeší:</strong></p>
-<ol>
-<li><strong>Prokázání, kdy byl podpis vytvořen</strong> – samotný podpis obsahuje jen čas z počítače podepisujícího (lze ho podvrhnout). Bez časového razítka nelze zjistit, zda byl dokument podepsán <strong>před vypršením nebo revokací certifikátu</strong>.</li>
-<li><strong>Platnost po vypršení/revokaci certifikátu</strong> – certifikát platí cca 1 rok; pokud je klíč později kompromitován a certifikát revokován, byl podpis vytvořen před kompromitací? Časové razítko dokazuje, že byl podepsán v době platnosti certifikátu → podpis zůstává ověřitelný (<strong>dlouhodobá validace</strong>, AdES-T/LT).</li>
-<li><strong>Stárnutí algoritmů / dlouhodobá archivace (<em>digitální kontinuita</em>)</strong> – algoritmy časem slábnou (SHA-1, RSA-1024). <strong>Opětovné razítkování</strong> (<em>re-timestamping</em>; archivní razítka, řetězená) silnějšími algoritmy dřív, než jsou ty staré prolomeny, udrží důkazní hodnotu po desetiletí (PAdES-LTA, ASiC-E s ERS – Evidence Record Syntax RFC 4998). České archivy / spisová služba to vyžadují (<em>převzetí, konverze, re-timestamping</em>).</li>
-<li><strong>Důkaz existence / priority</strong> – duševní vlastnictví, patenty, smlouvy (důkaz, že jste dokument měli v čase T), auditní logy, lhůty (podání nabídky do tendru), loterie, podepisování kódu (podepsaný software zůstává platný i po vypršení certifikátu pro podepisování kódu, je-li opatřen časovým razítkem).</li>
-<li><strong>Neodmítnutelnost</strong> – autor nemůže tvrdit, že dokument byl podepsán až poté, co nahlásil ztrátu klíče.</li>
-</ol>
+<p><strong>Jaké problémy řeší</strong></p>
 <ul>
-<li>Alternativy: ukotvení v blockchainu (OpenTimestamps), propojené razítkování (<em>linked timestamping</em>).</li>
+<li><strong>kdy byl podpis vytvořen</strong> =&gt; podpis nese jen čas z počítače podepisujícího =&gt; lze podvrhnout<ul>
+<li><strong>Příklad:</strong> Bob vrátí čas na počítači a tvrdí, že pojistnou smlouvu podepsal před pojistnou událostí<sup class="src"><a href="#zdroj-1" title="Přednáška">1</a></sup></li>
 </ul>
-<h3 id="14-5-digitalni-kontinuita-a-urovne-pades">14.5 Digitální kontinuita a úrovně PAdES<sup class="src"><a href="#zdroj-2" title="Přednáška 5">2</a></sup></h3>
+</li>
+<li><strong>platnost po vypršení nebo revokaci certifikátu</strong> =&gt; razítko dokáže, že podpis vznikl, <strong>když byl certifikát ještě platný</strong> =&gt; podpis zůstane ověřitelný</li>
+<li><strong>stárnutí algoritmů</strong> =&gt; opakované razítkování silnějším algoritmem dřív, než se starý prolomí =&gt; důkazní hodnota na desítky let (archivy, spisová služba)</li>
+<li><strong>důkaz existence / priority</strong> =&gt; duševní vlastnictví, termín podání nabídky, auditní logy; podepsaný software platí i po vypršení certifikátu</li>
+<li><strong>neodmítnutelnost</strong> =&gt; autor nemůže tvrdit, že podpis vznikl až po nahlášení ztráty klíče</li>
+</ul>
+<h3 id="digitalni-kontinuita-urovne-pades">Digitální kontinuita – úrovně PAdES</h3>
 <ul>
-<li><strong>Problém 1:</strong> PDF podepsané v červnu 2024 certifikátem platným do 30. 9. 2024; v listopadu chcete ověřit, zda nebyl certifikát revokován – CA ale po konci platnosti certifikát do CRL nedává. Řešení: validovat jinak (rozporuje podepsaný podpis? choval se podle dokumentu? svědek?), validační služba uchovávající CRL, nebo <strong>vložit CRL/OCSP z doby podpisu do podpisu</strong>.</li>
-<li><strong>Úrovně PAdES:</strong> <strong>B</strong> (basic) → <strong>T</strong> (+ časové razítko) → <strong>LT</strong> (+ certifikáty a CRL/OCSP; vše podepsáno včetně razítka) → <strong>LTA</strong> (LT + <strong>dokumentové časové razítko</strong>); stejně XAdES, JAdES (JSON). U více podpisů má každý vlastní razítko a revokační údaje, nakonec dokumentové razítko (pak už se nepodepisuje). Dokumentových razítek může být více (proti technologickému pokroku). Acrobat Reader vytváří B-B / B-T; doplněním ověřovacích informací a dokumentového razítka vznikne B-LTA.</li>
-<li><strong>Problém 3:</strong> konec platnosti kořenové CA, technologický pokrok (MD5 lze falšovat) → pravidelně přidávat razítka (nesmí vzniknout mezera); archiv garantující integritu (každý den podpis z předchozího podpisu a nových dokumentů); spisová služba (škola provozuje); obecný e-archiv (novinka eIDAS 2). <em>E-diplom za 20 let?</em> → požádat školu o duplikát.</li>
-<li><strong>Případová studie VŠE – přijímačky 2022:</strong> 5512 zapsaných, 3106 doložilo dokument elektronicky (2966 PDF, 140 ASiC-E), 406 odmítnuto (185 kvůli formátu jpeg/png/zip/rar/docx). Škola musí podpis validovat a uložit protokol – <strong>validator.eidas.cesnet.cz</strong> (knihovna DSS, REST API): <strong>PASSED 2617, INDETERMINATE 481, FAILED 6</strong>, chyba 2; průměr 11 s, max. 78 s. FAILED: HASH_FAILURE (dokument změněn), FORMAT_FAILURE (změna počtu stran). INDETERMINATE: SIGNED_DATA_NOT_FOUND; <strong>TRY_LATER 454</strong> (nelze získat revokaci, certifikát mezitím expiroval – podpisy úrovně B); CRYPTO_CONSTRAINTS_FAILURE_NO_POE (SHA-1); NO_CERTIFICATE_CHAIN_FOUND (self-signed / komerční); OUT_OF_BOUND_NOT_REVOKED. (ETSI TS 102 853.) <strong>Při validaci hned po nahrání by prošlo dalších 454</strong> → význam úrovní T/LT.</li>
+<li>problém<sup class="src"><a href="#zdroj-3" title="Přednáška 5">3</a></sup>: PDF podepsané v červnu certifikátem platným do září; v listopadu chci ověřit revokaci =&gt; <strong>CA po konci platnosti už o revokaci nic neříká</strong></li>
+<li>=&gt; <strong>vložit CRL/OCSP z doby podpisu do podpisu</strong> + razítko:<ul>
+<li><strong>B</strong> = jen podpis =&gt; <strong>T</strong> = + časové razítko =&gt; <strong>LT</strong> = + certifikáty a CRL/OCSP =&gt; <strong>LTA</strong> = + <strong>dokumentové (archivní) razítko</strong>, opakovaně přidávané</li>
+</ul>
+</li>
+<li><strong>přijímačky VŠE</strong><sup class="src"><a href="#zdroj-3" title="Přednáška 5">3</a></sup>: z elektronicky doložených dokumentů prošlo 2617, <strong>454 skončilo „TRY_LATER“</strong> =&gt; podpisy úrovně B, certifikát mezitím vypršel =&gt; revokaci už nešlo ověřit =&gt; <strong>při ověření hned po nahrání by prošly</strong> =&gt; smysl úrovní T/LT</li>
 </ul>
 <h3 id="osnova-odpovedi">Osnova odpovědi</h3>
-<p>eIDAS (910/2014, 2016, dva pilíře, QTSP, důvěryhodný seznam, 297/2016 Sb., peněženka eIDAS 2.0) → typy podpisů (prostý, zaručený – 4 požadavky, český uznávaný, kvalifikovaný = vlastnoruční) → kvalifikovaný certifikát (fyzická osoba, ověření totožnosti), QSCD (klíč nelze vyexportovat, certifikovaný, vzdálený), pečeť (právnická osoba) → časová razítka: co (RFC 3161 – hash do TSA), kvalifikovaná, řešené problémy (čas podpisu vs. vypršení/revokace, dlouhodobá platnost a re-timestamping, důkaz existence).</p>
+<p>eIDAS (910/2014, 2 pilíře, QTSP, důvěryhodný seznam, 297/2016 Sb.) → 4 typy podpisů + tabulka, 4 požadavky zaručeného, CESNET = zaručený → kvalifikovaný certifikát, QSCD, pečeť (tabulka podpis × pečeť) → časové razítko: RFC 3161 ve 3 krocích → problémy, které řeší → PAdES B/T/LT/LTA, přijímačky VŠE.</p>
 <h3 id="pravdepodobne-doplnujici-otazky">Pravděpodobné doplňující otázky</h3>
 <ul>
-<li><em>Rozdíl mezi podpisem a pečetí?</em> Fyzická vs. právnická osoba; pečeť = původ a integrita.</li>
-<li><em>Proč se TSA posílá jen hash?</em> Důvěrnost + velikost.</li>
-<li><em>Co se stane s podepsaným PDF po vypršení certifikátu?</em> Zůstává platné, pokud má časové razítko a vložené informace LTV.</li>
-<li><em>Jaký podpis vytvoříte certifikátem od CESNET?</em> Zaručený – nikdo ho nemusí automaticky uznat.</li>
-<li><em>Rozdíl mezi uznávaným a kvalifikovaným podpisem?</em> Uložení klíče – u kvalifikovaného na QSCD.</li>
-<li><em>Co je PAdES-LTA?</em> Podpis + razítko + validační data + dokumentové razítko.</li>
-<li><em>Proč na VŠE skončilo 454 podpisů jako TRY_LATER?</em> Podpisy úrovně B, certifikát mezitím vypršel → nelze ověřit revokaci.</li>
-<li><em>Kdo jsou čeští QTSP?</em> PostSignum, I.CA, eIdentity (+ KB, DIA neveřejně).</li>
-<li><em>Jak poznáte, že je podpis kvalifikovaný?</em> Certificate Policies odkazuje na nařízení EU a v certifikátu jsou <strong>qcStatements</strong> (cvičení – rozbor certifikátů z potvrzení o studiu, docx a PDF; nástroj lapo.it/asn1js).</li>
+<li><em>Podpis × pečeť?</em> Fyzická × právnická osoba; vůle × původ.</li>
+<li><em>Proč TSA dostane jen hash?</em> Důvěrnost a velikost.</li>
+<li><em>Co s podepsaným PDF po vypršení certifikátu?</em> Platí, má-li razítko a validační data (LT/LTA).</li>
+<li><em>Uznávaný × kvalifikovaný?</em> U kvalifikovaného je klíč na QSCD.</li>
+<li><em>Jak poznám kvalifikovaný podpis?</em> qcStatements v certifikátu.</li>
 </ul>
-<p><strong>Typy certifikátů podle cvičení:</strong> server – EKU TLS Web Server Authentication (+ volitelně Client), DNS jména v SAN, validace DV/OV/EV (OID 2.23.140.1.2.1 / 2.23.140.1.2.2 / 2.23.140.1.1), CT logy; S/MIME – Email Protection + e-mail v certifikátu; podepisování dokumentů – KU Digital Signature (podpis osoba / pečeť organizace); autentizační – TLS Web Client Authentication; root CA – Basic Constraints CA:TRUE, KU Certificate Sign + CRL Sign, self-signed; intermediate – totéž, podepsán jinou CA, odkazy na CRL/OCSP; Code/Driver Signing (klíč na HW); Time Stamping.</p>
 <p class="more-detail"><a href="../podrobne/otazky/14-eidas-a-elektronicke-podpisy-casove-znacky.html">📚 Chceš víc souvislostí? Podrobná verze této otázky →</a></p>
 
 <section class="sources" id="zdroje">
@@ -219,7 +197,8 @@
 <p>Čísla v textu odkazují na tento seznam. Přednášky a cvičení: <a href="https://4bis.vse.cz/" rel="noopener">4bis.vse.cz</a>.</p>
 <ol>
 <li id="zdroj-1">Přednáška</li>
-<li id="zdroj-2">Přednáška 5</li>
+<li id="zdroj-2">Cvičení</li>
+<li id="zdroj-3">Přednáška 5</li>
 </ol>
 </section>
 <nav class="pager"><a class="prev" href="13-certifikaty-infrastruktura-verejnych-klicu-pki.html"><small>← Předchozí</small>13. Certifikáty, infrastruktura veřejných klíčů (PKI)</a><a class="next" href="15-identita-a-identifikace.html"><small>Další →</small>15. Identita a identifikace</a></nav>
