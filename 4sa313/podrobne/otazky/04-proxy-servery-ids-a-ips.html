@@ -4,17 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>4. Proxy servery, IDS a IPS – 4SA313 (4BIS) – podrobně</title>
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../../assets/style.css">
 </head>
 <body>
 <header class="topbar">
-<a href="../../../index.html">Studijní hub</a> › <a href="../../index.html">4SA313</a> › <span>Podrobná verze</span> › <span>Otázka 4</span> · <a href="../pruvodce.html#otazka-4">v celém průvodci</a>
+<a href="../../../index.html">Studijní hub</a> › <a href="../../index.html">4SA313</a> › <span>Starší verze</span> › <span>Otázka 4</span> · <a href="../pruvodce.html#otazka-4">v celém průvodci</a>
 <span class="spacer"></span>
 <a class="btn fb" href="https://github.com/Lepirem/Study-Guide/issues/new?template=zpetna-vazba.yml&amp;title=%5B4.+Proxy+servery%2C+IDS+a+IPS+%E2%80%93+4SA313+%284BIS%29+%E2%80%93+podrobn%C4%9B%5D+&amp;stranka=https%3A%2F%2Flepirem.github.io%2FStudy-Guide%2F4sa313%2Fpodrobne%2Fotazky%2F04-proxy-servery-ids-a-ips.html" target="_blank" rel="noopener" title="Nahlásit chybu, navrhnout zlepšení nebo poslat materiál k revizi (otevře GitHub)">💬 Zpětná vazba</a>
 <button class="pdf" type="button" onclick="window.print()" title="Otevře tisk – jako tiskárnu zvolte „Uložit jako PDF“">⤓ Uložit jako PDF</button>
 </header>
 <main>
-<p class="archive-note">📚 <strong>Podrobná verze (archiv).</strong> Obsahuje víc detailů, než je ke zkoušce potřeba – slouží k dohledání souvislostí. Na přípravu použij <a href="../../otazky/04-proxy-servery-ids-a-ips.html">zkrácenou verzi</a>.</p>
+<p class="archive-note"><strong>Starší verze (archiv).</strong> Původní dlouhý text, který se už nedoplňuje a může se od aktuálního lišit. Na přípravu použij <a href="../../otazky/04-proxy-servery-ids-a-ips.html">aktuální verzi</a>.</p>
 <h2 id="otazka-4"><a class="toc-back" href="../../index.html#otazky" title="Zpět na seznam otázek">4. Proxy servery, IDS a IPS</a></h2>
 <blockquote>
 <p><em>Forwarding a reverse proxy servery. Rozdíl mezi proxy a NAT. IDS na síti a počítačích (HIDS), IPS. Jak pracuje antivirový program?</em></p>
@@ -163,7 +164,7 @@
 <li><strong>fail2ban:</strong> analyzuje logy a např. po <strong>5 neúspěšných pokusech za 10 minut zablokuje IP na 15 minut</strong> (úprava iptables/nftables). <em>Jail</em> = log + filtr (regulární výraz) + akce + parametry <code>maxretry</code>, <code>findtime</code>, <code>bantime</code>. Architektura: fail2ban-server, jaily, filtry, FailTicket → BanTicket → akce.</li>
 <li>NIDS: <strong>Zeek</strong> (dříve Bro; analýza provozu, skriptovatelný), <strong>Suricata</strong> (signatury, IPS), <strong>Snort</strong> (i ukládání provozu, aktivní detekce OS/portů), Sagan (anomálie z logů). Ukázkový stack (rocknsm.io): Stenographer + Docket (záznam paketů), Zeek, Suricata, FSF (analýza souborů), Kafka, Logstash, Elasticsearch, Kibana.</li>
 <li><strong>Reputace IP:</strong> skóre podle minulého chování; použití – blokování na firewallu, detekce spamu, vynucení MFA. Zdroje: VirusTotal, multirbl.valli.org, AbuseIPDB, blocklist.de (sbírá data z fail2ban), <strong>nerd.cesnet.cz</strong>.</li>
-<li><strong>VŠE:</strong> hraniční NGFW má IPS – denně 200–500 zdrojových IP a 20–40 typů útoků na vstupu, 2–10 podezřelých stanic na výstupu (botnety, hlavně eduroam a koleje); události se hlásí do nerd.cesnet.cz a AbuseIPDB (viz <a href="20-firewally-zero-trust-network.html">otázka 20</a>).</li>
+<li><strong>VŠE:</strong> hraniční NGFW má IPS – denně 200–500 zdrojových IP a 20–40 typů útoků na vstupu, 2–10 podezřelých stanic na výstupu (botnety, hlavně eduroam a koleje); události se hlásí do nerd.cesnet.cz a AbuseIPDB (viz <a href="../../otazky/20-firewally-zero-trust-network.html">otázka 20</a>).</li>
 </ul>
 <h3 id="4-4-jak-pracuje-antivirovy-program">4.4 Jak pracuje antivirový program?</h3>
 <ol>
@@ -193,7 +194,7 @@
 
 <section class="sources" id="zdroje">
 <h2>Zdroje</h2>
-<p>Čísla v textu odkazují na tento seznam. Přednášky a cvičení: <a href="https://4bis.vse.cz/" rel="noopener">4bis.vse.cz</a>.</p>
+<p>Čísla v textu odkazují na tento seznam. Přednášky: <a href="https://4bis.vse.cz/dokuwiki/doku.php/prednasky" rel="noopener">4bis.vse.cz</a>.</p>
 <ol>
 <li id="zdroj-1">Přednáška</li>
 <li id="zdroj-2">Přednáška – výčet</li>

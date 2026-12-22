@@ -7,6 +7,7 @@ Neoficiální studijní materiály ke zkouškám, publikované přes GitHub Page
 | Kód | Předmět | Složka |
 |---|---|---|
 | 4SA313 | Bezpečnost informačních systémů (4BIS) | [`4sa313/`](4sa313/) |
+| 3MI204 | Makroekonomie 1 (hodí se i na 5EN107 Základy makroekonomie) | [`3mi204/`](3mi204/) |
 
 ### 4SA313 – obsah
 

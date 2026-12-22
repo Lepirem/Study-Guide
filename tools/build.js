@@ -1,5 +1,5 @@
 // Generátor stránek studijního hubu: npm run build
-// Vstupy:  4sa313/src/pruvodce.md, 4sa313/src/priklady.md
+// Vstupy:  4sa313/src/pruvodce.md, 4sa313/src/priklady.md; předmět 3MI204 generuje tools/makro.js
 // Výstupy: 4sa313/pruvodce.html, 4sa313/priklady.html, 4sa313/otazky/*.html
 'use strict';
 const fs = require('fs');
@@ -34,7 +34,7 @@ function lastUpdated(paths) {
 // ---------- zdroje: [[P5]], [[C1]], [[P]], [[C]], [[P5: poznámka]], [[https://…]], [[libovolný text]] ----------
 // V textu se z nich stane malé horní číslo, seznam zdrojů je na konci stránky.
 const SRC_RE = /\[\[([^\[\]\n]+?)\]\]/g;
-const COURSE = 'https://4bis.vse.cz/';
+const COURSE = 'https://4bis.vse.cz/dokuwiki/doku.php/prednasky';
 function srcLabel(key) {
   let m = key.match(/^([PC])(\d*)\s*(?::\s*(.+))?$/);
   if (m) return esc((m[1] === 'P' ? 'Přednáška' : 'Cvičení') + (m[2] ? ' ' + m[2] : '') + (m[3] ? ' – ' + m[3] : ''));
@@ -53,7 +53,7 @@ function applySources(html, st) {
 }
 function sourcesHtml(st) {
   if (!st.list.length) return '';
-  return `\n<section class="sources" id="zdroje">\n<h2>Zdroje</h2>\n<p>Čísla v textu odkazují na tento seznam. Přednášky a cvičení: <a href="${COURSE}" rel="noopener">4bis.vse.cz</a>.</p>\n<ol>\n` +
+  return `\n<section class="sources" id="zdroje">\n<h2>Zdroje</h2>\n<p>Čísla v textu odkazují na tento seznam. Přednášky: <a href="${COURSE}" rel="noopener">4bis.vse.cz</a>.</p>\n<ol>\n` +
     st.list.map((k, i) => `<li id="zdroj-${i + 1}">${srcLabel(k)}</li>`).join('\n') + '\n</ol>\n</section>\n';
 }
 const stripSrc = s => String(s).replace(SRC_RE, '');
@@ -90,6 +90,11 @@ function makeMarked(opts) {
     return c ? `${base}-${c + 1}` : base;
   };
   const renderer = {
+    // ukázkové e-maily a přihlašovací port 8443 (jen s osobním certifikátem) nechceme jako odkazy
+    link(href, title, text) {
+      if (/^mailto:|:8443/.test(href)) return text;
+      return `<a href="${esc(href)}"${title ? ` title="${esc(title)}"` : ''}>${text}</a>`;
+    },
     heading(text, level, raw) {
       if (level === 2) {
         const sec = (opts.sections || []).find(s => s.title === raw.trim());
@@ -101,7 +106,14 @@ function makeMarked(opts) {
       return `<h${level} id="${id}">${text}</h${level}>\n`;
     }
   };
-  return new Marked({ gfm: true, renderer });
+  // značku zdroje [[…]] nechat beze změny, jinak by marked z adresy uvnitř udělal odkaz (i s koncovými závorkami)
+  const srcMark = {
+    name: 'srcMark', level: 'inline',
+    start: src => { const i = src.indexOf('[['); return i < 0 ? undefined : i; },
+    tokenizer(src) { const m = src.match(/^\[\[([^\[\]\n]+?)\]\]/); return m ? { type: 'srcMark', raw: m[0] } : undefined; },
+    renderer: t => esc(t.raw),
+  };
+  return new Marked({ gfm: true, renderer, extensions: [srcMark] });
 }
 
 // ---------- šablona ----------
@@ -123,7 +135,8 @@ function page({ title, depth, nav, body, desc, rel }) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
-${desc ? `<meta name="description" content="${esc(desc)}">\n` : ''}<link rel="stylesheet" href="${up}assets/style.css">
+${desc ? `<meta name="description" content="${esc(desc)}">\n` : ''}<link rel="icon" href="${up}assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="${up}assets/style.css">
 </head>
 <body>
 <header class="topbar">
@@ -195,10 +208,8 @@ function renderGuide(G, peer) {
   // relativní odkaz z této verze do druhé: z průvodce / ze stránky otázky
   const toPeer = peer && (v.detail ? { guide: '../', q: '../../' } : { guide: 'podrobne/', q: '../podrobne/' });
   const banner = (href) => v.detail
-    ? `<p class="archive-note">📚 <strong>Podrobná verze (archiv).</strong> Obsahuje víc detailů, než je ke zkoušce potřeba – slouží k dohledání souvislostí. Na přípravu použij <a href="${href}">zkrácenou verzi</a>.</p>\n`
+    ? `<p class="archive-note"><strong>Starší verze (archiv).</strong> Původní dlouhý text, který se už nedoplňuje a může se od aktuálního lišit. Na přípravu použij <a href="${href}">aktuální verzi</a>.</p>\n`
     : '';
-  const more = (href) => !v.detail && href
-    ? `<p class="more-detail"><a href="${href}">📚 Chceš víc souvislostí? Podrobná verze této otázky →</a></p>\n` : '';
 
   {
     let md = guideMd;
@@ -219,7 +230,7 @@ function renderGuide(G, peer) {
       title: v.detail ? '4SA313 (4BIS) – podrobný průvodce (archiv)' : '4SA313 (4BIS) – průvodce ke zkoušce',
       desc: 'Studijní průvodce k ústní zkoušce z předmětu 4SA313 Bezpečnost informačních systémů.',
       depth: P.guideDepth,
-      nav: `<a href="${'../'.repeat(P.guideDepth)}index.html">Studijní hub</a> › <a href="${P.subjFromGuide}">4SA313</a> › <span>${v.detail ? 'Podrobná verze' : 'Průvodce'}</span> · <a href="#obsah">Obsah</a>`,
+      nav: `<a href="${'../'.repeat(P.guideDepth)}index.html">Studijní hub</a> › <a href="${P.subjFromGuide}">4SA313</a> › <span>${v.detail ? 'Starší verze' : 'Průvodce'}</span> · <a href="#obsah">Obsah</a>`,
       body
     }));
   }
@@ -227,20 +238,27 @@ function renderGuide(G, peer) {
   const label = p => p.num ? `${p.num}. ${p.short}` : `Příloha ${p.letter}: ${p.short}`;
   pages.forEach((p, i) => {
     const prev = pages[i - 1], next = pages[i + 1];
-    const md = linkRefs(p.md, q => q.file, byNum);
-    const st = newSources();
     const pp = peer && peerOf(peer, p);
+    // přílohy archivu nemají nic navíc proti aktuální verzi → jen přesměrování
+    if (v.detail && p.letter && pp) {
+      const to = toPeer.q + 'otazky/' + pp.file;
+      write(path.join(ROOT, P.qRel(p.file)), `<!DOCTYPE html>\n<html lang="cs">\n<head>\n<meta charset="utf-8">\n<title>Přesunuto – ${esc(label(pp))}</title>\n<meta http-equiv="refresh" content="0; url=${to}">\n<link rel="canonical" href="${to}">\n</head>\n<body>\n<p>Aktuální verze: <a href="${to}">${esc(label(pp))}</a>.</p>\n</body>\n</html>\n`);
+      return;
+    }
+    // odkazy „otázka N“ vedou z archivu do aktuální verze
+    const md = linkRefs(p.md, q => v.detail && peer ? toPeer.q + 'otazky/' + (peerOf(peer, q) || q).file : q.file, byNum);
+    const st = newSources();
     const peerHref = pp && toPeer.q + 'otazky/' + pp.file;
     const body = (v.detail ? banner(peerHref || toPeer.q + 'index.html#otazky') : '') +
       applySources(makeMarked({ sections, h2Back: P.subjFromQ + '#otazky', h2BackTitle: 'Zpět na seznam otázek' }).parse(md), st) +
-      more(peerHref) + sourcesHtml(st) +
+      sourcesHtml(st) +
       `<nav class="pager">${prev ? `<a class="prev" href="${prev.file}"><small>← Předchozí</small>${esc(label(prev))}</a>` : ''}` +
       `${next ? `<a class="next" href="${next.file}"><small>Další →</small>${esc(label(next))}</a>` : ''}</nav>`;
     write(path.join(ROOT, P.qRel(p.file)), page({
       title: `${label(p)} – 4SA313 (4BIS)${v.detail ? ' – podrobně' : ''}`,
       rel: P.qRel(p.file),
       depth: P.qDepth,
-      nav: `<a href="${'../'.repeat(P.qDepth)}index.html">Studijní hub</a> › <a href="${P.subjFromQ}">4SA313</a> › ${v.detail ? '<span>Podrobná verze</span> › ' : ''}<span>${p.num ? 'Otázka ' + p.num : 'Příloha ' + p.letter}</span> · <a href="../pruvodce.html#${p.id}">v celém průvodci</a>`,
+      nav: `<a href="${'../'.repeat(P.qDepth)}index.html">Studijní hub</a> › <a href="${P.subjFromQ}">4SA313</a> › ${v.detail ? '<span>Starší verze</span> › ' : ''}<span>${p.num ? 'Otázka ' + p.num : 'Příloha ' + p.letter}</span> · <a href="../pruvodce.html#${p.id}">v celém průvodci</a>`,
       body
     }));
   });
@@ -278,7 +296,7 @@ const pages = MAIN.pages;
   <a class="card" href="otazky/B-tahak.html"><strong>📌 Tahák</strong>Čísla, roky, délky klíčů a porty na jednom místě – na poslední opakování.</a>
   <a class="card" href="otazky/A-nia.html"><strong>🔐 Přihlášení přes NIA</strong>Otázky k úkolu s Identitou občana a párováním účtu v InSIS.</a>
   <div class="card"><strong>🔗 Stránky předmětu</strong>Oficiální přednášky a cvičení na <a href="https://4bis.vse.cz/" rel="noopener">4bis.vse.cz</a>, <a href="https://4bis.vse.cz/dokuwiki/doku.php/zkouska" rel="noopener">otázky a pravidla zkoušky</a>.<span class="meta">externí odkazy</span></div>
-  <div class="card archive"><strong>📚 Podrobná verze (archiv)</strong>Původní rozsáhlý průvodce se všemi detaily, letopočty a souvislostmi. Na zkoušku není potřeba – hodí se, když ti ve zkrácené verzi něco chybí.<span class="meta"><a href="podrobne/pruvodce.html">celý podrobný průvodce</a> (cca 150 stran) · u každé otázky je odkaz „Podrobná verze této otázky“ dole</span></div>
+  <div class="card archive"><strong>Starší verze (archiv)</strong>Původní dlouhý průvodce, který se už nedoplňuje. Ke zkoušce stačí aktuální průvodce, sem se vyplatí jen něco dohledat.<span class="meta"><a href="podrobne/pruvodce.html">otevřít archiv</a> (cca 150 stran)</span></div>
 </div>
 
 <h2 id="otazky">Otázky ke zkoušce</h2>
@@ -299,12 +317,16 @@ ${qCards}
   }).replace(/<button class="pdf"[^\n]*\n/, ''));
 }
 
+// ---------- 4b) 3MI204 Makroekonomie 1 ----------
+const MAKRO_UPDATED = require('./makro.js')({ ROOT, REPO, VERSION_HTML, lastUpdated, slugify, esc, write, page, makeMarked, newSources, applySources, sourcesHtml, log: s => console.log(s) });
+
 // ---------- 5) hlavní stránka hubu: data aktualizace (ručně psaný index.html, značky <!--updated:…-->) ----------
 {
   const f = path.join(ROOT, 'index.html');
   let html = fs.readFileSync(f, 'utf8');
   html = html.replace(/<!--updated:4sa313-->[\s\S]*?<!--\/updated-->/, `<!--updated:4sa313-->${SUBJ_UPDATED}<!--/updated-->`)
-             .replace(/<!--updated:hub-->[\s\S]*?<!--\/updated-->/, `<!--updated:hub-->${lastUpdated(['4sa313/src', 'assets'])}<!--/updated-->`)
+             .replace(/<!--updated:3mi204-->[\s\S]*?<!--\/updated-->/, `<!--updated:3mi204-->${MAKRO_UPDATED}<!--/updated-->`)
+             .replace(/<!--updated:hub-->[\s\S]*?<!--\/updated-->/, `<!--updated:hub-->${lastUpdated(['4sa313/src', '3mi204/src', 'assets'])}<!--/updated-->`)
              .replace(/<!--version-->[\s\S]*?<!--\/version-->/, `<!--version-->${VERSION_HTML}<!--/version-->`);
   write(f, html);
 }

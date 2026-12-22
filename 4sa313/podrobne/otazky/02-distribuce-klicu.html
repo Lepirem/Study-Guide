@@ -4,17 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>2. Distribuce klíčů – 4SA313 (4BIS) – podrobně</title>
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../../assets/style.css">
 </head>
 <body>
 <header class="topbar">
-<a href="../../../index.html">Studijní hub</a> › <a href="../../index.html">4SA313</a> › <span>Podrobná verze</span> › <span>Otázka 2</span> · <a href="../pruvodce.html#otazka-2">v celém průvodci</a>
+<a href="../../../index.html">Studijní hub</a> › <a href="../../index.html">4SA313</a> › <span>Starší verze</span> › <span>Otázka 2</span> · <a href="../pruvodce.html#otazka-2">v celém průvodci</a>
 <span class="spacer"></span>
 <a class="btn fb" href="https://github.com/Lepirem/Study-Guide/issues/new?template=zpetna-vazba.yml&amp;title=%5B2.+Distribuce+kl%C3%AD%C4%8D%C5%AF+%E2%80%93+4SA313+%284BIS%29+%E2%80%93+podrobn%C4%9B%5D+&amp;stranka=https%3A%2F%2Flepirem.github.io%2FStudy-Guide%2F4sa313%2Fpodrobne%2Fotazky%2F02-distribuce-klicu.html" target="_blank" rel="noopener" title="Nahlásit chybu, navrhnout zlepšení nebo poslat materiál k revizi (otevře GitHub)">💬 Zpětná vazba</a>
 <button class="pdf" type="button" onclick="window.print()" title="Otevře tisk – jako tiskárnu zvolte „Uložit jako PDF“">⤓ Uložit jako PDF</button>
 </header>
 <main>
-<p class="archive-note">📚 <strong>Podrobná verze (archiv).</strong> Obsahuje víc detailů, než je ke zkoušce potřeba – slouží k dohledání souvislostí. Na přípravu použij <a href="../../otazky/02-distribuce-klicu.html">zkrácenou verzi</a>.</p>
+<p class="archive-note"><strong>Starší verze (archiv).</strong> Původní dlouhý text, který se už nedoplňuje a může se od aktuálního lišit. Na přípravu použij <a href="../../otazky/02-distribuce-klicu.html">aktuální verzi</a>.</p>
 <h2 id="otazka-2"><a class="toc-back" href="../../index.html#otazky" title="Zpět na seznam otázek">2. Distribuce klíčů</a></h2>
 <blockquote>
 <p><em>Distribuce klíčů pro symetrickou kryptografii – hybridní šifrování, dopředná bezpečnost (forward secrecy), výměna klíčů (domlouvání klíčů, key exchange). Distribuce veřejných klíčů. Problém distribuce veřejných klíčů, modely důvěry.</em></p>
@@ -88,7 +89,7 @@
 <li><strong>S/MIME:</strong> Mallory si založí soukromou CA, vydá certifikát s <code>alice@example.com</code>, upraví e-mail a podepíše ho. Jednodušší varianta: pošle e-mail bez podpisu – Bob si nemůže nastavit „vše od Alice musí být podepsané“ a Alice nemůže nikde zveřejnit, že podepisuje vše.</li>
 <li><strong>HTTPS:</strong> MitM (podvržená brána, DNS, falešná Wi-Fi) + vlastní CA a certifikát pro <code>insis.vse.cz</code> – podpisy sedí, ale prohlížeč CA nezná → varování; downgrade na HTTP dnes většinou nefunguje (HSTS); platný certifikát pro jiné jméno; obrana CT logy.</li>
 <li><strong>SSH:</strong> podvržený DNS / provoz přes útočníka → útočník pošle svůj veřejný klíč → klient zobrazí upozornění („kolik % studentů potvrdí nový klíč pro bis.vse.cz?“).</li>
-<li><strong>PGP:</strong> útočník nahraje na keyserver klíč se jménem „Luboš Pavlíček <a href="mailto:pavlicek@vse.cz">pavlicek@vse.cz</a>“ a podepíše e-mail s podvrženým odesílatelem.</li>
+<li><strong>PGP:</strong> útočník nahraje na keyserver klíč se jménem „Luboš Pavlíček pavlicek@vse.cz“ a podepíše e-mail s podvrženým odesílatelem.</li>
 </ol>
 <p>Způsoby distribuce: osobní předání, ověření otisku (<em>fingerprint</em>) jiným kanálem (telefon, vizitka, QR kód), keyservery (keys.openpgp.org, vlastní keyserver předmětu), DNS (DANE/TLSA, SSHFP, OPENPGPKEY), WKD (Web Key Directory), certifikáty.</p>
 <h3 id="2-6-modely-duvery-trust-models">2.6 Modely důvěry (<em>trust models</em>)</h3>
@@ -118,12 +119,12 @@
 <li><em>Splňuje hybridní šifrování (PGP) dopřednou bezpečnost?</em> Ne.</li>
 <li><em>Jaký je rozdíl mezi trust a validity v PGP?</em> Viz 2.6.</li>
 <li><em>Jak se do PGP klíče podepsaného jinými dá podvrhnout nová e-mailová adresa?</em> Přidá se nové uid – to ale podepsané není.</li>
-<li><em>Zašifruji e-mail PGP pro <a href="mailto:abc@vse.cz">abc@vse.cz</a>, příjemce si ho přepošle na gmail – půjde dešifrovat?</em> Ano, šifruje se pro klíč, ne pro adresu.</li>
+<li><em>Zašifruji e-mail PGP pro abc@vse.cz, příjemce si ho přepošle na gmail – půjde dešifrovat?</em> Ano, šifruje se pro klíč, ne pro adresu.</li>
 </ul>
 
 <section class="sources" id="zdroje">
 <h2>Zdroje</h2>
-<p>Čísla v textu odkazují na tento seznam. Přednášky a cvičení: <a href="https://4bis.vse.cz/" rel="noopener">4bis.vse.cz</a>.</p>
+<p>Čísla v textu odkazují na tento seznam. Přednášky: <a href="https://4bis.vse.cz/dokuwiki/doku.php/prednasky" rel="noopener">4bis.vse.cz</a>.</p>
 <ol>
 <li id="zdroj-1">Přednáška 4</li>
 <li id="zdroj-2">Přednáška – definice</li>

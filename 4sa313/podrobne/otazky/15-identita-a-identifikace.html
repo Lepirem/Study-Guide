@@ -4,17 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>15. Identita a identifikace – 4SA313 (4BIS) – podrobně</title>
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../../assets/style.css">
 </head>
 <body>
 <header class="topbar">
-<a href="../../../index.html">Studijní hub</a> › <a href="../../index.html">4SA313</a> › <span>Podrobná verze</span> › <span>Otázka 15</span> · <a href="../pruvodce.html#otazka-15">v celém průvodci</a>
+<a href="../../../index.html">Studijní hub</a> › <a href="../../index.html">4SA313</a> › <span>Starší verze</span> › <span>Otázka 15</span> · <a href="../pruvodce.html#otazka-15">v celém průvodci</a>
 <span class="spacer"></span>
 <a class="btn fb" href="https://github.com/Lepirem/Study-Guide/issues/new?template=zpetna-vazba.yml&amp;title=%5B15.+Identita+a+identifikace+%E2%80%93+4SA313+%284BIS%29+%E2%80%93+podrobn%C4%9B%5D+&amp;stranka=https%3A%2F%2Flepirem.github.io%2FStudy-Guide%2F4sa313%2Fpodrobne%2Fotazky%2F15-identita-a-identifikace.html" target="_blank" rel="noopener" title="Nahlásit chybu, navrhnout zlepšení nebo poslat materiál k revizi (otevře GitHub)">💬 Zpětná vazba</a>
 <button class="pdf" type="button" onclick="window.print()" title="Otevře tisk – jako tiskárnu zvolte „Uložit jako PDF“">⤓ Uložit jako PDF</button>
 </header>
 <main>
-<p class="archive-note">📚 <strong>Podrobná verze (archiv).</strong> Obsahuje víc detailů, než je ke zkoušce potřeba – slouží k dohledání souvislostí. Na přípravu použij <a href="../../otazky/15-identita-a-identifikace.html">zkrácenou verzi</a>.</p>
+<p class="archive-note"><strong>Starší verze (archiv).</strong> Původní dlouhý text, který se už nedoplňuje a může se od aktuálního lišit. Na přípravu použij <a href="../../otazky/15-identita-a-identifikace.html">aktuální verzi</a>.</p>
 <h2 id="otazka-15"><a class="toc-back" href="../../index.html#otazky" title="Zpět na seznam otázek">15. Identita a identifikace</a></h2>
 <blockquote>
 <p><em>Fyzická a elektronická identita. Identifikátory, verifikátory a autentizace. Přiřazení identity (identifikátoru a verifikátoru), ztotožnění identit. Úrovně elektronických identit dle eIDAS.</em></p>
@@ -51,7 +52,7 @@
 <li><strong>Identifikátor</strong> – hodnota <strong>jedinečná v daném kontextu (jmenném prostoru)</strong>, která identitu označuje: uživatelské jméno, e-mail, číslo studenta, rodné číslo, číslo karty, sériové číslo/DN certifikátu, IP/MAC adresa (u zařízení), <code>sub</code> v OIDC, BSI v NIA. Identifikátory <strong>nejsou tajné</strong> (často jsou veřejné). Vlastnosti: jedinečnost, trvalost (nemění se – problémy se změnou e-mailu/jména), může být <strong>významový</strong> (rodné číslo kóduje datum narození a pohlaví → problém se soukromím) nebo <strong>bezvýznamový</strong> (náhodná ID; český eGovernment používá <strong>BSI/AIFO – agendový identifikátor fyzické osoby</strong>, který je pro každou agendu jiný, takže registry nelze snadno propojit).</li>
 <li><strong>Verifikátor / autentizátor</strong> (<em>verifier, authenticator</em>; autentizační údaj/prostředek) – důkaz, kterým se tvrzená identita <strong>prokazuje</strong>: něco, co <strong>znáte</strong> (heslo, PIN), <strong>máte</strong> (token, čipová karta, telefon s TOTP aplikací, soukromý klíč), <strong>jste</strong> (biometrie). Na straně serveru je „verifikátorem“ uložený údaj, se kterým se porovnává (hash hesla, veřejný klíč, sdílené tajemství TOTP, biometrická šablona).</li>
 <li><strong>Autentizace</strong> – proces <strong>ověření</strong>, že subjekt je tím, za koho se vydává (ověření dvojice identifikátor–verifikátor). Výsledek: autentizovaná identita (s určitou <strong>úrovní záruky</strong>).</li>
-<li>Následuje <strong>autorizace</strong> (<a href="18-autorizace-modely-pristupu-acl.html">otázka 18</a>) – co smí autentizovaný subjekt dělat.</li>
+<li>Následuje <strong>autorizace</strong> (<a href="../../otazky/18-autorizace-modely-pristupu-acl.html">otázka 18</a>) – co smí autentizovaný subjekt dělat.</li>
 <li>Pořadí: <strong>identifikace → autentizace → autorizace → odpovědnost (audit/logování)</strong> (IAAA).</li>
 <li><strong>Definice přednášky:</strong> <em>Identifikace</em> = akt/proces, kdy entita předloží systému identifikátor, na jehož základě ji systém rozezná a odliší od jiných. <em>Autentizace</em> = provedení testů umožňujících systému rozpoznání a potvrzení entity. <em>Autorizace</em> = udělení práv/přístupu podle přístupových práv. <em>Accountability</em> = odpovědnost entity za činnosti; zajišťuje ji auditování (záznamy). Předpoklad identifikace: někdo musel identifikátor přiřadit.</li>
 <li>Otázky lektora: <em>Mobil v Wi-Fi – identifikuje se osoba, nebo zařízení? Musí po identifikaci vždy proběhnout autentizace? Je klíč od bytu autentizace?</em> (Klíč = verifikátor bez identifikace – prokazuje oprávnění, ne identitu.)</li>
@@ -114,7 +115,7 @@
 
 <section class="sources" id="zdroje">
 <h2>Zdroje</h2>
-<p>Čísla v textu odkazují na tento seznam. Přednášky a cvičení: <a href="https://4bis.vse.cz/" rel="noopener">4bis.vse.cz</a>.</p>
+<p>Čísla v textu odkazují na tento seznam. Přednášky: <a href="https://4bis.vse.cz/dokuwiki/doku.php/prednasky" rel="noopener">4bis.vse.cz</a>.</p>
 <ol>
 <li id="zdroj-1">Přednáška</li>
 <li id="zdroj-2">Přednáška 6</li>

@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>2. Distribuce klíčů – 4SA313 (4BIS)</title>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../assets/style.css">
 </head>
 <body>
@@ -141,7 +142,7 @@
 <li><strong>validity</strong> = klíč opravdu patří uvedené osobě</li>
 <li>klíč je platný =&gt; podepsal jsem ho sám, nebo ho podepsal <strong>1 plně</strong> nebo <strong>≥ 3 částečně</strong> důvěryhodné klíče (cesta max. 5 kroků)</li>
 <li><strong>ověření klíče při setkání:</strong> otisk na štítku =&gt; kontrola dokladu =&gt; doma porovnat klíč se štítkem =&gt; podepsat =&gt; podpis <strong>zašifrovat Bobovým klíčem</strong> a poslat na e-mail z klíče =&gt; Bob tím prokáže e-mail i soukromý klíč</li>
-<li>podpis platí pro konkrétní <strong>uid</strong> =&gt; nově přidaná adresa (<a href="mailto:president@whitehouse.gov">president@whitehouse.gov</a>) podepsaná není</li>
+<li>podpis platí pro konkrétní <strong>uid</strong> =&gt; nově přidaná adresa (president@whitehouse.gov) podepsaná není</li>
 </ul>
 <h3 id="osnova-odpovedi">Osnova odpovědi</h3>
 <p>Problém n² a bezpečný kanál → KDC (ticket) → hybridní šifrování (4 kroky, chybí FS a ověření odesílatele) → přenos × domlouvání → DH (vzorec, MitM, podpis) → dopředná bezpečnost (efemérní klíče, TLS 1.3) → autenticita veřejného klíče (příklady útoků) → TOFU, PKI, WoT (trust × validity).</p>
@@ -152,11 +153,10 @@
 <li><em>Má PGP dopřednou bezpečnost?</em> Ne.</li>
 <li><em>Rozdíl trust × validity?</em> Viz výše.</li>
 </ul>
-<p class="more-detail"><a href="../podrobne/otazky/02-distribuce-klicu.html">📚 Chceš víc souvislostí? Podrobná verze této otázky →</a></p>
 
 <section class="sources" id="zdroje">
 <h2>Zdroje</h2>
-<p>Čísla v textu odkazují na tento seznam. Přednášky a cvičení: <a href="https://4bis.vse.cz/" rel="noopener">4bis.vse.cz</a>.</p>
+<p>Čísla v textu odkazují na tento seznam. Přednášky: <a href="https://4bis.vse.cz/dokuwiki/doku.php/prednasky" rel="noopener">4bis.vse.cz</a>.</p>
 <ol>
 <li id="zdroj-1">Přednáška 4</li>
 <li id="zdroj-2">Cvičení 10</li>

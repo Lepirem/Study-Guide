@@ -5,7 +5,7 @@
 
 > **Upozornění:** jde o neoficiální studijní materiál sestavený studentem, nikoli vyučujícími. Může obsahovat chyby nebo zastaralé informace – v případě rozporu mají vždy přednost přednášky a oficiální materiály předmětu.
 
-**Jak tento materiál používat:** každá otázka má (1) oficiální znění, (2) jeden oddíl pro každou část znění, (3) krátkou „osnovu odpovědi“ na 15 minut přípravy a (4) pravděpodobné doplňující otázky. Otázka má nejvýš 3 strany. Zápis: **pojem** = definice, `=>` = důsledek / další krok. Podrobnější verzi najdete v archivu (poslední karta na stránce předmětu).
+**Jak tento materiál používat:** každá otázka má (1) oficiální znění, (2) jeden oddíl pro každou část znění, (3) krátkou „osnovu odpovědi“ na 15 minut přípravy a (4) pravděpodobné doplňující otázky. Otázka má nejvýš 3 strany. Zápis: **pojem** = definice, `=>` = důsledek / další krok. Starší, delší verze je v archivu (poslední karta na stránce předmětu).
 
 **Orientace:** na začátku každé otázky je rozbalovací blok **Vysvětlivky** s pojmy, které jdou nad rámec zkoušky. Malá čísla v textu (např.¹) odkazují na **Zdroje** na konci stránky. Kliknutím na nadpis otázky se vrátíte na obsah. Výpočty ze cvičení najdete na stránce **Řešené příklady ze cvičení**. Chybu nebo návrh nahlásíte tlačítkem **💬 Zpětná vazba** nahoře.
 

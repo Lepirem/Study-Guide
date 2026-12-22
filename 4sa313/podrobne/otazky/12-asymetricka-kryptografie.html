@@ -4,17 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>12. Asymetrická kryptografie – 4SA313 (4BIS) – podrobně</title>
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../../assets/style.css">
 </head>
 <body>
 <header class="topbar">
-<a href="../../../index.html">Studijní hub</a> › <a href="../../index.html">4SA313</a> › <span>Podrobná verze</span> › <span>Otázka 12</span> · <a href="../pruvodce.html#otazka-12">v celém průvodci</a>
+<a href="../../../index.html">Studijní hub</a> › <a href="../../index.html">4SA313</a> › <span>Starší verze</span> › <span>Otázka 12</span> · <a href="../pruvodce.html#otazka-12">v celém průvodci</a>
 <span class="spacer"></span>
 <a class="btn fb" href="https://github.com/Lepirem/Study-Guide/issues/new?template=zpetna-vazba.yml&amp;title=%5B12.+Asymetrick%C3%A1+kryptografie+%E2%80%93+4SA313+%284BIS%29+%E2%80%93+podrobn%C4%9B%5D+&amp;stranka=https%3A%2F%2Flepirem.github.io%2FStudy-Guide%2F4sa313%2Fpodrobne%2Fotazky%2F12-asymetricka-kryptografie.html" target="_blank" rel="noopener" title="Nahlásit chybu, navrhnout zlepšení nebo poslat materiál k revizi (otevře GitHub)">💬 Zpětná vazba</a>
 <button class="pdf" type="button" onclick="window.print()" title="Otevře tisk – jako tiskárnu zvolte „Uložit jako PDF“">⤓ Uložit jako PDF</button>
 </header>
 <main>
-<p class="archive-note">📚 <strong>Podrobná verze (archiv).</strong> Obsahuje víc detailů, než je ke zkoušce potřeba – slouží k dohledání souvislostí. Na přípravu použij <a href="../../otazky/12-asymetricka-kryptografie.html">zkrácenou verzi</a>.</p>
+<p class="archive-note"><strong>Starší verze (archiv).</strong> Původní dlouhý text, který se už nedoplňuje a může se od aktuálního lišit. Na přípravu použij <a href="../../otazky/12-asymetricka-kryptografie.html">aktuální verzi</a>.</p>
 <h2 id="otazka-12"><a class="toc-back" href="../../index.html#otazky" title="Zpět na seznam otázek">12. Asymetrická kryptografie</a></h2>
 <blockquote>
 <p><em>Matematické problémy: faktorizace velkých čísel, diskrétní logaritmus, diskrétní logaritmus nad eliptickými křivkami. Základní užití asymetrické kryptografie: šifrování, digitální podpisy (včetně autentizace), výměna klíčů. Používané algoritmy a délky klíčů. Síla zabezpečení (security strength).</em></p>
@@ -154,7 +155,7 @@
 <li><strong>Počet operací (jako mocnina dvou) potřebný k prolomení algoritmu nejlepším známým útokem</strong>: „síla zabezpečení <em>n</em> bitů“ = cca <strong>2ⁿ</strong> operací. Definováno v NIST SP 800-57.</li>
 <li>U ideální symetrické šifry je síla = délka klíče (hrubá síla přes 2ᵏ klíčů). U asymetrických je kvůli struktuře mnohem nižší než délka klíče (faktorizace je subexponenciální) → RSA 3072 ≈ 128 bitů. U ECC ≈ polovina velikosti klíče (Pollardova rho, √). U hashů: kolize n/2, vzor n.</li>
 <li><strong>Systém je jen tak silný jako jeho nejslabší součást</strong>: relační klíč AES-256 vyměněný pomocí RSA-2048 → celkem cca 112 bitů. Volte součásti odpovídající síly (např. sada TLS s X25519 + AES-128-GCM + SHA-256 = 128 bitů).</li>
-<li>Síla závisí i na <strong>entropii klíčů</strong> (256bitový klíč odvozený ze 6znakového hesla má cca 30 bitů bezpečnosti!) – <a href="16-hesla.html">otázka 16</a> / entropie hesel, zxcvbn.</li>
+<li>Síla závisí i na <strong>entropii klíčů</strong> (256bitový klíč odvozený ze 6znakového hesla má cca 30 bitů bezpečnosti!) – <a href="../../otazky/16-hesla.html">otázka 16</a> / entropie hesel, zxcvbn.</li>
 <li>Pro představu: 2¹²⁸ operací je daleko za hranicí jakéhokoli proveditelného výpočtu (i se všemi počítači na Zemi po dobu stáří vesmíru); 2⁸⁰ je na hranici možností států (bitcoinová síť ≈ 2⁹⁵ hashů ročně).</li>
 <li>Zvažte také <strong>dobu, po kterou musí být data chráněna</strong> (data, která musí zůstat chráněná do roku 2040, by měla už dnes používat 128+ bitů a PQC).</li>
 </ul>
@@ -174,7 +175,7 @@
 
 <section class="sources" id="zdroje">
 <h2>Zdroje</h2>
-<p>Čísla v textu odkazují na tento seznam. Přednášky a cvičení: <a href="https://4bis.vse.cz/" rel="noopener">4bis.vse.cz</a>.</p>
+<p>Čísla v textu odkazují na tento seznam. Přednášky: <a href="https://4bis.vse.cz/dokuwiki/doku.php/prednasky" rel="noopener">4bis.vse.cz</a>.</p>
 <ol>
 <li id="zdroj-1">Přednáška</li>
 <li id="zdroj-2">Přednáška – odhad 2020</li>

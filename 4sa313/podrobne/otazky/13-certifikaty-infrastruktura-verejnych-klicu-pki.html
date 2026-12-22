@@ -4,17 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>13. Certifikáty, infrastruktura veřejných klíčů (PKI) – 4SA313 (4BIS) – podrobně</title>
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../../assets/style.css">
 </head>
 <body>
 <header class="topbar">
-<a href="../../../index.html">Studijní hub</a> › <a href="../../index.html">4SA313</a> › <span>Podrobná verze</span> › <span>Otázka 13</span> · <a href="../pruvodce.html#otazka-13">v celém průvodci</a>
+<a href="../../../index.html">Studijní hub</a> › <a href="../../index.html">4SA313</a> › <span>Starší verze</span> › <span>Otázka 13</span> · <a href="../pruvodce.html#otazka-13">v celém průvodci</a>
 <span class="spacer"></span>
 <a class="btn fb" href="https://github.com/Lepirem/Study-Guide/issues/new?template=zpetna-vazba.yml&amp;title=%5B13.+Certifik%C3%A1ty%2C+infrastruktura+ve%C5%99ejn%C3%BDch+kl%C3%AD%C4%8D%C5%AF+%28PKI%29+%E2%80%93+4SA313+%284BIS%29+%E2%80%93+podrobn%C4%9B%5D+&amp;stranka=https%3A%2F%2Flepirem.github.io%2FStudy-Guide%2F4sa313%2Fpodrobne%2Fotazky%2F13-certifikaty-infrastruktura-verejnych-klicu-pki.html" target="_blank" rel="noopener" title="Nahlásit chybu, navrhnout zlepšení nebo poslat materiál k revizi (otevře GitHub)">💬 Zpětná vazba</a>
 <button class="pdf" type="button" onclick="window.print()" title="Otevře tisk – jako tiskárnu zvolte „Uložit jako PDF“">⤓ Uložit jako PDF</button>
 </header>
 <main>
-<p class="archive-note">📚 <strong>Podrobná verze (archiv).</strong> Obsahuje víc detailů, než je ke zkoušce potřeba – slouží k dohledání souvislostí. Na přípravu použij <a href="../../otazky/13-certifikaty-infrastruktura-verejnych-klicu-pki.html">zkrácenou verzi</a>.</p>
+<p class="archive-note"><strong>Starší verze (archiv).</strong> Původní dlouhý text, který se už nedoplňuje a může se od aktuálního lišit. Na přípravu použij <a href="../../otazky/13-certifikaty-infrastruktura-verejnych-klicu-pki.html">aktuální verzi</a>.</p>
 <h2 id="otazka-13"><a class="toc-back" href="../../index.html#otazky" title="Zpět na seznam otázek">13. Certifikáty, infrastruktura veřejných klíčů (PKI)</a></h2>
 <blockquote>
 <p><em>Struktura certifikátu. Vydávání certifikátu (servery, osoby), revokování certifikátu. Ověřování platnosti certifikátů, důvěryhodné certifikační autority.</em></p>
@@ -38,7 +39,7 @@
 
 <h3 id="13-1-co-je-certifikat">13.1 Co je certifikát</h3>
 <ul>
-<li><strong>Certifikát veřejného klíče</strong> = datová struktura <strong>svazující veřejný klíč s identitou</strong> (doménové jméno, osoba, organizace), <strong>digitálně podepsaná certifikační autoritou (CA)</strong>. Řeší problém distribuce/autenticity veřejných klíčů (<a href="02-distribuce-klicu.html">otázka 2</a>) – důvěřujete CA a CA ručí za klíč.</li>
+<li><strong>Certifikát veřejného klíče</strong> = datová struktura <strong>svazující veřejný klíč s identitou</strong> (doménové jméno, osoba, organizace), <strong>digitálně podepsaná certifikační autoritou (CA)</strong>. Řeší problém distribuce/autenticity veřejných klíčů (<a href="../../otazky/02-distribuce-klicu.html">otázka 2</a>) – důvěřujete CA a CA ručí za klíč.</li>
 <li>Standard: <strong>X.509 v3</strong> (ITU-T, profil pro internet v <strong>RFC 5280</strong>), kódovaný v <strong>ASN.1 / DER</strong> (binárně) nebo <strong>PEM</strong> (Base64 mezi <code>-----BEGIN CERTIFICATE-----</code>). Kontejnery: PKCS#12 (.pfx/.p12 – certifikát + soukromý klíč, chráněno heslem), PKCS#7 (.p7b – řetězec).</li>
 <li>Certifikát je <strong>veřejný</strong>; <strong>soukromý klíč v certifikátu nikdy není</strong>.</li>
 <li><strong>Formáty souborů<sup class="src"><a href="#zdroj-1" title="Cvičení">1</a></sup>:</strong> <strong>DER</strong> – binární ASN.1 (.cer/.der); <strong>PEM</strong> – Base64 DER s hlavičkami <code>-----BEGIN …-----</code> (certifikát, klíč, CSR); <strong>PKCS#7</strong> (.p7b) – kontejner pro certifikáty/řetězec bez klíče; <strong>PKCS#8</strong> – formát soukromého klíče (volitelně šifrovaný heslem); <strong>PKCS#12</strong> (.p12/.pfx) – certifikát + soukromý klíč (+ řetězec), chráněný heslem – pro přenos/import do prohlížeče.</li>
@@ -105,7 +106,7 @@
 <ul>
 <li>Identita se ověřuje <strong>osobně</strong> s doklady u RA (nebo vzdáleně pomocí silné eID – bankovní identita / NIA).</li>
 <li>Použití: podepisování/šifrování e-mailů (<strong>S/MIME</strong>), podepisování dokumentů (PDF, eIDAS), autentizace klienta (klientské TLS certifikáty – přihlášení certifikátem na 4bis.vse.cz:8443 v rámci předmětu), čipové karty / eObčanka.</li>
-<li>České kvalifikované CA: <strong>PostSignum (Česká pošta), I.CA (První certifikační autorita), eIdentity</strong>; <strong>kvalifikované certifikáty</strong> na <strong>QSCD</strong> pro kvalifikované podpisy (<a href="14-eidas-a-elektronicke-podpisy-casove-znacky.html">otázka 14</a>).</li>
+<li>České kvalifikované CA: <strong>PostSignum (Česká pošta), I.CA (První certifikační autorita), eIdentity</strong>; <strong>kvalifikované certifikáty</strong> na <strong>QSCD</strong> pro kvalifikované podpisy (<a href="../../otazky/14-eidas-a-elektronicke-podpisy-casove-znacky.html">otázka 14</a>).</li>
 <li>Generování klíčů přímo na čipové kartě/tokenu, aby soukromý klíč nešel exportovat.</li>
 </ul>
 <h3 id="13-5-revokace-zneplatneni">13.5 Revokace (<em>zneplatnění</em>)</h3>
@@ -114,7 +115,7 @@
 <li><strong>CRL – Certificate Revocation List</strong> – seznam <strong>sériových čísel</strong> revokovaných certifikátů + datum revokace + důvod, <strong>podepsaný CA</strong>, zveřejňovaný pravidelně (nextUpdate). Nevýhody: velké soubory, zpoždění mezi revokací a zveřejněním, klienti je musí stahovat. Delta CRL. Prohlížeče používají agregované seznamy (<strong>CRLite</strong> ve Firefoxu, CRLSets v Chrome).</li>
 <li><strong>OCSP – Online Certificate Status Protocol</strong> (RFC 6960) – klient se ptá OCSP respondéru CA na jeden certifikát; odpověď <em>good/revoked/unknown</em>, podepsaná. Nevýhody: <strong>soukromí</strong> (CA se dozví, které weby navštěvujete), latence, dostupnost – prohlížeče dělají <strong>soft-fail</strong> (když odpověď nepřijde, certifikát přijmou) → útočník, který OCSP zablokuje, ochranu obejde.</li>
 <li><strong>OCSP stapling</strong> – <strong>server</strong> pravidelně stahuje podepsanou OCSP odpověď a posílá ji v TLS handshaku → žádný únik soukromí, rychlejší. Rozšíření <strong>Must-Staple</strong>.</li>
-<li><strong>Postup revokace<sup class="src"><a href="#zdroj-2" title="Přednáška">2</a></sup>:</strong> co když je soukromý klíč zcizen nebo certifikát vydán neoprávněné osobě? Držitel požádá CA (žádost lze podepsat i kompromitovaným klíčem); CA může revokovat i z vlastní iniciativy; CRL podepsaný CA se vydává obvykle <strong>jednou týdně (platnost 7 dní)</strong>. Osobní certifikáty kontroluje VPN server (stahuje CRL), e-mailový klient, Acrobat. <strong>Po skončení platnosti certifikátu CA obvykle informace o revokaci nedává</strong> → příklad: maturitní vysvědčení podepsané v červnu, v lednu přiložené k přihlášce – jak ověřit? → do podpisu se vloží CRL/OCSP z doby podpisu + časové razítko (<a href="14-eidas-a-elektronicke-podpisy-casove-znacky.html">otázka 14</a>).</li>
+<li><strong>Postup revokace<sup class="src"><a href="#zdroj-2" title="Přednáška">2</a></sup>:</strong> co když je soukromý klíč zcizen nebo certifikát vydán neoprávněné osobě? Držitel požádá CA (žádost lze podepsat i kompromitovaným klíčem); CA může revokovat i z vlastní iniciativy; CRL podepsaný CA se vydává obvykle <strong>jednou týdně (platnost 7 dní)</strong>. Osobní certifikáty kontroluje VPN server (stahuje CRL), e-mailový klient, Acrobat. <strong>Po skončení platnosti certifikátu CA obvykle informace o revokaci nedává</strong> → příklad: maturitní vysvědčení podepsané v červnu, v lednu přiložené k přihlášce – jak ověřit? → do podpisu se vloží CRL/OCSP z doby podpisu + časové razítko (<a href="../../otazky/14-eidas-a-elektronicke-podpisy-casove-znacky.html">otázka 14</a>).</li>
 <li><strong>Srovnání v prohlížečích<sup class="src"><a href="#zdroj-2" title="Přednáška">2</a></sup>:</strong> CRL – URL je ve webových certifikátech povinné, 7 dní; OCSP – volitelné, problém soukromí; stapling – podpora na serverech není garantována; zkrácení platnosti – provozní problémy.</li>
 <li><strong>Trend:</strong> <strong>Let&#39;s Encrypt ukončil podporu OCSP (2025)</strong> a vrátil se k CRL; CA/B Forum učinilo OCSP volitelným; <strong>krátkodobé certifikáty</strong> (dny) snižují potřebu revokace.</li>
 <li>Revokace je nejslabší částí PKI.</li>
@@ -163,7 +164,7 @@
 
 <section class="sources" id="zdroje">
 <h2>Zdroje</h2>
-<p>Čísla v textu odkazují na tento seznam. Přednášky a cvičení: <a href="https://4bis.vse.cz/" rel="noopener">4bis.vse.cz</a>.</p>
+<p>Čísla v textu odkazují na tento seznam. Přednášky: <a href="https://4bis.vse.cz/dokuwiki/doku.php/prednasky" rel="noopener">4bis.vse.cz</a>.</p>
 <ol>
 <li id="zdroj-1">Cvičení</li>
 <li id="zdroj-2">Přednáška</li>

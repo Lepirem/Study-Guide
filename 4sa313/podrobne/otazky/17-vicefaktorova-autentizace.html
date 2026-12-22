@@ -4,17 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>17. Vícefaktorová autentizace – 4SA313 (4BIS) – podrobně</title>
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../../assets/style.css">
 </head>
 <body>
 <header class="topbar">
-<a href="../../../index.html">Studijní hub</a> › <a href="../../index.html">4SA313</a> › <span>Podrobná verze</span> › <span>Otázka 17</span> · <a href="../pruvodce.html#otazka-17">v celém průvodci</a>
+<a href="../../../index.html">Studijní hub</a> › <a href="../../index.html">4SA313</a> › <span>Starší verze</span> › <span>Otázka 17</span> · <a href="../pruvodce.html#otazka-17">v celém průvodci</a>
 <span class="spacer"></span>
 <a class="btn fb" href="https://github.com/Lepirem/Study-Guide/issues/new?template=zpetna-vazba.yml&amp;title=%5B17.+V%C3%ADcefaktorov%C3%A1+autentizace+%E2%80%93+4SA313+%284BIS%29+%E2%80%93+podrobn%C4%9B%5D+&amp;stranka=https%3A%2F%2Flepirem.github.io%2FStudy-Guide%2F4sa313%2Fpodrobne%2Fotazky%2F17-vicefaktorova-autentizace.html" target="_blank" rel="noopener" title="Nahlásit chybu, navrhnout zlepšení nebo poslat materiál k revizi (otevře GitHub)">💬 Zpětná vazba</a>
 <button class="pdf" type="button" onclick="window.print()" title="Otevře tisk – jako tiskárnu zvolte „Uložit jako PDF“">⤓ Uložit jako PDF</button>
 </header>
 <main>
-<p class="archive-note">📚 <strong>Podrobná verze (archiv).</strong> Obsahuje víc detailů, než je ke zkoušce potřeba – slouží k dohledání souvislostí. Na přípravu použij <a href="../../otazky/17-vicefaktorova-autentizace.html">zkrácenou verzi</a>.</p>
+<p class="archive-note"><strong>Starší verze (archiv).</strong> Původní dlouhý text, který se už nedoplňuje a může se od aktuálního lišit. Na přípravu použij <a href="../../otazky/17-vicefaktorova-autentizace.html">aktuální verzi</a>.</p>
 <h2 id="otazka-17"><a class="toc-back" href="../../index.html#otazky" title="Zpět na seznam otázek">17. Vícefaktorová autentizace</a></h2>
 <blockquote>
 <p><em>Autentizace – faktory, metody vícefaktorové autentizace. Password-less autentizace. TOTP, autentizace veřejným klíčem (SSH, WebAuthn/FIDO2/passkey, autentizace certifikátem). Úrovně záruky systémů elektronické identifikace dle eIDAS.</em></p>
@@ -176,10 +177,10 @@
 </ul>
 <h3 id="17-4-autentizace-verejnym-klicem">17.4 Autentizace veřejným klíčem</h3>
 <p>Obecný princip: <strong>výzva–odpověď</strong> – server ukládá jen <strong>veřejný klíč</strong> (nic tajného, co by mohlo uniknout!); klient prokazuje držení <strong>soukromého klíče</strong> tím, že <strong>podepíše náhodnou výzvu</strong> (nebo data specifická pro relaci). Soukromý klíč nikdy neopustí klienta (ideálně je chráněn hardwarově).</p>
-<p><strong>Autentizace veřejným klíčem v SSH</strong> (viz <a href="22-ssh.html">otázka 22</a>): <code>ssh-keygen -t ed25519</code>, veřejný klíč v <code>~/.ssh/authorized_keys</code> na serveru, klient podepisuje data včetně <strong>identifikátoru relace</strong> (exchange hash) → nelze je přehrát v jiné relaci; soukromý klíč chráněný passphrase; ssh-agent. Úkol v předmětu: <strong>vypnout přihlašování heslem</strong> (<code>PasswordAuthentication no</code> v sshd_config), předtím ověřit přihlášení klíčem.</p>
+<p><strong>Autentizace veřejným klíčem v SSH</strong> (viz <a href="../../otazky/22-ssh.html">otázka 22</a>): <code>ssh-keygen -t ed25519</code>, veřejný klíč v <code>~/.ssh/authorized_keys</code> na serveru, klient podepisuje data včetně <strong>identifikátoru relace</strong> (exchange hash) → nelze je přehrát v jiné relaci; soukromý klíč chráněný passphrase; ssh-agent. Úkol v předmětu: <strong>vypnout přihlašování heslem</strong> (<code>PasswordAuthentication no</code> v sshd_config), předtím ověřit přihlášení klíčem.</p>
 <p><strong>Autentizace certifikátem (klientský certifikát)</strong>:</p>
 <ul>
-<li>Autentizace klienta v TLS (mutual TLS) – server pošle CertificateRequest; klient pošle svůj certifikát a <strong>CertificateVerify</strong> (podpis nad přepisem handshaku soukromým klíčem); server ověří řetězec certifikátů proti důvěryhodným CA a namapuje subjekt na účet. (Předmět: přihlášení certifikátem na <a href="https://4bis.vse.cz:8443/">https://4bis.vse.cz:8443/</a>.)</li>
+<li>Autentizace klienta v TLS (mutual TLS) – server pošle CertificateRequest; klient pošle svůj certifikát a <strong>CertificateVerify</strong> (podpis nad přepisem handshaku soukromým klíčem); server ověří řetězec certifikátů proti důvěryhodným CA a namapuje subjekt na účet. (Předmět: přihlášení certifikátem na https://4bis.vse.cz:8443/.)</li>
 <li>Čipové karty (PIV, eObčanka, firemní karty – přihlášení čipovou kartou do Windows přes Kerberos PKINIT), SSH certifikáty.</li>
 <li>Výhody: silná, do jisté míry odolná proti phishingu, identitu potvrzuje CA; nevýhody: správa PKI, špatné uživatelské rozhraní v prohlížečích, revokace.</li>
 </ul>
@@ -203,7 +204,7 @@
 <li>Výzvy: ztráta zařízení a <strong>obnova účtu</strong> (záložní postup často znovu zavádí slabé metody), více zařízení, uzamčení v ekosystému, starší systémy, sdílené počítače.</li>
 </ul>
 <h3 id="17-6-urovne-zaruky-systemu-elektronicke-identifikace-dle-eidas">17.6 Úrovně záruky systémů elektronické identifikace dle eIDAS</h3>
-<p>(Viz také <a href="15-identita-a-identifikace.html">otázka 15</a>.) <strong>Nízká / Značná / Vysoká</strong> – prováděcí nařízení 2015/1502:</p>
+<p>(Viz také <a href="../../otazky/15-identita-a-identifikace.html">otázka 15</a>.) <strong>Nízká / Značná / Vysoká</strong> – prováděcí nařízení 2015/1502:</p>
 <ul>
 <li><strong>Nízká</strong> – alespoň <strong>jeden faktor</strong>; identitu osoby lze rozumně předpokládat (např. deklarovaná samotným uživatelem) – heslo splňující požadavky (nelze snadno uhodnout, ukládá se hashované + osolené).</li>
 <li><strong>Značná</strong> – <strong>alespoň dva faktory z různých kategorií</strong>; identita ověřená autoritativními doklady; autentizační mechanismus chrání proti <strong>útočníkům se středním potenciálem útoku</strong> (dynamická autentizace – např. OTP nebo podpis výzvy). Př.: Bank iD, NIA ID s SMS, Mobilní klíč eGovernmentu.</li>
@@ -227,7 +228,7 @@
 
 <section class="sources" id="zdroje">
 <h2>Zdroje</h2>
-<p>Čísla v textu odkazují na tento seznam. Přednášky a cvičení: <a href="https://4bis.vse.cz/" rel="noopener">4bis.vse.cz</a>.</p>
+<p>Čísla v textu odkazují na tento seznam. Přednášky: <a href="https://4bis.vse.cz/dokuwiki/doku.php/prednasky" rel="noopener">4bis.vse.cz</a>.</p>
 <ol>
 <li id="zdroj-1">Přednáška</li>
 </ol>

@@ -1,0 +1,1242 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3MI204 – průvodce k testu</title>
+<meta name="description" content="Studijní průvodce k předmětu 3MI204 Makroekonomie 1, s grafy.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="topbar">
+<a href="../index.html">Studijní hub</a> › <a href="index.html">3MI204</a> › <span>Průvodce</span> · <a href="#obsah">Obsah</a>
+<span class="spacer"></span>
+<a class="btn fb" href="https://github.com/Lepirem/Study-Guide/issues/new?template=zpetna-vazba.yml&amp;title=%5B3MI204+%E2%80%93+pr%C5%AFvodce+k+testu%5D+&amp;stranka=https%3A%2F%2Flepirem.github.io%2FStudy-Guide%2F3mi204%2Fpruvodce.html" target="_blank" rel="noopener" title="Nahlásit chybu, navrhnout zlepšení nebo poslat materiál k revizi (otevře GitHub)">💬 Zpětná vazba</a>
+<button class="pdf" type="button" onclick="window.print()" title="Otevře tisk – jako tiskárnu zvolte „Uložit jako PDF“">⤓ Uložit jako PDF</button>
+</header>
+<main>
+<h1 id="3mi204-makroekonomie-1-pruvodce-k-testu">3MI204 – Makroekonomie 1: průvodce k testu</h1>
+<blockquote>
+<p><strong>Hodí se i na 5EN107 Základy makroekonomie.</strong> Je to jednodušší verze stejného předmětu a pořadí témat tady odpovídá jejímu sylabu.</p>
+</blockquote>
+<p>Třináct témat. Každé má stejnou stavbu: co to je =&gt; jak to funguje =&gt; graf =&gt; na co si dát pozor. Počítání je v řešených příkladech, vyzkoušet se dá v kvízu.</p>
+<p>Zápis v celém průvodci: <code>=&gt;</code> znamená „vede k“, Δ je změna, hvězdička (Y*, u*) značí potenciální nebo přirozenou úroveň.</p>
+<h2 id="obsah">Obsah</h2>
+<ol>
+<li><a href="#tema-1">Úvod do makroekonomie</a></li>
+<li><a href="#tema-2">Makroekonomické agregáty: HDP a HND</a></li>
+<li><a href="#tema-3">Rovnovážný produkt a multiplikátory</a></li>
+<li><a href="#tema-4">Peníze a trh peněz</a></li>
+<li><a href="#tema-5">Agregátní poptávka a agregátní nabídka</a></li>
+<li><a href="#tema-6">Ekonomický růst a hospodářský cyklus</a></li>
+<li><a href="#tema-7">Nezaměstnanost</a></li>
+<li><a href="#tema-8">Inflace</a></li>
+<li><a href="#tema-9">Měnový kurz</a></li>
+<li><a href="#tema-10">Platební bilance a zahraniční dluh</a></li>
+<li><a href="#tema-11">Měnová politika</a></li>
+<li><a href="#tema-12">Fiskální politika a státní rozpočet</a></li>
+<li><a href="#tema-13">Dějiny makroekonomického myšlení</a></li>
+</ol>
+<ul>
+<li><a href="#priloha-a">Příloha A: Tahák – vzorce a posuny křivek</a></li>
+</ul>
+<hr>
+<h2 id="tema-1"><a class="toc-back" href="#obsah" title="Zpět na obsah">1. Úvod do makroekonomie</a></h2>
+<blockquote>
+<p>Čím se makroekonomie zabývá, kdo v ekonomice vystupuje a co se v ní sleduje.</p>
+</blockquote>
+<h3 id="mikro-a-makro">Mikro a makro</h3>
+<ul>
+<li><strong>Mikroekonomie</strong> = chování jednotlivců: jedna domácnost, jedna firma, trh jednoho statku.</li>
+<li><strong>Makroekonomie</strong> = ekonomika jako celek: celkový produkt, celková zaměstnanost, průměrná cenová hladina.</li>
+<li>Co platí pro jednoho, nemusí platit pro celek. Když víc spoří jedna domácnost, zbohatne. Když najednou víc spoří všichni, klesne spotřeba =&gt; klesne produkt i důchody (<strong>paradox spořivosti</strong>).</li>
+</ul>
+<h3 id="ctyri-sektory">Čtyři sektory</h3>
+<p>Podle počtu sektorů se jmenují i modely v <a href="#tema-3">tématu 3</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Sektor</th>
+<th>Co dělá</th>
+<th>Jeho výdaje</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Domácnosti</td>
+<td>nabízejí práci, půdu a kapitál, spotřebovávají</td>
+<td>spotřeba <strong>C</strong></td>
+</tr>
+<tr>
+<td>Firmy</td>
+<td>vyrábějí, investují</td>
+<td>investice <strong>I</strong></td>
+</tr>
+<tr>
+<td>Vláda</td>
+<td>vybírá daně, nakupuje, vyplácí transfery</td>
+<td>vládní nákupy <strong>G</strong></td>
+</tr>
+<tr>
+<td>Zahraničí</td>
+<td>kupuje náš export, dodává nám import</td>
+<td>čistý export <strong>NX = X − M</strong></td>
+</tr>
+</tbody></table>
+<ul>
+<li><strong>Ekonomický koloběh:</strong> domácnosti prodají firmám práci =&gt; dostanou důchod =&gt; utratí ho za zboží firem =&gt; firmy mají na mzdy. Výdaje jedněch jsou vždy příjmy druhých.</li>
+<li>Část peněz z koloběhu <strong>odtéká</strong> (úspory, daně, import) a část do něj <strong>přitéká</strong> (investice, vládní nákupy, export).</li>
+</ul>
+<h3 id="co-makroekonomie-sleduje">Co makroekonomie sleduje</h3>
+<p>Čtyři hlavní ukazatele tvoří <strong>magický čtyřúhelník</strong>. „Magický“ proto, že splnit všechny cíle najednou se skoro nedaří:</p>
+<ul>
+<li><strong>růst produktu</strong> (tempo růstu reálného HDP),</li>
+<li><strong>nízká nezaměstnanost</strong>,</li>
+<li><strong>stabilní ceny</strong> (nízká inflace),</li>
+<li><strong>vnější rovnováha</strong> (podíl salda běžného účtu na HDP).</li>
+</ul>
+<h3 id="pojmy-na-kterych-stoji-zbytek-kurzu">Pojmy, na kterých stojí zbytek kurzu</h3>
+<ul>
+<li><strong>Toková veličina</strong> = měří se za období (HDP za rok, schodek rozpočtu za rok). <strong>Stavová veličina</strong> = měří se k určitému dni (peněžní zásoba, státní dluh, počet nezaměstnaných).</li>
+<li><strong>Nominální</strong> = v běžných cenách. <strong>Reálný</strong> = očištěný o změnu cen. Přibližně: růst reálné veličiny = růst nominální − inflace.</li>
+<li><strong>Krátké období</strong> = mzdy a ceny vstupů se nestihly přizpůsobit. <strong>Dlouhé období</strong> = přizpůsobily se a ekonomika je na potenciálu.</li>
+<li><strong>Potenciální produkt (Y*)</strong> = kolik ekonomika vyrobí při běžném, dlouhodobě udržitelném využití zdrojů. Není to technické maximum, krátkodobě ho lze překročit.</li>
+<li><strong>Pozitivní ekonomie</strong> popisuje, co je („inflace klesla na 2 %“). <strong>Normativní</strong> hodnotí, co by mělo být („inflace by měla být nižší“).</li>
+</ul>
+<h3 id="caste-chyby">Časté chyby</h3>
+<ul>
+<li>Zaměnit <strong>schodek</strong> (tok za rok) a <strong>dluh</strong> (stav, součet minulých schodků).</li>
+<li>Procenta a <strong>procentní body</strong>: růst sazby ze 4 % na 5 % je růst o 1 procentní bod, ale o 25 %.</li>
+</ul>
+<hr>
+<h2 id="tema-2"><a class="toc-back" href="#obsah" title="Zpět na obsah">2. Makroekonomické agregáty: HDP a HND</a></h2>
+<blockquote>
+<p>Hrubý domácí produkt, hrubý národní důchod, mezinárodní srovnání ekonomické úrovně.</p>
+</blockquote>
+<h3 id="co-je-hdp">Co je HDP</h3>
+<ul>
+<li><strong>HDP</strong> = tržní hodnota všech <strong>finálních</strong> statků a služeb vyrobených na <strong>území</strong> státu za dané <strong>období</strong>.</li>
+<li><strong>Finální</strong> = kupuje je konečný uživatel. <strong>Meziprodukt</strong> (mouka pro pekárnu) se nepočítá, jeho cena už je v ceně rohlíku.</li>
+<li><strong>Nepočítá se:</strong> transfery (důchody, dávky), nákup akcií, prodej starého auta, domácí práce, stínová ekonomika. Nic nového se nevyrobilo, nebo to nejde změřit.</li>
+</ul>
+<h3 id="tri-metody-jeden-vysledek">Tři metody, jeden výsledek</h3>
+<ul>
+<li><strong>Výdajová:</strong> HDP = <strong>C + I + G + NX</strong><ul>
+<li>I jsou <strong>hrubé</strong> investice: stroje, stavby i změna zásob. Nákup akcií investicí v tomto smyslu není.</li>
+</ul>
+</li>
+<li><strong>Důchodová:</strong> HDP = <strong>mzdy + renty + čisté úroky + zisky + odpisy + (nepřímé daně − dotace)</strong><ul>
+<li>Prvním čtyřem položkám dohromady se říká <strong>čistý domácí důchod</strong>.</li>
+</ul>
+</li>
+<li><strong>Výrobní:</strong> HDP = <strong>součet přidaných hodnot</strong> (+ daně z produktů − dotace)<ul>
+<li>Přidaná hodnota = tržby − meziprodukty. Mzdy ani nájem se neodečítají, to jsou důchody.</li>
+</ul>
+</li>
+</ul>
+<h3 id="od-hrubeho-k-cistemu-od-domaciho-k-narodnimu">Od hrubého k čistému, od domácího k národnímu</h3>
+<ul>
+<li><strong>Čistý domácí produkt</strong> = HDP − odpisy. Odpisy jsou hodnota opotřebeného kapitálu.</li>
+<li><strong>Čisté investice</strong> = hrubé investice − odpisy. Jsou-li záporné, země svůj kapitál „projídá“.</li>
+<li><strong>HND (hrubý národní důchod)</strong> = HDP + saldo prvotních důchodů ze zahraničí.<ul>
+<li>HDP se ptá, <strong>kde</strong> se vyrobilo. HND se ptá, <strong>komu</strong> důchod patří.</li>
+<li>Česko má HND nižší než HDP, protože zisky zahraničních firem odtékají jejich vlastníkům.</li>
+</ul>
+</li>
+<li><strong>Disponibilní důchod (YD)</strong> = důchod − daně + transfery. Domácnost ho spotřebuje, nebo uspoří: <strong>YD = C + S</strong>.</li>
+</ul>
+<h3 id="nominalni-a-realny-hdp">Nominální a reálný HDP</h3>
+<ul>
+<li><strong>Nominální HDP</strong> = letošní množství × <strong>letošní</strong> ceny. Roste i tehdy, když jen zdraží zboží.</li>
+<li><strong>Reálný HDP</strong> = letošní množství × ceny <strong>základního roku</strong>. Ukazuje skutečnou změnu výroby.</li>
+<li><strong>Deflátor HDP</strong> = nominální HDP / reálný HDP × 100. V základním roce je vždy 100.</li>
+<li><strong>Tempo růstu</strong> = (nový − starý) / starý × 100.</li>
+</ul>
+<p>Příklad: nominální HDP je 2 400 a deflátor 120 =&gt; reálný HDP = 2 400 / 120 × 100 = <strong>2 000</strong>.</p>
+<h3 id="rovnost-uspor-a-investic">Rovnost úspor a investic</h3>
+<ul>
+<li>Ve dvou sektorech platí <strong>I = S</strong>. Se státem a zahraničím: <strong>I + NX = S + (T − TR − G)</strong>.</li>
+<li>Slovy: investice a čistý export se financují ze soukromých úspor a ze salda rozpočtu. Schodek rozpočtu tedy bere úspory, které mohly jít na investice, nebo zhoršuje čistý export.</li>
+</ul>
+<h3 id="mezinarodni-srovnani">Mezinárodní srovnání</h3>
+<ul>
+<li>Srovnává se <strong>HDP na obyvatele</strong>, jinak by velké země vypadaly bohatě jen díky počtu lidí.</li>
+<li>Přepočet podle <strong>parity kupní síly (PPP)</strong> je lepší než podle tržního kurzu, protože zohlední, že v chudších zemích je levněji.</li>
+<li><strong>Meze HDP:</strong> neměří volný čas, životní prostředí, nerovnost ani neplacenou práci. Doplňuje ho třeba <strong>HDI</strong> (důchod + délka života + vzdělání).</li>
+</ul>
+<h3 id="caste-chyby-2">Časté chyby</h3>
+<ul>
+<li>Započítat <strong>transfery</strong> do G. Stát za ně nic nekupuje, projeví se až ve spotřebě příjemců.</li>
+<li>U deflátoru prohodit zlomek. Kontrola: když ceny od základního roku rostly, deflátor musí být nad 100.</li>
+<li>Přičíst k důchodové metodě transfery nebo zapomenout na odpisy a nepřímé daně.</li>
+</ul>
+<hr>
+<h2 id="tema-3"><a class="toc-back" href="#obsah" title="Zpět na obsah">3. Rovnovážný produkt a multiplikátory</a></h2>
+<blockquote>
+<p>Model agregátních výdajů (model 45°, produkt–výdaje), rovnovážný produkt, multiplikátory.</p>
+</blockquote>
+<h3 id="spotrebni-a-usporova-funkce">Spotřební a úsporová funkce</h3>
+<ul>
+<li><strong>C = Ca + c·YD</strong> a <strong>S = −Ca + s·YD</strong><ul>
+<li><strong>Ca</strong> = autonomní spotřeba, nezávisí na důchodu (i bez příjmu musíš jíst).</li>
+<li><strong>c</strong> = <strong>mezní sklon ke spotřebě</strong>: kolik z každé další koruny utratíš, c = ΔC / ΔYD.</li>
+<li><strong>s</strong> = mezní sklon k úsporám. Platí <strong>c + s = 1</strong>.</li>
+</ul>
+</li>
+<li><strong>Průměrný sklon ke spotřebě</strong> = C / YD. S rostoucím důchodem klesá, mezní sklon zůstává stejný.</li>
+</ul>
+<figure class="graf g2"><div class="gw"><svg viewBox="0 0 330 270" role="img" aria-label="Spotřební funkce protíná linii 45° v bodě zlomu, úsporová funkce v tomtéž důchodu protíná osu. (1/2: Spotřební funkce)"><text class="gt" x="171" y="13" text-anchor="middle">Spotřební funkce</text><path class="ax" d="M46,22 L46,232 M46,232 L296,232"/><path class="axh" d="M42.5,27 L46,22 L49.5,27 M291,228.5 L296,232 L291,235.5"/><text class="gx" x="53" y="27">spotřeba (C)</text><text class="gx" x="322" y="264" text-anchor="end">disponibilní důchod (YD)</text><path class="gd" d="M171,127 L171,232"/><text class="gl" x="171" y="246" text-anchor="middle">YD<tspan dy="3" font-size="75%">0</tspan><tspan dy="-3">​</tspan></text><path class="gc n" d="M46,232 L276,38.8"/><text class="gl b" x="272" y="33.8">45°</text><path class="gc d" d="M46,190 L276,74.1"/><text class="gl b" x="280" y="79.1">C</text><circle class="gp" cx="171" cy="127" r="4.2"/><text class="gl b" x="179" y="142">bod zlomu (S = 0)</text><text class="gs" x="28.5" y="192.1" text-anchor="middle">Ca</text></svg><svg viewBox="0 0 330 270" role="img" aria-label="Spotřební funkce protíná linii 45° v bodě zlomu, úsporová funkce v tomtéž důchodu protíná osu. (2/2: Úsporová funkce)"><text class="gt" x="171" y="13" text-anchor="middle">Úsporová funkce</text><path class="ax" d="M46,22 L46,232 M46,148 L296,148"/><path class="axh" d="M42.5,27 L46,22 L49.5,27 M291,144.5 L296,148 L291,151.5"/><text class="gx" x="53" y="27">úspory (S)</text><text class="gx" x="322" y="164" text-anchor="end">disponibilní důchod (YD)</text><path class="gc n" d="M46,148 L48.5,148"/><path class="gc s" d="M46,190 L276,112.7"/><text class="gl b" x="280" y="116.7">S</text><circle class="gp" cx="171" cy="148" r="4.2"/><text class="gl b" x="167" y="139">YD<tspan dy="3" font-size="75%">0</tspan><tspan dy="-3">​</tspan></text><text class="gs" x="26" y="192.1" text-anchor="middle">−Ca</text></svg></div><figcaption>Vlevo od bodu zlomu domácnosti spotřebovávají víc, než vydělají (záporné úspory), vpravo spoří. Obě funkce patří k sobě: kde C protíná linii 45°, tam S protíná nulu.</figcaption></figure>
+<figure class="graf g3"><div class="gw"><svg viewBox="0 0 330 270" role="img" aria-label="Tři změny spotřební funkce: otočení nahoru, posun dolů, posun nahoru. (1/3: pokles s (= růst c))"><text class="gt" x="171" y="13" text-anchor="middle">pokles s (= růst c)</text><path class="ax" d="M46,22 L46,232 M46,232 L296,232"/><path class="axh" d="M42.5,27 L46,22 L49.5,27 M291,228.5 L296,232 L291,235.5"/><text class="gx" x="53" y="27">C</text><text class="gx" x="322" y="264" text-anchor="end">YD</text><path class="gc d old" d="M46,169 L266,93.4"/><text class="gl b" x="270" y="98.4">C<tspan dy="3" font-size="75%">0</tspan><tspan dy="-3">​</tspan></text><path class="gc d" d="M46,169 L266,47.2"/><text class="gl b" x="270" y="51.2">C<tspan dy="3" font-size="75%">1</tspan><tspan dy="-3">​</tspan></text><path class="gr" d="M221,101.8 L211,82.9 M216.4,85.7 L211,82.9 L210.2,89"/></svg><svg viewBox="0 0 330 270" role="img" aria-label="Tři změny spotřební funkce: otočení nahoru, posun dolů, posun nahoru. (2/3: negativní očekávání)"><text class="gt" x="171" y="13" text-anchor="middle">negativní očekávání</text><path class="ax" d="M46,22 L46,232 M46,232 L296,232"/><path class="axh" d="M42.5,27 L46,22 L49.5,27 M291,228.5 L296,232 L291,235.5"/><text class="gx" x="53" y="27">C</text><text class="gx" x="322" y="264" text-anchor="end">YD</text><path class="gc d old" d="M46,169 L266,93.4"/><text class="gl b" x="270" y="98.4">C<tspan dy="3" font-size="75%">0</tspan><tspan dy="-3">​</tspan></text><path class="gc d" d="M46,206.8 L266,131.2"/><text class="gl b" x="270" y="135.2">C<tspan dy="3" font-size="75%">1</tspan><tspan dy="-3">​</tspan></text><path class="gr" d="M158.5,135.4 L158.5,162.7 M155,157.7 L158.5,162.7 L162,157.7"/></svg><svg viewBox="0 0 330 270" role="img" aria-label="Tři změny spotřební funkce: otočení nahoru, posun dolů, posun nahoru. (3/3: růst bohatství)"><text class="gt" x="171" y="13" text-anchor="middle">růst bohatství</text><path class="ax" d="M46,22 L46,232 M46,232 L296,232"/><path class="axh" d="M42.5,27 L46,22 L49.5,27 M291,228.5 L296,232 L291,235.5"/><text class="gx" x="53" y="27">C</text><text class="gx" x="322" y="264" text-anchor="end">YD</text><path class="gc d old" d="M46,169 L266,93.4"/><text class="gl b" x="270" y="98.4">C<tspan dy="3" font-size="75%">0</tspan><tspan dy="-3">​</tspan></text><path class="gc d" d="M46,131.2 L266,55.6"/><text class="gl b" x="270" y="59.6">C<tspan dy="3" font-size="75%">1</tspan><tspan dy="-3">​</tspan></text><path class="gr" d="M158.5,124.9 L158.5,97.6 M162,102.6 L158.5,97.6 L155,102.6"/></svg></div><figcaption>Mění se <strong>sklon</strong> (mezní sklon ke spotřebě <em>c</em>) => křivka se otočí. Mění se <strong>autonomní spotřeba</strong> (očekávání, bohatství, úroková míra) => křivka se posune rovnoběžně.</figcaption></figure>
+<h3 id="rovnovazny-produkt">Rovnovážný produkt</h3>
+<ul>
+<li>Předpoklad modelu: <strong>ceny jsou pevné</strong> a firmy vyrobí tolik, kolik se poptává. O produktu rozhodují výdaje.</li>
+<li><strong>Rovnováha: Y = AE</strong>, tedy produkt se rovná plánovaným výdajům C + I + G + NX. Neplánovaná změna zásob je nulová.</li>
+</ul>
+<figure class="graf g2"><div class="gw"><svg viewBox="0 0 330 270" role="img" aria-label="Model 45°: křivka plánovaných výdajů AE protíná linii 45° v rovnovážném produktu Y*. (1/2: Rovnovážný produkt)"><text class="gt" x="171" y="13" text-anchor="middle">Rovnovážný produkt</text><polygon class="ga d" points="46,232 46,173.2 186,114.4"/><text class="gs" x="78.5" y="181.6" text-anchor="middle">AE &gt; Y</text><polygon class="ga s" points="186,114.4 276,38.8 276,76.6"/><text class="gs" x="263.5" y="110.2" text-anchor="middle">AE &lt; Y</text><path class="ax" d="M46,22 L46,232 M46,232 L296,232"/><path class="axh" d="M42.5,27 L46,22 L49.5,27 M291,228.5 L296,232 L291,235.5"/><text class="gx" x="53" y="27">výdaje (AE)</text><text class="gx" x="322" y="264" text-anchor="end">produkt (Y)</text><path class="gd" d="M186,114.4 L186,232"/><text class="gl" x="186" y="246" text-anchor="middle">Y*</text><path class="gc n" d="M46,232 L276,38.8"/><text class="gl b" x="272" y="33.8">45°</text><path class="gc d" d="M46,173.2 L276,76.6"/><text class="gl b" x="280" y="81.6">AE</text><circle class="gp" cx="186" cy="114.4" r="4.2"/><text class="gl b" x="182" y="105.4" text-anchor="end">E</text><text class="gs" x="31" y="175.3" text-anchor="middle">A</text></svg><svg viewBox="0 0 330 270" role="img" aria-label="Model 45°: křivka plánovaných výdajů AE protíná linii 45° v rovnovážném produktu Y*. (2/2: Růst autonomních výdajů (ΔA))"><text class="gt" x="171" y="13" text-anchor="middle">Růst autonomních výdajů (ΔA)</text><path class="ax" d="M46,22 L46,232 M46,232 L296,232"/><path class="axh" d="M42.5,27 L46,22 L49.5,27 M291,228.5 L296,232 L291,235.5"/><text class="gx" x="53" y="27">výdaje (AE)</text><text class="gx" x="322" y="264" text-anchor="end">produkt (Y)</text><path class="gd" d="M136,156.4 L136,232"/><text class="gl" x="136" y="246" text-anchor="middle">Y<tspan dy="3" font-size="75%">0</tspan><tspan dy="-3">​</tspan></text><path class="gd" d="M226,80.8 L226,232"/><text class="gl" x="226" y="246" text-anchor="middle">Y<tspan dy="3" font-size="75%">1</tspan><tspan dy="-3">​</tspan></text><path class="gc n" d="M46,232 L276,38.8"/><text class="gl b" x="272" y="33.8">45°</text><path class="gc d old" d="M46,194.2 L276,97.6"/><text class="gl b" x="280" y="102.6">AE<tspan dy="3" font-size="75%">0</tspan><tspan dy="-3">​</tspan></text><path class="gc d" d="M46,156.4 L276,59.8"/><text class="gl b" x="280" y="65.8">AE<tspan dy="3" font-size="75%">1</tspan><tspan dy="-3">​</tspan></text><path class="gr" d="M76,177.4 L76,148 M79.5,153 L76,148 L72.5,153"/><path class="gr" d="M146,221.5 L216,221.5 M211,225 L216,221.5 L211,218"/><circle class="gp" cx="136" cy="156.4" r="4.2"/><text class="gl b" x="143" y="169.4">E<tspan dy="3" font-size="75%">0</tspan><tspan dy="-3">​</tspan></text><circle class="gp" cx="226" cy="80.8" r="4.2"/><text class="gl b" x="221" y="71.8" text-anchor="end">E<tspan dy="3" font-size="75%">1</tspan><tspan dy="-3">​</tspan></text><text class="gs" x="181" y="213.1" text-anchor="middle">ΔY &gt; ΔA</text><text class="gs" x="91" y="166.9" text-anchor="middle">ΔA</text></svg></div><figcaption>Vlevo od Y* jsou plánované výdaje vyšší než produkt => zásoby neplánovaně klesají => firmy zvýší výrobu. Vpravo se zásoby hromadí => firmy výrobu sníží. Ekonomika proto směřuje k Y*.</figcaption></figure>
+<h3 id="multiplikator">Multiplikátor</h3>
+<ul>
+<li>Rovnovážný produkt = multiplikátor × autonomní výdaje: <strong>Y = α · A</strong></li>
+<li>Proč se výdaje násobí: firma postaví halu za 100 =&gt; dělníci dostanou 100 =&gt; při c = 0,8 utratí 80 =&gt; prodavači z nich utratí 64 =&gt; … Součet kol je 100 / (1 − 0,8) = 500.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Ekonomika</th>
+<th>Multiplikátor α</th>
+<th>Autonomní výdaje A</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>dvousektorová</td>
+<td>1 / (1 − c)</td>
+<td>Ca + I</td>
+</tr>
+<tr>
+<td>třísektorová</td>
+<td>1 / (1 − c(1 − t))</td>
+<td>+ G + c·TR − c·Ta</td>
+</tr>
+<tr>
+<td>čtyřsektorová</td>
+<td>1 / (1 − c(1 − t) + m)</td>
+<td>+ Xa − Ma</td>
+</tr>
+</tbody></table>
+<ul>
+<li><strong>t</strong> = sazba důchodové daně, <strong>m</strong> = mezní sklon k importu, <strong>Ta</strong> = autonomní daně.</li>
+<li>Daně a import multiplikátor <strong>snižují</strong>: část každé koruny odteče, než se znovu utratí.</li>
+</ul>
+<h3 id="zmena-produktu">Změna produktu</h3>
+<ul>
+<li><strong>ΔY = α · ΔA</strong>. Stačí určit, o kolik se změnily autonomní výdaje:<ul>
+<li>vládní nákupy, investice, export: ΔA = celá změna,</li>
+<li>transfery: ΔA = c · ΔTR,</li>
+<li>autonomní daně: ΔA = <strong>−c</strong> · ΔTa.</li>
+</ul>
+</li>
+<li>Vládní nákupy proto působí silněji než stejně velké snížení daní. Z daňové úlevy část lidé uspoří.</li>
+</ul>
+<p>Příklad: c = 0,75; t = 0,2; m = 0,1 =&gt; α = 1 / (1 − 0,75 · 0,8 + 0,1) = 1 / 0,5 = <strong>2</strong>. Vláda zvýší G o 30 a zároveň autonomní daně o 40 =&gt; ΔA = 30 − 0,75 · 40 = 0 =&gt; produkt se nezmění.</p>
+<h3 id="cisty-export-v-modelu">Čistý export v modelu</h3>
+<ul>
+<li><strong>NX = Xa − Ma − m·Y</strong>. Export závisí na důchodu v zahraničí, proto je v modelu autonomní. Import roste s domácím důchodem =&gt; při růstu Y se čistý export zhoršuje.</li>
+</ul>
+<h3 id="caste-chyby-3">Časté chyby</h3>
+<ul>
+<li>Zapomenout u daní a transferů vynásobit změnu sklonem <strong>c</strong>, nebo u daní mínus.</li>
+<li>Zadané <strong>s</strong> dosadit místo c. Nejdřív c = 1 − s.</li>
+<li>Vynechat závorku: ve jmenovateli je <strong>c·(1 − t)</strong>, ne c − t.</li>
+<li>Posun a otočení: jiné Ca křivku posune, jiné c (tedy i s) ji otočí.</li>
+</ul>
+<hr>
+<h2 id="tema-4"><a class="toc-back" href="#obsah" title="Zpět na obsah">4. Peníze a trh peněz</a></h2>
+<blockquote>
+<p>Funkce peněz, peněžní agregáty, tvorba peněz bankami, poptávka po penězích a rovnováha na trhu peněz.</p>
+</blockquote>
+<h3 id="co-jsou-penize">Co jsou peníze</h3>
+<ul>
+<li><strong>Peníze</strong> = cokoli, co se všeobecně přijímá při placení. Tři funkce:<ul>
+<li><strong>prostředek směny</strong> – nemusíš hledat někoho, kdo chce přesně to, co nabízíš (barter),</li>
+<li><strong>zúčtovací jednotka</strong> – v penězích se vyjadřují ceny,</li>
+<li><strong>uchovatel hodnoty</strong> – kupní sílu lze odložit na později; inflace tuhle funkci ničí.</li>
+</ul>
+</li>
+<li><strong>Peněžní agregáty</strong> (řadí se podle likvidity):<ul>
+<li><strong>M1</strong> = oběživo + vklady na běžných účtech,</li>
+<li><strong>M2</strong> = M1 + termínované vklady a vklady s výpovědní lhůtou,</li>
+<li><strong>M3</strong> = M2 + další obchodovatelné nástroje (např. podíly ve fondech peněžního trhu).</li>
+</ul>
+</li>
+<li><strong>Měnová báze</strong> = oběživo + rezervy bank u centrální banky. Jen tu má centrální banka přímo v rukou.</li>
+</ul>
+<h3 id="jak-banky-tvori-penize">Jak banky tvoří peníze</h3>
+<ul>
+<li>Banka musí držet část vkladů jako <strong>povinné minimální rezervy</strong> (sazba PMR), zbytek půjčí. Úvěr se někde utratí a znovu uloží =&gt; vznikne nový vklad =&gt; z něj další úvěr…</li>
+<li><strong>Peněžní multiplikátor = 1 / PMR</strong> (pokud nikdo nedrží hotovost a banky nemají rezervy navíc).</li>
+<li>Když centrální banka <strong>nakoupí cenné papíry</strong> za hodnotu CP:<ul>
+<li>měnová báze a rezervy: <strong>+CP</strong>,</li>
+<li>vklady i peněžní zásoba: <strong>+CP / PMR</strong>,</li>
+<li>úvěry (nákup od nebankovního subjektu): ΔD − ΔR.</li>
+</ul>
+</li>
+</ul>
+<p>Příklad: nákup za 8 mld., PMR 4 % =&gt; ΔM = 8 / 0,04 = <strong>200 mld.</strong>, ΔR = <strong>8 mld.</strong></p>
+<ul>
+<li><strong>Zajímavost:</strong> v praxi banka úvěrem vklad přímo vytvoří a rezervy si dohledá potom. Omezuje ji hlavně úroková sazba, kapitál a zájem o úvěry. Do příkladů se ale počítá s multiplikátorem.</li>
+</ul>
+<h3 id="poptavka-po-penezich-md">Poptávka po penězích (MD)</h3>
+<p>Proč lidé drží peníze, i když nenesou (skoro) žádný úrok:</p>
+<ul>
+<li><strong>transakční motiv</strong> – na běžné nákupy; roste s důchodem a s cenovou hladinou,</li>
+<li><strong>opatrnostní motiv</strong> – rezerva na nečekané výdaje,</li>
+<li><strong>spekulativní motiv</strong> – čekání na lepší příležitost k nákupu dluhopisů.</li>
+</ul>
+<p><strong>Úroková míra je cena držby peněz</strong>: čím vyšší, tím víc držbou hotovosti tratíš =&gt; MD je klesající.</p>
+<h3 id="rovnovaha-na-trhu-penez">Rovnováha na trhu peněz</h3>
+<figure class="graf g2"><div class="gw"><svg viewBox="0 0 330 270" role="img" aria-label="Trh peněz: svislá nabídka MS a klesající poptávka MD určují úrokovou míru. (1/2: růst HDP nebo P)"><text class="gt" x="171" y="13" text-anchor="middle">růst HDP nebo P</text><path class="ax" d="M46,22 L46,232 M46,232 L296,232"/><path class="axh" d="M42.5,27 L46,22 L49.5,27 M291,228.5 L296,232 L291,235.5"/><text class="gx" x="53" y="27">úroková míra (i)</text><text class="gx" x="322" y="264" text-anchor="end">množství peněz (M)</text><path class="gd" d="M166,127 L46,127"/><text class="gl" x="41" y="131" text-anchor="end">i<tspan dy="3" font-size="75%">0</tspan><tspan dy="-3">​</tspan></text><path class="gd" d="M166,93.4 L46,93.4"/><text class="gl" x="41" y="97.4" text-anchor="end">i<tspan dy="3" font-size="75%">1</tspan><tspan dy="-3">​</tspan></text><path class="gc s" d="M166,232 L166,55.6"/><text class="gl b" x="157" y="51.6">MS</text><path class="gc d old" d="M71,47.2 L251,198.4"/><text class="gl b" x="237" y="212.4">MD<tspan dy="3" font-size="75%">0</tspan><tspan dy="-3">​</tspan></text><path class="gc d" d="M111,47.2 L291,198.4"/><text class="gl b" x="285" y="191.4">MD<tspan dy="3" font-size="75%">1</tspan><tspan dy="-3">​</tspan></text><path class="gr" d="M106,68.2 L133.5,68.2 M128.5,71.7 L133.5,68.2 L128.5,64.7"/><circle class="gp" cx="166" cy="127" r="4.2"/><text class="gl b" x="146" y="141">E<tspan dy="3" font-size="75%">0</tspan><tspan dy="-3">​</tspan></text><circle class="gp" cx="166" cy="93.4" r="4.2"/><text class="gl b" x="173" y="86.4">E<tspan dy="3" font-size="75%">1</tspan><tspan dy="-3">​</tspan></text></svg><svg viewBox="0 0 330 270" role="img" aria-label="Trh peněz: svislá nabídka MS a klesající poptávka MD určují úrokovou míru. (2/2: centrální banka zvýší MS)"><text class="gt" x="171" y="13" text-anchor="middle">centrální banka zvýší MS</text><path class="ax" d="M46,22 L46,232 M46,232 L296,232"/><path class="axh" d="M42.5,27 L46,22 L49.5,27 M291,228.5 L296,232 L291,235.5"/><text class="gx" x="53" y="27">úroková míra (i)</text><text class="gx" x="322" y="264" text-anchor="end">množství peněz (M)</text><path class="gd" d="M141,106 L46,106"/><text class="gl" x="41" y="110" text-anchor="end">i<tspan dy="3" font-size="75%">0</tspan><tspan dy="-3">​</tspan></text><path class="gd" d="M196,152.2 L46,152.2"/><text class="gl" x="41" y="156.2" text-anchor="end">i<tspan dy="3" font-size="75%">1</tspan><tspan dy="-3">​</tspan></text><path class="gc s old" d="M141,232 L141,55.6"/><text class="gl b" x="128" y="51.6">MS<tspan dy="3" font-size="75%">0</tspan><tspan dy="-3">​</tspan></text><path class="gc s" d="M196,232 L196,55.6"/><text class="gl b" x="187" y="51.6">MS<tspan dy="3" font-size="75%">1</tspan><tspan dy="-3">​</tspan></text><path class="gc d" d="M71,47.2 L251,198.4"/><text class="gl b" x="254" y="202.4">MD</text><path class="gr" d="M148.5,76.6 L188.5,76.6 M183.5,80.1 L188.5,76.6 L183.5,73.1"/><circle class="gp" cx="141" cy="106" r="4.2"/><text class="gl b" x="148" y="99">E<tspan dy="3" font-size="75%">0</tspan><tspan dy="-3">​</tspan></text><circle class="gp" cx="196" cy="152.2" r="4.2"/><text class="gl b" x="203" y="145.2">E<tspan dy="3" font-size="75%">1</tspan><tspan dy="-3">​</tspan></text></svg></div><figcaption>Nabídka peněz je svislá – určuje ji centrální banka bez ohledu na úrokovou míru. Důchod a cenová hladina hýbou poptávkou (MD), centrální banka hýbe nabídkou (MS).</figcaption></figure>
+<ul>
+<li><strong>Mechanismus:</strong> když je peněz víc, než lidé chtějí držet, kupují dluhopisy =&gt; cena dluhopisů roste =&gt; <strong>výnos (úroková míra) klesá</strong>. Při nedostatku peněz je to naopak.</li>
+<li><strong>Cena dluhopisu a úroková míra se vždy pohybují proti sobě.</strong> Dluhopis vyplácí pevnou částku; když za něj dáš víc, vyděláš v procentech méně.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Událost</th>
+<th>Co se posune</th>
+<th>Úroková míra</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>růst reálného HDP</td>
+<td>MD doprava</td>
+<td>roste</td>
+</tr>
+<tr>
+<td>růst cenové hladiny</td>
+<td>MD doprava</td>
+<td>roste</td>
+</tr>
+<tr>
+<td>centrální banka nakoupí cenné papíry</td>
+<td>MS doprava</td>
+<td>klesá</td>
+</tr>
+<tr>
+<td>centrální banka zvýší PMR</td>
+<td>MS doleva</td>
+<td>roste</td>
+</tr>
+</tbody></table>
+<h3 id="kvantitativni-rovnice-penez">Kvantitativní rovnice peněz</h3>
+<ul>
+<li><strong>M · V = P · Y</strong>, V je <strong>důchodová rychlost peněz</strong> (kolikrát ročně se průměrná koruna použije na nákup produktu).</li>
+<li>V procentních změnách: <strong>%M + %V = %P + %Y</strong>, přičemž %P + %Y je růst nominálního HDP.</li>
+<li>Když jsou V a Y stabilní, růst peněžní zásoby zvyšuje jen ceny. To je základ monetarismu (<a href="#tema-13">téma 13</a>).</li>
+</ul>
+<h3 id="caste-chyby-4">Časté chyby</h3>
+<ul>
+<li>Vydělit PMR v procentech: 6 % je <strong>0,06</strong>, ne 6.</li>
+<li>Splést měnovou bázi a peněžní zásobu. Báze se změní o hodnotu nákupu, zásoba o její násobek.</li>
+<li>Posunout MD při změně úrokové míry. To je pohyb <strong>po</strong> křivce.</li>
+</ul>
+<hr>
+<h2 id="tema-5"><a class="toc-back" href="#obsah" title="Zpět na obsah">5. Agregátní poptávka a agregátní nabídka</a></h2>
+<blockquote>
+<p>Model AD-AS, krátkodobá a dlouhodobá rovnováha, poptávkové a nabídkové šoky.</p>
+</blockquote>
+<h3 id="tri-krivky">Tři křivky</h3>
+<figure class="graf g1"><div class="gw"><svg viewBox="0 0 330 270" role="img" aria-label="Model AD-AS v dlouhodobé rovnováze: AD, SAS a LAS se protínají v jednom bodě."><text class="gt" x="171" y="13" text-anchor="middle">Dlouhodobá rovnováha</text><path class="ax" d="M46,22 L46,232 M46,232 L296,232"/><path class="axh" d="M42.5,27 L46,22 L49.5,27 M291,228.5 L296,232 L291,235.5"/><text class="gx" x="53" y="27">cenová hladina (P)</text><text class="gx" x="322" y="264" text-anchor="end">reálný HDP (Y)</text><path class="gd" d="M171,127 L171,232"/><text class="gl" x="171" y="246" text-anchor="middle">Y*</text><path class="gd" d="M171,127 L46,127"/><text class="gl" x="41" y="131" text-anchor="end">P*</text><path class="gc n" d="M171,232 L171,38.8"/><text class="gl b" x="159" y="33.8">LAS</text><path class="gc d" d="M81,51.4 L261,202.6"/><text class="gl b" x="265" y="206.6">AD</text><path class="gc s" d="M81,202.6 L261,51.4"/><text class="gl b" x="265" y="55.4">SAS</text><circle class="gp" cx="171" cy="127" r="4.2"/><text class="gl b" x="180" y="131">E</text></svg></div><figcaption>Základní graf celé druhé půlky kurzu. V dlouhodobé rovnováze se všechny tři křivky protínají v jednom bodě a produkt je na potenciálu (Y*).</figcaption></figure>
+<ul>
+<li><strong>AD (agregátní poptávka)</strong> = kolik reálného produktu chtějí všichni koupit při různých cenových hladinách. Klesá ze tří důvodů. Když ceny klesnou:<ul>
+<li><strong>efekt bohatství</strong> – za stejné peníze koupíš víc =&gt; C roste,</li>
+<li><strong>efekt úrokové míry</strong> – stačí méně peněz =&gt; MD klesá =&gt; i klesá =&gt; I a C rostou,</li>
+<li><strong>efekt čistého exportu</strong> – domácí zboží je levnější než zahraniční =&gt; NX roste.</li>
+</ul>
+</li>
+<li><strong>SAS (krátkodobá agregátní nabídka)</strong> = kolik firmy vyrobí, když jsou mzdy a ceny vstupů dané. Roste: vyšší ceny výrobků při stejných nákladech =&gt; vyšší zisk =&gt; víc výroby.</li>
+<li><strong>LAS (dlouhodobá agregátní nabídka)</strong> = svislá na úrovni Y*. V dlouhém období se mzdy přizpůsobí cenám a produkt závisí jen na zdrojích a technologiích.</li>
+</ul>
+<h3 id="co-kterou-krivku-posune">Co kterou křivku posune</h3>
+<figure class="graf g3"><div class="gw"><svg viewBox="0 0 330 270" role="img" aria-label="Posuny křivek AD, SAS a LAS doprava. (1/3: AD roste)"><text class="gt" x="171" y="13" text-anchor="middle">AD roste</text><path class="ax" d="M46,22 L46,232 M46,232 L296,232"/><path class="axh" d="M42.5,27 L46,22 L49.5,27 M291,228.5 L296,232 L291,235.5"/><text class="gx" x="53" y="27">P</text><text class="gx" x="322" y="264" text-anchor="end">Y</text><path class="gc d old" d="M66,51.4 L231,190"/><text class="gl b" x="223" y="204">AD<tspan dy="3" font-size="75%">0</tspan><tspan dy="-3">​</tspan></text><path class="gc d" d="M116,51.4 L281,190"/><text class="gl b" x="277" y="204">AD<tspan dy="3" font-size="75%">1</tspan><tspan dy="-3">​</tspan></text><path class="gr" d="M138.5,112.3 L178.5,112.3 M173.5,115.8 L178.5,112.3 L173.5,108.8"/></svg><svg viewBox="0 0 330 270" role="img" aria-label="Posuny křivek AD, SAS a LAS doprava. (2/3: SAS roste)"><text class="gt" x="171" y="13" text-anchor="middle">SAS roste</text><path class="ax" d="M46,22 L46,232 M46,232 L296,232"/><path class="axh" d="M42.5,27 L46,22 L49.5,27 M291,228.5 L296,232 L291,235.5"/><text class="gx" x="53" y="27">P</text><text class="gx" x="322" y="264" text-anchor="end">Y</text><path class="gc s old" d="M66,185.8 L231,47.2"/><text class="gl b" x="219" y="42.2">SAS<tspan dy="3" font-size="75%">0</tspan><tspan dy="-3">​</tspan></text><path class="gc s" d="M116,185.8 L281,47.2"/><text class="gl b" x="271" y="42.2">SAS<tspan dy="3" font-size="75%">1</tspan><tspan dy="-3">​</tspan></text><path class="gr" d="M158.5,112.3 L191,112.3 M186,115.8 L191,112.3 L186,108.8"/></svg><svg viewBox="0 0 330 270" role="img" aria-label="Posuny křivek AD, SAS a LAS doprava. (3/3: LAS roste)"><text class="gt" x="171" y="13" text-anchor="middle">LAS roste</text><path class="ax" d="M46,22 L46,232 M46,232 L296,232"/><path class="axh" d="M42.5,27 L46,22 L49.5,27 M291,228.5 L296,232 L291,235.5"/><text class="gx" x="53" y="27">P</text><text class="gx" x="322" y="264" text-anchor="end">Y</text><path class="gc n old" d="M136,232 L136,38.8"/><text class="gl b" x="122" y="33.8">LAS<tspan dy="3" font-size="75%">0</tspan><tspan dy="-3">​</tspan></text><path class="gc n" d="M206,232 L206,38.8"/><text class="gl b" x="194" y="33.8">LAS<tspan dy="3" font-size="75%">1</tspan><tspan dy="-3">​</tspan></text><path class="gr" d="M146,127 L196,127 M191,130.5 L196,127 L191,123.5"/></svg></div><figcaption>Růst křivky = posun <strong>doprava</strong>, pokles = posun <strong>doleva</strong>. Změna samotné cenové hladiny křivkou neposouvá, jen se po ní pohybujeme.</figcaption></figure>
+<table>
+<thead>
+<tr>
+<th>Křivka</th>
+<th>Doprava ji posune</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>AD</strong></td>
+<td>růst C, I, G nebo NX: optimismus, bohatství (růst akcií), nižší daně, vyšší transfery, nižší úroková míra, víc peněz v ekonomice, slabší koruna</td>
+</tr>
+<tr>
+<td><strong>SAS</strong></td>
+<td>levnější vstupy: nižší mzdy, levnější ropa a energie, nižší nepřímé daně, silnější koruna; také všechno, co posune LAS</td>
+</tr>
+<tr>
+<td><strong>LAS</strong> (a s ní SAS)</td>
+<td>víc pracovníků, kapitálu, vzdělání, přírodních zdrojů nebo lepší technologie</td>
+</tr>
+</tbody></table>
+<figure class="graf g2"><div class="gw"><svg viewBox="0 0 330 270" role="img" aria-label="Znehodnocení měny posune SAS doleva a AD doprava. (1/2: SAS: dražší dovezené vstupy)"><text class="gt" x="171" y="13" text-anchor="middle">SAS: dražší dovezené vstupy</text><path class="ax" d="M46,22 L46,232 M46,232 L296,232"/><path class="axh" d="M42.5,27 L46,22 L49.5,27 M291,228.5 L296,232 L291,235.5"/><text class="gx" x="53" y="27">cenová hladina (P)</text><text class="gx" x="322" y="264" text-anchor="end">reálný HDP (Y)</text><path class="gc s old" d="M106,185.8 L271,47.2"/><text class="gl b" x="263" y="42.2">SAS<tspan dy="3" font-size="75%">0</tspan><tspan dy="-3">​</tspan></text><path class="gc s" d="M56,185.8 L221,47.2"/><text class="gl b" x="205" y="42.2">SAS<tspan dy="3" font-size="75%">1</tspan><tspan dy="-3">​</tspan></text><path class="gr" d="M188.5,112.3 L153.5,112.3 M158.5,108.8 L153.5,112.3 L158.5,115.8"/></svg><svg viewBox="0 0 330 270" role="img" aria-label="Znehodnocení měny posune SAS doleva a AD doprava. (2/2: AD: vyšší čistý export)"><text class="gt" x="171" y="13" text-anchor="middle">AD: vyšší čistý export</text><path class="ax" d="M46,22 L46,232 M46,232 L296,232"/><path class="axh" d="M42.5,27 L46,22 L49.5,27 M291,228.5 L296,232 L291,235.5"/><text class="gx" x="53" y="27">cenová hladina (P)</text><text class="gx" x="322" y="264" text-anchor="end">reálný HDP (Y)</text><path class="gc d old" d="M66,51.4 L231,190"/><text class="gl b" x="223" y="204">AD<tspan dy="3" font-size="75%">0</tspan><tspan dy="-3">​</tspan></text><path class="gc d" d="M116,51.4 L281,190"/><text class="gl b" x="277" y="204">AD<tspan dy="3" font-size="75%">1</tspan><tspan dy="-3">​</tspan></text><path class="gr" d="M138.5,112.3 L178.5,112.3 M173.5,115.8 L178.5,112.3 L173.5,108.8"/></svg></div><figcaption>Znehodnocení koruny: dovážené vstupy zdraží => SAS doleva. Náš export je pro cizinu levnější a dovoz dražší => NX roste => AD doprava. Zhodnocení funguje přesně opačně.</figcaption></figure>
+<h3 id="soky-kratkodoba-ko-a-dlouhodoba-do-rovnovaha">Šoky: krátkodobá (KO) a dlouhodobá (DO) rovnováha</h3>
+<p>Postup je pokaždé stejný:</p>
+<ol>
+<li>Začni v dlouhodobé rovnováze, kde se protínají AD, SAS a LAS.</li>
+<li>Urči, <strong>kterou</strong> křivku událost posune a <strong>kam</strong>. Nový průsečík AD a SAS je <strong>KO</strong>.</li>
+<li>Zeptej se, co udělají <strong>mzdy a ceny vstupů</strong>. Posune se <strong>SAS</strong>, dokud se produkt nevrátí na LAS. To je <strong>DO</strong>.</li>
+</ol>
+<figure class="graf g2"><div class="gw"><svg viewBox="0 0 330 270" role="img" aria-label="Růst AD: krátkodobá rovnováha KO nad potenciálem, dlouhodobá DO na potenciálu s vyšší cenovou hladinou. (1/2: 1. krátké období)"><text class="gt" x="171" y="13" text-anchor="middle">1. krátké období</text><path class="ax" d="M46,22 L46,232 M46,232 L296,232"/><path class="axh" d="M42.5,27 L46,22 L49.5,27 M291,228.5 L296,232 L291,235.5"/><text class="gx" x="53" y="27">cenová hladina (P)</text><text class="gx" x="322" y="264" text-anchor="end">reálný HDP (Y)</text><path class="gd" d="M171,127 L171,232"/><text class="gl" x="171" y="246" text-anchor="middle">Y*</text><path class="gd" d="M171,127 L46,127"/><text class="gl" x="41" y="131" text-anchor="end">P<tspan dy="3" font-size="75%">0</tspan><tspan dy="-3">​</tspan></text><path class="gd" d="M201,101.8 L201,232"/><text class="gl" x="201" y="246" text-anchor="middle">Y<tspan dy="3" font-size="75%">1</tspan><tspan dy="-3">​</tspan></text><path class="gd" d="M201,101.8 L46,101.8"/><text class="gl" x="41" y="105.8" text-anchor="end">P<tspan dy="3" font-size="75%">1</tspan><tspan dy="-3">​</tspan></text><path class="gc n" d="M171,232 L171,38.8"/><text class="gl b" x="159" y="33.8">LAS</text><path class="gc d old" d="M81,51.4 L261,202.6"/><text class="gl b" x="247" y="216.6">AD<tspan dy="3" font-size="75%">0</tspan><tspan dy="-3">​</tspan></text><path class="gc d" d="M128.5,40.9 L286,173.2"/><text class="gl b" x="286" y="187.2">AD<tspan dy="3" font-size="75%">1</tspan><tspan dy="-3">​</tspan></text><path class="gc s" d="M81,202.6 L261,51.4"/><text class="gl b" x="263" y="48.4">SAS</text><path class="gr" d="M121,78.7 L161,78.7 M156,82.2 L161,78.7 L156,75.2"/><circle class="gp" cx="171" cy="127" r="4.2"/><text class="gl b" x="151" y="131">E<tspan dy="3" font-size="75%">0</tspan><tspan dy="-3">​</tspan></text><circle class="gp" cx="201" cy="101.8" r="4.2"/><text class="gl b" x="210" y="106.8">KO</text></svg><svg viewBox="0 0 330 270" role="img" aria-label="Růst AD: krátkodobá rovnováha KO nad potenciálem, dlouhodobá DO na potenciálu s vyšší cenovou hladinou. (2/2: 2. dlouhé období)"><text class="gt" x="171" y="13" text-anchor="middle">2. dlouhé období</text><path class="ax" d="M46,22 L46,232 M46,232 L296,232"/><path class="axh" d="M42.5,27 L46,22 L49.5,27 M291,228.5 L296,232 L291,235.5"/><text class="gx" x="53" y="27">cenová hladina (P)</text><text class="gx" x="322" y="264" text-anchor="end">reálný HDP (Y)</text><path class="gd" d="M201,101.8 L201,232"/><text class="gl" x="201" y="246" text-anchor="middle">Y<tspan dy="3" font-size="75%">1</tspan><tspan dy="-3">​</tspan></text><path class="gd" d="M171,76.6 L171,232"/><text class="gl" x="171" y="246" text-anchor="middle">Y*</text><path class="gd" d="M171,76.6 L46,76.6"/><text class="gl" x="41" y="80.6" text-anchor="end">P<tspan dy="3" font-size="75%">2</tspan><tspan dy="-3">​</tspan></text><path class="gc n" d="M171,232 L171,38.8"/><text class="gl b" x="159" y="33.8">LAS</text><path class="gc d" d="M128.5,40.9 L286,173.2"/><text class="gl b" x="286" y="187.2">AD<tspan dy="3" font-size="75%">1</tspan><tspan dy="-3">​</tspan></text><path class="gc s old" d="M81,202.6 L261,51.4"/><text class="gl b" x="263" y="48.4">SAS<tspan dy="3" font-size="75%">0</tspan><tspan dy="-3">​</tspan></text><path class="gc s" d="M61,169 L206,47.2"/><text class="gl b" x="209" y="44.2">SAS<tspan dy="3" font-size="75%">1</tspan><tspan dy="-3">​</tspan></text><path class="gr" d="M128.5,156.4 L93.5,156.4 M98.5,152.9 L93.5,156.4 L98.5,159.9"/><circle class="gp" cx="201" cy="101.8" r="4.2"/><text class="gl b" x="210" y="106.8">KO</text><circle class="gp" cx="171" cy="76.6" r="4.2"/><text class="gl b" x="146" y="77.6">DO</text></svg></div><figcaption><strong>Kladný poptávkový šok</strong> (např. růst exportu nebo G). KO: vyšší Y i P (expanze). Pak rostou mzdy a ceny vstupů => SAS doleva => DO: produkt zpět na Y*, cenová hladina trvale vyšší.</figcaption></figure>
+<figure class="graf g2"><div class="gw"><svg viewBox="0 0 330 270" role="img" aria-label="Pokles AD: krátkodobá rovnováha KO pod potenciálem, dlouhodobá DO na potenciálu s nižší cenovou hladinou. (1/2: 1. krátké období)"><text class="gt" x="171" y="13" text-anchor="middle">1. krátké období</text><path class="ax" d="M46,22 L46,232 M46,232 L296,232"/><path class="axh" d="M42.5,27 L46,22 L49.5,27 M291,228.5 L296,232 L291,235.5"/><text class="gx" x="53" y="27">cenová hladina (P)</text><text class="gx" x="322" y="264" text-anchor="end">reálný HDP (Y)</text><path class="gd" d="M171,127 L171,232"/><text class="gl" x="171" y="246" text-anchor="middle">Y*</text><path class="gd" d="M171,127 L46,127"/><text class="gl" x="41" y="131" text-anchor="end">P<tspan dy="3" font-size="75%">0</tspan><tspan dy="-3">​</tspan></text><path class="gd" d="M141,152.2 L141,232"/><text class="gl" x="141" y="246" text-anchor="middle">Y<tspan dy="3" font-size="75%">1</tspan><tspan dy="-3">​</tspan></text><path class="gd" d="M141,152.2 L46,152.2"/><text class="gl" x="41" y="156.2" text-anchor="end">P<tspan dy="3" font-size="75%">1</tspan><tspan dy="-3">​</tspan></text><path class="gc n" d="M171,232 L171,38.8"/><text class="gl b" x="159" y="33.8">LAS</text><path class="gc d old" d="M81,51.4 L261,202.6"/><text class="gl b" x="263" y="208.6">AD<tspan dy="3" font-size="75%">0</tspan><tspan dy="-3">​</tspan></text><path class="gc d" d="M56,80.8 L211,211"/><text class="gl b" x="207" y="223">AD<tspan dy="3" font-size="75%">1</tspan><tspan dy="-3">​</tspan></text><path class="gc s" d="M81,202.6 L261,51.4"/><text class="gl b" x="263" y="48.4">SAS</text><path class="gr" d="M126,93.4 L81,93.4 M86,89.9 L81,93.4 L86,96.9"/><circle class="gp" cx="171" cy="127" r="4.2"/><text class="gl b" x="180" y="131">E<tspan dy="3" font-size="75%">0</tspan><tspan dy="-3">​</tspan></text><circle class="gp" cx="141" cy="152.2" r="4.2"/><text class="gl b" x="118" y="151.2">KO</text></svg><svg viewBox="0 0 330 270" role="img" aria-label="Pokles AD: krátkodobá rovnováha KO pod potenciálem, dlouhodobá DO na potenciálu s nižší cenovou hladinou. (2/2: 2. dlouhé období)"><text class="gt" x="171" y="13" text-anchor="middle">2. dlouhé období</text><path class="ax" d="M46,22 L46,232 M46,232 L296,232"/><path class="axh" d="M42.5,27 L46,22 L49.5,27 M291,228.5 L296,232 L291,235.5"/><text class="gx" x="53" y="27">cenová hladina (P)</text><text class="gx" x="322" y="264" text-anchor="end">reálný HDP (Y)</text><path class="gd" d="M141,152.2 L141,232"/><text class="gl" x="141" y="246" text-anchor="middle">Y<tspan dy="3" font-size="75%">1</tspan><tspan dy="-3">​</tspan></text><path class="gd" d="M171,177.4 L171,232"/><text class="gl" x="171" y="246" text-anchor="middle">Y*</text><path class="gd" d="M171,177.4 L46,177.4"/><text class="gl" x="41" y="181.4" text-anchor="end">P<tspan dy="3" font-size="75%">2</tspan><tspan dy="-3">​</tspan></text><path class="gc n" d="M171,232 L171,38.8"/><text class="gl b" x="159" y="33.8">LAS</text><path class="gc d" d="M56,80.8 L211,211"/><text class="gl b" x="207" y="223">AD<tspan dy="3" font-size="75%">1</tspan><tspan dy="-3">​</tspan></text><path class="gc s old" d="M81,202.6 L261,51.4"/><text class="gl b" x="255" y="46.4">SAS<tspan dy="3" font-size="75%">0</tspan><tspan dy="-3">​</tspan></text><path class="gc s" d="M136,206.8 L281,85"/><text class="gl b" x="275" y="78">SAS<tspan dy="3" font-size="75%">1</tspan><tspan dy="-3">​</tspan></text><path class="gr" d="M221,95.5 L253.5,95.5 M248.5,99 L253.5,95.5 L248.5,92"/><circle class="gp" cx="141" cy="152.2" r="4.2"/><text class="gl b" x="118" y="151.2">KO</text><circle class="gp" cx="171" cy="177.4" r="4.2"/><text class="gl b" x="180" y="182.4">DO</text></svg></div><figcaption><strong>Záporný poptávkový šok</strong> (např. pokles exportu nebo investic). KO: nižší Y i P (recese). Vysoká nezaměstnanost tlačí mzdy dolů => SAS doprava => DO: produkt zpět na Y*, cenová hladina nižší.</figcaption></figure>
+<figure class="graf g1"><div class="gw"><svg viewBox="0 0 330 270" role="img" aria-label="Pokles SAS: produkt klesne pod potenciál a cenová hladina vzroste (stagflace)."><text class="gt" x="171" y="13" text-anchor="middle">dražší ropa =&gt; SAS doleva</text><path class="ax" d="M46,22 L46,232 M46,232 L296,232"/><path class="axh" d="M42.5,27 L46,22 L49.5,27 M291,228.5 L296,232 L291,235.5"/><text class="gx" x="53" y="27">cenová hladina (P)</text><text class="gx" x="322" y="264" text-anchor="end">reálný HDP (Y)</text><path class="gd" d="M171,127 L171,232"/><text class="gl" x="171" y="246" text-anchor="middle">Y*</text><path class="gd" d="M171,127 L46,127"/><text class="gl" x="41" y="131" text-anchor="end">P<tspan dy="3" font-size="75%">0</tspan><tspan dy="-3">​</tspan></text><path class="gd" d="M136,97.6 L136,232"/><text class="gl" x="136" y="246" text-anchor="middle">Y<tspan dy="3" font-size="75%">1</tspan><tspan dy="-3">​</tspan></text><path class="gd" d="M136,97.6 L46,97.6"/><text class="gl" x="41" y="101.6" text-anchor="end">P<tspan dy="3" font-size="75%">1</tspan><tspan dy="-3">​</tspan></text><path class="gc n" d="M171,232 L171,38.8"/><text class="gl b" x="159" y="33.8">LAS</text><path class="gc d" d="M81,51.4 L261,202.6"/><text class="gl b" x="265" y="206.6">AD</text><path class="gc s old" d="M81,202.6 L261,51.4"/><text class="gl b" x="259" y="46.4">SAS<tspan dy="3" font-size="75%">0</tspan><tspan dy="-3">​</tspan></text><path class="gc s" d="M56,164.8 L191,51.4"/><text class="gl b" x="193" y="47.4">SAS<tspan dy="3" font-size="75%">1</tspan><tspan dy="-3">​</tspan></text><path class="gr" d="M128.5,171.1 L76,171.1 M81,167.6 L76,171.1 L81,174.6"/><circle class="gp" cx="171" cy="127" r="4.2"/><text class="gl b" x="181" y="131">E<tspan dy="3" font-size="75%">0</tspan><tspan dy="-3">​</tspan> = DO</text><circle class="gp" cx="136" cy="97.6" r="4.2"/><text class="gl b" x="128" y="88.6" text-anchor="middle">KO</text></svg></div><figcaption><strong>Záporný nabídkový šok</strong> (např. dražší ropa) = <strong>nabídková inflace</strong>. KO: Y klesá a P roste zároveň (stagflace). Když šok odezní nebo klesnou mzdy, SAS se vrací a DO je v původním bodě.</figcaption></figure>
+<table>
+<thead>
+<tr>
+<th>Šok</th>
+<th>KO: produkt</th>
+<th>KO: ceny</th>
+<th>DO proti výchozímu stavu</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>kladný poptávkový</td>
+<td>roste</td>
+<td>rostou</td>
+<td>Y stejné, P <strong>vyšší</strong></td>
+</tr>
+<tr>
+<td>záporný poptávkový</td>
+<td>klesá</td>
+<td>klesají</td>
+<td>Y stejné, P <strong>nižší</strong></td>
+</tr>
+<tr>
+<td>kladný nabídkový</td>
+<td>roste</td>
+<td>klesají</td>
+<td>po odeznění beze změny</td>
+</tr>
+<tr>
+<td>záporný nabídkový</td>
+<td>klesá</td>
+<td>rostou</td>
+<td>po odeznění beze změny</td>
+</tr>
+</tbody></table>
+<h3 id="caste-chyby-5">Časté chyby</h3>
+<ul>
+<li>Dlouhodobou rovnováhu po poptávkovém šoku kreslit návratem AD. Vrací se <strong>SAS</strong>, AD zůstává na novém místě.</li>
+<li>Posouvat AD kvůli změně cenové hladiny. To je pohyb po křivce.</li>
+<li>Zapomenout popsat osy: svisle cenová hladina P, vodorovně <strong>reálný</strong> HDP.</li>
+</ul>
+<hr>
+<h2 id="tema-6"><a class="toc-back" href="#obsah" title="Zpět na obsah">6. Ekonomický růst a hospodářský cyklus</a></h2>
+<blockquote>
+<p>Zdroje růstu, růstové účetnictví, fáze a příčiny hospodářského cyklu.</p>
+</blockquote>
+<h3 id="rust-a-cyklus-nejsou-totez">Růst a cyklus nejsou totéž</h3>
+<ul>
+<li><strong>Ekonomický růst</strong> = dlouhodobé zvyšování <strong>potenciálního</strong> produktu =&gt; LAS doprava.</li>
+<li><strong>Hospodářský cyklus</strong> = kolísání <strong>skutečného</strong> produktu kolem potenciálu.</li>
+</ul>
+<figure class="graf g2"><div class="gw"><svg viewBox="0 0 330 270" role="img" aria-label="Skutečný produkt kolísá kolem rostoucího potenciálního produktu. (1/2: Hospodářský cyklus)"><text class="gt" x="171" y="13" text-anchor="middle">Hospodářský cyklus</text><polygon class="ga d" points="46,181.6 61,158.5 78.5,137.5 96,127 116,131.2 138.5,142.8"/><polygon class="ga s" points="138.5,142.8 161,154.3 181,156.4 201,141.7 221,108.1"/><path class="ax" d="M46,22 L46,232 M46,232 L296,232"/><path class="axh" d="M42.5,27 L46,22 L49.5,27 M291,228.5 L296,232 L291,235.5"/><text class="gx" x="53" y="27">reálný HDP</text><text class="gx" x="322" y="264" text-anchor="end">čas</text><path class="gc n" d="M46,181.6 L276,85"/><text class="gl b" x="280" y="89">Y*</text><path class="gc d" d="M46,181.6 C48.5,177.8 55.6,165.9 61,158.5 C66.4,151.2 72.7,142.8 78.5,137.5 C84.3,132.3 89.8,128.1 96,127 C102.3,126 108.9,128.6 116,131.2 C123.1,133.8 131,138.9 138.5,142.8 C146,146.6 153.9,152 161,154.3 C168.1,156.6 174.3,158.5 181,156.4 C187.7,154.3 194.3,149.8 201,141.7 C207.7,133.6 214.3,119.7 221,108.1 C227.7,96.6 234.3,81.9 241,72.4 C247.7,63 255.2,55.6 261,51.4 C266.8,47.2 273.5,47.9 276,47.2"/><text class="gl b" x="280" y="51.2">Y</text><circle class="gp" cx="96" cy="127" r="4.2"/><text class="gl b" x="96" y="118" text-anchor="middle">vrchol</text><circle class="gp" cx="181" cy="156.4" r="4.2"/><text class="gl b" x="181" y="173.4" text-anchor="middle">dno</text></svg><svg viewBox="0 0 330 270" role="img" aria-label="Skutečný produkt kolísá kolem rostoucího potenciálního produktu. (2/2: Ekonomický růst)"><text class="gt" x="171" y="13" text-anchor="middle">Ekonomický růst</text><path class="ax" d="M46,22 L46,232 M46,232 L296,232"/><path class="axh" d="M42.5,27 L46,22 L49.5,27 M291,228.5 L296,232 L291,235.5"/><text class="gx" x="53" y="27">P</text><text class="gx" x="322" y="264" text-anchor="end">reálný HDP (Y)</text><path class="gd" d="M136,127 L136,232"/><text class="gl" x="136" y="246" text-anchor="middle">Y*<tspan dy="3" font-size="75%">0</tspan><tspan dy="-3">​</tspan></text><path class="gd" d="M206,162.3 L206,232"/><text class="gl" x="206" y="246" text-anchor="middle">Y*<tspan dy="3" font-size="75%">1</tspan><tspan dy="-3">​</tspan></text><path class="gc n old" d="M136,232 L136,38.8"/><text class="gl b" x="122" y="33.8">LAS<tspan dy="3" font-size="75%">0</tspan><tspan dy="-3">​</tspan></text><path class="gc n" d="M206,232 L206,38.8"/><text class="gl b" x="194" y="33.8">LAS<tspan dy="3" font-size="75%">1</tspan><tspan dy="-3">​</tspan></text><path class="gc s old" d="M46,202.6 L226,51.4"/><text class="gl b" x="214" y="46.4">SAS<tspan dy="3" font-size="75%">0</tspan><tspan dy="-3">​</tspan></text><path class="gc s" d="M161,200.1 L281,99.3"/><text class="gl b" x="275" y="92.3">SAS<tspan dy="3" font-size="75%">1</tspan><tspan dy="-3">​</tspan></text><path class="gc d" d="M66,91.7 L266,192.5"/><text class="gl b" x="270" y="198.5">AD</text><path class="gr" d="M146,215.2 L196,215.2 M191,218.7 L196,215.2 L191,211.7"/><circle class="gp" cx="136" cy="127" r="4.2"/><text class="gl b" x="144" y="122">E<tspan dy="3" font-size="75%">0</tspan><tspan dy="-3">​</tspan></text><circle class="gp" cx="206" cy="162.3" r="4.2"/><text class="gl b" x="214" y="157.3">E<tspan dy="3" font-size="75%">1</tspan><tspan dy="-3">​</tspan></text></svg></div><figcaption>Potenciální produkt roste plynule (ekonomický růst), skutečný kolem něj kolísá (hospodářský cyklus). Vybarvená plocha je produkční mezera: modrá kladná (expanze), oranžová záporná (recese).</figcaption></figure>
+<h3 id="zdroje-ekonomickeho-rustu">Zdroje ekonomického růstu</h3>
+<ul>
+<li><strong>Práce (L)</strong> – počet pracovníků a hodin: imigrace, porodnost, věk odchodu do důchodu.</li>
+<li><strong>Kapitál (K)</strong> – stroje, budovy, infrastruktura. Roste, když jsou investice vyšší než odpisy.</li>
+<li><strong>Lidský kapitál (H)</strong> – vzdělání, zkušenosti, zdraví.</li>
+<li><strong>Přírodní zdroje (N)</strong>.</li>
+<li><strong>Technologie (A)</strong> – jak dobře umíme zdroje zkombinovat.</li>
+</ul>
+<p>Kapitál má <strong>klesající mezní výnosy</strong>: první počítač pracovníkovi pomůže hodně, třetí skoro vůbec. Trvalý růst na obyvatele proto stojí hlavně na <strong>technologickém pokroku</strong>. Ze stejného důvodu chudší země často rostou rychleji a bohaté dohánějí (<strong>konvergence</strong>).</p>
+<h3 id="rustove-ucetnictvi">Růstové účetnictví</h3>
+<ul>
+<li><strong>g<sub>Y</sub> = g<sub>A</sub> + w<sub>K</sub> · g<sub>K</sub> + w<sub>L</sub> · g<sub>L</sub></strong><ul>
+<li>g = tempa růstu produktu, technologií, kapitálu a práce,</li>
+<li>w<sub>K</sub> a w<sub>L</sub> = podíly kapitálu a práce na produktu, <strong>w<sub>K</sub> + w<sub>L</sub> = 1</strong>.</li>
+</ul>
+</li>
+<li><strong>Růst na obyvatele ≈ g<sub>Y</sub> − růst obyvatelstva</strong></li>
+</ul>
+<p>Příklad: kapitál +4 %, práce +1 %, technologie +2 %, podíl práce 70 %. g<sub>Y</sub> = 2 + 0,3 · 4 + 0,7 · 1 = <strong>3,9 %</strong>. Roste-li obyvatelstvo stejně jako práce, na obyvatele je to 3,9 − 1 = <strong>2,9 %</strong>.</p>
+<ul>
+<li><strong>Pravidlo 70:</strong> při růstu o g % ročně se produkt zdvojnásobí asi za 70 / g let.</li>
+</ul>
+<h3 id="faze-cyklu">Fáze cyklu</h3>
+<ul>
+<li><strong>Expanze</strong> =&gt; <strong>vrchol</strong> =&gt; <strong>recese</strong> =&gt; <strong>dno</strong> =&gt; znovu expanze.</li>
+<li><strong>Produkční mezera</strong> = Y − Y*:<ul>
+<li><strong>kladná</strong> (Y nad potenciálem): nízká nezaměstnanost, tlak na růst cen a mezd,</li>
+<li><strong>záporná</strong> (Y pod potenciálem): vysoká nezaměstnanost, nevyužité kapacity.</li>
+</ul>
+</li>
+<li><strong>Technická recese</strong> = pokles reálného HDP dvě čtvrtletí po sobě (mezičtvrtletně).</li>
+<li>Nejvíc kolísají <strong>investice</strong>, spotřeba je mnohem stabilnější.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Expanze</th>
+<th>Recese</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>produkt</td>
+<td>roste</td>
+<td>klesá</td>
+</tr>
+<tr>
+<td>nezaměstnanost</td>
+<td>klesá</td>
+<td>roste (se zpožděním)</td>
+</tr>
+<tr>
+<td>daňové příjmy</td>
+<td>rostou</td>
+<td>klesají</td>
+</tr>
+<tr>
+<td>dávky v nezaměstnanosti</td>
+<td>klesají</td>
+<td>rostou</td>
+</tr>
+</tbody></table>
+<h3 id="priciny-cyklu">Příčiny cyklu</h3>
+<ul>
+<li><strong>Poptávkové šoky:</strong> monetární (změna peněžní zásoby) a reálné (optimismus, vládní výdaje, export). Produkt a ceny jdou <strong>stejným</strong> směrem.</li>
+<li><strong>Nabídkové šoky:</strong> ceny ropy a mezd, neúroda, nové technologie. Produkt a ceny jdou <strong>opačným</strong> směrem.</li>
+<li><strong>Politický cyklus:</strong> vláda před volbami utrácí, po volbách šetří.</li>
+</ul>
+<h3 id="caste-chyby-6">Časté chyby</h3>
+<ul>
+<li>Neplést <strong>pokles HDP</strong> a <strong>zpomalení růstu</strong>. Růst 3 % =&gt; 1 % není recese.</li>
+<li>V růstovém účetnictví prohodit váhy. Zadaný podíl práce patří k práci, kapitál dostane zbytek do 1.</li>
+<li>Technologický pokrok se žádnou vahou nenásobí.</li>
+</ul>
+<hr>
+<h2 id="tema-7"><a class="toc-back" href="#obsah" title="Zpět na obsah">7. Nezaměstnanost</a></h2>
+<blockquote>
+<p>Měření, druhy, příčiny a důsledky nezaměstnanosti, Okunův zákon.</p>
+</blockquote>
+<h3 id="kdo-je-nezamestnany">Kdo je nezaměstnaný</h3>
+<ul>
+<li><strong>Zaměstnaní (L)</strong> = pracují za mzdu nebo podnikají.</li>
+<li><strong>Nezaměstnaní (U)</strong> = nemají práci, <strong>aktivně ji hledají</strong> a mohou brzy nastoupit. Musí platit všechno zároveň.</li>
+<li><strong>Ekonomicky aktivní (pracovní síla)</strong> = L + U.</li>
+<li><strong>Ekonomicky neaktivní</strong> = ostatní: studenti, důchodci, rodiče na rodičovské, ti, kdo hledat přestali.</li>
+</ul>
+<p><strong>Míra nezaměstnanosti: u = U / (L + U) × 100</strong></p>
+<p>Příklad: 10 mil. obyvatel, 4,75 mil. zaměstnaných, pracovní síla 5 mil. =&gt; U = 0,25 mil., <strong>u = 5 %</strong>, neaktivních je 5 mil.</p>
+<ul>
+<li>V Česku se používají dvě čísla: <strong>obecná míra</strong> (ČSÚ, výběrové šetření, mezinárodně srovnatelná) a <strong>podíl nezaměstnaných osob</strong> (úřady práce, podíl uchazečů na obyvatelích 15–64 let).</li>
+<li>Míra neukáže lidi, kteří hledat vzdali, ani ty, kdo mají jen částečný úvazek nedobrovolně. Skutečný problém tak může podhodnotit.</li>
+</ul>
+<h3 id="druhy-podle-priciny">Druhy podle příčiny</h3>
+<table>
+<thead>
+<tr>
+<th>Druh</th>
+<th>Příčina</th>
+<th>Co pomáhá</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>frikční</strong></td>
+<td>běžné hledání a střídání práce, krátká</td>
+<td>lepší informace o volných místech</td>
+</tr>
+<tr>
+<td><strong>strukturální</strong></td>
+<td>dovednosti nebo místo nesedí poptávce (útlum těžby)</td>
+<td>rekvalifikace, podpora stěhování</td>
+</tr>
+<tr>
+<td><strong>cyklická</strong></td>
+<td>recese, chybí poptávka po celé ekonomice</td>
+<td>fiskální a měnová expanze</td>
+</tr>
+<tr>
+<td><strong>sezonní</strong></td>
+<td>roční období (zemědělství, lyžařská střediska)</td>
+<td>–</td>
+</tr>
+</tbody></table>
+<ul>
+<li><strong>Přirozená míra (u*)</strong> = frikční + strukturální. Existuje i v době, kdy je produkt na potenciálu.</li>
+<li>Skutečná míra − přirozená míra = <strong>cyklická</strong> nezaměstnanost. V silné expanzi je záporná.</li>
+</ul>
+<h3 id="dobrovolna-a-nedobrovolna">Dobrovolná a nedobrovolná</h3>
+<ul>
+<li><strong>Dobrovolná</strong> = při dané mzdě člověk pracovat nechce, čeká na lepší nabídku.</li>
+<li><strong>Nedobrovolná</strong> = za danou mzdu pracovat chce, ale místo není. Vzniká, když mzda zůstane <strong>nad rovnováhou</strong>.</li>
+</ul>
+<figure class="graf g1"><div class="gw"><svg viewBox="0 0 330 270" role="img" aria-label="Trh práce s mzdou nad rovnovážnou úrovní: nabídka práce převyšuje poptávku."><text class="gt" x="171" y="13" text-anchor="middle">Mzda nad rovnováhou</text><path class="ax" d="M46,22 L46,232 M46,232 L296,232"/><path class="axh" d="M42.5,27 L46,22 L49.5,27 M291,228.5 L296,232 L291,235.5"/><text class="gx" x="53" y="27">mzdová sazba (w)</text><text class="gx" x="322" y="264" text-anchor="end">množství práce (L)</text><path class="gd" d="M171,127 L171,232"/><text class="gl" x="171" y="246" text-anchor="middle">L*</text><path class="gd" d="M171,127 L46,127"/><text class="gl" x="41" y="131" text-anchor="end">w*</text><path class="gd" d="M116,80.8 L116,232"/><text class="gl" x="116" y="246" text-anchor="middle">L<tspan dy="3" font-size="75%">D</tspan><tspan dy="-3">​</tspan></text><path class="gd" d="M226,80.8 L226,232"/><text class="gl" x="226" y="246" text-anchor="middle">L<tspan dy="3" font-size="75%">S</tspan><tspan dy="-3">​</tspan></text><path class="gc d" d="M76,47.2 L261,202.6"/><text class="gl b" x="264" y="207.6">D<tspan dy="3" font-size="75%">L</tspan><tspan dy="-3">​</tspan></text><path class="gc s" d="M76,206.8 L261,51.4"/><text class="gl b" x="264" y="51.4">S<tspan dy="3" font-size="75%">L</tspan><tspan dy="-3">​</tspan></text><path class="gc t" d="M46,80.8 L276,80.8"/><text class="gl b" x="29" y="84.8">w<tspan dy="3" font-size="75%">1</tspan><tspan dy="-3">​</tspan></text><path class="gr" d="M158.5,70.3 L121,70.3 M126,66.8 L121,70.3 L126,73.8"/><path class="gr" d="M188.5,70.3 L221,70.3 M216,73.8 L221,70.3 L216,66.8"/><circle class="gp" cx="171" cy="127" r="4.2"/><text class="gl b" x="180" y="131">E</text><circle class="gp" cx="116" cy="80.8" r="4.2"/><circle class="gp" cx="226" cy="80.8" r="4.2"/><text class="gs" x="171" y="59.8" text-anchor="middle">nezaměstnanost</text></svg></div><figcaption>Při mzdě w<sub>1</sub> nad rovnováhou (minimální mzda, odbory) chce pracovat L<sub>S</sub> lidí, ale firmy zaměstnají jen L<sub>D</sub>. Rozdíl = <strong>nedobrovolná nezaměstnanost</strong>.</figcaption></figure>
+<ul>
+<li>Proč mzda neklesne: <strong>minimální mzda</strong>, <strong>odbory</strong> a kolektivní smlouvy, <strong>efektivnostní mzdy</strong> (firma platí víc, aby lidé neodcházeli a víc se snažili).</li>
+</ul>
+<h3 id="dusledky">Důsledky</h3>
+<ul>
+<li><strong>Ekonomické:</strong> ztracený produkt, nižší daně, vyšší výdaje na dávky.</li>
+<li><strong>Sociální:</strong> ztráta příjmu, dovedností a sebevědomí. Dlouhodobě nezaměstnaní se vracejí nejhůř.</li>
+</ul>
+<h3 id="okunuv-zakon">Okunův zákon</h3>
+<ul>
+<li>Když je nezaměstnanost o <strong>1 procentní bod nad přirozenou mírou</strong>, produkt je zhruba o <strong>2 % pod potenciálem</strong>.</li>
+<li><strong>Y = Y* · (1 − 0,02 · (u − u*))</strong>, u a u* v procentech. Koeficient 2 je odhad, může být zadaný jinak.</li>
+</ul>
+<p>Příklad: Y* = 5 000, u* = 4 %, u = 7 % =&gt; mezera 3 body =&gt; Y = 5 000 · (1 − 0,06) = <strong>4 700</strong>.</p>
+<h3 id="caste-chyby-7">Časté chyby</h3>
+<ul>
+<li>Dělit celým obyvatelstvem. Ve jmenovateli je jen <strong>pracovní síla</strong>.</li>
+<li>Studenta nebo důchodce počítat mezi nezaměstnané. Bez hledání práce je neaktivní.</li>
+<li>Myslet si, že nulová nezaměstnanost je cíl. Cílem je dostat se k <strong>přirozené</strong> míře.</li>
+</ul>
+<hr>
+<h2 id="tema-8"><a class="toc-back" href="#obsah" title="Zpět na obsah">8. Inflace</a></h2>
+<blockquote>
+<p>Měření, příčiny, důsledky inflace, Phillipsova křivka.</p>
+</blockquote>
+<h3 id="zakladni-pojmy">Základní pojmy</h3>
+<ul>
+<li><strong>Inflace</strong> = růst <strong>všeobecné</strong> cenové hladiny, ne zdražení jedné věci.</li>
+<li><strong>Dezinflace</strong> = inflace zpomaluje (5 % =&gt; 3 %), ceny pořád rostou. <strong>Deflace</strong> = ceny klesají.</li>
+<li><strong>Stagflace</strong> = inflace a zároveň pokles nebo stagnace produktu.</li>
+<li>Podle síly: <strong>mírná</strong> (jednotky procent), <strong>pádivá</strong> (desítky až stovky), <strong>hyperinflace</strong> (tisíce a víc, lidé opouštějí měnu).</li>
+</ul>
+<h3 id="mereni">Měření</h3>
+<ul>
+<li><strong>CPI (index spotřebitelských cen)</strong> = cena <strong>pevného koše</strong> domácnosti proti základnímu roku.<ul>
+<li>Se zadanými vahami: <strong>CPI = Σ váha · (nová cena / cena v základním roce) × 100</strong></li>
+</ul>
+</li>
+<li><strong>Míra inflace = (CPI letos − CPI loni) / CPI loni × 100</strong></li>
+<li><strong>PPI</strong> = ceny výrobců, často napoví, kam půjde CPI. <strong>Deflátor</strong> zahrnuje celý HDP a jeho „koš“ se mění podle toho, co se vyrobí.</li>
+</ul>
+<p>Příklad: potraviny (váha 40 %) zdražily z 50 na 55, bydlení (60 %) ze 100 na 104 =&gt; CPI = (0,4 · 1,10 + 0,6 · 1,04) × 100 = <strong>106,4</strong> =&gt; inflace 6,4 %.</p>
+<ul>
+<li>CPI inflaci spíš <strong>nadhodnocuje</strong>: lidé přecházejí na levnější náhrady a kvalita zboží roste, pevný koš to nezachytí.</li>
+</ul>
+<h3 id="priciny">Příčiny</h3>
+<figure class="graf g2"><div class="gw"><svg viewBox="0 0 330 270" role="img" aria-label="Poptávková inflace: AD doprava. Nabídková inflace: SAS doleva. (1/2: Poptávková inflace)"><text class="gt" x="171" y="13" text-anchor="middle">Poptávková inflace</text><path class="ax" d="M46,22 L46,232 M46,232 L296,232"/><path class="axh" d="M42.5,27 L46,22 L49.5,27 M291,228.5 L296,232 L291,235.5"/><text class="gx" x="53" y="27">cenová hladina (P)</text><text class="gx" x="322" y="264" text-anchor="end">reálný HDP (Y)</text><path class="gd" d="M171,127 L171,232"/><text class="gl" x="171" y="246" text-anchor="middle">Y*</text><path class="gd" d="M171,127 L46,127"/><text class="gl" x="41" y="131" text-anchor="end">P<tspan dy="3" font-size="75%">0</tspan><tspan dy="-3">​</tspan></text><path class="gd" d="M201,101.8 L201,232"/><text class="gl" x="201" y="246" text-anchor="middle">Y<tspan dy="3" font-size="75%">1</tspan><tspan dy="-3">​</tspan></text><path class="gd" d="M201,101.8 L46,101.8"/><text class="gl" x="41" y="105.8" text-anchor="end">P<tspan dy="3" font-size="75%">1</tspan><tspan dy="-3">​</tspan></text><path class="gc n" d="M171,232 L171,38.8"/><text class="gl b" x="159" y="33.8">LAS</text><path class="gc d old" d="M81,51.4 L261,202.6"/><text class="gl b" x="247" y="216.6">AD<tspan dy="3" font-size="75%">0</tspan><tspan dy="-3">​</tspan></text><path class="gc d" d="M128.5,40.9 L286,173.2"/><text class="gl b" x="286" y="187.2">AD<tspan dy="3" font-size="75%">1</tspan><tspan dy="-3">​</tspan></text><path class="gc s" d="M81,202.6 L261,51.4"/><text class="gl b" x="263" y="48.4">SAS</text><path class="gr" d="M121,78.7 L161,78.7 M156,82.2 L161,78.7 L156,75.2"/><circle class="gp" cx="171" cy="127" r="4.2"/><text class="gl b" x="151" y="131">E<tspan dy="3" font-size="75%">0</tspan><tspan dy="-3">​</tspan></text><circle class="gp" cx="201" cy="101.8" r="4.2"/><text class="gl b" x="210" y="106.8">E<tspan dy="3" font-size="75%">1</tspan><tspan dy="-3">​</tspan></text></svg><svg viewBox="0 0 330 270" role="img" aria-label="Poptávková inflace: AD doprava. Nabídková inflace: SAS doleva. (2/2: Nabídková inflace)"><text class="gt" x="171" y="13" text-anchor="middle">Nabídková inflace</text><path class="ax" d="M46,22 L46,232 M46,232 L296,232"/><path class="axh" d="M42.5,27 L46,22 L49.5,27 M291,228.5 L296,232 L291,235.5"/><text class="gx" x="53" y="27">cenová hladina (P)</text><text class="gx" x="322" y="264" text-anchor="end">reálný HDP (Y)</text><path class="gd" d="M171,127 L171,232"/><text class="gl" x="171" y="246" text-anchor="middle">Y*</text><path class="gd" d="M171,127 L46,127"/><text class="gl" x="41" y="131" text-anchor="end">P<tspan dy="3" font-size="75%">0</tspan><tspan dy="-3">​</tspan></text><path class="gd" d="M136,97.6 L136,232"/><text class="gl" x="136" y="246" text-anchor="middle">Y<tspan dy="3" font-size="75%">1</tspan><tspan dy="-3">​</tspan></text><path class="gd" d="M136,97.6 L46,97.6"/><text class="gl" x="41" y="101.6" text-anchor="end">P<tspan dy="3" font-size="75%">1</tspan><tspan dy="-3">​</tspan></text><path class="gc n" d="M171,232 L171,38.8"/><text class="gl b" x="159" y="33.8">LAS</text><path class="gc d" d="M81,51.4 L261,202.6"/><text class="gl b" x="265" y="206.6">AD</text><path class="gc s old" d="M81,202.6 L261,51.4"/><text class="gl b" x="259" y="46.4">SAS<tspan dy="3" font-size="75%">0</tspan><tspan dy="-3">​</tspan></text><path class="gc s" d="M56,164.8 L191,51.4"/><text class="gl b" x="193" y="47.4">SAS<tspan dy="3" font-size="75%">1</tspan><tspan dy="-3">​</tspan></text><path class="gr" d="M128.5,171.1 L76,171.1 M81,167.6 L76,171.1 L81,174.6"/><circle class="gp" cx="171" cy="127" r="4.2"/><text class="gl b" x="181" y="131">E<tspan dy="3" font-size="75%">0</tspan><tspan dy="-3">​</tspan></text><circle class="gp" cx="136" cy="97.6" r="4.2"/><text class="gl b" x="132" y="88.6" text-anchor="middle">E<tspan dy="3" font-size="75%">1</tspan><tspan dy="-3">​</tspan></text></svg></div><figcaption>Cenová hladina roste v obou případech. Rozliší je produkt: u <strong>poptávkové</strong> inflace Y roste, u <strong>nabídkové</strong> klesá.</figcaption></figure>
+<ul>
+<li><strong>Poptávková</strong> – AD roste rychleji než kapacity: víc peněz, vládní výdaje, boom spotřeby.</li>
+<li><strong>Nabídková (nákladová)</strong> – zdraží vstupy: ropa, energie, mzdy rostoucí rychleji než produktivita, vyšší nepřímé daně, neúroda, slabší koruna.</li>
+<li><strong>Setrvačná</strong> – lidé inflaci <strong>očekávají</strong>: zaměstnanci si řeknou o vyšší mzdu, firmy zdraží předem =&gt; očekávání se samo naplní (mzdově-inflační spirála).</li>
+</ul>
+<h3 id="kdo-na-inflaci-trati-a-vydela">Kdo na inflaci tratí a vydělá</h3>
+<ul>
+<li><strong>Fisherova rovnice: reálná úroková míra ≈ nominální − inflace</strong> (r = i − π).</li>
+<li><strong>Neočekávaná</strong> inflace přerozděluje: vydělá <strong>dlužník</strong> (vrací znehodnocené peníze), tratí <strong>věřitel</strong>, střadatel a lidé s pevným příjmem.</li>
+<li>I <strong>očekávaná</strong> inflace něco stojí: přepisování ceníků, častější převody peněz, nejistota při plánování.</li>
+<li><strong>Proč vadí i deflace:</strong> lidé odkládají nákupy, reálná hodnota dluhů roste, firmám klesají tržby =&gt; hrozí recese.</li>
+</ul>
+<h3 id="phillipsova-krivka">Phillipsova křivka</h3>
+<ul>
+<li><strong>Krátkodobá (SPC)</strong> klesá: nižší nezaměstnanost =&gt; vyšší mzdy =&gt; vyšší ceny.</li>
+<li><strong>Dlouhodobá (LPC)</strong> je svislá na přirozené míře. Trvale si nižší nezaměstnanost za inflaci koupit nejde.</li>
+</ul>
+<figure class="graf g2"><div class="gw"><svg viewBox="0 0 330 270" role="img" aria-label="Krátkodobá Phillipsova křivka klesá a protíná svislou dlouhodobou křivku v bodě přirozené nezaměstnanosti a očekávané inflace. (1/2: Jak zanést zadané údaje)"><text class="gt" x="171" y="13" text-anchor="middle">Jak zanést zadané údaje</text><path class="ax" d="M46,22 L46,232 M46,232 L296,232"/><path class="axh" d="M42.5,27 L46,22 L49.5,27 M291,228.5 L296,232 L291,235.5"/><text class="gx" x="53" y="27">inflace (π, %)</text><text class="gx" x="322" y="264" text-anchor="end">nezaměstnanost (u, %)</text><path class="gd" d="M171,169 L171,232"/><text class="gl" x="171" y="246" text-anchor="middle">u* = 5</text><path class="gd" d="M171,169 L46,169"/><text class="gl" x="41" y="173" text-anchor="end">π<tspan dy="-4" font-size="75%">e</tspan><tspan dy="4">​</tspan> = 3</text><path class="gd" d="M121,106 L121,232"/><text class="gl" x="121" y="246" text-anchor="middle">u = 3</text><path class="gd" d="M121,106 L46,106"/><text class="gl" x="41" y="110" text-anchor="end">π = 6</text><path class="gc n" d="M171,232 L171,38.8"/><text class="gl b" x="160" y="33.8">LPC</text><path class="gc d" d="M81,55.6 L211,219.4"/><text class="gl b" x="215" y="221.4">SPC</text><circle class="gp" cx="171" cy="169" r="4.2"/><text class="gl b" x="179" y="163">E</text><circle class="gp" cx="121" cy="106" r="4.2"/><text class="gl b" x="129" y="101">A</text></svg><svg viewBox="0 0 330 270" role="img" aria-label="Krátkodobá Phillipsova křivka klesá a protíná svislou dlouhodobou křivku v bodě přirozené nezaměstnanosti a očekávané inflace. (2/2: Růst očekávané inflace)"><text class="gt" x="171" y="13" text-anchor="middle">Růst očekávané inflace</text><path class="ax" d="M46,22 L46,232 M46,232 L296,232"/><path class="axh" d="M42.5,27 L46,22 L49.5,27 M291,228.5 L296,232 L291,235.5"/><text class="gx" x="53" y="27">inflace (π, %)</text><text class="gx" x="322" y="264" text-anchor="end">nezaměstnanost (u, %)</text><path class="gd" d="M171,169 L171,232"/><text class="gl" x="171" y="246" text-anchor="middle">u*</text><path class="gd" d="M171,169 L46,169"/><text class="gl" x="41" y="173" text-anchor="end">π<tspan dy="3" font-size="75%">1</tspan><tspan dy="-3">​</tspan></text><path class="gd" d="M171,106 L46,106"/><text class="gl" x="41" y="110" text-anchor="end">π<tspan dy="3" font-size="75%">2</tspan><tspan dy="-3">​</tspan></text><path class="gc n" d="M171,232 L171,38.8"/><text class="gl b" x="160" y="33.8">LPC</text><path class="gc d old" d="M81,55.6 L211,219.4"/><text class="gl b" x="214" y="219.4">SPC<tspan dy="3" font-size="75%">1</tspan><tspan dy="-3">​</tspan></text><path class="gc d" d="M123.5,46.2 L256,213.1"/><text class="gl b" x="254" y="205.1">SPC<tspan dy="3" font-size="75%">2</tspan><tspan dy="-3">​</tspan></text><path class="gr" d="M153.5,160.6 L131,132.3 M136.8,134 L131,132.3 L131.4,138.3"/><path class="gr" d="M128.5,97.6 L161,97.6 M156,101.1 L161,97.6 L156,94.1"/><circle class="gp" cx="171" cy="169" r="4.2"/><text class="gl b" x="149" y="173">E<tspan dy="3" font-size="75%">1</tspan><tspan dy="-3">​</tspan></text><circle class="gp" cx="121" cy="106" r="4.2"/><text class="gl b" x="105" y="111">A</text><circle class="gp" cx="171" cy="106" r="4.2"/><text class="gl b" x="179" y="102">E<tspan dy="3" font-size="75%">2</tspan><tspan dy="-3">​</tspan></text></svg></div><figcaption>SPC <strong>vždy</strong> protíná LPC v bodě [u*, π<sup>e</sup>]. Vlevo (údaje u* = 5 %, π<sup>e</sup> = 3 %, u = 3 %, π = 6 %): nezaměstnanost je pod přirozenou mírou, takže inflace je nad očekávanou. Vpravo: když lidé čekají vyšší inflaci, SPC se posune nahoru a volba „méně nezaměstnanosti za víc inflace“ zmizí.</figcaption></figure>
+<ul>
+<li><strong>Co se děje vpravo:</strong> vláda zvýší poptávku =&gt; nezaměstnanost klesne (E<sub>1</sub> =&gt; A). Lidé zjistí, že reálná mzda nevzrostla, a začnou vyšší inflaci čekat =&gt; SPC se posune =&gt; nezaměstnanost je zpět na u*, ale inflace zůstala (E<sub>2</sub>).</li>
+<li><strong>Adaptivní očekávání</strong> = podle minulé inflace, přizpůsobení trvá. <strong>Racionální</strong> = podle všech dostupných informací, předem ohlášená politika proto nezaměstnanost nesníží ani krátkodobě.</li>
+</ul>
+<h3 id="caste-chyby-8">Časté chyby</h3>
+<ul>
+<li>Inflaci ve třetím roce počítat proti základnímu roku. <strong>Meziroční</strong> změna se počítá proti <strong>předchozímu</strong> roku.</li>
+<li>Odečíst indexy a nevydělit: CPI 102 =&gt; 109 je 7 / 102 = 6,9 %, ne 7 %.</li>
+<li>Kreslit SPC mimo bod [u*, π<sup>e</sup>].</li>
+</ul>
+<hr>
+<h2 id="tema-9"><a class="toc-back" href="#obsah" title="Zpět na obsah">9. Měnový kurz</a></h2>
+<blockquote>
+<p>Nominální a reálný kurz, měnový trh, systémy kurzů, parita kupní síly a úrokových sazeb.</p>
+</blockquote>
+<h3 id="jak-cist-kurz">Jak číst kurz</h3>
+<ul>
+<li><strong>Nominální kurz (E)</strong> = cena jedné měny v jednotkách jiné. <strong>Přímý zápis:</strong> kolik korun za jedno euro, např. 25 CZK/EUR.</li>
+<li>Z 25 na 24 CZK/EUR = koruna <strong>posílila</strong> (euro stojí méně korun). Z 25 na 26 = <strong>oslabila</strong>.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>plovoucí kurz (trh)</th>
+<th>pevný kurz (rozhodnutí centrální banky)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>posílení (zhodnocení)</td>
+<td>apreciace</td>
+<td>revalvace</td>
+</tr>
+<tr>
+<td>oslabení (znehodnocení)</td>
+<td>depreciace</td>
+<td>devalvace</td>
+</tr>
+</tbody></table>
+<ul>
+<li><strong>Komu pomáhá slabá koruna:</strong> exportérům a domácím výrobcům. <strong>Komu škodí:</strong> dovozcům, turistům v cizině a spotřebitelům, protože dovoz zdraží.</li>
+</ul>
+<h3 id="menovy-trh">Měnový trh</h3>
+<figure class="graf g2"><div class="gw"><svg viewBox="0 0 330 270" role="img" aria-label="Trh eura: růst nabídky eur sníží kurz, růst poptávky po eurech kurz zvýší. (1/2: růst exportu: CZK posílí)"><text class="gt" x="171" y="13" text-anchor="middle">růst exportu: CZK posílí</text><path class="ax" d="M46,22 L46,232 M46,232 L296,232"/><path class="axh" d="M42.5,27 L46,22 L49.5,27 M291,228.5 L296,232 L291,235.5"/><text class="gx" x="53" y="27">kurz (CZK/EUR)</text><text class="gx" x="322" y="264" text-anchor="end">množství EUR</text><path class="gd" d="M161,118.6 L46,118.6"/><text class="gl" x="41" y="122.6" text-anchor="end">E<tspan dy="3" font-size="75%">0</tspan><tspan dy="-3">​</tspan></text><path class="gd" d="M196,148 L46,148"/><text class="gl" x="41" y="152" text-anchor="end">E<tspan dy="3" font-size="75%">1</tspan><tspan dy="-3">​</tspan></text><path class="gc d" d="M81,51.4 L261,202.6"/><text class="gl b" x="247" y="216.6">D<tspan dy="3" font-size="75%">EUR</tspan><tspan dy="-3">​</tspan></text><path class="gc s old" d="M61,202.6 L241,51.4"/><text class="gl b" x="241" y="47.4">S<tspan dy="3" font-size="75%">0</tspan><tspan dy="-3">​</tspan></text><path class="gc s" d="M116,215.2 L286,72.4"/><text class="gl b" x="286" y="67.4">S<tspan dy="3" font-size="75%">1</tspan><tspan dy="-3">​</tspan></text><path class="gr" d="M196,89.2 L246,89.2 M241,92.7 L246,89.2 L241,85.7"/><circle class="gp" cx="161" cy="118.6" r="4.2"/><text class="gl b" x="161" y="109.6" text-anchor="middle">E<tspan dy="3" font-size="75%">0</tspan><tspan dy="-3">​</tspan></text><circle class="gp" cx="196" cy="148" r="4.2"/><text class="gl b" x="196" y="165" text-anchor="middle">E<tspan dy="3" font-size="75%">1</tspan><tspan dy="-3">​</tspan></text></svg><svg viewBox="0 0 330 270" role="img" aria-label="Trh eura: růst nabídky eur sníží kurz, růst poptávky po eurech kurz zvýší. (2/2: růst importu: CZK oslabí)"><text class="gt" x="171" y="13" text-anchor="middle">růst importu: CZK oslabí</text><path class="ax" d="M46,22 L46,232 M46,232 L296,232"/><path class="axh" d="M42.5,27 L46,22 L49.5,27 M291,228.5 L296,232 L291,235.5"/><text class="gx" x="53" y="27">kurz (CZK/EUR)</text><text class="gx" x="322" y="264" text-anchor="end">množství EUR</text><path class="gd" d="M161,135.4 L46,135.4"/><text class="gl" x="41" y="139.4" text-anchor="end">E<tspan dy="3" font-size="75%">0</tspan><tspan dy="-3">​</tspan></text><path class="gd" d="M196,106 L46,106"/><text class="gl" x="41" y="110" text-anchor="end">E<tspan dy="3" font-size="75%">1</tspan><tspan dy="-3">​</tspan></text><path class="gc s" d="M81,202.6 L261,51.4"/><text class="gl b" x="255" y="46.4">S<tspan dy="3" font-size="75%">EUR</tspan><tspan dy="-3">​</tspan></text><path class="gc d old" d="M61,51.4 L241,202.6"/><text class="gl b" x="229" y="215.6">D<tspan dy="3" font-size="75%">0</tspan><tspan dy="-3">​</tspan></text><path class="gc d" d="M123.5,45.1 L286,181.6"/><text class="gl b" x="286" y="194.6">D<tspan dy="3" font-size="75%">1</tspan><tspan dy="-3">​</tspan></text><path class="gr" d="M106,80.8 L156,80.8 M151,84.3 L156,80.8 L151,77.3"/><circle class="gp" cx="161" cy="135.4" r="4.2"/><text class="gl b" x="161" y="152.4" text-anchor="middle">E<tspan dy="3" font-size="75%">0</tspan><tspan dy="-3">​</tspan></text><circle class="gp" cx="196" cy="106" r="4.2"/><text class="gl b" x="196" y="97" text-anchor="middle">E<tspan dy="3" font-size="75%">1</tspan><tspan dy="-3">​</tspan></text></svg></div><figcaption>Svislá osa je cena eura v korunách. <strong>Nižší číslo = silnější koruna.</strong> Eura nabízejí ti, kdo je mají a chtějí koruny (exportéři, zahraniční investoři); eura poptávají dovozci a Češi investující v zahraničí.</figcaption></figure>
+<p><strong>Korunu posílí</strong> všechno, co přivádí zahraniční měnu:</p>
+<ul>
+<li>růst exportu, příliv zahraničních investic, vyšší domácí úrokové sazby.</li>
+</ul>
+<p><strong>Korunu oslabí:</strong></p>
+<ul>
+<li>růst importu, odliv kapitálu, vyšší domácí inflace, vyšší úrokové sazby v zahraničí.</li>
+</ul>
+<p><strong>Arbitráž</strong> = koupit měnu tam, kde je levnější, a prodat, kde je dražší. Rozdíly mezi trhy tak rychle zmizí.</p>
+<h3 id="parita-kupni-sily-ppp-dlouhe-obdobi">Parita kupní síly (PPP) – dlouhé období</h3>
+<ul>
+<li>Vychází ze <strong>zákona jedné ceny</strong>: stejné zboží má po přepočtu stát všude stejně.</li>
+<li><strong>Absolutní verze: E = P domácí / P zahraniční</strong> (stejný koš v obou zemích).</li>
+<li><strong>Relativní verze: %ΔE ≈ π domácí − π zahraniční.</strong> Měna země s vyšší inflací oslabuje.</li>
+</ul>
+<p>Příklad: koš stojí v Česku 3 000 Kč a v Německu 150 € =&gt; parita je 20 CZK/EUR. Je-li domácí inflace 6 % a zahraniční 2 %, kurz vzroste asi o 4 % =&gt; koruna se <strong>znehodnotí</strong>.</p>
+<ul>
+<li>Tržní kurz se od parity liší: doprava a cla něco stojí a služby se vyvážet nedají.</li>
+</ul>
+<h3 id="parita-urokovych-sazeb-kratke-obdobi">Parita úrokových sazeb – krátké období</h3>
+<ul>
+<li>Kapitál jde tam, kde čeká vyšší výnos. Rovnováha nastane, až se očekávané výnosy vyrovnají:</li>
+<li><strong>i domácí ≈ i zahraniční + očekávané znehodnocení domácí měny</strong></li>
+<li>Růst domácí sazby =&gt; příliv kapitálu =&gt; koruna <strong>ihned</strong> posílí.</li>
+</ul>
+<h3 id="realny-kurz">Reálný kurz</h3>
+<ul>
+<li><strong>R = E · P zahraniční / P domácí</strong> = kolikrát dražší je zahraniční zboží než domácí. Růst R =&gt; naše zboží je konkurenceschopnější =&gt; NX roste.</li>
+</ul>
+<h3 id="systemy-kurzu">Systémy kurzů</h3>
+<ul>
+<li><strong>Plovoucí (floating)</strong> – určuje ho trh. Centrální banka má volné ruce pro vlastní měnovou politiku, ale kurz kolísá. <strong>Řízený floating:</strong> občas zasáhne. Tak to má Česko.</li>
+<li><strong>Pevný (fixní)</strong> – centrální banka drží vyhlášenou úroveň intervencemi. Obchod má jistotu, ale banka ztrácí samostatnou měnovou politiku a může jí dojít zásoba cizí měny.<ul>
+<li>Tlak na oslabení =&gt; banka <strong>prodává eura a kupuje koruny</strong>. Tlak na posílení =&gt; opačně.</li>
+</ul>
+</li>
+</ul>
+<h3 id="caste-chyby-9">Časté chyby</h3>
+<ul>
+<li>Vyšší číslo CZK/EUR číst jako silnější korunu. Je <strong>slabší</strong>.</li>
+<li>V relativní PPP prohodit pořadí: vždy <strong>domácí mínus zahraniční</strong>; kladný výsledek = znehodnocení.</li>
+</ul>
+<hr>
+<h2 id="tema-10"><a class="toc-back" href="#obsah" title="Zpět na obsah">10. Platební bilance a zahraniční dluh</a></h2>
+<blockquote>
+<p>Vnější ekonomická rovnováha: struktura platební bilance, její vyrovnávání, zahraniční zadluženost.</p>
+</blockquote>
+<h3 id="co-je-platebni-bilance">Co je platební bilance</h3>
+<ul>
+<li><strong>Platební bilance</strong> = zápis všech ekonomických transakcí mezi <strong>rezidenty</strong> a <strong>nerezidenty</strong> za určité období. Je to tok, ne stav.</li>
+<li>O rezidentovi nerozhoduje občanství, ale kde má člověk nebo firma <strong>centrum ekonomického zájmu</strong> (obvykle víc než rok). Česká pobočka německé firmy je český rezident.</li>
+</ul>
+<h3 id="struktura">Struktura</h3>
+<table>
+<thead>
+<tr>
+<th>Účet</th>
+<th>Co tam patří</th>
+<th>Příklad</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Běžný účet</strong></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>– zboží</td>
+<td>vývoz a dovoz zboží</td>
+<td>export aut</td>
+</tr>
+<tr>
+<td>– služby</td>
+<td>cestovní ruch, doprava, IT</td>
+<td>Němec na hotelu v Praze</td>
+</tr>
+<tr>
+<td>– prvotní důchody</td>
+<td>mzdy, zisky, úroky a dividendy přes hranice</td>
+<td>dividenda zahraniční matce</td>
+</tr>
+<tr>
+<td>– druhotné důchody</td>
+<td>převody bez protihodnoty</td>
+<td>peníze poslané rodině, příspěvky do rozpočtu EU</td>
+</tr>
+<tr>
+<td><strong>Kapitálový účet</strong></td>
+<td>kapitálové transfery, nákup a prodej práv (např. ochranné známky)</td>
+<td>investiční dotace z EU</td>
+</tr>
+<tr>
+<td><strong>Finanční účet</strong></td>
+<td>přímé a portfoliové investice, úvěry, rezervní aktiva centrální banky</td>
+<td>nákup zahraničních akcií</td>
+</tr>
+<tr>
+<td><strong>Chyby a opomenutí</strong></td>
+<td>statistický rozdíl</td>
+<td>–</td>
+</tr>
+</tbody></table>
+<ul>
+<li><strong>Přímá investice</strong> = investor získá vliv na řízení firmy (od 10 % podílu). <strong>Portfoliová</strong> = jen výnos.</li>
+</ul>
+<h3 id="proc-je-bilance-vzdy-vyrovnana">Proč je bilance vždy vyrovnaná</h3>
+<ul>
+<li>Každá transakce má dvě strany: vyvezeš zboží a dostaneš pohledávku. Platí:</li>
+<li><strong>běžný účet + kapitálový účet = finanční účet</strong> (až na chyby a opomenutí)</li>
+<li>Finanční účet ukazuje, o kolik vzrostla naše čistá aktiva vůči cizině.</li>
+<li>Slovy: <strong>kdo má schodek běžného účtu, musí si v zahraničí půjčit nebo tam prodat majetek.</strong> Kdo má přebytek, půjčuje zahraničí.</li>
+<li>Starší učebnice zapisují příliv kapitálu na finanční účet s plusem. Součet účtů je pak nula, ekonomický smysl je stejný.</li>
+</ul>
+<p>Mluví-li se o „nerovnováze platební bilance“, myslí se dílčí saldo, nejčastěji <strong>běžný účet</strong>.</p>
+<h3 id="je-schodek-bezneho-uctu-spatny">Je schodek běžného účtu špatný?</h3>
+<ul>
+<li>Záleží, na co jsou peníze: <strong>investice</strong> (nové továrny) se časem zaplatí samy, <strong>spotřeba</strong> na dluh ne.</li>
+<li>Varovná hranice, která se často uvádí, je schodek kolem <strong>5 % HDP</strong>.</li>
+<li>Vazba na domácí ekonomiku: <strong>běžný účet ≈ úspory − investice.</strong> Schodek státního rozpočtu snižuje národní úspory, takže může zhoršit i běžný účet (<strong>dvojí deficit</strong>).</li>
+</ul>
+<h3 id="jak-se-nerovnovaha-vyrovnava">Jak se nerovnováha vyrovnává</h3>
+<ul>
+<li><strong>Plovoucí kurz:</strong> schodek =&gt; vyšší poptávka po cizí měně =&gt; koruna oslabí =&gt; export je levnější, import dražší =&gt; schodek se zmenší.</li>
+<li><strong>Pevný kurz:</strong> kurz pomoci nemůže. Centrální banka prodává cizí měnu za koruny =&gt; ubývá peněz v oběhu =&gt; úrokové sazby rostou, poptávka a ceny klesají =&gt; import klesá.</li>
+<li><strong>J-křivka:</strong> po oslabení měny se bilance nejdřív <strong>zhorší</strong>, protože smlouvy běží a dovoz je hned dražší. Zlepší se, až se přizpůsobí objemy.</li>
+</ul>
+<h3 id="zahranicni-dluh">Zahraniční dluh</h3>
+<ul>
+<li><strong>Hrubý zahraniční dluh</strong> = všechny závazky rezidentů (státu, bank i firem) vůči nerezidentům, které se musí splatit.</li>
+<li><strong>Čistá investiční pozice</strong> = zahraniční aktiva − zahraniční pasiva země.</li>
+<li>Rizikový je dluh, který je <strong>krátkodobý</strong>, v <strong>cizí měně</strong> a nekrytý rezervami: když měna oslabí, splátky v domácí měně vyskočí.</li>
+</ul>
+<h3 id="caste-chyby-10">Časté chyby</h3>
+<ul>
+<li>Splést <strong>státní dluh</strong> (dluží stát, komukoli) a <strong>zahraniční dluh</strong> (dluží kdokoli z Česka, zahraničí).</li>
+<li>Nákup zahraničních akcií patří na <strong>finanční</strong> účet, dividendy z nich na <strong>běžný</strong>.</li>
+</ul>
+<hr>
+<h2 id="tema-11"><a class="toc-back" href="#obsah" title="Zpět na obsah">11. Měnová politika</a></h2>
+<blockquote>
+<p>Cíle a nástroje centrální banky, expanze a restrikce, současná měnová politika.</p>
+</blockquote>
+<h3 id="centralni-banka">Centrální banka</h3>
+<ul>
+<li><strong>ČNB</strong> je nezávislá na vládě. Hlavním cílem je <strong>cenová stabilita</strong>.</li>
+<li>Další úlohy: vydává bankovky, dohlíží na banky, vede účty bankám i státu, spravuje devizové rezervy.</li>
+<li><strong>Proč nezávislá:</strong> vláda by před volbami ráda levné peníze, inflace přijde až po nich.</li>
+<li><strong>Cílování inflace:</strong> ČNB veřejně míří na inflaci <strong>2 %</strong> s tolerancí ±1 procentní bod. Důvěryhodný cíl ukotví <strong>očekávání</strong>, a tím krotí setrvačnou inflaci.</li>
+<li>Sazby působí se zpožděním zhruba 12–18 měsíců, proto se rozhoduje podle <strong>prognózy</strong>, ne podle dnešní inflace.</li>
+</ul>
+<h3 id="nastroje">Nástroje</h3>
+<ul>
+<li><strong>Operace na volném trhu</strong> – hlavní nástroj. ČNB si od bank na dva týdny bere přebytečné peníze a platí za ně <strong>dvoutýdenní repo sazbu (2T repo)</strong>. Ta táhne ostatní úroky v ekonomice.</li>
+<li><strong>Diskontní sazba</strong> – za tu si banky u ČNB ukládají peníze přes noc (spodní hranice). <strong>Lombardní sazba</strong> – za tu si přes noc půjčují proti zástavě (horní hranice).</li>
+<li><strong>Povinné minimální rezervy</strong> – vyšší sazba PMR =&gt; nižší peněžní multiplikátor.</li>
+<li><strong>Devizové intervence</strong> – prodej korun za eura oslabí korunu, nákup korun ji posílí.</li>
+<li><strong>Kvantitativní uvolňování</strong> – nákup dluhopisů ve velkém, když už sazby nejde snížit.</li>
+</ul>
+<h3 id="expanze-a-restrikce">Expanze a restrikce</h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Expanze (proti recesi)</th>
+<th>Restrikce (proti inflaci)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>repo sazba</td>
+<td>snížit</td>
+<td>zvýšit</td>
+</tr>
+<tr>
+<td>cenné papíry</td>
+<td>nakupovat</td>
+<td>prodávat</td>
+</tr>
+<tr>
+<td>PMR</td>
+<td>snížit</td>
+<td>zvýšit</td>
+</tr>
+<tr>
+<td>peněžní zásoba / úroková míra</td>
+<td>roste / klesá</td>
+<td>klesá / roste</td>
+</tr>
+<tr>
+<td>AD</td>
+<td>doprava</td>
+<td>doleva</td>
+</tr>
+</tbody></table>
+<figure class="graf g2"><div class="gw"><svg viewBox="0 0 330 270" role="img" aria-label="Měnová expanze: růst peněžní zásoby sníží úrokovou míru a posune AD doprava k potenciálu. (1/2: 1. trh peněz)"><text class="gt" x="171" y="13" text-anchor="middle">1. trh peněz</text><path class="ax" d="M46,22 L46,232 M46,232 L296,232"/><path class="axh" d="M42.5,27 L46,22 L49.5,27 M291,228.5 L296,232 L291,235.5"/><text class="gx" x="53" y="27">úroková míra (i)</text><text class="gx" x="322" y="264" text-anchor="end">množství peněz (M)</text><path class="gd" d="M141,106 L46,106"/><text class="gl" x="41" y="110" text-anchor="end">i<tspan dy="3" font-size="75%">0</tspan><tspan dy="-3">​</tspan></text><path class="gd" d="M196,152.2 L46,152.2"/><text class="gl" x="41" y="156.2" text-anchor="end">i<tspan dy="3" font-size="75%">1</tspan><tspan dy="-3">​</tspan></text><path class="gc s old" d="M141,232 L141,55.6"/><text class="gl b" x="128" y="51.6">MS<tspan dy="3" font-size="75%">0</tspan><tspan dy="-3">​</tspan></text><path class="gc s" d="M196,232 L196,55.6"/><text class="gl b" x="187" y="51.6">MS<tspan dy="3" font-size="75%">1</tspan><tspan dy="-3">​</tspan></text><path class="gc d" d="M71,47.2 L251,198.4"/><text class="gl b" x="254" y="202.4">MD</text><path class="gr" d="M148.5,76.6 L188.5,76.6 M183.5,80.1 L188.5,76.6 L183.5,73.1"/><circle class="gp" cx="141" cy="106" r="4.2"/><text class="gl b" x="148" y="99">E<tspan dy="3" font-size="75%">0</tspan><tspan dy="-3">​</tspan></text><circle class="gp" cx="196" cy="152.2" r="4.2"/><text class="gl b" x="203" y="145.2">E<tspan dy="3" font-size="75%">1</tspan><tspan dy="-3">​</tspan></text></svg><svg viewBox="0 0 330 270" role="img" aria-label="Měnová expanze: růst peněžní zásoby sníží úrokovou míru a posune AD doprava k potenciálu. (2/2: 2. AD-AS)"><text class="gt" x="171" y="13" text-anchor="middle">2. AD-AS</text><path class="ax" d="M46,22 L46,232 M46,232 L296,232"/><path class="axh" d="M42.5,27 L46,22 L49.5,27 M291,228.5 L296,232 L291,235.5"/><text class="gx" x="53" y="27">cenová hladina (P)</text><text class="gx" x="322" y="264" text-anchor="end">reálný HDP (Y)</text><path class="gd" d="M146,148 L146,232"/><text class="gl" x="146" y="246" text-anchor="middle">Y<tspan dy="3" font-size="75%">0</tspan><tspan dy="-3">​</tspan></text><path class="gd" d="M146,148 L46,148"/><text class="gl" x="41" y="152" text-anchor="end">P<tspan dy="3" font-size="75%">0</tspan><tspan dy="-3">​</tspan></text><path class="gd" d="M191,110.2 L191,232"/><text class="gl" x="191" y="246" text-anchor="middle">Y*</text><path class="gd" d="M191,110.2 L46,110.2"/><text class="gl" x="41" y="114.2" text-anchor="end">P<tspan dy="3" font-size="75%">1</tspan><tspan dy="-3">​</tspan></text><path class="gc n" d="M191,232 L191,38.8"/><text class="gl b" x="179" y="33.8">LAS</text><path class="gc s" d="M81,202.6 L261,51.4"/><text class="gl b" x="263" y="48.4">SAS</text><path class="gc d old" d="M66,80.8 L211,202.6"/><text class="gl b" x="205" y="215.6">AD<tspan dy="3" font-size="75%">0</tspan><tspan dy="-3">​</tspan></text><path class="gc d" d="M101,34.6 L276,181.6"/><text class="gl b" x="276" y="195.6">AD<tspan dy="3" font-size="75%">1</tspan><tspan dy="-3">​</tspan></text><path class="gr" d="M96,97.6 L163.5,97.6 M158.5,101.1 L163.5,97.6 L158.5,94.1"/><circle class="gp" cx="146" cy="148" r="4.2"/><text class="gl b" x="126" y="149">E<tspan dy="3" font-size="75%">0</tspan><tspan dy="-3">​</tspan></text><circle class="gp" cx="191" cy="110.2" r="4.2"/><text class="gl b" x="200" y="115.2">E<tspan dy="3" font-size="75%">1</tspan><tspan dy="-3">​</tspan></text></svg></div><figcaption><strong>Měnová expanze v recesi:</strong> MS roste => i klesá => C a I rostou => AD doprava => produkt se vrátí na Y*. Restrikce proti inflaci je přesný opak: MS doleva, i nahoru, AD doleva.</figcaption></figure>
+<ul>
+<li><strong>Dlouhé období:</strong> je-li ekonomika už na potenciálu, expanze zvýší produkt jen dočasně. Mzdy se přizpůsobí, SAS se posune doleva a zůstanou vyšší ceny. Peníze jsou dlouhodobě <strong>neutrální</strong>.</li>
+<li><strong>Kanál kurzu:</strong> vyšší sazby =&gt; příliv kapitálu =&gt; silnější koruna =&gt; levnější dovoz a slabší export =&gt; nižší inflace.</li>
+</ul>
+<h3 id="kdy-nefunguje">Kdy nefunguje</h3>
+<ul>
+<li><strong>Past na likviditu:</strong> sazby jsou u nuly a lidé peníze jen drží. „Provázkem lze táhnout, ale ne tlačit.“</li>
+<li><strong>Nabídkový šok:</strong> sazby umí krotit poptávku, ropu nezlevní. Boj s nabídkovou inflací proto prohloubí pokles produktu.</li>
+<li><strong>Pevný kurz a volný kapitál:</strong> nižší sazby =&gt; odliv kapitálu =&gt; banka musí měnu vykupovat a expanzi tím zruší.</li>
+</ul>
+<h3 id="soucasnost">Současnost</h3>
+<ul>
+<li>ČNB v listopadu 2026 zvýšila 2T repo sazbu na <strong>4,00 %</strong> a v prosinci ji tam jednomyslně ponechala; diskontní sazba je 3,00 %, lombardní 5,00 %. <sup class="src"><a href="#zdroj-1" title="https://www.cnb.cz/cs/menova-politika/">1</a></sup></li>
+<li>Spotřebitelské ceny přitom v listopadu 2026 rostly meziročně o <strong>2,4 %</strong>, tedy uvnitř tolerančního pásma. <sup class="src"><a href="#zdroj-2" title="https://csu.gov.cz/rychle-informace/indexy-spotrebitelskych-cen-inflace-listopad-2026">2</a></sup> Proč zvyšovat sazby, když je inflace blízko cíle? Protože ČNB hledí dopředu a rizika vidí směrem k vyšší inflaci.</li>
+<li>Reálná sazba tak vychází kladná (asi 4 − 2,4 = 1,6 %), politika je spíš <strong>restriktivní</strong>.</li>
+</ul>
+<h3 id="caste-chyby-11">Časté chyby</h3>
+<ul>
+<li>„Nákup cenných papírů = stahování peněz.“ Naopak: banka za ně <strong>zaplatí</strong>, takže peněz přibude.</li>
+<li>Daně a vládní výdaje sem nepatří, to je <strong>fiskální</strong> politika (<a href="#tema-12">téma 12</a>).</li>
+</ul>
+<hr>
+<h2 id="tema-12"><a class="toc-back" href="#obsah" title="Zpět na obsah">12. Fiskální politika a státní rozpočet</a></h2>
+<blockquote>
+<p>Státní rozpočet, saldo a dluh, expanze a restrikce, současná fiskální politika.</p>
+</blockquote>
+<h3 id="rozpocet">Rozpočet</h3>
+<ul>
+<li><strong>Fiskální politika</strong> = vláda a parlament ovlivňují ekonomiku pomocí <strong>příjmů a výdajů</strong> rozpočtu.</li>
+<li><strong>Příjmy:</strong> pojistné na sociální zabezpečení, DPH a spotřební daně, daně z příjmů.<ul>
+<li><strong>Přímé daně</strong> platí ten, komu jsou uloženy (daň z příjmů). <strong>Nepřímé</strong> jsou schované v ceně (DPH).</li>
+</ul>
+</li>
+<li><strong>Výdaje:</strong> transfery (nejvíc důchody), vládní nákupy G, investice, úroky z dluhu.</li>
+<li><strong>Saldo: BS = Ta + t·Y − TR − G.</strong> Kladné = přebytek, záporné = schodek (deficit).</li>
+</ul>
+<figure class="graf g2"><div class="gw"><svg viewBox="0 0 330 270" role="img" aria-label="Křivka salda rozpočtu roste s produktem; pokles G nebo růst autonomních daní ji posune nahoru, změna sazby daně ji otočí. (1/2: pokles G / růst Ta)"><text class="gt" x="171" y="13" text-anchor="middle">pokles G / růst Ta</text><path class="ax" d="M46,22 L46,232 M46,137.5 L296,137.5"/><path class="axh" d="M42.5,27 L46,22 L49.5,27 M291,134 L296,137.5 L291,141"/><text class="gx" x="53" y="27">saldo rozpočtu (BS)</text><text class="gx" x="322" y="153.5" text-anchor="end">HDP (Y)</text><path class="gc d old" d="M46,206.8 L271,80.8"/><text class="gl b" x="273" y="88.8">BS<tspan dy="3" font-size="75%">0</tspan><tspan dy="-3">​</tspan></text><path class="gc d" d="M46,169 L271,43"/><text class="gl b" x="273" y="47">BS<tspan dy="3" font-size="75%">1</tspan><tspan dy="-3">​</tspan></text><path class="gr" d="M221,103.9 L221,76.6 M224.5,81.6 L221,76.6 L217.5,81.6"/><text class="gs" x="256" y="120.7" text-anchor="middle">přebytek</text><text class="gs" x="101" y="215.2" text-anchor="start">schodek</text></svg><svg viewBox="0 0 330 270" role="img" aria-label="Křivka salda rozpočtu roste s produktem; pokles G nebo růst autonomních daní ji posune nahoru, změna sazby daně ji otočí. (2/2: růst sazby daně t)"><text class="gt" x="171" y="13" text-anchor="middle">růst sazby daně t</text><path class="ax" d="M46,22 L46,232 M46,137.5 L296,137.5"/><path class="axh" d="M42.5,27 L46,22 L49.5,27 M291,134 L296,137.5 L291,141"/><text class="gx" x="53" y="27">saldo rozpočtu (BS)</text><text class="gx" x="322" y="153.5" text-anchor="end">HDP (Y)</text><path class="gc d old" d="M46,206.8 L271,106"/><text class="gl b" x="273" y="112">BS<tspan dy="3" font-size="75%">0</tspan><tspan dy="-3">​</tspan></text><path class="gc d" d="M46,206.8 L271,43"/><text class="gl b" x="273" y="47">BS<tspan dy="3" font-size="75%">1</tspan><tspan dy="-3">​</tspan></text><path class="gr" d="M226,120.7 L218.5,87.1 M223,91.2 L218.5,87.1 L216.2,92.7"/></svg></div><figcaption>BS = Ta + t·Y − TR − G. Začíná v záporných číslech (při Y = 0 stát jen vydává) a roste se sklonem <em>t</em>. Změna G, TR nebo Ta křivku <strong>posune</strong>, změna sazby <em>t</em> ji <strong>otočí</strong>.</figcaption></figure>
+<h3 id="skutecne-strukturalni-a-cyklicke-saldo">Skutečné, strukturální a cyklické saldo</h3>
+<p>Skutečné saldo klame: v recesi se zhorší samo, i když vláda nic neudělala.</p>
+<ul>
+<li><strong>Skutečné</strong> = počítané ze skutečného produktu Y.</li>
+<li><strong>Strukturální</strong> = jaké by bylo na <strong>potenciálu</strong> Y*. Ukazuje, co vláda opravdu dělá.</li>
+<li><strong>Cyklické = skutečné − strukturální = t · (Y − Y*)</strong>. Část způsobená cyklem.</li>
+</ul>
+<p>Příklad: Y = 4 800, Y* = 5 000, t = 0,25, Ta = 300, TR = 600, G = 1 000.</p>
+<ul>
+<li>skutečné: 300 + 1 200 − 600 − 1 000 = <strong>−100</strong></li>
+<li>strukturální: 300 + 1 250 − 600 − 1 000 = <strong>−50</strong></li>
+<li>cyklické: −100 − (−50) = <strong>−50</strong>, kontrola: 0,25 · (−200) = −50</li>
+</ul>
+<h3 id="dva-zpusoby-jak-rozpocet-pusobi">Dva způsoby, jak rozpočet působí</h3>
+<ul>
+<li><strong>Vestavěné stabilizátory</strong> fungují samy: v recesi klesnou vybrané daně a vzrostou dávky =&gt; pokles důchodů se ztlumí. Patří sem progresivní daně a podpora v nezaměstnanosti.</li>
+<li><strong>Diskreční (záměrná) opatření</strong> vyžadují rozhodnutí: změna sazeb daní, nové investice. Mají zpoždění, protože se musí problém rozpoznat, schválit zákon a pak čekat na účinek.</li>
+</ul>
+<h3 id="expanze-a-restrikce-2">Expanze a restrikce</h3>
+<figure class="graf g2"><div class="gw"><svg viewBox="0 0 330 270" role="img" aria-label="Fiskální expanze posune AD doprava z recese k potenciálu. (1/2: expanze v recesi)"><text class="gt" x="171" y="13" text-anchor="middle">expanze v recesi</text><path class="ax" d="M46,22 L46,232 M46,232 L296,232"/><path class="axh" d="M42.5,27 L46,22 L49.5,27 M291,228.5 L296,232 L291,235.5"/><text class="gx" x="53" y="27">cenová hladina (P)</text><text class="gx" x="322" y="264" text-anchor="end">reálný HDP (Y)</text><path class="gd" d="M146,148 L146,232"/><text class="gl" x="146" y="246" text-anchor="middle">Y<tspan dy="3" font-size="75%">0</tspan><tspan dy="-3">​</tspan></text><path class="gd" d="M146,148 L46,148"/><text class="gl" x="41" y="152" text-anchor="end">P<tspan dy="3" font-size="75%">0</tspan><tspan dy="-3">​</tspan></text><path class="gd" d="M191,110.2 L191,232"/><text class="gl" x="191" y="246" text-anchor="middle">Y*</text><path class="gd" d="M191,110.2 L46,110.2"/><text class="gl" x="41" y="114.2" text-anchor="end">P<tspan dy="3" font-size="75%">1</tspan><tspan dy="-3">​</tspan></text><path class="gc n" d="M191,232 L191,38.8"/><text class="gl b" x="179" y="33.8">LAS</text><path class="gc s" d="M81,202.6 L261,51.4"/><text class="gl b" x="263" y="48.4">SAS</text><path class="gc d old" d="M66,80.8 L211,202.6"/><text class="gl b" x="205" y="215.6">AD<tspan dy="3" font-size="75%">0</tspan><tspan dy="-3">​</tspan></text><path class="gc d" d="M101,34.6 L276,181.6"/><text class="gl b" x="276" y="195.6">AD<tspan dy="3" font-size="75%">1</tspan><tspan dy="-3">​</tspan></text><path class="gr" d="M96,97.6 L163.5,97.6 M158.5,101.1 L163.5,97.6 L158.5,94.1"/><circle class="gp" cx="146" cy="148" r="4.2"/><text class="gl b" x="126" y="149">E<tspan dy="3" font-size="75%">0</tspan><tspan dy="-3">​</tspan></text><circle class="gp" cx="191" cy="110.2" r="4.2"/><text class="gl b" x="200" y="115.2">E<tspan dy="3" font-size="75%">1</tspan><tspan dy="-3">​</tspan></text></svg><svg viewBox="0 0 330 270" role="img" aria-label="Fiskální expanze posune AD doprava z recese k potenciálu. (2/2: restrikce v expanzi)"><text class="gt" x="171" y="13" text-anchor="middle">restrikce v expanzi</text><path class="ax" d="M46,22 L46,232 M46,232 L296,232"/><path class="axh" d="M42.5,27 L46,22 L49.5,27 M291,228.5 L296,232 L291,235.5"/><text class="gx" x="53" y="27">cenová hladina (P)</text><text class="gx" x="322" y="264" text-anchor="end">reálný HDP (Y)</text><path class="gd" d="M191,110.2 L191,232"/><text class="gl" x="191" y="246" text-anchor="middle">Y<tspan dy="3" font-size="75%">0</tspan><tspan dy="-3">​</tspan></text><path class="gd" d="M191,110.2 L46,110.2"/><text class="gl" x="41" y="114.2" text-anchor="end">P<tspan dy="3" font-size="75%">0</tspan><tspan dy="-3">​</tspan></text><path class="gd" d="M151,143.8 L151,232"/><text class="gl" x="151" y="246" text-anchor="middle">Y*</text><path class="gd" d="M151,143.8 L46,143.8"/><text class="gl" x="41" y="147.8" text-anchor="end">P<tspan dy="3" font-size="75%">1</tspan><tspan dy="-3">​</tspan></text><path class="gc n" d="M151,232 L151,38.8"/><text class="gl b" x="139" y="33.8">LAS</text><path class="gc s" d="M81,202.6 L261,51.4"/><text class="gl b" x="263" y="48.4">SAS</text><path class="gc d old" d="M101,34.6 L276,181.6"/><text class="gl b" x="276" y="195.6">AD<tspan dy="3" font-size="75%">0</tspan><tspan dy="-3">​</tspan></text><path class="gc d" d="M66,72.4 L226,206.8"/><text class="gl b" x="222" y="219.8">AD<tspan dy="3" font-size="75%">1</tspan><tspan dy="-3">​</tspan></text><path class="gr" d="M163.5,97.6 L106,97.6 M111,94.1 L106,97.6 L111,101.1"/><circle class="gp" cx="191" cy="110.2" r="4.2"/><text class="gl b" x="200" y="115.2">E<tspan dy="3" font-size="75%">0</tspan><tspan dy="-3">​</tspan></text><circle class="gp" cx="151" cy="143.8" r="4.2"/><text class="gl b" x="131" y="144.8">E<tspan dy="3" font-size="75%">1</tspan><tspan dy="-3">​</tspan></text></svg></div><figcaption><strong>Fiskální expanze v recesi:</strong> vyšší G nebo TR, případně nižší daně => AD doprava => Y zpět na potenciál. Restrikce v přehřáté ekonomice posouvá AD doleva.</figcaption></figure>
+<ul>
+<li><strong>Multiplikátor:</strong> růst G zvedne poptávku o víc než ΔG. Snížení daní působí slaběji (<a href="#tema-3">téma 3</a>).</li>
+<li><strong>Vytěsňovací efekt:</strong> vyšší G =&gt; vyšší důchod =&gt; vyšší poptávka po penězích =&gt; vyšší úroková míra =&gt; <strong>klesnou soukromé investice</strong>. Část účinku se ztratí. V hluboké recesi je slabý, na potenciálu silný.</li>
+<li><strong>Dlouhé období:</strong> na potenciálu expanze zvýší jen ceny (stejný graf jako kladný poptávkový šok v <a href="#tema-5">tématu 5</a>).</li>
+</ul>
+<h3 id="dluh">Dluh</h3>
+<ul>
+<li><strong>Státní dluh</strong> = součet minulých schodků (zjednodušeně). <strong>Veřejný dluh</strong> přidává kraje, obce a zdravotní pojišťovny.</li>
+<li>Důležitější než částka je <strong>podíl dluhu na HDP</strong>. Klesá, když nominální HDP roste rychleji než dluh.</li>
+<li><strong>Maastrichtská kritéria:</strong> schodek veřejných rozpočtů do <strong>3 % HDP</strong>, veřejný dluh do <strong>60 % HDP</strong>.</li>
+<li>Rizika: rostoucí úroky ubírají z jiných výdajů, investoři chtějí vyšší výnos, splácí i příští generace. Dluh na investice, které zvýší potenciál, je méně problematický.</li>
+</ul>
+<h3 id="soucasnost-2">Současnost</h3>
+<ul>
+<li>Sněmovna v prosinci 2026 schválila státní rozpočet na rok 2027 se schodkem <strong>386 mld. Kč</strong>: příjmy asi 2,2 bilionu, výdaje asi 2,6 bilionu. Na rok 2026 byl plánovaný schodek 310 mld. <sup class="src"><a href="#zdroj-3" title="https://www.irozhlas.cz/zpravy-domov/snemovna-schvalila-rozpocet-na-rok-2027-stat-bude-hospodarit-se-schodkem-386_2612022221_adn">3</a></sup></li>
+<li>Vyšší schodek bez recese je expanzivní politika. Působí tedy proti ČNB, která sazbami poptávku brzdí. Souhra obou politik se hodí jako příklad do testu.</li>
+</ul>
+<h3 id="caste-chyby-12">Časté chyby</h3>
+<ul>
+<li>Posouvat BS kvůli změně <strong>produktu</strong>. To je pohyb po křivce; posune ji G, TR a Ta.</li>
+<li>Transfery započítat jako vládní nákupy. V saldu jsou obojí s mínusem, ale na produkt působí jinak (G celé, TR jen krát c).</li>
+<li>Cyklické saldo se znaménkem naopak. Pod potenciálem je vždy <strong>záporné</strong>.</li>
+</ul>
+<hr>
+<h2 id="tema-13"><a class="toc-back" href="#obsah" title="Zpět na obsah">13. Dějiny makroekonomického myšlení</a></h2>
+<blockquote>
+<p>Přehled hlavních směrů. Stačí vědět, kdo co tvrdil, proč a co doporučoval vládě.</p>
+</blockquote>
+<h3 id="jedna-otazka-ruzne-odpovedi">Jedna otázka, různé odpovědi</h3>
+<p>Celý spor se točí kolem jediné otázky: <strong>vrátí se ekonomika na potenciál sama a dost rychle?</strong> Kdo říká ano, zásahy státu nechce. Kdo říká ne, žádá aktivní politiku.</p>
+<table>
+<thead>
+<tr>
+<th>Směr</th>
+<th>Hlavní osobnosti</th>
+<th>Klíčová myšlenka</th>
+<th>Rada vládě</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Merkantilismus</strong></td>
+<td>T. Mun, J.-B. Colbert</td>
+<td>bohatství = zlato, cílem je obchodní přebytek</td>
+<td>podporuj vývoz, omezuj dovoz</td>
+</tr>
+<tr>
+<td><strong>Fyziokraté</strong></td>
+<td>F. Quesnay</td>
+<td>bohatství vytváří jen zemědělství; první model koloběhu</td>
+<td>nech věci plynout</td>
+</tr>
+<tr>
+<td><strong>Klasická ekonomie</strong></td>
+<td>A. Smith, D. Ricardo, J.-B. Say</td>
+<td>neviditelná ruka trhu, pružné ceny a mzdy</td>
+<td>nezasahuj</td>
+</tr>
+<tr>
+<td><strong>Marxismus</strong></td>
+<td>K. Marx</td>
+<td>zisk je z neplacené práce, kapitalismus směřuje ke krizím</td>
+<td>společné vlastnictví</td>
+</tr>
+<tr>
+<td><strong>Neoklasická ekonomie</strong></td>
+<td>A. Marshall, L. Walras</td>
+<td>rozhodování na mezní jednotce, trhy se čistí</td>
+<td>nezasahuj</td>
+</tr>
+<tr>
+<td><strong>Keynesiánství</strong></td>
+<td>J. M. Keynes</td>
+<td>poptávka určuje produkt, mzdy dolů nepružné</td>
+<td>v recesi zvyš výdaje</td>
+</tr>
+<tr>
+<td><strong>Monetarismus</strong></td>
+<td>M. Friedman</td>
+<td>inflace je peněžní jev, zásahy škodí</td>
+<td>stálý růst peněžní zásoby</td>
+</tr>
+<tr>
+<td><strong>Nová klasická ekonomie</strong></td>
+<td>R. Lucas</td>
+<td>racionální očekávání, politiku lidé prohlédnou</td>
+<td>drž pravidla, neměň je</td>
+</tr>
+<tr>
+<td><strong>Nová keynesovská ekonomie</strong></td>
+<td>G. Mankiw, J. Stiglitz</td>
+<td>i racionální lidé, ale ceny a mzdy jsou strnulé</td>
+<td>stabilizuj, hlavně sazbami</td>
+</tr>
+<tr>
+<td><strong>Rakouská škola</strong></td>
+<td>L. von Mises, F. A. Hayek</td>
+<td>levné úvěry vedou ke špatným investicím =&gt; krize</td>
+<td>nezasahuj do úroků a cen</td>
+</tr>
+</tbody></table>
+<h3 id="klasici-proti-keynesovi">Klasici proti Keynesovi</h3>
+<ul>
+<li><strong>Sayův zákon:</strong> nabídka si vytváří vlastní poptávku. Kdo vyrábí, získá důchod a utratí ho =&gt; dlouhodobý nadbytek zboží není možný. V AD-AS: <strong>svislá AS</strong>, poptávka mění jen ceny.</li>
+<li><strong>Keynes</strong> odpověděl na velkou hospodářskou krizi 30. let, kdy masová nezaměstnanost sama nezmizela. Lidé mohou důchod <strong>uspořit</strong> a firmy neinvestovat =&gt; poptávky je málo =&gt; produkt může zůstat pod potenciálem dlouho. V extrémní verzi je AS <strong>vodorovná</strong>: poptávka mění produkt, ne ceny.</li>
+<li>„V dlouhém období jsme všichni mrtví“ – čekat, až se trh spraví, může být příliš drahé.</li>
+</ul>
+<h3 id="od-keynese-k-dnesku">Od Keynese k dnešku</h3>
+<ul>
+<li>Po válce převládlo keynesiánství. V <strong>70. letech</strong> přišla stagflace po ropných šocích: vysoká inflace <strong>i</strong> nezaměstnanost. To původní Phillipsova křivka neuměla vysvětlit.</li>
+<li><strong>Friedman</strong> ukázal, že záleží na <strong>očekáváních</strong> a že dlouhodobě je Phillipsova křivka svislá (<a href="#tema-8">téma 8</a>). Vrátil pozornost k penězům: M · V = P · Y se stabilní V.</li>
+<li><strong>Lucas</strong> šel dál: lidé předvídají i samotnou politiku, takže ohlášená expanze nezmění produkt ani krátkodobě.</li>
+<li><strong>Dnešní praxe</strong> je směs: v krátkém období keynesovská (poptávka a strnulé ceny), v dlouhém klasická (rozhodují zdroje a technologie). Přesně tak funguje model AD-AS s rostoucí SAS a svislou LAS.</li>
+</ul>
+<h3 id="caste-chyby-13">Časté chyby</h3>
+<ul>
+<li>Keynes nechtěl trvalé schodky. V expanzi má stát naopak šetřit.</li>
+<li><strong>Monetaristé</strong> neradí aktivně měnit sazby podle situace. Chtějí <strong>pravidlo</strong>, protože zásahy přicházejí pozdě.</li>
+</ul>
+<hr>
+<h2 id="priloha-a"><a class="toc-back" href="#obsah" title="Zpět na obsah">Příloha A – Tahák: vzorce a posuny křivek</a></h2>
+<h3 id="vzorce">Vzorce</h3>
+<table>
+<thead>
+<tr>
+<th>Co</th>
+<th>Vzorec</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>HDP výdajově</td>
+<td>C + I + G + (X − M)</td>
+</tr>
+<tr>
+<td>HDP důchodově</td>
+<td>mzdy + renty + čisté úroky + zisky + odpisy + (nepřímé daně − dotace)</td>
+</tr>
+<tr>
+<td>Čistý domácí produkt</td>
+<td>HDP − odpisy</td>
+</tr>
+<tr>
+<td>HND</td>
+<td>HDP + saldo prvotních důchodů ze zahraničí</td>
+</tr>
+<tr>
+<td>Deflátor HDP</td>
+<td>nominální / reálný × 100</td>
+</tr>
+<tr>
+<td>Spotřeba, úspory</td>
+<td>C = Ca + c·YD; S = −Ca + s·YD; c + s = 1</td>
+</tr>
+<tr>
+<td>Disponibilní důchod</td>
+<td>YD = Y − Ta − t·Y + TR</td>
+</tr>
+<tr>
+<td>Multiplikátor (4 sektory)</td>
+<td>α = 1 / (1 − c(1 − t) + m)</td>
+</tr>
+<tr>
+<td>Autonomní výdaje</td>
+<td>A = Ca + I + G + c·TR − c·Ta + Xa − Ma</td>
+</tr>
+<tr>
+<td>Rovnovážný produkt</td>
+<td>Y = α · A; ΔY = α · ΔA</td>
+</tr>
+<tr>
+<td>Čistý export</td>
+<td>NX = Xa − Ma − m·Y</td>
+</tr>
+<tr>
+<td>Peněžní multiplikátor</td>
+<td>ΔM = ΔD = CP / PMR; ΔR = CP</td>
+</tr>
+<tr>
+<td>Rovnice směny</td>
+<td>M · V = P · Y; %M + %V = %P + %Y</td>
+</tr>
+<tr>
+<td>Růstové účetnictví</td>
+<td>g<sub>Y</sub> = g<sub>A</sub> + w<sub>K</sub>·g<sub>K</sub> + w<sub>L</sub>·g<sub>L</sub></td>
+</tr>
+<tr>
+<td>Míra nezaměstnanosti</td>
+<td>U / (L + U) × 100</td>
+</tr>
+<tr>
+<td>Okunův zákon</td>
+<td>Y = Y* · (1 − 0,02 · (u − u*))</td>
+</tr>
+<tr>
+<td>CPI z vah</td>
+<td>Σ váha · (nová cena / základní cena) × 100</td>
+</tr>
+<tr>
+<td>Míra inflace</td>
+<td>(CPI letos − CPI loni) / CPI loni × 100</td>
+</tr>
+<tr>
+<td>Reálná úroková míra</td>
+<td>r ≈ i − π</td>
+</tr>
+<tr>
+<td>PPP absolutní / relativní</td>
+<td>E = P<sub>d</sub> / P<sub>z</sub>; %ΔE ≈ π<sub>d</sub> − π<sub>z</sub></td>
+</tr>
+<tr>
+<td>Saldo rozpočtu</td>
+<td>BS = Ta + t·Y − TR − G</td>
+</tr>
+<tr>
+<td>Cyklické saldo</td>
+<td>t · (Y − Y*) = skutečné − strukturální</td>
+</tr>
+</tbody></table>
+<h3 id="co-posune-kterou-krivku">Co posune kterou křivku</h3>
+<table>
+<thead>
+<tr>
+<th>Událost</th>
+<th>AD</th>
+<th>SAS</th>
+<th>LAS</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>vyšší G, transfery, nižší přímé daně</td>
+<td>doprava</td>
+<td>–</td>
+<td>–</td>
+</tr>
+<tr>
+<td>optimismus, boom na burze</td>
+<td>doprava</td>
+<td>–</td>
+<td>–</td>
+</tr>
+<tr>
+<td>pokles exportu</td>
+<td>doleva</td>
+<td>–</td>
+<td>–</td>
+</tr>
+<tr>
+<td>růst úrokové míry</td>
+<td>doleva</td>
+<td>–</td>
+<td>–</td>
+</tr>
+<tr>
+<td>znehodnocení koruny</td>
+<td>doprava</td>
+<td>doleva</td>
+<td>–</td>
+</tr>
+<tr>
+<td>zdražení ropy a energií</td>
+<td>–</td>
+<td>doleva</td>
+<td>–</td>
+</tr>
+<tr>
+<td>růst nominálních mezd</td>
+<td>–</td>
+<td>doleva</td>
+<td>–</td>
+</tr>
+<tr>
+<td>imigrace, nové technologie, investice do kapitálu</td>
+<td>–</td>
+<td>doprava</td>
+<td>doprava</td>
+</tr>
+<tr>
+<td>zničení kapitálu (povodeň)</td>
+<td>–</td>
+<td>doleva</td>
+<td>doleva</td>
+</tr>
+</tbody></table>
+<p>Některé události působí na obě strany (třeba investice jsou i poptávka, nižší přímé daně mohou zvýšit nabídku práce). V testu kresli hlavní účinek a dopiš proč.</p>
+<h3 id="kontrola-grafu-pred-odevzdanim">Kontrola grafu před odevzdáním</h3>
+<ol>
+<li>Jsou popsané <strong>obě osy</strong>?</li>
+<li>Mají všechny křivky název a je vidět, která je původní a která nová?</li>
+<li>Je u posunu <strong>šipka</strong>?</li>
+<li>Jsou označené rovnováhy (<strong>KO, DO</strong>) a hodnoty na osách?</li>
+</ol>
+
+<section class="sources" id="zdroje">
+<h2>Zdroje</h2>
+<p>Čísla v textu odkazují na tento seznam.</p>
+<ol>
+<li id="zdroj-1"><a href="https://www.cnb.cz/cs/menova-politika/" rel="noopener">https://www.cnb.cz/cs/menova-politika/</a></li>
+<li id="zdroj-2"><a href="https://csu.gov.cz/rychle-informace/indexy-spotrebitelskych-cen-inflace-listopad-2026" rel="noopener">https://csu.gov.cz/rychle-informace/indexy-spotrebitelskych-cen-inflace-listopad-2026</a></li>
+<li id="zdroj-3"><a href="https://www.irozhlas.cz/zpravy-domov/snemovna-schvalila-rozpocet-na-rok-2027-stat-bude-hospodarit-se-schodkem-386_2612022221_adn" rel="noopener">https://www.irozhlas.cz/zpravy-domov/snemovna-schvalila-rozpocet-na-rok-2027-stat-bude-hospodarit-se-schodkem-386_2612022221_adn</a></li>
+</ol>
+</section>
+
+</main>
+<script>
+addEventListener('beforeprint',function(){document.querySelectorAll('details').forEach(function(d){if(!d.open){d.setAttribute('data-was-closed','');d.open=true}})});
+addEventListener('afterprint',function(){document.querySelectorAll('details[data-was-closed]').forEach(function(d){d.open=false;d.removeAttribute('data-was-closed')})});
+</script>
+</body>
+</html>

@@ -5,17 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>4SA313 (4BIS) – podrobný průvodce (archiv)</title>
 <meta name="description" content="Studijní průvodce k ústní zkoušce z předmětu 4SA313 Bezpečnost informačních systémů.">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../assets/style.css">
 </head>
 <body>
 <header class="topbar">
-<a href="../../index.html">Studijní hub</a> › <a href="../index.html">4SA313</a> › <span>Podrobná verze</span> · <a href="#obsah">Obsah</a>
+<a href="../../index.html">Studijní hub</a> › <a href="../index.html">4SA313</a> › <span>Starší verze</span> · <a href="#obsah">Obsah</a>
 <span class="spacer"></span>
 <a class="btn fb" href="https://github.com/Lepirem/Study-Guide/issues/new?template=zpetna-vazba.yml&amp;title=%5B4SA313+%284BIS%29+%E2%80%93+podrobn%C3%BD+pr%C5%AFvodce+%28archiv%29%5D+&amp;stranka=https%3A%2F%2Flepirem.github.io%2FStudy-Guide%2F4sa313%2Fpodrobne%2Fpruvodce.html" target="_blank" rel="noopener" title="Nahlásit chybu, navrhnout zlepšení nebo poslat materiál k revizi (otevře GitHub)">💬 Zpětná vazba</a>
 <button class="pdf" type="button" onclick="window.print()" title="Otevře tisk – jako tiskárnu zvolte „Uložit jako PDF“">⤓ Uložit jako PDF</button>
 </header>
 <main>
-<p class="archive-note">📚 <strong>Podrobná verze (archiv).</strong> Obsahuje víc detailů, než je ke zkoušce potřeba – slouží k dohledání souvislostí. Na přípravu použij <a href="../pruvodce.html">zkrácenou verzi</a>.</p>
+<p class="archive-note"><strong>Starší verze (archiv).</strong> Původní dlouhý text, který se už nedoplňuje a může se od aktuálního lišit. Na přípravu použij <a href="../pruvodce.html">aktuální verzi</a>.</p>
 <h1 id="4bis-bezpecnost-informacnich-systemu-priprava-na-ustni-zkousku">4BIS – Bezpečnost informačních systémů: příprava na ústní zkoušku</h1>
 <p><em>Zdroj otázek: <a href="https://4bis.vse.cz/dokuwiki/doku.php/zkouska">https://4bis.vse.cz/dokuwiki/doku.php/zkouska</a> (verze z LS 2025/26).</em>
 <em>Zkouška: ústní, vylosujete si 1 otázku, cca 15 min příprava, cca 15 min odpověď + diskuse. Minimum 10/30 bodů. Vychází hlavně z přednášek, s odkazy na praktickou práci ze cvičení (váš server bisXXX.vse.cz, SSH klíče, certifikáty, přihlášení přes NIA…).</em></p>
@@ -310,7 +311,7 @@
 <li><strong>S/MIME:</strong> Mallory si založí soukromou CA, vydá certifikát s <code>alice@example.com</code>, upraví e-mail a podepíše ho. Jednodušší varianta: pošle e-mail bez podpisu – Bob si nemůže nastavit „vše od Alice musí být podepsané“ a Alice nemůže nikde zveřejnit, že podepisuje vše.</li>
 <li><strong>HTTPS:</strong> MitM (podvržená brána, DNS, falešná Wi-Fi) + vlastní CA a certifikát pro <code>insis.vse.cz</code> – podpisy sedí, ale prohlížeč CA nezná → varování; downgrade na HTTP dnes většinou nefunguje (HSTS); platný certifikát pro jiné jméno; obrana CT logy.</li>
 <li><strong>SSH:</strong> podvržený DNS / provoz přes útočníka → útočník pošle svůj veřejný klíč → klient zobrazí upozornění („kolik % studentů potvrdí nový klíč pro bis.vse.cz?“).</li>
-<li><strong>PGP:</strong> útočník nahraje na keyserver klíč se jménem „Luboš Pavlíček <a href="mailto:pavlicek@vse.cz">pavlicek@vse.cz</a>“ a podepíše e-mail s podvrženým odesílatelem.</li>
+<li><strong>PGP:</strong> útočník nahraje na keyserver klíč se jménem „Luboš Pavlíček pavlicek@vse.cz“ a podepíše e-mail s podvrženým odesílatelem.</li>
 </ol>
 <p>Způsoby distribuce: osobní předání, ověření otisku (<em>fingerprint</em>) jiným kanálem (telefon, vizitka, QR kód), keyservery (keys.openpgp.org, vlastní keyserver předmětu), DNS (DANE/TLSA, SSHFP, OPENPGPKEY), WKD (Web Key Directory), certifikáty.</p>
 <h3 id="2-6-modely-duvery-trust-models">2.6 Modely důvěry (<em>trust models</em>)</h3>
@@ -340,7 +341,7 @@
 <li><em>Splňuje hybridní šifrování (PGP) dopřednou bezpečnost?</em> Ne.</li>
 <li><em>Jaký je rozdíl mezi trust a validity v PGP?</em> Viz 2.6.</li>
 <li><em>Jak se do PGP klíče podepsaného jinými dá podvrhnout nová e-mailová adresa?</em> Přidá se nové uid – to ale podepsané není.</li>
-<li><em>Zašifruji e-mail PGP pro <a href="mailto:abc@vse.cz">abc@vse.cz</a>, příjemce si ho přepošle na gmail – půjde dešifrovat?</em> Ano, šifruje se pro klíč, ne pro adresu.</li>
+<li><em>Zašifruji e-mail PGP pro abc@vse.cz, příjemce si ho přepošle na gmail – půjde dešifrovat?</em> Ano, šifruje se pro klíč, ne pro adresu.</li>
 </ul>
 <hr>
 <h2 id="otazka-3"><a class="toc-back" href="#obsah" title="Zpět na obsah">3. Single sign-on</a></h2>
@@ -2555,7 +2556,7 @@
 <p><strong>Autentizace veřejným klíčem v SSH</strong> (viz <a href="#otazka-22">otázka 22</a>): <code>ssh-keygen -t ed25519</code>, veřejný klíč v <code>~/.ssh/authorized_keys</code> na serveru, klient podepisuje data včetně <strong>identifikátoru relace</strong> (exchange hash) → nelze je přehrát v jiné relaci; soukromý klíč chráněný passphrase; ssh-agent. Úkol v předmětu: <strong>vypnout přihlašování heslem</strong> (<code>PasswordAuthentication no</code> v sshd_config), předtím ověřit přihlášení klíčem.</p>
 <p><strong>Autentizace certifikátem (klientský certifikát)</strong>:</p>
 <ul>
-<li>Autentizace klienta v TLS (mutual TLS) – server pošle CertificateRequest; klient pošle svůj certifikát a <strong>CertificateVerify</strong> (podpis nad přepisem handshaku soukromým klíčem); server ověří řetězec certifikátů proti důvěryhodným CA a namapuje subjekt na účet. (Předmět: přihlášení certifikátem na <a href="https://4bis.vse.cz:8443/">https://4bis.vse.cz:8443/</a>.)</li>
+<li>Autentizace klienta v TLS (mutual TLS) – server pošle CertificateRequest; klient pošle svůj certifikát a <strong>CertificateVerify</strong> (podpis nad přepisem handshaku soukromým klíčem); server ověří řetězec certifikátů proti důvěryhodným CA a namapuje subjekt na účet. (Předmět: přihlášení certifikátem na https://4bis.vse.cz:8443/.)</li>
 <li>Čipové karty (PIV, eObčanka, firemní karty – přihlášení čipovou kartou do Windows přes Kerberos PKINIT), SSH certifikáty.</li>
 <li>Výhody: silná, do jisté míry odolná proti phishingu, identitu potvrzuje CA; nevýhody: správa PKI, špatné uživatelské rozhraní v prohlížečích, revokace.</li>
 </ul>
@@ -3224,7 +3225,7 @@ reject with icmp type admin-prohibited
 <h3 id="21-5-autentizace-klienta">21.5 Autentizace klienta</h3>
 <ul>
 <li>Volitelná; server pošle <strong>CertificateRequest</strong> (se seznamem přijatelných CA); klient odpoví svým <strong>Certificate</strong> a <strong>CertificateVerify</strong> (podpis nad přepisem svým soukromým klíčem – prokazuje držení); server ověří klientský certifikát proti důvěryhodné CA (CA) a namapuje identitu (DN subjektu, e-mail v SAN) na účet. = <strong>mutual TLS (mTLS)</strong>.</li>
-<li>Použití: firemní/státní portály s čipovými kartami nebo certifikáty (předmět: přihlášení osobním certifikátem na <a href="https://4bis.vse.cz:8443/">https://4bis.vse.cz:8443/</a>), autentizace API / mezi službami (service mesh, zero trust), IoT zařízení, bankovnictví.</li>
+<li>Použití: firemní/státní portály s čipovými kartami nebo certifikáty (předmět: přihlášení osobním certifikátem na https://4bis.vse.cz:8443/), autentizace API / mezi službami (service mesh, zero trust), IoT zařízení, bankovnictví.</li>
 <li>Výhody: silná, odolná proti phishingu, bez hesla. Nevýhody: distribuce certifikátů a správa PKI, špatné uživatelské rozhraní prohlížečů (dialog pro výběr certifikátu), soukromí v TLS 1.2 (klientský certifikát se posílá v otevřené podobě – v 1.3 opraveno), revokace.</li>
 <li>Pro uživatele je běžnější: autentizace serveru v TLS + autentizace na aplikační úrovni (heslo/MFA/passkeys) uvnitř šifrovaného kanálu.</li>
 </ul>
@@ -3316,7 +3317,7 @@ reject with icmp type admin-prohibited
 <ol>
 <li><strong>Transport Layer Protocol (RFC 4253)</strong> – běží nad TCP:<ul>
 <li><strong>Výměna verzí</strong> (<code>SSH-2.0-OpenSSH_9.6</code>).</li>
-<li><strong>Vyjednání algoritmů</strong> (KEXINIT) – výměna klíčů (curve25519-sha256, mlkem768x25519…), algoritmy klíče hostitele (ssh-ed25519, ecdsa-sha2-nistp256, rsa-sha2-512), šifry (<a href="mailto:chacha20-poly1305@openssh.com">chacha20-poly1305@openssh.com</a>, aes256-gcm, aes128-ctr), MAC (hmac-sha2-256-etm), komprese.</li>
+<li><strong>Vyjednání algoritmů</strong> (KEXINIT) – výměna klíčů (curve25519-sha256, mlkem768x25519…), algoritmy klíče hostitele (ssh-ed25519, ecdsa-sha2-nistp256, rsa-sha2-512), šifry (chacha20-poly1305@openssh.com, aes256-gcm, aes128-ctr), MAC (hmac-sha2-256-etm), komprese.</li>
 <li><strong>Výměna klíčů</strong> – efemérní <strong>Diffie–Hellman / ECDH</strong> → sdílené tajemství K a <strong>exchange hash H</strong> (hash všech vyměněných hodnot) → <strong>H = identifikátor relace</strong>. Server <strong>podepíše H svým soukromým klíčem hostitele</strong> → <strong>autentizace serveru</strong> (+ dopředná bezpečnost).</li>
 <li>Odvození klíčů pro šifrování a integritu; poté je veškerý provoz šifrovaný a autentizovaný (binary packet protocol: délka, padding, payload, MAC; pořadová čísla). Pravidelná <strong>výměna klíčů</strong> (<em>rekeying</em>; po 1 GB / 1 h).</li>
 </ul>
@@ -3503,7 +3504,7 @@ Are you sure you want to continue connecting (yes/no/[fingerprint])?
 
 <section class="sources" id="zdroje">
 <h2>Zdroje</h2>
-<p>Čísla v textu odkazují na tento seznam. Přednášky a cvičení: <a href="https://4bis.vse.cz/" rel="noopener">4bis.vse.cz</a>.</p>
+<p>Čísla v textu odkazují na tento seznam. Přednášky: <a href="https://4bis.vse.cz/dokuwiki/doku.php/prednasky" rel="noopener">4bis.vse.cz</a>.</p>
 <ol>
 <li id="zdroj-1">Přednáška 8</li>
 <li id="zdroj-2">Přednáška 4</li>

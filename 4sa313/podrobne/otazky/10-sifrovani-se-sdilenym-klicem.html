@@ -4,17 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>10. Šifrování se sdíleným klíčem – 4SA313 (4BIS) – podrobně</title>
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../../assets/style.css">
 </head>
 <body>
 <header class="topbar">
-<a href="../../../index.html">Studijní hub</a> › <a href="../../index.html">4SA313</a> › <span>Podrobná verze</span> › <span>Otázka 10</span> · <a href="../pruvodce.html#otazka-10">v celém průvodci</a>
+<a href="../../../index.html">Studijní hub</a> › <a href="../../index.html">4SA313</a> › <span>Starší verze</span> › <span>Otázka 10</span> · <a href="../pruvodce.html#otazka-10">v celém průvodci</a>
 <span class="spacer"></span>
 <a class="btn fb" href="https://github.com/Lepirem/Study-Guide/issues/new?template=zpetna-vazba.yml&amp;title=%5B10.+%C5%A0ifrov%C3%A1n%C3%AD+se+sd%C3%ADlen%C3%BDm+kl%C3%AD%C4%8Dem+%E2%80%93+4SA313+%284BIS%29+%E2%80%93+podrobn%C4%9B%5D+&amp;stranka=https%3A%2F%2Flepirem.github.io%2FStudy-Guide%2F4sa313%2Fpodrobne%2Fotazky%2F10-sifrovani-se-sdilenym-klicem.html" target="_blank" rel="noopener" title="Nahlásit chybu, navrhnout zlepšení nebo poslat materiál k revizi (otevře GitHub)">💬 Zpětná vazba</a>
 <button class="pdf" type="button" onclick="window.print()" title="Otevře tisk – jako tiskárnu zvolte „Uložit jako PDF“">⤓ Uložit jako PDF</button>
 </header>
 <main>
-<p class="archive-note">📚 <strong>Podrobná verze (archiv).</strong> Obsahuje víc detailů, než je ke zkoušce potřeba – slouží k dohledání souvislostí. Na přípravu použij <a href="../../otazky/10-sifrovani-se-sdilenym-klicem.html">zkrácenou verzi</a>.</p>
+<p class="archive-note"><strong>Starší verze (archiv).</strong> Původní dlouhý text, který se už nedoplňuje a může se od aktuálního lišit. Na přípravu použij <a href="../../otazky/10-sifrovani-se-sdilenym-klicem.html">aktuální verzi</a>.</p>
 <h2 id="otazka-10"><a class="toc-back" href="../../index.html#otazky" title="Zpět na seznam otázek">10. Šifrování se sdíleným klíčem</a></h2>
 <blockquote>
 <p><em>Proudové šifry, operace XOR, Vernamova šifra. Symetrické šifry blokové, substituce a permutace (transpozice). Módy blokových šifer, inicializační vektor.</em></p>
@@ -36,7 +37,7 @@
 </details>
 
 <h3 id="10-1-zaklady-symetricke-kryptografie">10.1 Základy symetrické kryptografie</h3>
-<p>Stejný klíč pro šifrování i dešifrování (sdílené tajemství). <strong>Rychlá</strong> (hardwarové AES-NI: GB/s), malé klíče (128/256 bitů), používá se pro objemná data. Problém: distribuce klíčů (<a href="02-distribuce-klicu.html">otázka 2</a>). Dvě rodiny: <strong>proudové</strong> a <strong>blokové</strong> šifry.</p>
+<p>Stejný klíč pro šifrování i dešifrování (sdílené tajemství). <strong>Rychlá</strong> (hardwarové AES-NI: GB/s), malé klíče (128/256 bitů), používá se pro objemná data. Problém: distribuce klíčů (<a href="../../otazky/02-distribuce-klicu.html">otázka 2</a>). Dvě rodiny: <strong>proudové</strong> a <strong>blokové</strong> šifry.</p>
 <ul>
 <li>Přednáška: požadavky – <strong>bezpečný a veřejný algoritmus</strong>, klíč známý jen oprávněným → potřeba <strong>tajného kanálu pro distribuci klíče</strong>. <strong>Doporučení dnes: používat JEN AEAD</strong> – <code>AES_128_GCM</code>, <code>AES_256_GCM</code>, <code>CHACHA20_POLY1305</code>, <code>AES_128_CCM</code>.</li>
 <li>Úvodní příklad přednášky 2: e-mail Microsoftu (září 2025) – od 20. 10. 2025 přijímá M365 jen TLS 1.3 (AES_256/128_GCM) a TLS 1.2 ECDHE_RSA s AES GCM/CBC a SHA256/384. Umějte ho „přečíst“: hash SHA-256/384, symetrická šifra AES-128/256 v GCM/CBC, asymetrická kryptografie pro autentizaci a výměnu klíčů. <em>„O kolik je 256 bezpečnější než 128?“</em> (o 2¹²⁸×, ale 128 už je za hranicí hrubé síly – viz 12.4).</li>

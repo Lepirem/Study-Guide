@@ -4,17 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>1. Útoky na weby a bezpečnostní hlavičky HTTP – 4SA313 (4BIS) – podrobně</title>
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../../assets/style.css">
 </head>
 <body>
 <header class="topbar">
-<a href="../../../index.html">Studijní hub</a> › <a href="../../index.html">4SA313</a> › <span>Podrobná verze</span> › <span>Otázka 1</span> · <a href="../pruvodce.html#otazka-1">v celém průvodci</a>
+<a href="../../../index.html">Studijní hub</a> › <a href="../../index.html">4SA313</a> › <span>Starší verze</span> › <span>Otázka 1</span> · <a href="../pruvodce.html#otazka-1">v celém průvodci</a>
 <span class="spacer"></span>
 <a class="btn fb" href="https://github.com/Lepirem/Study-Guide/issues/new?template=zpetna-vazba.yml&amp;title=%5B1.+%C3%9Atoky+na+weby+a+bezpe%C4%8Dnostn%C3%AD+hlavi%C4%8Dky+HTTP+%E2%80%93+4SA313+%284BIS%29+%E2%80%93+podrobn%C4%9B%5D+&amp;stranka=https%3A%2F%2Flepirem.github.io%2FStudy-Guide%2F4sa313%2Fpodrobne%2Fotazky%2F01-utoky-na-weby-a-bezpecnostni-hlavicky-http.html" target="_blank" rel="noopener" title="Nahlásit chybu, navrhnout zlepšení nebo poslat materiál k revizi (otevře GitHub)">💬 Zpětná vazba</a>
 <button class="pdf" type="button" onclick="window.print()" title="Otevře tisk – jako tiskárnu zvolte „Uložit jako PDF“">⤓ Uložit jako PDF</button>
 </header>
 <main>
-<p class="archive-note">📚 <strong>Podrobná verze (archiv).</strong> Obsahuje víc detailů, než je ke zkoušce potřeba – slouží k dohledání souvislostí. Na přípravu použij <a href="../../otazky/01-utoky-na-weby-a-bezpecnostni-hlavicky-http.html">zkrácenou verzi</a>.</p>
+<p class="archive-note"><strong>Starší verze (archiv).</strong> Původní dlouhý text, který se už nedoplňuje a může se od aktuálního lišit. Na přípravu použij <a href="../../otazky/01-utoky-na-weby-a-bezpecnostni-hlavicky-http.html">aktuální verzi</a>.</p>
 <h2 id="otazka-1"><a class="toc-back" href="../../index.html#otazky" title="Zpět na seznam otázek">1. Útoky na weby a bezpečnostní hlavičky HTTP</a></h2>
 <blockquote>
 <p><em>Bezpečnostní hlavičky HTTP protokolu (HTTP Strict Transport Security, Content Security Policy, ...) a proti jakým útokům chrání.</em></p>
@@ -38,7 +39,7 @@
 
 <h3 id="1-0-http-vs-https-a-utoky-mitm">1.0 HTTP vs. HTTPS a útoky MitM<sup class="src"><a href="#zdroj-1" title="Přednáška 8">1</a></sup></h3>
 <ul>
-<li><strong>HTTP</strong> – vše v čitelné podobě: kdokoli na trase (Wi-Fi, LAN, ISP) čte hesla i cookies a může obsah měnit. <strong>HTTPS</strong> = HTTP nad <strong>TLS</strong> → důvěrnost, integrita a autentizace serveru certifikátem (<a href="21-tls.html">otázka 21</a>). Dnes je šifrováno cca 95 % webového provozu.</li>
+<li><strong>HTTP</strong> – vše v čitelné podobě: kdokoli na trase (Wi-Fi, LAN, ISP) čte hesla i cookies a může obsah měnit. <strong>HTTPS</strong> = HTTP nad <strong>TLS</strong> → důvěrnost, integrita a autentizace serveru certifikátem (<a href="../../otazky/21-tls.html">otázka 21</a>). Dnes je šifrováno cca 95 % webového provozu.</li>
 <li>Lektorův úvod: útočník neláme kryptografii, nemá ukradené údaje ani malware – a přesto se k účtům dostane přes <strong>MitM</strong>. Skutečný případ z VŠE: falešná Wi-Fi + doména <strong>webinsis.cz</strong>.</li>
 <li><strong>MitM má 2 části:</strong><ol>
 <li><strong>Dostat provoz přes sebe</strong> – sdílené médium (Wi-Fi, LAN), útok na infrastrukturu (kabeláž, switche, routery), úprava DNS, úprava konfigurace zařízení (proxy, WPAD), podvržené soubory na sdílených úložištích. MITRE ATT&amp;CK T1557: LLMNR/NBT-NS poisoning + SMB relay, ARP cache poisoning, DHCP spoofing, <strong>Evil Twin</strong> (falešný AP se stejným SSID).</li>
@@ -50,7 +51,7 @@
 <li><strong>Jak se dostat k heslu v InSIS přes TLS:</strong> (a) podvržený certifikát → prohlížeč varuje (kolik uživatelů pokračuje? u IMAPS klient často varování ani nezobrazí); (b) <strong>sslstrip</strong> – oběť dostane <code>http://</code> nebo podobnou doménu (<code>webinsis.cz</code> místo <code>insis.vse.cz</code>, klidně i s platným certifikátem pro webinsis.cz) – „kolik uživatelů si všimne?“; (c) TLS inspekce na firewallu – musí mít privátní klíč webu nebo firemní CA na klientovi.</li>
 <li><strong>Obrana proti sslstrip:</strong> vždy HTTPS (Firefox HTTPS-only, Chrome zkouší HTTPS nejdřív), <strong>HSTS</strong> – prohlížeč převádí http→https <strong>pro všechny porty</strong> a nedovolí obejít neplatný certifikát; DNS záznam typu <strong>HTTPS</strong> (oznámí, že web jede jen po HTTPS a jaké verze HTTP).</li>
 <li><strong>HSTS NEBRÁNÍ</strong>, když útočník: získá platný certifikát pro doménu (obrana: CAA záznam, monitoring CT logů); podvrhne CA na zařízení oběti (dělají to některé antiviry a vlády); podvrhne odkaz na podobnou doménu (e-mail „přepsal jste se v bodech…“ s odkazem <code>https://insis-vse.cz/auth/ukoly?…</code>).</li>
-<li><strong>AiTM</strong> (phishing přes reverse proxy, např. Evilginx): oběť se přihlásí na falešné stránce → proxy vše předává skutečnému serveru → po MFA ukradne <strong>session cookie</strong> → útočník ji použije ve svém prohlížeči. MFA v M365 přesto zastaví 99,2 % útoků na účty; proti AiTM pomáhá FIDO2/passkey (<a href="17-vicefaktorova-autentizace.html">otázka 17</a>).</li>
+<li><strong>AiTM</strong> (phishing přes reverse proxy, např. Evilginx): oběť se přihlásí na falešné stránce → proxy vše předává skutečnému serveru → po MFA ukradne <strong>session cookie</strong> → útočník ji použije ve svém prohlížeči. MFA v M365 přesto zastaví 99,2 % útoků na účty; proti AiTM pomáhá FIDO2/passkey (<a href="../../otazky/17-vicefaktorova-autentizace.html">otázka 17</a>).</li>
 <li><strong>Krádež session cookie:</strong> malware (AV, opatrnost); přesměrování na HTTP (atribut <strong>Secure</strong>); jiný server v doméně – cookie nastavená pro <code>insis.vse.cz</code> s <code>Domain</code> jde i na <code>www.insis.vse.cz</code> → správně nastavit Domain a bezpečně spravovat DNS (lektorova otázka: <em>„Je lepší adm-bis001.vse.cz, nebo adm.bis001.vse.cz?“</em> → první, protože cookie pro bis001.vse.cz s Domain by šla i na adm.bis001.vse.cz); JavaScript přes XSS → <strong>HttpOnly</strong>.</li>
 </ul>
 <h3 id="1-1-bezne-utoky-na-webove-aplikace-kontext">1.1 Běžné útoky na webové aplikace (kontext)</h3>
@@ -193,7 +194,7 @@
 
 <section class="sources" id="zdroje">
 <h2>Zdroje</h2>
-<p>Čísla v textu odkazují na tento seznam. Přednášky a cvičení: <a href="https://4bis.vse.cz/" rel="noopener">4bis.vse.cz</a>.</p>
+<p>Čísla v textu odkazují na tento seznam. Přednášky: <a href="https://4bis.vse.cz/dokuwiki/doku.php/prednasky" rel="noopener">4bis.vse.cz</a>.</p>
 <ol>
 <li id="zdroj-1">Přednáška 8</li>
 </ol>

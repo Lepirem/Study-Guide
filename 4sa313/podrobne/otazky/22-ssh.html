@@ -4,17 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>22. SSH – 4SA313 (4BIS) – podrobně</title>
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../../assets/style.css">
 </head>
 <body>
 <header class="topbar">
-<a href="../../../index.html">Studijní hub</a> › <a href="../../index.html">4SA313</a> › <span>Podrobná verze</span> › <span>Otázka 22</span> · <a href="../pruvodce.html#otazka-22">v celém průvodci</a>
+<a href="../../../index.html">Studijní hub</a> › <a href="../../index.html">4SA313</a> › <span>Starší verze</span> › <span>Otázka 22</span> · <a href="../pruvodce.html#otazka-22">v celém průvodci</a>
 <span class="spacer"></span>
 <a class="btn fb" href="https://github.com/Lepirem/Study-Guide/issues/new?template=zpetna-vazba.yml&amp;title=%5B22.+SSH+%E2%80%93+4SA313+%284BIS%29+%E2%80%93+podrobn%C4%9B%5D+&amp;stranka=https%3A%2F%2Flepirem.github.io%2FStudy-Guide%2F4sa313%2Fpodrobne%2Fotazky%2F22-ssh.html" target="_blank" rel="noopener" title="Nahlásit chybu, navrhnout zlepšení nebo poslat materiál k revizi (otevře GitHub)">💬 Zpětná vazba</a>
 <button class="pdf" type="button" onclick="window.print()" title="Otevře tisk – jako tiskárnu zvolte „Uložit jako PDF“">⤓ Uložit jako PDF</button>
 </header>
 <main>
-<p class="archive-note">📚 <strong>Podrobná verze (archiv).</strong> Obsahuje víc detailů, než je ke zkoušce potřeba – slouží k dohledání souvislostí. Na přípravu použij <a href="../../otazky/22-ssh.html">zkrácenou verzi</a>.</p>
+<p class="archive-note"><strong>Starší verze (archiv).</strong> Původní dlouhý text, který se už nedoplňuje a může se od aktuálního lišit. Na přípravu použij <a href="../../otazky/22-ssh.html">aktuální verzi</a>.</p>
 <h2 id="otazka-22"><a class="toc-back" href="../../index.html#otazky" title="Zpět na seznam otázek">22. SSH</a></h2>
 <blockquote>
 <p><em>SSH – historie, použití, struktura protokolu. Autentizace serveru (model důvěry). Autentizace uživatele pomocí hesla a klíče, porovnání, výhody a nevýhody.</em></p>
@@ -67,7 +68,7 @@
 <ol>
 <li><strong>Transport Layer Protocol (RFC 4253)</strong> – běží nad TCP:<ul>
 <li><strong>Výměna verzí</strong> (<code>SSH-2.0-OpenSSH_9.6</code>).</li>
-<li><strong>Vyjednání algoritmů</strong> (KEXINIT) – výměna klíčů (curve25519-sha256, mlkem768x25519…), algoritmy klíče hostitele (ssh-ed25519, ecdsa-sha2-nistp256, rsa-sha2-512), šifry (<a href="mailto:chacha20-poly1305@openssh.com">chacha20-poly1305@openssh.com</a>, aes256-gcm, aes128-ctr), MAC (hmac-sha2-256-etm), komprese.</li>
+<li><strong>Vyjednání algoritmů</strong> (KEXINIT) – výměna klíčů (curve25519-sha256, mlkem768x25519…), algoritmy klíče hostitele (ssh-ed25519, ecdsa-sha2-nistp256, rsa-sha2-512), šifry (chacha20-poly1305@openssh.com, aes256-gcm, aes128-ctr), MAC (hmac-sha2-256-etm), komprese.</li>
 <li><strong>Výměna klíčů</strong> – efemérní <strong>Diffie–Hellman / ECDH</strong> → sdílené tajemství K a <strong>exchange hash H</strong> (hash všech vyměněných hodnot) → <strong>H = identifikátor relace</strong>. Server <strong>podepíše H svým soukromým klíčem hostitele</strong> → <strong>autentizace serveru</strong> (+ dopředná bezpečnost).</li>
 <li>Odvození klíčů pro šifrování a integritu; poté je veškerý provoz šifrovaný a autentizovaný (binary packet protocol: délka, padding, payload, MAC; pořadová čísla). Pravidelná <strong>výměna klíčů</strong> (<em>rekeying</em>; po 1 GB / 1 h).</li>
 </ul>

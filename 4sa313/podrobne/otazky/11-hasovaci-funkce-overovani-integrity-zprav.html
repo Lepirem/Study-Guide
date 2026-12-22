@@ -4,17 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>11. Hašovací funkce, ověřování integrity zpráv – 4SA313 (4BIS) – podrobně</title>
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../../assets/style.css">
 </head>
 <body>
 <header class="topbar">
-<a href="../../../index.html">Studijní hub</a> › <a href="../../index.html">4SA313</a> › <span>Podrobná verze</span> › <span>Otázka 11</span> · <a href="../pruvodce.html#otazka-11">v celém průvodci</a>
+<a href="../../../index.html">Studijní hub</a> › <a href="../../index.html">4SA313</a> › <span>Starší verze</span> › <span>Otázka 11</span> · <a href="../pruvodce.html#otazka-11">v celém průvodci</a>
 <span class="spacer"></span>
 <a class="btn fb" href="https://github.com/Lepirem/Study-Guide/issues/new?template=zpetna-vazba.yml&amp;title=%5B11.+Ha%C5%A1ovac%C3%AD+funkce%2C+ov%C4%9B%C5%99ov%C3%A1n%C3%AD+integrity+zpr%C3%A1v+%E2%80%93+4SA313+%284BIS%29+%E2%80%93+podrobn%C4%9B%5D+&amp;stranka=https%3A%2F%2Flepirem.github.io%2FStudy-Guide%2F4sa313%2Fpodrobne%2Fotazky%2F11-hasovaci-funkce-overovani-integrity-zprav.html" target="_blank" rel="noopener" title="Nahlásit chybu, navrhnout zlepšení nebo poslat materiál k revizi (otevře GitHub)">💬 Zpětná vazba</a>
 <button class="pdf" type="button" onclick="window.print()" title="Otevře tisk – jako tiskárnu zvolte „Uložit jako PDF“">⤓ Uložit jako PDF</button>
 </header>
 <main>
-<p class="archive-note">📚 <strong>Podrobná verze (archiv).</strong> Obsahuje víc detailů, než je ke zkoušce potřeba – slouží k dohledání souvislostí. Na přípravu použij <a href="../../otazky/11-hasovaci-funkce-overovani-integrity-zprav.html">zkrácenou verzi</a>.</p>
+<p class="archive-note"><strong>Starší verze (archiv).</strong> Původní dlouhý text, který se už nedoplňuje a může se od aktuálního lišit. Na přípravu použij <a href="../../otazky/11-hasovaci-funkce-overovani-integrity-zprav.html">aktuální verzi</a>.</p>
 <h2 id="otazka-11"><a class="toc-back" href="../../index.html#otazky" title="Zpět na seznam otázek">11. Hašovací funkce, ověřování integrity zpráv</a></h2>
 <blockquote>
 <p><em>Kryptografické hašovací funkce – vlastnosti, používané protokoly. Integrita přenášených zpráv. Kód ověření zprávy (MAC). Integrita zašifrovaných zpráv. AEAD.</em></p>
@@ -86,7 +87,7 @@
 <p><strong>Tabulka podle přednášky:</strong> MD5 – 128 b, 1992, nedoporučuje se od 1996; SHA-1 – 160 b, 1995, nedoporučuje se od 2011; SHA-2 – 256/384/512 b, 2001, NIST; SHA-3 – 2015, NIST; SHAKE (volitelná délka výstupu) a cSHAKE (+ dodatečný vstup) – 2015; BLAKE2 – 256/512 b, 2012 (WireGuard); Whirlpool – 512 b, 2004, ISO (TrueCrypt). <strong>NÚKIB doporučuje SHA-2, SHA-3, BLAKE2, Whirlpool.</strong></p>
 <p><strong>Skutečná síla SHA-1<sup class="src"><a href="#zdroj-1" title="Přednáška">1</a></sup>:</strong> preimage ideálně 160 b, reálně ~150 b; second preimage reálně <strong>105–110 b</strong> (minimálně jako kolize, ideálně jako preimage); kolize ideálně 80 b, reálně <strong>61 b</strong> (<em>SHA-1 is a Shambles</em>, 2^61,2), kolize se zvoleným prefixem 63 b (2^63,4).</p>
 <p><strong>Proč jsou kolize nebezpečné<sup class="src"><a href="#zdroj-1" title="Přednáška">1</a></sup>:</strong> útočník připraví <strong>dvě žádosti o certifikát (CSR)</strong> se stejným hashem, ale různým jménem – např. <code>CN=bis121.vse.cz</code> (svůj server, CA ho ověří) a <code>CN=bis.vse.cz</code> → podpis CA na první platí i pro druhou. Tak vznikla v roce 2008 <strong>falešná CA</strong> díky kolizi MD5.</p>
-<p><strong>Použití:</strong> kontrola integrity (kontrolní součty stahovaných souborů – jen pokud hash pochází z důvěryhodného zdroje!), <strong>digitální podpisy</strong> (nejdřív hashovat, pak podepsat), <strong>HMAC</strong>, <strong>ukládání hesel</strong> (se solí + pomalou KDF – <a href="16-hesla.html">otázka 16</a>), <strong>KDF</strong>, commitmenty, <strong>Merkleovy stromy</strong> (git, blockchain, Certificate Transparency), proof-of-work, deduplikace, otisky klíčů/certifikátů (SSH fingerprint SHA256:…), digitální forenzní analýza, PRNG, <strong>časová razítka</strong> (TSA razítkuje hash), integrita souborů v HIDS.</p>
+<p><strong>Použití:</strong> kontrola integrity (kontrolní součty stahovaných souborů – jen pokud hash pochází z důvěryhodného zdroje!), <strong>digitální podpisy</strong> (nejdřív hashovat, pak podepsat), <strong>HMAC</strong>, <strong>ukládání hesel</strong> (se solí + pomalou KDF – <a href="../../otazky/16-hesla.html">otázka 16</a>), <strong>KDF</strong>, commitmenty, <strong>Merkleovy stromy</strong> (git, blockchain, Certificate Transparency), proof-of-work, deduplikace, otisky klíčů/certifikátů (SSH fingerprint SHA256:…), digitální forenzní analýza, PRNG, <strong>časová razítka</strong> (TSA razítkuje hash), integrita souborů v HIDS.</p>
 <p>Další použití z přednášky: zjišťování změn souborů při zálohování; <strong>ID commitu</strong> v gitu a Mercurialu; BitTorrent magnet link; <strong>UUID typu 5</strong> (SHA-1 ze jména); rychlé vyhledávání (Java <code>hashCode()</code> – ta ale <strong>není</strong> kryptografická). Ukázka: <code>openssl dgst -sha256</code> pro „hello“ a „hellp“ – úplně jiné výstupy (lavinový/„motýlí“ efekt), výstup vypadá náhodně. SRI v HTML: <code>&lt;script src=&quot;…&quot; integrity=&quot;sha256-…&quot;&gt;</code>.</p>
 <h3 id="11-1a-schema-zavazku-commitment-scheme-prednaska-2">11.1a Schéma závazku (<em>commitment scheme</em>) – přednáška 2</h3>
 <p><strong>Házení mincí přes internet:</strong> (1) Alice se zaváže – pošle Bobovi <strong>hash své volby</strong> („orel“); (2) Bob hodí mincí a oznámí výsledek; (3) Alice odhalí volbu, Bob ověří hash.</p>
@@ -156,7 +157,7 @@
 
 <section class="sources" id="zdroje">
 <h2>Zdroje</h2>
-<p>Čísla v textu odkazují na tento seznam. Přednášky a cvičení: <a href="https://4bis.vse.cz/" rel="noopener">4bis.vse.cz</a>.</p>
+<p>Čísla v textu odkazují na tento seznam. Přednášky: <a href="https://4bis.vse.cz/dokuwiki/doku.php/prednasky" rel="noopener">4bis.vse.cz</a>.</p>
 <ol>
 <li id="zdroj-1">Přednáška</li>
 </ol>
