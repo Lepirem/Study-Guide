@@ -64,4 +64,6 @@ Markdown conventions that the build relies on:
 - Every page has a "💬 Zpětná vazba" button that opens a pre-filled GitHub issue (form: `.github/ISSUE_TEMPLATE/zpetna-vazba.yml`, field `stranka` gets the page URL). The root `index.html` is hand-written; the build only fills the `<!--updated:…-->` markers in it.
 
 ## Adding a subject
+Colours: the first digit of the course code is the faculty (1 FFÚ, 2 FMV, 3 FPH, 4 FIS, 5 NF, 6 FM). Subject pages get the class `f<digit>` automatically; on the hub card add it by hand (`class="card f4"`) and extend the legend line. Colours are defined in `assets/style.css`. Graph colours stay the same in every subject.
+
 Create a folder named after the course code (e.g. `4it101/`) with the same structure. Extend `tools/build.js` or add a similar generator, and add a card to the root `index.html`. Use relative links only.

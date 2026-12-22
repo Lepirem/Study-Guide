@@ -127,6 +127,9 @@ function feedbackUrl(title, rel) {
   return REPO + '/issues/new?' + q.toString();
 }
 
+// barva předmětu podle fakulty = první číslice kódu (4sa313 → f4 = FIS); barvy jsou v assets/style.css
+const facultyClass = rel => { const m = rel.match(/^([1-6])[a-z]{2}\d{3}\//); return m ? ` class="f${m[1]}"` : ''; };
+
 function page({ title, depth, nav, body, desc, rel }) {
   const up = '../'.repeat(depth);
   return `<!DOCTYPE html>
@@ -138,7 +141,7 @@ function page({ title, depth, nav, body, desc, rel }) {
 ${desc ? `<meta name="description" content="${esc(desc)}">\n` : ''}<link rel="icon" href="${up}assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="${up}assets/style.css">
 </head>
-<body>
+<body${facultyClass(rel)}>
 <header class="topbar">
 ${nav}
 <span class="spacer"></span>
