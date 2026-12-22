@@ -7,7 +7,7 @@
 
 **Jak tento materiál používat:** každá otázka obsahuje (1) oficiální znění, (2) podrobné vysvětlení, (3) krátkou „osnovu odpovědi“, kterou si můžete napsat během 15 minut přípravy, a (4) pravděpodobné doplňující otázky. Anglické termíny jsou uvedeny *kurzívou / v závorkách*, protože se s nimi setkáte v literatuře i v praxi.
 
-**Orientace:** na začátku každé otázky je rozbalovací blok **Vysvětlivky** se zkratkami a pojmy. Malá čísla v textu (např.¹) odkazují na **Zdroje** na konci stránky. Kliknutím na nadpis otázky se vrátíte na obsah. Výpočty ze cvičení najdete na samostatné stránce **Řešené příklady ze cvičení**. Chybu nebo návrh nahlásíte tlačítkem **💬 Zpětná vazba** nahoře.
+**Orientace:** na začátku každé otázky je rozbalovací blok **Vysvětlivky** se zkratkami a pojmy. Malá čísla v textu (např.¹) odkazují na **Zdroje** na konci stránky. Kliknutím na nadpis otázky se vrátíte na obsah. Výpočty ze cvičení najdete na samostatné stránce **Řešené příklady ze cvičení**. Chybu nebo návrh nahlásíte tlačítkem **Zpětná vazba** nahoře.
 
 **Obecné tipy pro přísného zkoušejícího**
 - Začněte *definicemi*, pak *jak to funguje*, pak *proč / proti jakému útoku to chrání*, nakonec *praktický příklad* (ideálně ze cvičení).
@@ -697,7 +697,7 @@ Definice bezpečnosti informací (všechny formy, celý životní cyklus) → CI
 
 </details>
 
-> ⚠️ **Důležité – zákon se nedávno změnil.** Původní zákon **181/2014 Sb.** (účinný od 1. 1. 2015) byl nahrazen **novým zákonem o kybernetické bezpečnosti, který implementuje směrnici EU NIS2 (2022/2555)**. Vyšel jako **č. 264/2025 Sb.** a nabyl účinnosti **1. 11. 2025** spolu s novými prováděcími vyhláškami. Znejte oba (zkoušející se může ptát na kterýkoli). Hlavní prováděcí vyhlášky: **408/2025 Sb.** (regulované služby), **409/2025 Sb.** (bezpečnostní opatření – režim vyšších povinností), **410/2025 Sb.** (bezpečnostní opatření – režim nižších povinností). Na zavedení opatření je přechodné období 1 rok.
+> **Důležité – zákon se nedávno změnil.** Původní zákon **181/2014 Sb.** (účinný od 1. 1. 2015) byl nahrazen **novým zákonem o kybernetické bezpečnosti, který implementuje směrnici EU NIS2 (2022/2555)**. Vyšel jako **č. 264/2025 Sb.** a nabyl účinnosti **1. 11. 2025** spolu s novými prováděcími vyhláškami. Znejte oba (zkoušející se může ptát na kterýkoli). Hlavní prováděcí vyhlášky: **408/2025 Sb.** (regulované služby), **409/2025 Sb.** (bezpečnostní opatření – režim vyšších povinností), **410/2025 Sb.** (bezpečnostní opatření – režim nižších povinností). Na zavedení opatření je přechodné období 1 rok.
 
 ### 7.1 Účel a orgány
 - Zákon upravuje povinnosti vybraných organizací zajišťovat **kybernetickou bezpečnost** jejich sítí a informačních systémů a vymezuje pravomoci státu.

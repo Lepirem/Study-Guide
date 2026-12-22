@@ -1,5 +1,5 @@
 // Generátor stránek studijního hubu: npm run build
-// Vstupy:  4sa313/src/pruvodce.md, 4sa313/src/priklady.md; předmět 3MI204 generuje tools/makro.js
+// Vstupy:  4sa313/src/pruvodce.md, 4sa313/src/priklady.md; předměty s tématy (3MI204, 4IZ238) generuje tools/predmet.js
 // Výstupy: 4sa313/pruvodce.html, 4sa313/priklady.html, 4sa313/otazky/*.html
 'use strict';
 const fs = require('fs');
@@ -130,6 +130,11 @@ function feedbackUrl(title, rel) {
 // barva předmětu podle fakulty = první číslice kódu (4sa313 → f4 = FIS); barvy jsou v assets/style.css
 const facultyClass = rel => { const m = rel.match(/^([1-6])[a-z]{2}\d{3}\//); return m ? ` class="f${m[1]}"` : ''; };
 
+// ikona Lucide (lucide-static, licence v assets/LICENSE-lucide.txt) vložená přímo do stránky
+const icon = name => fs.readFileSync(path.join(ROOT, 'node_modules/lucide-static/icons', name + '.svg'), 'utf8')
+  .replace(/<!--[\s\S]*?-->/g, '').replace(/\s+/g, ' ').replace(/> </g, '><').trim()
+  .replace(/^<svg[^>]*>/, '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">').replace(/ \/>/g, '/>');
+
 function page({ title, depth, nav, body, desc, rel }) {
   const up = '../'.repeat(depth);
   return `<!DOCTYPE html>
@@ -145,8 +150,8 @@ ${desc ? `<meta name="description" content="${esc(desc)}">\n` : ''}<link rel="ic
 <header class="topbar">
 ${nav}
 <span class="spacer"></span>
-<a class="btn fb" href="${esc(feedbackUrl(title, rel))}" target="_blank" rel="noopener" title="Nahlásit chybu, navrhnout zlepšení nebo poslat materiál k revizi (otevře GitHub)">💬 Zpětná vazba</a>
-<button class="pdf" type="button" onclick="window.print()" title="Otevře tisk – jako tiskárnu zvolte „Uložit jako PDF“">⤓ Uložit jako PDF</button>
+<a class="btn fb" href="${esc(feedbackUrl(title, rel))}" target="_blank" rel="noopener" title="Nahlásit chybu, navrhnout zlepšení nebo poslat materiál k revizi (otevře GitHub)">${icon('message-circle')} Zpětná vazba</a>
+<button class="pdf" type="button" onclick="window.print()" title="Otevře tisk – jako tiskárnu zvolte „Uložit jako PDF“">${icon('download')} Uložit jako PDF</button>
 </header>
 <main>
 ${body}
@@ -254,6 +259,7 @@ function renderGuide(G, peer) {
     const peerHref = pp && toPeer.q + 'otazky/' + pp.file;
     const body = (v.detail ? banner(peerHref || toPeer.q + 'index.html#otazky') : '') +
       applySources(makeMarked({ sections, h2Back: P.subjFromQ + '#otazky', h2BackTitle: 'Zpět na seznam otázek' }).parse(md), st) +
+      (p.num && !v.detail ? `<p class="no-print"><a href="../kviz.html#tema-${p.num}">Procvičit otázku ${p.num} v kvízu</a></p>\n` : '') +
       sourcesHtml(st) +
       `<nav class="pager">${prev ? `<a class="prev" href="${prev.file}"><small>← Předchozí</small>${esc(label(prev))}</a>` : ''}` +
       `${next ? `<a class="next" href="${next.file}"><small>Další →</small>${esc(label(next))}</a>` : ''}</nav>`;
@@ -291,15 +297,16 @@ const pages = MAIN.pages;
 {
   const qCards = pages.map(p => `  <a class="card" href="otazky/${p.file}"><strong>${p.num ? p.num + '.' : p.letter}</strong>${esc(p.short)}</a>`).join('\n');
   const body = `<h1>4SA313 – Bezpečnost informačních systémů <small style="font-weight:400;color:#555">(4BIS)</small></h1>
-<p class="lead">Příprava na ústní zkoušku: kompletní průvodce všemi 22 otázkami, každá otázka i zvlášť, řešené příklady ze cvičení a tahák s čísly. Obsah je ověřený proti přednáškám, cvičením a jejich řešením.</p>
+<p class="lead">Příprava na ústní zkoušku: kompletní průvodce všemi 22 otázkami, každá otázka i zvlášť, řešené příklady ze cvičení, kvíz a tahák s čísly. Obsah je ověřený proti přednáškám, cvičením a jejich řešením.</p>
 
 <div class="cards">
-  <a class="card" href="pruvodce.html"><strong>📘 Průvodce ke zkoušce</strong>Všech 22 otázek na jedné stránce – s vysvětlivkami, osnovami odpovědí a doplňujícími otázkami.<span class="meta">Vhodné pro tisk / uložení do PDF</span></a>
-  <a class="card" href="priklady.html"><strong>🧮 Řešené příklady ze cvičení</strong>Entropie hesel, doby lámání, iterace PBKDF2, narozeninový paradox a velikost soli.</a>
-  <a class="card" href="otazky/B-tahak.html"><strong>📌 Tahák</strong>Čísla, roky, délky klíčů a porty na jednom místě – na poslední opakování.</a>
-  <a class="card" href="otazky/A-nia.html"><strong>🔐 Přihlášení přes NIA</strong>Otázky k úkolu s Identitou občana a párováním účtu v InSIS.</a>
-  <div class="card"><strong>🔗 Stránky předmětu</strong>Oficiální přednášky a cvičení na <a href="https://4bis.vse.cz/" rel="noopener">4bis.vse.cz</a>, <a href="https://4bis.vse.cz/dokuwiki/doku.php/zkouska" rel="noopener">otázky a pravidla zkoušky</a>.<span class="meta">externí odkazy</span></div>
-  <div class="card archive"><strong>Starší verze (archiv)</strong>Původní dlouhý průvodce, který se už nedoplňuje. Ke zkoušce stačí aktuální průvodce, sem se vyplatí jen něco dohledat.<span class="meta"><a href="podrobne/pruvodce.html">otevřít archiv</a> (cca 150 stran)</span></div>
+  <a class="card" href="pruvodce.html"><strong>${icon('book-open')} Průvodce ke zkoušce</strong>Všech 22 otázek na jedné stránce – s vysvětlivkami, osnovami odpovědí a doplňujícími otázkami.<span class="meta">Vhodné pro tisk / uložení do PDF</span></a>
+  <a class="card" href="priklady.html"><strong>${icon('calculator')} Řešené příklady ze cvičení</strong>Entropie hesel, doby lámání, iterace PBKDF2, narozeninový paradox a velikost soli.</a>
+  <a class="card" href="kviz.html"><strong>${icon('list-checks')} Kvíz</strong>Otázky ke všem 22 tématům, i s výpočty. Pamatuje si, co zopakovat.</a>
+  <a class="card" href="otazky/B-tahak.html"><strong>${icon('pin')} Tahák</strong>Čísla, roky, délky klíčů a porty na jednom místě – na poslední opakování.</a>
+  <a class="card" href="otazky/A-nia.html"><strong>${icon('key-round')} Přihlášení přes NIA</strong>Otázky k úkolu s Identitou občana a párováním účtu v InSIS.</a>
+  <div class="card"><strong>${icon('link')} Stránky předmětu</strong>Oficiální přednášky a cvičení na <a href="https://4bis.vse.cz/" rel="noopener">4bis.vse.cz</a>, <a href="https://4bis.vse.cz/dokuwiki/doku.php/zkouska" rel="noopener">otázky a pravidla zkoušky</a>.<span class="meta">externí odkazy</span></div>
+  <div class="card archive"><strong>${icon('archive')} Starší verze (archiv)</strong>Původní dlouhý průvodce, který se už nedoplňuje. Ke zkoušce stačí aktuální průvodce, sem se vyplatí jen něco dohledat.<span class="meta"><a href="podrobne/pruvodce.html">otevřít archiv</a> (cca 150 stran)</span></div>
 </div>
 
 <h2 id="otazky">Otázky ke zkoušce</h2>
@@ -321,15 +328,31 @@ ${qCards}
 }
 
 // ---------- 4b) 3MI204 Makroekonomie 1 ----------
-const MAKRO_UPDATED = require('./makro.js')({ ROOT, REPO, VERSION_HTML, lastUpdated, slugify, esc, write, page, makeMarked, newSources, applySources, sourcesHtml, log: s => console.log(s) });
+const buildPredmet = require('./predmet.js');
+const HELPERS = { icon, ROOT, REPO, VERSION_HTML, lastUpdated, slugify, esc, write, page, makeMarked, newSources, applySources, sourcesHtml, log: s => console.log(s) };
+const MAKRO_UPDATED = buildPredmet(HELPERS, require('./makro.js'));
+
+// ---------- 4d) kvíz 4SA313 (stránky předmětu výše, kvíz sdílený s ostatními předměty) ----------
+require('./kviz-stranka.js')(HELPERS, {
+  dir: '4sa313', code: '4SA313', name: 'Bezpečnost informačních systémů', kod: true, slovo: 'Otázka', vse: 'všechny',
+  lead: 'porozumění a krátké výpočty ke všem 22 otázkám. Zkouška je ústní, takže si odpověď zkus nejdřív říct nahlas.',
+  typy: [['volba', 'výběr odpovědi'], ['vice', 'víc správných'], ['vypocet', 'výpočet']],
+  topics: pages.filter(p => p.num).map(p => ({ num: p.num, name: p.num + '. ' + p.short, href: 'otazky/' + p.file })),
+  nav: '<a href="../index.html">Studijní hub</a> › <a href="index.html">4SA313</a> › <span>Kvíz</span>'
+});
+
+// ---------- 4c) 4IZ238 XML ----------
+const XML_UPDATED = buildPredmet(HELPERS, require('./xml.js'));
 
 // ---------- 5) hlavní stránka hubu: data aktualizace (ručně psaný index.html, značky <!--updated:…-->) ----------
 {
   const f = path.join(ROOT, 'index.html');
   let html = fs.readFileSync(f, 'utf8');
+  html = html.replace(/<!--icon:([\w-]+)-->[\s\S]*?<!--\/icon-->/g, (all, n) => `<!--icon:${n}-->${icon(n)}<!--/icon-->`);
   html = html.replace(/<!--updated:4sa313-->[\s\S]*?<!--\/updated-->/, `<!--updated:4sa313-->${SUBJ_UPDATED}<!--/updated-->`)
              .replace(/<!--updated:3mi204-->[\s\S]*?<!--\/updated-->/, `<!--updated:3mi204-->${MAKRO_UPDATED}<!--/updated-->`)
-             .replace(/<!--updated:hub-->[\s\S]*?<!--\/updated-->/, `<!--updated:hub-->${lastUpdated(['4sa313/src', '3mi204/src', 'assets'])}<!--/updated-->`)
+             .replace(/<!--updated:4iz238-->[\s\S]*?<!--\/updated-->/, `<!--updated:4iz238-->${XML_UPDATED}<!--/updated-->`)
+             .replace(/<!--updated:hub-->[\s\S]*?<!--\/updated-->/, `<!--updated:hub-->${lastUpdated(['4sa313/src', '3mi204/src', '4iz238/src', 'assets'])}<!--/updated-->`)
              .replace(/<!--version-->[\s\S]*?<!--\/version-->/, `<!--version-->${VERSION_HTML}<!--/version-->`);
   write(f, html);
 }

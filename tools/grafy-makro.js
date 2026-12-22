@@ -169,6 +169,17 @@ G['mena-adas'] = {
 // šoky: K0 → KO → DO
 const S0 = [[14, 14], [86, 86]], D0 = [[14, 86], [86, 14]];
 const sh = (p, k) => p.map(([x, y]) => [x + k, y]);
+G['as-pojeti'] = {
+  alt: 'Tři pojetí krátkodobé nabídky: klasické svislé, keynesovské ploché a pak strmé, monetaristické rostoucí s návratem na potenciál.',
+  cap: 'Stejný růst AD, tři závěry. <strong>Klasikové:</strong> jen vyšší ceny. <strong>Keynes:</strong> pod potenciálem hlavně vyšší produkt. <strong>Monetaristé:</strong> produkt vzroste jen dočasně (KO), pak SAS ustoupí a zůstanou vyšší ceny (DO).',
+  panels: [
+    adas({ x: 'Y', y: 'P', title: 'klasikové', lines: { L: { p: las(0), c: 's', l: 'SAS = LAS', d: [-28, -5] }, a: { p: ad(-9), c: 'd', old: true, l: 'AD_0', d: [-8, 14] }, b: { p: ad(12), c: 'd', l: 'AD_1', d: [-4, 14] } },
+      pts: [{ X: ['L', 'a'], gx: 'Y*', gy: 'P_0' }, { X: ['L', 'b'], gy: 'P_1' }], arrows: [[25, 66, 39, 66]] }),
+    adas({ x: 'Y', y: 'P', title: 'Keynes', lines: { L: { p: las(22), ...LASl }, S: { p: [[4, 24], [20, 25], [38, 28], [54, 34], [66, 46], [73, 64], [76, 86]], c: 's', smooth: true, l: 'SAS', d: [3, 4] }, a: { p: [[8, 58], [50, 16]], c: 'd', old: true, l: 'AD_0', d: [-6, 13] }, b: { p: [[28, 60], [74, 14]], c: 'd', l: 'AD_1', d: [-2, 13] } },
+      pts: [{ at: [38, 28], gx: 'Y_0', gy: 'P_0' }, { at: [54, 34], gx: 'Y_1', gy: 'P_1' }], arrows: [[18, 53, 33, 53]] }),
+    adas({ x: 'Y', y: 'P', title: 'monetaristé', lines: { L: { p: las(0), ...LASl }, s0: { p: S0, c: 's', old: true, l: 'SAS_0', d: [-2, -5] }, s1: { p: [[6, 30], [64, 88]], c: 's', l: 'SAS_1', d: [-14, -5] }, a: { p: D0, c: 'd', old: true, l: 'AD_0', d: [-14, 14] }, b: { p: [[33, 91], [96, 28]], c: 'd', l: 'AD_1', d: [-2, 14] } },
+      pts: [{ X: ['a', 's0'], gx: 'Y*' }, { X: ['b', 's0'], l: 'KO', gx: 'Y_1', dx: 8, dy: 5 }, { X: ['L', 'b'], l: 'DO', dx: -25, dy: 1 }] })]
+};
 G['sok-ad-plus'] = {
   alt: 'Růst AD: krátkodobá rovnováha KO nad potenciálem, dlouhodobá DO na potenciálu s vyšší cenovou hladinou.',
   cap: '<strong>Kladný poptávkový šok</strong> (např. růst exportu nebo G). KO: vyšší Y i P (expanze). Pak rostou mzdy a ceny vstupů => SAS doleva => DO: produkt zpět na Y*, cenová hladina trvale vyšší.',
@@ -214,6 +225,13 @@ G['cyklus'] = {
       pts: [{ at: [20, 50], l: 'vrchol', dx: 0, dy: -9, anchor: 'middle' }, { at: [54, 36], l: 'dno', dx: 0, dy: 17, anchor: 'middle' }], areas: [{ p: [[0, 24], [6, 35], [13, 45], [20, 50], [28, 48], [37, 42.5]], c: 'd' }, { p: [[37, 42.5], [46, 37], [54, 36], [62, 43], [70, 59]], c: 's' }] },
     adas({ y: 'P', title: 'Ekonomický růst', lines: { L0: { p: las(-14), old: true, l: 'LAS_0', d: [-14, -5] }, L1: { p: las(14), l: 'LAS_1', d: [-12, -5] }, S0: { p: sh(S0, -14), c: 's', old: true, l: 'SAS_0', d: [-12, -5] }, S1: { p: [[46, 15.2], [94, 63.2]], c: 's', l: 'SAS_1', d: [-6, -7] }, A: { p: [[8, 66.8], [88, 18.8]], c: 'd', l: 'AD', d: [4, 6] } },
       pts: [{ X: ['L0', 'A'], l: 'E_0', gx: 'Y*_0', dx: 8, dy: -5 }, { X: ['L1', 'A'], l: 'E_1', gx: 'Y*_1', dx: 8, dy: -5 }], arrows: [[40, 8, 60, 8]] })]
+};
+G['mezery'] = {
+  alt: 'Recesní mezera: rovnováha AD a SAS vlevo od LAS. Inflační mezera: rovnováha vpravo od LAS.',
+  cap: 'Průsečík AD a SAS (krátkodobá rovnováha) neleží na LAS. <strong>Vlevo</strong> od potenciálu je recese a nevyužité zdroje, <strong>vpravo</strong> přetížené zdroje a tlak na růst cen.',
+  panels: [
+    adas({ title: 'recesní mezera (Y < Y*)', lines: { LAS: { p: las(14), ...LASl }, A: { p: ad(-8), c: 'd', l: 'AD', d: [-4, 14] }, S: { p: S0, c: 's', l: 'SAS', d: [2, -3] } }, pts: [{ X: ['A', 'S'], l: 'E', gx: 'Y', gy: 'P', dx: -4, dy: -9, anchor: 'end' }, { at: [64, 0], gx: 'Y*', hide: true }], arrows: [[48, 6, 62, 6]] }),
+    adas({ title: 'inflační mezera (Y > Y*)', lines: { LAS: { p: las(-8), ...LASl, d: [5, -5] }, A: { p: ad(8), c: 'd', l: 'AD', d: [-4, 14] }, S: { p: S0, c: 's', l: 'SAS', d: [2, -3] } }, pts: [{ X: ['A', 'S'], l: 'E', gx: 'Y', gy: 'P', dx: 9, dy: 4 }, { at: [42, 0], gx: 'Y*', hide: true }], arrows: [[43.5, 6, 53, 6]] })]
 };
 
 // ---------- téma 7 ----------
@@ -280,6 +298,14 @@ G['fiskalni-politika'] = {
       pts: [{ X: ['A0', 'S'], l: 'E_0', gx: 'Y_0', gy: 'P_0', dx: -20, dy: 1 }, { X: ['A1', 'S'], l: 'E_1', gx: 'Y*', gy: 'P_1', dx: 9, dy: 5 }], arrows: [[20, 64, 47, 64]] }),
     adas({ title: 'restrikce v expanzi', lines: { LAS: { p: las(-8), ...LASl }, S: { p: S0, c: 's', l: 'SAS', d: [2, -3] }, A0: { p: [[22, 94], [92, 24]], c: 'd', old: true, l: 'AD_0', d: [0, 14] }, A1: { p: [[8, 76], [72, 12]], c: 'd', l: 'AD_1', d: [-4, 13] } },
       pts: [{ X: ['A0', 'S'], l: 'E_0', gx: 'Y_0', gy: 'P_0', dx: 9, dy: 5 }, { X: ['A1', 'S'], l: 'E_1', gx: 'Y*', gy: 'P_1', dx: -20, dy: 1 }], arrows: [[47, 64, 24, 64]] })]
+};
+G['laffer'] = {
+  alt: 'Lafferova křivka: daňový výnos roste s mírou zdanění jen do bodu t1, pak klesá.',
+  cap: '<strong>Lafferova křivka:</strong> do sazby t<sub>1</sub> vyšší zdanění výnos zvyšuje, za ní ho snižuje (<strong>zakázaná zóna</strong>): lidé méně pracují nebo utečou do šedé ekonomiky. Kde přesně t<sub>1</sub> leží, nikdo neví.',
+  panels: [{ title: 'Lafferova křivka', x: 'míra zdanění (%)', y: 'daňový výnos',
+    areas: [{ p: [[52, 0], [52, 78], [62, 75.1], [72, 65.8], [82, 48.1], [88, 31], [92, 0]], c: 's', l: 'zakázaná zóna', lx: 70, ly: 22 }],
+    lines: { L: { p: [[0, 0], [4, 31], [10, 46], [20, 62], [32, 72.5], [42, 76.8], [52, 78], [62, 75.1], [72, 65.8], [82, 48.1], [88, 31], [92, 0]], c: 'd', smooth: true } },
+    pts: [{ at: [52, 78], l: 'nejvyšší výnos', gx: 't_1', dx: 0, dy: -9, anchor: 'middle' }], texts: [[92, -8, '100']] }]
 };
 
 // π^e se v popisku vysází jako horní index

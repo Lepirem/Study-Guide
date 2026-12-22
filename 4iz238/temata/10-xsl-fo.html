@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>10. XSL-FO – 4IZ238</title>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body class="f4">
+<header class="topbar">
+<a href="../../index.html">Studijní hub</a> › <a href="../index.html">4IZ238</a> › <span>Téma 10</span>
+<span class="spacer"></span>
+<a class="btn fb" href="https://github.com/Lepirem/Study-Guide/issues/new?template=zpetna-vazba.yml&amp;title=%5B10.+XSL-FO+%E2%80%93+4IZ238%5D+&amp;stranka=https%3A%2F%2Flepirem.github.io%2FStudy-Guide%2F4iz238%2Ftemata%2F10-xsl-fo.html" target="_blank" rel="noopener" title="Nahlásit chybu, navrhnout zlepšení nebo poslat materiál k revizi (otevře GitHub)"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg> Zpětná vazba</a>
+<button class="pdf" type="button" onclick="window.print()" title="Otevře tisk – jako tiskárnu zvolte „Uložit jako PDF“"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg> Uložit jako PDF</button>
+</header>
+<main>
+<h2 id="tema-10"><a class="toc-back" href="../index.html#temata" title="Zpět na seznam témat">10. XSL-FO</a></h2>
+<blockquote>
+<p>K čemu jsou formátovací objekty, jak vzniká PDF, stavba dokumentu a nejdůležitější objekty a vlastnosti.</p>
+</blockquote>
+<h3 id="co-to-je">Co to je</h3>
+<ul>
+<li><strong>XSL-FO</strong> = jazyk XML, který popisuje <strong>vzhled stránek</strong>: rozměry, okraje, odstavce, tabulky. Určený hlavně pro tisk a PDF. <sup class="src"><a href="#zdroj-1" title="http://www.kosek.cz/vyuka/4iz238/slidy/xsl.pdf">1</a></sup></li>
+<li>Ručně se skoro nepíše. Vygeneruje ho XSLT:</li>
+</ul>
+<pre><code>XML  --(XSLT styl, např. Saxon)--&gt;  FO  --(FO procesor: FOP, XEP)--&gt;  PDF
+</code></pre>
+<ul>
+<li>FO je <strong>prostředník</strong>: říká, co má kde být, a procesor sám rozdělí text do řádků a stránek.</li>
+</ul>
+<h3 id="kostra-dokumentu">Kostra dokumentu</h3>
+<pre><code class="language-xml">&lt;fo:root xmlns:fo=&quot;http://www.w3.org/1999/XSL/Format&quot;&gt;
+  &lt;fo:layout-master-set&gt;
+    &lt;fo:simple-page-master master-name=&quot;A4&quot; page-width=&quot;21cm&quot; page-height=&quot;29.7cm&quot; margin=&quot;2cm&quot;&gt;
+      &lt;fo:region-body margin-bottom=&quot;1.5cm&quot;/&gt;
+      &lt;fo:region-after extent=&quot;1cm&quot;/&gt;
+    &lt;/fo:simple-page-master&gt;
+  &lt;/fo:layout-master-set&gt;
+
+  &lt;fo:page-sequence master-reference=&quot;A4&quot;&gt;
+    &lt;fo:static-content flow-name=&quot;xsl-region-after&quot;&gt;
+      &lt;fo:block text-align=&quot;center&quot;&gt;Strana &lt;fo:page-number/&gt;&lt;/fo:block&gt;
+    &lt;/fo:static-content&gt;
+    &lt;fo:flow flow-name=&quot;xsl-region-body&quot;&gt;
+      &lt;fo:block font-size=&quot;18pt&quot; font-weight=&quot;bold&quot; space-after=&quot;6pt&quot;&gt;Hry&lt;/fo:block&gt;
+      &lt;fo:block&gt;Hra &lt;fo:inline font-style=&quot;italic&quot;&gt;Ostrovy&lt;/fo:inline&gt; je volná.&lt;/fo:block&gt;
+    &lt;/fo:flow&gt;
+  &lt;/fo:page-sequence&gt;
+&lt;/fo:root&gt;
+</code></pre>
+<ul>
+<li><strong><code>layout-master-set</code></strong> = šablony stránek (rozměry, okraje, oblasti).</li>
+<li><strong><code>page-sequence</code></strong> = skutečné stránky, přes <code>master-reference</code> si vybere šablonu.</li>
+<li><strong><code>flow</code></strong> = text, který <strong>teče</strong> přes tolik stránek, kolik je potřeba.</li>
+<li><strong><code>static-content</code></strong> = opakuje se na každé stránce (záhlaví, zápatí). Musí být <strong>před</strong> <code>flow</code>.</li>
+<li>Oblasti stránky: <code>region-body</code> (střed), <code>region-before</code> (nahoře), <code>region-after</code> (dole), <code>region-start</code> a <code>region-end</code> (strany).</li>
+</ul>
+<h3 id="nejdulezitejsi-objekty">Nejdůležitější objekty</h3>
+<table>
+<thead>
+<tr>
+<th>Objekt</th>
+<th>K čemu</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>fo:block</code></td>
+<td>odstavec, nadpis (jako <code>div</code>)</td>
+</tr>
+<tr>
+<td><code>fo:inline</code></td>
+<td>změna uvnitř řádku (jako <code>span</code>)</td>
+</tr>
+<tr>
+<td><code>fo:external-graphic</code></td>
+<td>obrázek: <code>src=&quot;url(foto.jpg)&quot;</code></td>
+</tr>
+<tr>
+<td><code>fo:list-block</code> &gt; <code>list-item</code> &gt; <code>list-item-label</code> + <code>list-item-body</code></td>
+<td>seznam</td>
+</tr>
+<tr>
+<td><code>fo:table</code> &gt; <code>table-body</code> &gt; <code>table-row</code> &gt; <code>table-cell</code></td>
+<td>tabulka; v buňce musí být <code>block</code></td>
+</tr>
+<tr>
+<td><code>fo:footnote</code></td>
+<td>poznámka pod čarou</td>
+</tr>
+<tr>
+<td><code>fo:float</code></td>
+<td>plovoucí objekt</td>
+</tr>
+<tr>
+<td><code>fo:leader</code></td>
+<td>výplň, třeba tečky v obsahu</td>
+</tr>
+<tr>
+<td><code>fo:basic-link</code></td>
+<td>odkaz: <code>internal-destination</code> nebo <code>external-destination</code></td>
+</tr>
+<tr>
+<td><code>fo:page-number</code>, <code>fo:page-number-citation</code></td>
+<td>číslo této stránky / stránky s daným objektem</td>
+</tr>
+<tr>
+<td><code>fo:marker</code>, <code>fo:retrieve-marker</code></td>
+<td>živé záhlaví, třeba název právě probírané kapitoly</td>
+</tr>
+</tbody></table>
+<h3 id="vlastnosti">Vlastnosti</h3>
+<ul>
+<li><strong>Písmo:</strong> <code>font-family</code>, <code>font-size</code>, <code>font-weight</code>, <code>font-style</code>, <code>color</code>, <code>background-color</code></li>
+<li><strong>Odstavec:</strong> <code>text-align</code>, <code>text-align-last</code>, <code>text-indent</code>, <code>space-before</code>, <code>space-after</code></li>
+<li><strong>Zlomy stránek:</strong> <code>break-before=&quot;page&quot;</code>, <code>keep-together=&quot;always&quot;</code> (nedělit), <code>keep-with-next=&quot;always&quot;</code> (nadpis drží s dalším odstavcem)</li>
+<li><strong>Dělení slov:</strong> <code>hyphenate=&quot;true&quot;</code> a <code>language=&quot;cs&quot;</code>. Procesor k tomu potřebuje vzory dělení pro daný jazyk.</li>
+</ul>
+<h3 id="obsah-s-cisly-stran">Obsah s čísly stran</h3>
+<p>Trik je ve společném identifikátoru: cíl dostane <code>id</code>, obsah se na něj odkáže.</p>
+<pre><code class="language-xml">&lt;xsl:stylesheet xmlns:xsl=&quot;http://www.w3.org/1999/XSL/Transform&quot; version=&quot;2.0&quot;
+                xmlns:fo=&quot;http://www.w3.org/1999/XSL/Format&quot;&gt;
+  &lt;!-- řádek obsahu --&gt;
+  &lt;xsl:template match=&quot;hra&quot; mode=&quot;obsah&quot;&gt;
+    &lt;fo:block text-align-last=&quot;justify&quot;&gt;
+      &lt;fo:basic-link internal-destination=&quot;{generate-id()}&quot;&gt;&lt;xsl:value-of select=&quot;nazev&quot;/&gt;&lt;/fo:basic-link&gt;
+      &lt;fo:leader leader-pattern=&quot;dots&quot;/&gt;
+      &lt;fo:page-number-citation ref-id=&quot;{generate-id()}&quot;/&gt;
+    &lt;/fo:block&gt;
+  &lt;/xsl:template&gt;
+
+  &lt;!-- samotná hra, na kterou obsah ukazuje --&gt;
+  &lt;xsl:template match=&quot;hra&quot;&gt;
+    &lt;fo:block id=&quot;{generate-id()}&quot; break-before=&quot;page&quot;&gt;&lt;xsl:value-of select=&quot;nazev&quot;/&gt;&lt;/fo:block&gt;
+  &lt;/xsl:template&gt;
+&lt;/xsl:stylesheet&gt;
+</code></pre>
+<p><code>text-align-last=&quot;justify&quot;</code> roztáhne řádek a <code>leader</code> vyplní mezeru tečkami.</p>
+<h3 id="caste-chyby">Časté chyby</h3>
+<ul>
+<li>Text přímo ve <code>fo:flow</code> nebo v <code>fo:table-cell</code> bez <code>fo:block</code>.</li>
+<li>Zaměnit <code>region-before</code> / <code>region-after</code> s levou a pravou stranou. Je to <strong>nahoře</strong> a <strong>dole</strong>.</li>
+</ul>
+<p class="no-print"><a href="../kviz.html#tema-10">Procvičit téma 10 v kvízu</a></p>
+
+<section class="sources" id="zdroje">
+<h2>Zdroje</h2>
+<p>Čísla v textu odkazují na tento seznam.</p>
+<ol>
+<li id="zdroj-1"><a href="http://www.kosek.cz/vyuka/4iz238/slidy/xsl.pdf" rel="noopener">http://www.kosek.cz/vyuka/4iz238/slidy/xsl.pdf</a></li>
+</ol>
+</section>
+<nav class="pager"><a class="prev" href="09-xslt-podminky-razeni-vystup-a-funkce.html"><small>← Předchozí</small>9. XSLT: podmínky, řazení, výstup a funkce</a><a class="next" href="11-css-print.html"><small>Další →</small>11. CSS Print</a></nav>
+</main>
+<script>
+addEventListener('beforeprint',function(){document.querySelectorAll('details').forEach(function(d){if(!d.open){d.setAttribute('data-was-closed','');d.open=true}})});
+addEventListener('afterprint',function(){document.querySelectorAll('details[data-was-closed]').forEach(function(d){d.open=false;d.removeAttribute('data-was-closed')})});
+</script>
+</body>
+</html>

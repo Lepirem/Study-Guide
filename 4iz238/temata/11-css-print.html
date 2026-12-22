@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>11. CSS Print – 4IZ238</title>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body class="f4">
+<header class="topbar">
+<a href="../../index.html">Studijní hub</a> › <a href="../index.html">4IZ238</a> › <span>Téma 11</span>
+<span class="spacer"></span>
+<a class="btn fb" href="https://github.com/Lepirem/Study-Guide/issues/new?template=zpetna-vazba.yml&amp;title=%5B11.+CSS+Print+%E2%80%93+4IZ238%5D+&amp;stranka=https%3A%2F%2Flepirem.github.io%2FStudy-Guide%2F4iz238%2Ftemata%2F11-css-print.html" target="_blank" rel="noopener" title="Nahlásit chybu, navrhnout zlepšení nebo poslat materiál k revizi (otevře GitHub)"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg> Zpětná vazba</a>
+<button class="pdf" type="button" onclick="window.print()" title="Otevře tisk – jako tiskárnu zvolte „Uložit jako PDF“"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg> Uložit jako PDF</button>
+</header>
+<main>
+<h2 id="tema-11"><a class="toc-back" href="../index.html#temata" title="Zpět na seznam témat">11. CSS Print</a></h2>
+<blockquote>
+<p>Jak připravit tiskový výstup jen pomocí HTML a CSS a v čem se to liší od XSL-FO.</p>
+</blockquote>
+<h3 id="myslenka">Myšlenka</h3>
+<ul>
+<li>Obsah stejně často končí v HTML. Proč ho nepoužít i na <strong>PDF</strong>? Stačí přidat CSS pro stránky a nemusíš se učit FO. <sup class="src"><a href="#zdroj-1" title="http://www.kosek.cz/vyuka/4iz238/slidy/cssprint/">1</a></sup></li>
+<li>Cesta z XML: <strong>XML =&gt; XSLT =&gt; HTML =&gt; tiskové CSS =&gt; PDF</strong>.</li>
+<li>XSLT je potřeba dál, protože CSS neumí vytvořit obsah ani rejstřík.</li>
+</ul>
+<h3 id="styl-jen-pro-tisk">Styl jen pro tisk</h3>
+<p><code>@media print { … }</code> nebo <code>&lt;link rel=&quot;stylesheet&quot; media=&quot;print&quot; href=&quot;tisk.css&quot;&gt;</code></p>
+<h3 id="co-je-navic-proti-css-v-prohlizeci">Co je navíc proti CSS v prohlížeči</h3>
+<pre><code class="language-css">@page {
+  size: A4;
+  margin: 2cm;
+  @top-left     { content: string(kapitola); }   /* živé záhlaví */
+  @bottom-right { content: counter(page); }      /* číslo strany */
+}
+@page :first { @top-left { content: none; } }
+
+h2 {
+  string-set: kapitola content();        /* zapamatuj text pro záhlaví */
+  counter-increment: kapitola;           /* automatické číslování */
+  bookmark-level: 1;                     /* záložka v PDF */
+  page-break-after: avoid;               /* nenechat nadpis dole */
+}
+h2::before { content: counter(kapitola) &quot;. &quot;; }
+
+.obsah a::after {                        /* tečky a číslo strany cíle */
+  content: leader(dotted) &quot; &quot; target-counter(attr(href url), page);
+}
+.poznamka { float: footnote; }           /* poznámka pod čarou */
+html { hyphens: auto; }                  /* dělení slov, jazyk určí lang=&quot;cs&quot; */
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Potřebuju</th>
+<th>CSS</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>velikost a okraje stránky</td>
+<td><code>@page { size; margin }</code></td>
+</tr>
+<tr>
+<td>první, levá, pravá stránka</td>
+<td><code>@page :first</code>, <code>:left</code>, <code>:right</code></td>
+</tr>
+<tr>
+<td>záhlaví a zápatí</td>
+<td><code>@top-left</code>, <code>@bottom-right</code>… uvnitř <code>@page</code></td>
+</tr>
+<tr>
+<td>číslo strany</td>
+<td><code>counter(page)</code></td>
+</tr>
+<tr>
+<td>zlomy</td>
+<td><code>page-break-before</code>, <code>-after</code>, <code>-inside</code> s hodnotami <code>always</code>, <code>avoid</code></td>
+</tr>
+<tr>
+<td>číslo strany, kam vede odkaz</td>
+<td><code>target-counter()</code></td>
+</tr>
+</tbody></table>
+<h3 id="css-print-a-xsl-fo">CSS Print a XSL-FO</h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>CSS Print</th>
+<th>XSL-FO</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Vstup</td>
+<td>HTML</td>
+<td>XML ve slovníku FO</td>
+</tr>
+<tr>
+<td>Učení</td>
+<td>CSS už většinou znáš</td>
+<td>nový jazyk</td>
+</tr>
+<tr>
+<td>Možnosti</td>
+<td>neumí všechno co FO</td>
+<td>bohatší sazba</td>
+</tr>
+<tr>
+<td>Slabina</td>
+<td>standard vzniká pomalu, volně dostupné nástroje zaostávají za placenými</td>
+<td>upovídaný zápis</td>
+</tr>
+<tr>
+<td>Nástroje</td>
+<td>Prince, Antenna House, WeasyPrint, paged.js</td>
+<td>FOP, XEP, Antenna House</td>
+</tr>
+</tbody></table>
+<h3 id="caste-chyby">Časté chyby</h3>
+<ul>
+<li>Čekat, že běžný prohlížeč zvládne vše. Poznámky pod čarou nebo <code>target-counter</code> potřebují specializovaný nástroj.</li>
+<li>Myslet si, že CSS samo <strong>vytvoří</strong> obsah. Umí jen doplnit čísla stran k odkazům, které už v HTML jsou.</li>
+</ul>
+<p class="no-print"><a href="../kviz.html#tema-11">Procvičit téma 11 v kvízu</a></p>
+
+<section class="sources" id="zdroje">
+<h2>Zdroje</h2>
+<p>Čísla v textu odkazují na tento seznam.</p>
+<ol>
+<li id="zdroj-1"><a href="http://www.kosek.cz/vyuka/4iz238/slidy/cssprint/" rel="noopener">http://www.kosek.cz/vyuka/4iz238/slidy/cssprint/</a></li>
+</ol>
+</section>
+<nav class="pager"><a class="prev" href="10-xsl-fo.html"><small>← Předchozí</small>10. XSL-FO</a><a class="next" href="12-ukladani-a-dotazovani-xml.html"><small>Další →</small>12. Ukládání a dotazování XML</a></nav>
+</main>
+<script>
+addEventListener('beforeprint',function(){document.querySelectorAll('details').forEach(function(d){if(!d.open){d.setAttribute('data-was-closed','');d.open=true}})});
+addEventListener('afterprint',function(){document.querySelectorAll('details[data-was-closed]').forEach(function(d){d.open=false;d.removeAttribute('data-was-closed')})});
+</script>
+</body>
+</html>

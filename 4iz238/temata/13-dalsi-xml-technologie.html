@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>13. Další XML technologie – 4IZ238</title>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body class="f4">
+<header class="topbar">
+<a href="../../index.html">Studijní hub</a> › <a href="../index.html">4IZ238</a> › <span>Téma 13</span>
+<span class="spacer"></span>
+<a class="btn fb" href="https://github.com/Lepirem/Study-Guide/issues/new?template=zpetna-vazba.yml&amp;title=%5B13.+Dal%C5%A1%C3%AD+XML+technologie+%E2%80%93+4IZ238%5D+&amp;stranka=https%3A%2F%2Flepirem.github.io%2FStudy-Guide%2F4iz238%2Ftemata%2F13-dalsi-xml-technologie.html" target="_blank" rel="noopener" title="Nahlásit chybu, navrhnout zlepšení nebo poslat materiál k revizi (otevře GitHub)"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg> Zpětná vazba</a>
+<button class="pdf" type="button" onclick="window.print()" title="Otevře tisk – jako tiskárnu zvolte „Uložit jako PDF“"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg> Uložit jako PDF</button>
+</header>
+<main>
+<h2 id="tema-13"><a class="toc-back" href="../index.html#temata" title="Zpět na seznam témat">13. Další XML technologie</a></h2>
+<blockquote>
+<p>Odkazy uvnitř a mezi dokumenty, skládání dokumentů, Infoset, kanonizace, podpis a šifrování.</p>
+</blockquote>
+<h3 id="prehled">Přehled</h3>
+<table>
+<thead>
+<tr>
+<th>Technologie</th>
+<th>K čemu</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>ID / IDREF, <code>xml:id</code></strong></td>
+<td>odkazy uvnitř jednoho dokumentu</td>
+</tr>
+<tr>
+<td><strong>XLink</strong></td>
+<td>odkazy mezi dokumenty</td>
+</tr>
+<tr>
+<td><strong>XPointer</strong></td>
+<td>ukáže na <strong>část</strong> cizího dokumentu</td>
+</tr>
+<tr>
+<td><strong>XML Base</strong></td>
+<td>základní adresa pro relativní odkazy</td>
+</tr>
+<tr>
+<td><strong>XInclude</strong></td>
+<td>složí dokument z více souborů</td>
+</tr>
+<tr>
+<td><strong>XML Infoset</strong></td>
+<td>abstraktní model: co dokument obsahuje, bez ohledu na zápis</td>
+</tr>
+<tr>
+<td><strong>Kanonické XML</strong></td>
+<td>jednotný zápis, aby šly dokumenty porovnat</td>
+</tr>
+<tr>
+<td><strong>XML Signature</strong></td>
+<td>elektronický podpis</td>
+</tr>
+<tr>
+<td><strong>XML Encryption</strong></td>
+<td>šifrování celku nebo části</td>
+</tr>
+</tbody></table>
+<h3 id="id-a-idref">ID a IDREF</h3>
+<ul>
+<li>Atribut typu <strong>ID</strong> element jednoznačně pojmenuje, <strong>IDREF</strong> na něj ukazuje (IDREFS na víc najednou). Validace ohlídá, že cíl existuje. <sup class="src"><a href="#zdroj-1" title="http://www.kosek.cz/vyuka/4iz238/slidy/xmisc.pdf">1</a></sup></li>
+<li>Typ musí určit DTD nebo schéma. Výjimka je <strong><code>xml:id</code></strong>, které je ID vždycky.</li>
+</ul>
+<h3 id="xlink">XLink</h3>
+<ul>
+<li><strong>Jednoduchý odkaz</strong> = jako <code>a href</code> v HTML: <code>&lt;viz xlink:href=&quot;hry.xml&quot;&gt;hry&lt;/viz&gt;</code><ul>
+<li><code>xlink:show</code>: kde se cíl zobrazí (<code>new</code>, <code>replace</code>, <code>embed</code>)</li>
+<li><code>xlink:actuate</code>: kdy se odkaz spustí (<code>onRequest</code>, <code>onLoad</code>)</li>
+</ul>
+</li>
+<li><strong>Rozšířený odkaz</strong> (<code>xlink:type=&quot;extended&quot;</code>) spojuje <strong>víc zdrojů</strong>: <code>locator</code> = vzdálený zdroj, <code>resource</code> = místní, <code>arc</code> = <strong>směr přechodu</strong> mezi nimi (<code>from</code> =&gt; <code>to</code> podle návěstí <code>label</code>). Může ležet i mimo dokumenty, které spojuje.</li>
+<li>Podpora v praxi je slabá, používá ho třeba SVG nebo DocBook.</li>
+</ul>
+<h3 id="xpointer">XPointer</h3>
+<ul>
+<li>Připíše se za <code>#</code>: <code>hry.xml#h1</code> nebo <code>hry.xml#xpointer(//hra[2])</code>.</li>
+<li>Schéma <code>xpointer</code> používá rozšířený XPath a umí i rozsah v textu. Schéma <code>element</code> jen počítá děti: <code>element(/1/2)</code> = druhé dítě kořene.</li>
+</ul>
+<h3 id="xml-base">XML Base</h3>
+<p><code>xml:base=&quot;http://example.org/hry/&quot;</code> =&gt; relativní odkaz <code>a.xml</code> uvnitř elementu znamená <code>http://example.org/hry/a.xml</code>. Obdoba <code>base</code> v HTML, jde zanořovat.</p>
+<h3 id="xinclude">XInclude</h3>
+<pre><code class="language-xml">&lt;katalog xmlns:xi=&quot;http://www.w3.org/2001/XInclude&quot;&gt;
+  &lt;xi:include href=&quot;pujcovna.xml&quot;/&gt;
+  &lt;xi:include href=&quot;poznamka.txt&quot; parse=&quot;text&quot;/&gt;
+&lt;/katalog&gt;
+</code></pre>
+<ul>
+<li>Procesor nahradí <code>xi:include</code> obsahem souboru. <code>parse=&quot;text&quot;</code> vloží soubor jako obyčejný text.</li>
+<li>Rozdíl proti XLinku: XLink na zdroj <strong>odkazuje</strong>, XInclude ho opravdu <strong>vloží</strong>.</li>
+</ul>
+<h3 id="infoset-a-psvi">Infoset a PSVI</h3>
+<ul>
+<li><strong>Infoset</strong> = stromový popis obsahu dokumentu. <code>&lt;a/&gt;</code> a <code>&lt;a&gt;&lt;/a&gt;</code> mají stejný infoset.</li>
+<li><strong>PSVI</strong> = infoset <strong>po validaci</strong>, doplněný o datové typy ze schématu. Hodí se třeba pro XQuery.</li>
+</ul>
+<h3 id="kanonicke-xml">Kanonické XML</h3>
+<ul>
+<li>Stejný obsah jde zapsat různě (pořadí atributů, uvozovky, <code>&lt;a/&gt;</code>). Podpis ale počítá hash z <strong>bajtů</strong>, takže by se rozbil.</li>
+<li>Kanonizace převede zápis na jednotnou podobu: UTF-8, bez deklarace XML, atributy <strong>seřazené</strong> a ve dvojitých uvozovkách, prázdný element jako dvojice tagů, číselné odkazy a CDATA nahrazené znaky.</li>
+<li>Mezery <strong>v obsahu</strong> elementů zůstávají.</li>
+</ul>
+<p>Vstup a výsledek:</p>
+<pre><code class="language-xml">&lt;hra   stav=&#39;volna&#39; id=&quot;&amp;#104;1&quot;&gt;&lt;foto/&gt;&lt;/hra&gt;
+</code></pre>
+<pre><code class="language-xml">&lt;hra id=&quot;h1&quot; stav=&quot;volna&quot;&gt;&lt;foto&gt;&lt;/foto&gt;&lt;/hra&gt;
+</code></pre>
+<h3 id="xml-signature">XML Signature</h3>
+<ul>
+<li>Podpis je zapsaný <strong>v XML</strong> (element <code>Signature</code>) a může ležet přímo v podepsaném dokumentu. Jde podepsat i <strong>jen část</strong>.</li>
+<li>Postup: vybraná data =&gt; kanonizace =&gt; hash (<code>DigestValue</code>) =&gt; popis s hashem (<code>SignedInfo</code>) se podepíše soukromým klíčem (<code>SignatureValue</code>). <code>KeyInfo</code> nese certifikát.</li>
+<li>Ověření: přepočítá se hash dat <strong>a zároveň</strong> se veřejným klíčem ověří podpis.</li>
+</ul>
+<h3 id="xml-encryption">XML Encryption</h3>
+<ul>
+<li>Zašifrovat jde celý dokument, jeden element, nebo jen jeho obsah. Místo něj se vloží <code>EncryptedData</code> se šifrovaným textem.</li>
+<li>Výhoda: v jedné objednávce může být číslo karty tajné a zbytek čitelný pro toho, kdo ji zpracovává.</li>
+</ul>
+<h3 id="caste-chyby">Časté chyby</h3>
+<ul>
+<li>Zaměnit XLink (odkaz), XPointer (místo v dokumentu) a XInclude (vložení).</li>
+<li>Zaměnit podpis a šifrování: podpis <strong>neskrývá</strong> obsah, dokazuje původ a neporušenost.</li>
+</ul>
+<p class="no-print"><a href="../kviz.html#tema-13">Procvičit téma 13 v kvízu</a></p>
+
+<section class="sources" id="zdroje">
+<h2>Zdroje</h2>
+<p>Čísla v textu odkazují na tento seznam.</p>
+<ol>
+<li id="zdroj-1"><a href="http://www.kosek.cz/vyuka/4iz238/slidy/xmisc.pdf" rel="noopener">http://www.kosek.cz/vyuka/4iz238/slidy/xmisc.pdf</a></li>
+</ol>
+</section>
+<nav class="pager"><a class="prev" href="12-ukladani-a-dotazovani-xml.html"><small>← Předchozí</small>12. Ukládání a dotazování XML</a><a class="next" href="A-tahak.html"><small>Další →</small>Příloha A: Tahák: zápisy a rozdíly</a></nav>
+</main>
+<script>
+addEventListener('beforeprint',function(){document.querySelectorAll('details').forEach(function(d){if(!d.open){d.setAttribute('data-was-closed','');d.open=true}})});
+addEventListener('afterprint',function(){document.querySelectorAll('details[data-was-closed]').forEach(function(d){d.open=false;d.removeAttribute('data-was-closed')})});
+</script>
+</body>
+</html>

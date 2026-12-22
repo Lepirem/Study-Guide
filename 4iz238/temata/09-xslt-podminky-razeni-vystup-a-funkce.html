@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>9. XSLT: podmínky, řazení, výstup a funkce – 4IZ238</title>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body class="f4">
+<header class="topbar">
+<a href="../../index.html">Studijní hub</a> › <a href="../index.html">4IZ238</a> › <span>Téma 9</span>
+<span class="spacer"></span>
+<a class="btn fb" href="https://github.com/Lepirem/Study-Guide/issues/new?template=zpetna-vazba.yml&amp;title=%5B9.+XSLT%3A+podm%C3%ADnky%2C+%C5%99azen%C3%AD%2C+v%C3%BDstup+a+funkce+%E2%80%93+4IZ238%5D+&amp;stranka=https%3A%2F%2Flepirem.github.io%2FStudy-Guide%2F4iz238%2Ftemata%2F09-xslt-podminky-razeni-vystup-a-funkce.html" target="_blank" rel="noopener" title="Nahlásit chybu, navrhnout zlepšení nebo poslat materiál k revizi (otevře GitHub)"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg> Zpětná vazba</a>
+<button class="pdf" type="button" onclick="window.print()" title="Otevře tisk – jako tiskárnu zvolte „Uložit jako PDF“"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg> Uložit jako PDF</button>
+</header>
+<main>
+<h2 id="tema-9"><a class="toc-back" href="../index.html#temata" title="Zpět na seznam témat">9. XSLT: podmínky, řazení, výstup a funkce</a></h2>
+<blockquote>
+<p>Podmínky, řazení, seskupování, generování atributů, výstupní metody, proměnné, parametry, funkce a formátování.</p>
+</blockquote>
+<h3 id="podminky">Podmínky</h3>
+<ul>
+<li><strong><code>xsl:if test=&quot;…&quot;</code></strong> = provede se, když podmínka platí. <strong>Nemá větev „jinak“.</strong></li>
+<li><strong><code>xsl:choose</code></strong> = víc větví: <code>xsl:when test=&quot;…&quot;</code> a nakonec <code>xsl:otherwise</code>. Použije se <strong>první</strong> splněná. <sup class="src"><a href="#zdroj-1" title="http://www.kosek.cz/vyuka/4iz238/slidy/xslt2.pdf">1</a></sup></li>
+</ul>
+<pre><code class="language-xml">&lt;xsl:stylesheet xmlns:xsl=&quot;http://www.w3.org/1999/XSL/Transform&quot; version=&quot;2.0&quot;&gt;
+  &lt;xsl:output method=&quot;html&quot;/&gt;
+  &lt;xsl:template match=&quot;/&quot;&gt;
+    &lt;table&gt;
+      &lt;xsl:for-each select=&quot;//hra&quot;&gt;
+        &lt;xsl:sort select=&quot;cena&quot; data-type=&quot;number&quot; order=&quot;descending&quot;/&gt;
+        &lt;tr id=&quot;{@id}&quot;&gt;
+          &lt;xsl:if test=&quot;position() mod 2 = 0&quot;&gt;
+            &lt;xsl:attribute name=&quot;class&quot;&gt;suda&lt;/xsl:attribute&gt;
+          &lt;/xsl:if&gt;
+          &lt;td&gt;&lt;xsl:value-of select=&quot;nazev&quot;/&gt;&lt;/td&gt;
+          &lt;td&gt;
+            &lt;xsl:choose&gt;
+              &lt;xsl:when test=&quot;cena &amp;gt; 1000&quot;&gt;drahá&lt;/xsl:when&gt;
+              &lt;xsl:when test=&quot;cena &amp;gt; 300&quot;&gt;střední&lt;/xsl:when&gt;
+              &lt;xsl:otherwise&gt;levná&lt;/xsl:otherwise&gt;
+            &lt;/xsl:choose&gt;
+          &lt;/td&gt;
+        &lt;/tr&gt;
+      &lt;/xsl:for-each&gt;
+    &lt;/table&gt;
+  &lt;/xsl:template&gt;
+&lt;/xsl:stylesheet&gt;
+</code></pre>
+<h3 id="razeni">Řazení</h3>
+<ul>
+<li><code>xsl:sort</code> se píše jako <strong>první</strong> dovnitř <code>xsl:for-each</code>, <code>xsl:apply-templates</code>, <code>xsl:for-each-group</code> nebo <code>xsl:perform-sort</code>. Jinde nesmí být.</li>
+<li>Bez <code>data-type=&quot;number&quot;</code> se řadí <strong>jako text</strong>: 1290, 350, 890, 90. S ním číselně: 90, 350, 890, 1290.</li>
+<li><code>order=&quot;descending&quot;</code> = sestupně, <code>lang=&quot;cs&quot;</code> = česká abeceda. Víc <code>xsl:sort</code> za sebou = další kritéria při shodě.</li>
+</ul>
+<h3 id="seskupovani">Seskupování</h3>
+<pre><code class="language-xml">&lt;xsl:stylesheet xmlns:xsl=&quot;http://www.w3.org/1999/XSL/Transform&quot; version=&quot;2.0&quot;&gt;
+  &lt;xsl:template match=&quot;/&quot;&gt;
+    &lt;zanry&gt;
+      &lt;xsl:for-each-group select=&quot;//hra&quot; group-by=&quot;zanr&quot;&gt;
+        &lt;zanr nazev=&quot;{current-grouping-key()}&quot; pocet=&quot;{count(current-group())}&quot;&gt;
+          &lt;xsl:value-of select=&quot;current-group()/nazev&quot; separator=&quot;, &quot;/&gt;
+        &lt;/zanr&gt;
+      &lt;/xsl:for-each-group&gt;
+    &lt;/zanry&gt;
+  &lt;/xsl:template&gt;
+&lt;/xsl:stylesheet&gt;
+</code></pre>
+<ul>
+<li><code>current-group()</code> = všechny prvky skupiny, <code>current-grouping-key()</code> = jejich společná hodnota.</li>
+<li>Druhy: <code>group-by</code> (stejná hodnota kdekoli), <code>group-adjacent</code> (stejná hodnota <strong>vedle sebe</strong>), <code>group-starting-with</code> a <code>group-ending-with</code> (skupinu určuje první / poslední uzel).</li>
+</ul>
+<h3 id="vytvareni-vystupu">Vytváření výstupu</h3>
+<ul>
+<li><strong>AVT</strong> (šablona hodnoty atributu) = výraz ve složených závorkách uvnitř atributu výstupu: <code>&lt;a href=&quot;{@id}.html&quot;&gt;</code>. V textu elementu závorky nefungují, tam patří <code>value-of</code>.</li>
+<li><code>xsl:attribute</code> a <code>xsl:element</code> = když jméno nebo vznik atributu či elementu závisí na podmínce. <code>xsl:attribute</code> musí přijít <strong>před obsahem</strong> elementu.</li>
+<li><code>xsl:text</code> = přesná kontrola mezer: <code>&lt;xsl:text&gt; &lt;/xsl:text&gt;</code>.</li>
+<li><code>xsl:number</code> = číslování, <code>level=&quot;multiple&quot;</code> umí i 1.2.3.</li>
+<li><code>xsl:copy</code> zkopíruje jen uzel samotný, <code>xsl:copy-of</code> uzel <strong>i s obsahem</strong>.</li>
+</ul>
+<h3 id="vystupni-metoda">Výstupní metoda</h3>
+<p><code>&lt;xsl:output method=&quot;…&quot;/&gt;</code> určuje, jak se výsledek zapíše:</p>
+<table>
+<thead>
+<tr>
+<th>Metoda</th>
+<th>Zvláštnost</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>xml</code></td>
+<td>výchozí</td>
+</tr>
+<tr>
+<td><code>html</code></td>
+<td>píše <code>&lt;br&gt;</code> místo <code>&lt;br/&gt;</code>; zvolí se sama, když je kořenem výstupu <code>html</code></td>
+</tr>
+<tr>
+<td><code>xhtml</code></td>
+<td>pravidla XML, ale čitelné i pro parser HTML</td>
+</tr>
+<tr>
+<td><code>text</code></td>
+<td>jen textové uzly</td>
+</tr>
+</tbody></table>
+<p>Další atributy: <code>encoding</code>, <code>indent</code>, <code>doctype-public</code>, <code>doctype-system</code>.</p>
+<p><strong>Víc souborů:</strong> <code>&lt;xsl:result-document href=&quot;{@id}.html&quot;&gt;</code> uloží svůj obsah do samostatného souboru. Jedinečné jméno nebo kotvu dodá <code>generate-id()</code>: pro stejný uzel vrací v jednom běhu vždy totéž.</p>
+<h3 id="promenne-parametry-funkce">Proměnné, parametry, funkce</h3>
+<pre><code class="language-xml">&lt;xsl:stylesheet xmlns:xsl=&quot;http://www.w3.org/1999/XSL/Transform&quot; version=&quot;2.0&quot;
+    xmlns:xs=&quot;http://www.w3.org/2001/XMLSchema&quot; xmlns:f=&quot;urn:x-hub:funkce&quot;
+    exclude-result-prefixes=&quot;xs f&quot;&gt;
+  &lt;xsl:param name=&quot;mena&quot; select=&quot;&#39;CZK&#39;&quot;/&gt;
+  &lt;xsl:variable name=&quot;hry&quot; select=&quot;//hra[cena/@mena = $mena]&quot;/&gt;
+
+  &lt;xsl:function name=&quot;f:s-dph&quot; as=&quot;xs:decimal&quot;&gt;
+    &lt;xsl:param name=&quot;castka&quot; as=&quot;xs:decimal&quot;/&gt;
+    &lt;xsl:sequence select=&quot;$castka * 1.21&quot;/&gt;
+  &lt;/xsl:function&gt;
+
+  &lt;xsl:template name=&quot;radek&quot;&gt;
+    &lt;xsl:param name=&quot;popis&quot;/&gt;
+    &lt;p&gt;&lt;xsl:value-of select=&quot;$popis&quot;/&gt;&lt;/p&gt;
+  &lt;/xsl:template&gt;
+
+  &lt;xsl:template match=&quot;/&quot;&gt;
+    &lt;div&gt;
+      &lt;xsl:call-template name=&quot;radek&quot;&gt;
+        &lt;xsl:with-param name=&quot;popis&quot; select=&quot;concat(&#39;Počet: &#39;, count($hry))&quot;/&gt;
+      &lt;/xsl:call-template&gt;
+      &lt;p&gt;&lt;xsl:value-of select=&quot;format-number(f:s-dph(1290), &#39;#,##0.00&#39;)&quot;/&gt;&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/xsl:template&gt;
+&lt;/xsl:stylesheet&gt;
+</code></pre>
+<ul>
+<li><strong>Proměnná</strong> (<code>xsl:variable</code>) se po přiřazení <strong>nedá změnit</strong>. Čte se přes <code>$jmeno</code>. Globální platí v celém stylu, lokální jen ve svém bloku.</li>
+<li><strong>Parametr</strong> (<code>xsl:param</code>) = proměnná s výchozí hodnotou, kterou může přepsat ten, kdo styl nebo šablonu volá.</li>
+<li><strong>Pojmenovaná šablona</strong> se volá přes <code>xsl:call-template</code> a <strong>ponechá si aktuální uzel</strong> volajícího.</li>
+<li><strong>Vlastní funkce</strong> (<code>xsl:function</code>) se volá přímo v XPathu, musí mít <strong>vlastní jmenný prostor</strong> a aktuální uzel <strong>nedostane</strong>, všechno jí předej parametrem.</li>
+<li><code>as=&quot;xs:decimal&quot;</code> určuje typ =&gt; chyba se najde dřív.</li>
+</ul>
+<h3 id="formatovani">Formátování</h3>
+<ul>
+<li><strong>Čísla:</strong> <code>format-number(1234.5, &#39;#,##0.00&#39;)</code> =&gt; <code>1,234.50</code>. <code>0</code> = číslice vždy, <code>#</code> = jen když je potřeba, <code>,</code> = oddělovač tisíců, <code>%</code> = vynásobí stem. Desetinnou čárku nastaví <code>xsl:decimal-format</code>.</li>
+<li><strong>Datum:</strong> <code>format-date(xs:date(&#39;2027-01-05&#39;), &#39;[D]. [M]. [Y]&#39;)</code> =&gt; <code>5. 1. 2027</code>.</li>
+</ul>
+<h3 id="vstup-s-jmennym-prostorem">Vstup s jmenným prostorem</h3>
+<p>Má-li vstup výchozí jmenný prostor, <code>match=&quot;hra&quot;</code> nic nenajde. Buď deklaruj prefix a piš <code>p:hra</code>, nebo dej do kořene stylu <code>xpath-default-namespace=&quot;urn:…&quot;</code>. <code>exclude-result-prefixes</code> zabrání, aby se pomocné prostory opsaly do výstupu.</p>
+<h3 id="caste-chyby">Časté chyby</h3>
+<ul>
+<li>Řazení čísel bez <code>data-type=&quot;number&quot;</code>.</li>
+<li>Pokus přičítat do proměnné v cyklu. Místo toho <code>sum()</code>, <code>count()</code> nebo <code>position()</code>.</li>
+<li><code>&lt;</code> v atributu <code>test</code> není povolené, piš <code>&amp;lt;</code>.</li>
+</ul>
+<p class="no-print"><a href="../kviz.html#tema-9">Procvičit téma 9 v kvízu</a></p>
+
+<section class="sources" id="zdroje">
+<h2>Zdroje</h2>
+<p>Čísla v textu odkazují na tento seznam.</p>
+<ol>
+<li id="zdroj-1"><a href="http://www.kosek.cz/vyuka/4iz238/slidy/xslt2.pdf" rel="noopener">http://www.kosek.cz/vyuka/4iz238/slidy/xslt2.pdf</a></li>
+</ol>
+</section>
+<nav class="pager"><a class="prev" href="08-xslt-sablony.html"><small>← Předchozí</small>8. XSLT: šablony</a><a class="next" href="10-xsl-fo.html"><small>Další →</small>10. XSL-FO</a></nav>
+</main>
+<script>
+addEventListener('beforeprint',function(){document.querySelectorAll('details').forEach(function(d){if(!d.open){d.setAttribute('data-was-closed','');d.open=true}})});
+addEventListener('afterprint',function(){document.querySelectorAll('details[data-was-closed]').forEach(function(d){d.open=false;d.removeAttribute('data-was-closed')})});
+</script>
+</body>
+</html>

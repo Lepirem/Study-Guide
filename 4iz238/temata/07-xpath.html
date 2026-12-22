@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>7. XPath – 4IZ238</title>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body class="f4">
+<header class="topbar">
+<a href="../../index.html">Studijní hub</a> › <a href="../index.html">4IZ238</a> › <span>Téma 7</span>
+<span class="spacer"></span>
+<a class="btn fb" href="https://github.com/Lepirem/Study-Guide/issues/new?template=zpetna-vazba.yml&amp;title=%5B7.+XPath+%E2%80%93+4IZ238%5D+&amp;stranka=https%3A%2F%2Flepirem.github.io%2FStudy-Guide%2F4iz238%2Ftemata%2F07-xpath.html" target="_blank" rel="noopener" title="Nahlásit chybu, navrhnout zlepšení nebo poslat materiál k revizi (otevře GitHub)"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg> Zpětná vazba</a>
+<button class="pdf" type="button" onclick="window.print()" title="Otevře tisk – jako tiskárnu zvolte „Uložit jako PDF“"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg> Uložit jako PDF</button>
+</header>
+<main>
+<h2 id="tema-7"><a class="toc-back" href="../index.html#temata" title="Zpět na seznam témat">7. XPath</a></h2>
+<blockquote>
+<p>Jak se z dokumentu vybírají uzly: cesta, osy, testy, predikáty, posloupnosti, operátory a funkce.</p>
+</blockquote>
+<h3 id="co-to-je">Co to je</h3>
+<ul>
+<li><strong>XPath</strong> = dotazovací jazyk nad <strong>stromem</strong> dokumentu. Sám nic nevytváří, jen vybírá a počítá. <sup class="src"><a href="#zdroj-1" title="http://www.kosek.cz/vyuka/4iz238/slidy/xslt2.pdf">1</a></sup></li>
+<li>Používá se uvnitř jiných jazyků: XSLT, XQuery, Schematron, klíče v XML Schema.</li>
+<li>Výsledkem je vždy <strong>posloupnost</strong> uzlů nebo hodnot (číslo, text, logická hodnota). Jedna hodnota = posloupnost délky 1.</li>
+<li><strong>Typy uzlů:</strong> dokument, element, atribut, text, komentář, instrukce pro zpracování.</li>
+</ul>
+<h3 id="stavba-cesty">Stavba cesty</h3>
+<p><code>/pujcovna/hra[cena &gt; 500]/nazev</code></p>
+<ul>
+<li>Cesta se skládá z kroků oddělených <code>/</code>. Každý krok má tři části: <strong>osa::test[predikát]</strong>.</li>
+<li>Uzly vybrané jedním krokem jsou výchozím bodem pro další krok.</li>
+<li>Začíná-li cesta <code>/</code>, jde se <strong>od kořene dokumentu</strong>. Jinak od <strong>aktuálního uzlu</strong>.</li>
+</ul>
+<h3 id="osy">Osy</h3>
+<table>
+<thead>
+<tr>
+<th>Osa</th>
+<th>Vybere</th>
+<th>Zkratka</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>child::</code></td>
+<td>děti</td>
+<td>nic (výchozí osa)</td>
+</tr>
+<tr>
+<td><code>attribute::</code></td>
+<td>atributy</td>
+<td><code>@</code></td>
+</tr>
+<tr>
+<td><code>parent::</code></td>
+<td>rodiče</td>
+<td><code>..</code> = <code>parent::node()</code></td>
+</tr>
+<tr>
+<td><code>self::</code></td>
+<td>aktuální uzel</td>
+<td><code>.</code> = <code>self::node()</code></td>
+</tr>
+<tr>
+<td><code>descendant::</code></td>
+<td>všechny potomky</td>
+<td></td>
+</tr>
+<tr>
+<td><code>descendant-or-self::</code></td>
+<td>uzel a potomky</td>
+<td><code>//</code> = <code>/descendant-or-self::node()/</code></td>
+</tr>
+<tr>
+<td><code>ancestor::</code></td>
+<td>rodiče a další předky</td>
+<td></td>
+</tr>
+<tr>
+<td><code>following-sibling::</code>, <code>preceding-sibling::</code></td>
+<td>sourozence za / před</td>
+<td></td>
+</tr>
+<tr>
+<td><code>following::</code>, <code>preceding::</code></td>
+<td>vše za koncem / před začátkem uzlu</td>
+<td></td>
+</tr>
+</tbody></table>
+<ul>
+<li><code>following</code> a <code>preceding</code> nezahrnují potomky ani předky.</li>
+<li><strong>Zpětné osy</strong> (<code>ancestor</code>, <code>preceding</code>, <code>preceding-sibling</code>) číslují <strong>od aktuálního uzlu</strong>: <code>preceding-sibling::*[1]</code> je nejbližší předchozí sourozenec.</li>
+</ul>
+<h3 id="test-uzlu">Test uzlu</h3>
+<p><code>nazev</code> = daný název, <code>*</code> = jakýkoli element (na ose atributů atribut), <code>text()</code> = textové uzly, <code>comment()</code>, <code>processing-instruction()</code>, <code>node()</code> = jakýkoli uzel, <code>p:*</code> = vše z daného jmenného prostoru, <code>*:hra</code> = <code>hra</code> v libovolném prostoru.</p>
+<h3 id="predikat">Predikát</h3>
+<p>Filtr v hranatých závorkách:</p>
+<ul>
+<li><strong>číslo</strong> = pozice, <strong>počítá se od 1</strong>: <code>hra[1]</code>, <code>hra[last()]</code>,</li>
+<li><strong>cesta</strong> = uzel existuje: <code>hra[zanr]</code>, <code>hra[not(zanr)]</code>,</li>
+<li><strong>podmínka:</strong> <code>hra[cena &gt; 500]</code>, <code>hra[@id = &#39;h2&#39;]</code>.</li>
+<li>Na pořadí záleží: <code>hra[zanr=&#39;párty&#39;][1]</code> = první z párty her. <code>hra[1][zanr=&#39;párty&#39;]</code> = první hra, ale jen když je párty (tady nic).</li>
+</ul>
+<h3 id="priklady-nad-pujcovnou">Příklady nad půjčovnou</h3>
+<table>
+<thead>
+<tr>
+<th>Výraz</th>
+<th>Výsledek</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>/pujcovna/hra[zanr=&#39;strategie&#39;]/nazev</code></td>
+<td>Ostrovy, Karavana</td>
+</tr>
+<tr>
+<td><code>//hra[cena &gt; 500]/@id</code></td>
+<td>h1, h3</td>
+</tr>
+<tr>
+<td><code>count(//hra)</code></td>
+<td>4</td>
+</tr>
+<tr>
+<td><code>sum(//cena[@mena=&#39;CZK&#39;])</code></td>
+<td>2530</td>
+</tr>
+<tr>
+<td><code>//cena[@mena=&#39;EUR&#39;]/../nazev</code></td>
+<td>Věže</td>
+</tr>
+<tr>
+<td><code>//hra[last()]/preceding-sibling::hra[1]/nazev</code></td>
+<td>Karavana</td>
+</tr>
+<tr>
+<td><code>distinct-values(//zanr)</code></td>
+<td>strategie, párty</td>
+</tr>
+<tr>
+<td><code>//hra[nazev[starts-with(., &#39;K&#39;)]]/cena</code></td>
+<td>1290</td>
+</tr>
+</tbody></table>
+<h3 id="posloupnosti-a-vyrazy">Posloupnosti a výrazy</h3>
+<ul>
+<li>Zápis: <code>(1, 2, 3)</code>, <code>1 to 5</code>. Posloupnost je uspořádaná a může mít duplicity. <strong>Cesta</strong> ale vrací uzly v pořadí dokumentu a <strong>bez duplicit</strong>.</li>
+<li>Cyklus: <code>for $h in //hra return $h/cena * 2</code></li>
+<li>Podmínka: <code>if (cena &gt; 500) then &#39;drahá&#39; else &#39;levná&#39;</code> (<code>else</code> je povinné)</li>
+<li>Kvantifikátory: <code>some $c in //cena satisfies $c &gt; 1000</code>, <code>every $c in //cena satisfies $c &gt; 0</code></li>
+</ul>
+<h3 id="operatory">Operátory</h3>
+<ul>
+<li>Počítání: <code>+</code>, <code>-</code>, <code>*</code>, <strong><code>div</code></strong>, <code>mod</code>. Lomítko dělení neznamená, odděluje kroky cesty.</li>
+<li><strong>Obecné porovnání</strong> <code>=</code>, <code>!=</code>, <code>&lt;</code>, <code>&gt;</code>: u posloupností stačí, aby vyhověla <strong>jedna dvojice</strong>. Proto <code>//cena != 890</code> platí, i když jedna cena 890 je. Opak rovnosti zapiš <code>not(//cena = 890)</code>.</li>
+<li><strong>Porovnání hodnot</strong> <code>eq</code>, <code>ne</code>, <code>lt</code>, <code>le</code>, <code>gt</code>, <code>ge</code>: vždy právě dvě hodnoty.</li>
+<li>Uzly: <code>|</code> nebo <code>union</code> (sjednocení), <code>intersect</code> (průnik), <code>except</code> (rozdíl), <code>is</code> (tentýž uzel), <code>&lt;&lt;</code> a <code>&gt;&gt;</code> (pořadí v dokumentu).</li>
+</ul>
+<h3 id="funkce-ktere-se-vyplati-umet">Funkce, které se vyplatí umět</h3>
+<ul>
+<li><strong>uzly:</strong> <code>position()</code>, <code>last()</code>, <code>count()</code>, <code>name()</code>, <code>local-name()</code></li>
+<li><strong>text:</strong> <code>concat()</code>, <code>contains()</code>, <code>starts-with()</code>, <code>substring()</code>, <code>string-length()</code>, <code>normalize-space()</code>, <code>upper-case()</code>, <code>string-join()</code></li>
+<li><strong>regulární výrazy:</strong> <code>matches()</code>, <code>replace()</code>, <code>tokenize()</code></li>
+<li><strong>čísla:</strong> <code>sum()</code>, <code>avg()</code>, <code>min()</code>, <code>max()</code>, <code>round()</code></li>
+<li><strong>posloupnosti:</strong> <code>distinct-values()</code>, <code>empty()</code>, <code>exists()</code>, <code>reverse()</code></li>
+<li><strong>ostatní:</strong> <code>not()</code>, <code>doc()</code>, <code>current-date()</code></li>
+</ul>
+<h3 id="caste-chyby">Časté chyby</h3>
+<ul>
+<li><strong><code>//nazev[1]</code></strong> nevrátí jeden uzel, ale první <code>nazev</code> <strong>v každém rodiči</strong> (tady čtyři). První v celém dokumentu je <code>(//nazev)[1]</code>.</li>
+<li>Predikát <code>hra[id=&#39;h1&#39;]</code> hledá podelement. Atribut je <code>hra[@id=&#39;h1&#39;]</code>.</li>
+<li><code>text()</code> vrací jen přímé textové uzly, ne text uvnitř podelementů.</li>
+</ul>
+<p class="no-print"><a href="../kviz.html#tema-7">Procvičit téma 7 v kvízu</a></p>
+
+<section class="sources" id="zdroje">
+<h2>Zdroje</h2>
+<p>Čísla v textu odkazují na tento seznam.</p>
+<ol>
+<li id="zdroj-1"><a href="http://www.kosek.cz/vyuka/4iz238/slidy/xslt2.pdf" rel="noopener">http://www.kosek.cz/vyuka/4iz238/slidy/xslt2.pdf</a></li>
+</ol>
+</section>
+<nav class="pager"><a class="prev" href="06-stylove-jazyky-a-css.html"><small>← Předchozí</small>6. Stylové jazyky a CSS</a><a class="next" href="08-xslt-sablony.html"><small>Další →</small>8. XSLT: šablony</a></nav>
+</main>
+<script>
+addEventListener('beforeprint',function(){document.querySelectorAll('details').forEach(function(d){if(!d.open){d.setAttribute('data-was-closed','');d.open=true}})});
+addEventListener('afterprint',function(){document.querySelectorAll('details[data-was-closed]').forEach(function(d){d.open=false;d.removeAttribute('data-was-closed')})});
+</script>
+</body>
+</html>

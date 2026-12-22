@@ -7,7 +7,7 @@
 
 **Jak tento materiál používat:** každá otázka má (1) oficiální znění, (2) jeden oddíl pro každou část znění, (3) krátkou „osnovu odpovědi“ na 15 minut přípravy a (4) pravděpodobné doplňující otázky. Otázka má nejvýš 3 strany. Zápis: **pojem** = definice, `=>` = důsledek / další krok. Starší, delší verze je v archivu (poslední karta na stránce předmětu).
 
-**Orientace:** na začátku každé otázky je rozbalovací blok **Vysvětlivky** s pojmy, které jdou nad rámec zkoušky. Malá čísla v textu (např.¹) odkazují na **Zdroje** na konci stránky. Kliknutím na nadpis otázky se vrátíte na obsah. Výpočty ze cvičení najdete na stránce **Řešené příklady ze cvičení**. Chybu nebo návrh nahlásíte tlačítkem **💬 Zpětná vazba** nahoře.
+**Orientace:** na začátku každé otázky je rozbalovací blok **Vysvětlivky** s pojmy, které jdou nad rámec zkoušky. Malá čísla v textu (např.¹) odkazují na **Zdroje** na konci stránky. Kliknutím na nadpis otázky se vrátíte na obsah. Výpočty ze cvičení najdete na stránce **Řešené příklady ze cvičení**. Chybu nebo návrh nahlásíte tlačítkem **Zpětná vazba** nahoře.
 
 **Tipy ke zkoušce**
 - Zkoušející se ptá hlavně, **jak věci technicky fungují** (kroky protokolu, co se posílá, co se ověřuje) – nestačí říct, co to je a kde se to používá.

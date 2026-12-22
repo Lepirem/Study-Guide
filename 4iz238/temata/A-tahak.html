@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Příloha A: Tahák: zápisy a rozdíly – 4IZ238</title>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body class="f4">
+<header class="topbar">
+<a href="../../index.html">Studijní hub</a> › <a href="../index.html">4IZ238</a> › <span>Tahák</span>
+<span class="spacer"></span>
+<a class="btn fb" href="https://github.com/Lepirem/Study-Guide/issues/new?template=zpetna-vazba.yml&amp;title=%5BP%C5%99%C3%ADloha+A%3A+Tah%C3%A1k%3A+z%C3%A1pisy+a+rozd%C3%ADly+%E2%80%93+4IZ238%5D+&amp;stranka=https%3A%2F%2Flepirem.github.io%2FStudy-Guide%2F4iz238%2Ftemata%2FA-tahak.html" target="_blank" rel="noopener" title="Nahlásit chybu, navrhnout zlepšení nebo poslat materiál k revizi (otevře GitHub)"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg> Zpětná vazba</a>
+<button class="pdf" type="button" onclick="window.print()" title="Otevře tisk – jako tiskárnu zvolte „Uložit jako PDF“"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg> Uložit jako PDF</button>
+</header>
+<main>
+<h2 id="priloha-a"><a class="toc-back" href="../index.html#temata" title="Zpět na seznam témat">Příloha A: Tahák – zápisy a rozdíly na poslední opakování</a></h2>
+<h3 id="kostry-ktere-musis-napsat-zpameti">Kostry, které musíš napsat zpaměti</h3>
+<pre><code class="language-xml">&lt;!-- XML Schema --&gt;
+&lt;xs:schema xmlns:xs=&quot;http://www.w3.org/2001/XMLSchema&quot;&gt;
+  &lt;xs:element name=&quot;a&quot;&gt;
+    &lt;xs:complexType&gt;
+      &lt;xs:sequence&gt;
+        &lt;xs:element name=&quot;b&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; maxOccurs=&quot;unbounded&quot;/&gt;
+      &lt;/xs:sequence&gt;
+      &lt;xs:attribute name=&quot;c&quot; type=&quot;xs:integer&quot; use=&quot;required&quot;/&gt;
+    &lt;/xs:complexType&gt;
+  &lt;/xs:element&gt;
+&lt;/xs:schema&gt;
+
+&lt;!-- text + atribut --&gt;
+&lt;xs:complexType&gt;&lt;xs:simpleContent&gt;&lt;xs:extension base=&quot;xs:decimal&quot;&gt;
+  &lt;xs:attribute name=&quot;mena&quot; type=&quot;xs:string&quot;/&gt;
+&lt;/xs:extension&gt;&lt;/xs:simpleContent&gt;&lt;/xs:complexType&gt;
+
+&lt;!-- XSLT --&gt;
+&lt;xsl:stylesheet xmlns:xsl=&quot;http://www.w3.org/1999/XSL/Transform&quot; version=&quot;2.0&quot;&gt;
+  &lt;xsl:template match=&quot;/&quot;&gt; … &lt;xsl:apply-templates/&gt; … &lt;/xsl:template&gt;
+&lt;/xsl:stylesheet&gt;
+</code></pre>
+<p>FO: <code>root</code> &gt; <code>layout-master-set</code> &gt; <code>simple-page-master</code> &gt; <code>region-body</code>; pak <code>page-sequence</code> &gt; <code>flow</code> &gt; <code>block</code>.</p>
+<p>XQuery: <code>for $x in … let $y := … where … group by … order by … return …</code></p>
+<h3 id="dvojice-ktere-se-pletou">Dvojice, které se pletou</h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>well-formed</strong> = správná syntaxe</td>
+<td>×</td>
+<td><strong>validní</strong> = navíc odpovídá schématu</td>
+</tr>
+<tr>
+<td><strong>URL</strong> = kde to je</td>
+<td>×</td>
+<td><strong>URN</strong> = jak se to jmenuje</td>
+</tr>
+<tr>
+<td><strong><code>assert</code></strong> hlásí, když podmínka neplatí</td>
+<td>×</td>
+<td><strong><code>report</code></strong> hlásí, když platí</td>
+</tr>
+<tr>
+<td><strong><code>sequence</code></strong> = v pořadí</td>
+<td>×</td>
+<td><strong><code>choice</code></strong> = jeden z, <strong><code>all</code></strong> = libovolné pořadí</td>
+</tr>
+<tr>
+<td><strong><code>unique</code></strong> = smí chybět</td>
+<td>×</td>
+<td><strong><code>key</code></strong> = musí být uvedený</td>
+</tr>
+<tr>
+<td><strong><code>//a[1]</code></strong> = první v každém rodiči</td>
+<td>×</td>
+<td><strong><code>(//a)[1]</code></strong> = první v dokumentu</td>
+</tr>
+<tr>
+<td><strong><code>=</code></strong> stačí jedna shoda v posloupnosti</td>
+<td>×</td>
+<td><strong><code>eq</code></strong> právě dvě hodnoty</td>
+</tr>
+<tr>
+<td><strong><code>value-of</code></strong> vypíše text</td>
+<td>×</td>
+<td><strong><code>apply-templates</code></strong> zavolá šablony</td>
+</tr>
+<tr>
+<td><strong><code>xsl:copy</code></strong> jen uzel</td>
+<td>×</td>
+<td><strong><code>xsl:copy-of</code></strong> i s obsahem</td>
+</tr>
+<tr>
+<td><strong><code>call-template</code></strong> má aktuální uzel</td>
+<td>×</td>
+<td><strong>funkce</strong> ho nemá</td>
+</tr>
+<tr>
+<td><strong><code>flow</code></strong> teče přes stránky</td>
+<td>×</td>
+<td><strong><code>static-content</code></strong> se opakuje</td>
+</tr>
+<tr>
+<td><strong>XLink</strong> odkazuje</td>
+<td>×</td>
+<td><strong>XInclude</strong> vkládá</td>
+</tr>
+</tbody></table>
+<h3 id="vychozi-hodnoty">Výchozí hodnoty</h3>
+<ul>
+<li><code>minOccurs</code> a <code>maxOccurs</code> = <strong>1</strong>, atribut ve schématu = <strong>nepovinný</strong></li>
+<li><code>xsl:sort</code> řadí <strong>jako text, vzestupně</strong>; <code>xsl:output</code> = <strong>xml</strong> (nebo html, když je kořen <code>html</code>)</li>
+<li><code>xsl:apply-templates</code> bez <code>select</code> = <strong>všechny děti</strong>, bez atributů</li>
+<li>priorita šablon: <code>*</code> <strong>−0,5</strong>, jméno <strong>0</strong>, přesnější <strong>0,5</strong></li>
+<li>atribut bez prefixu = <strong>žádný jmenný prostor</strong></li>
+<li>bez <code>elementFormDefault=&quot;qualified&quot;</code> = lokální elementy <strong>bez prostoru</strong></li>
+</ul>
+<h3 id="entity-a-jmenne-prostory">Entity a jmenné prostory</h3>
+<ul>
+<li><code>&amp;lt;</code> <code>&amp;gt;</code> <code>&amp;amp;</code> <code>&amp;apos;</code> <code>&amp;quot;</code>, číslem <code>&amp;#65;</code> nebo <code>&amp;#x41;</code></li>
+<li>XML Schema <code>http://www.w3.org/2001/XMLSchema</code>, XSLT <code>http://www.w3.org/1999/XSL/Transform</code>, XSL-FO <code>http://www.w3.org/1999/XSL/Format</code></li>
+<li><code>xsi</code> = <code>http://www.w3.org/2001/XMLSchema-instance</code> (<code>schemaLocation</code>, <code>noNamespaceSchemaLocation</code>, <code>nil</code>)</li>
+</ul>
+<nav class="pager"><a class="prev" href="13-dalsi-xml-technologie.html"><small>← Předchozí</small>13. Další XML technologie</a></nav>
+</main>
+<script>
+addEventListener('beforeprint',function(){document.querySelectorAll('details').forEach(function(d){if(!d.open){d.setAttribute('data-was-closed','');d.open=true}})});
+addEventListener('afterprint',function(){document.querySelectorAll('details[data-was-closed]').forEach(function(d){d.open=false;d.removeAttribute('data-was-closed')})});
+</script>
+</body>
+</html>

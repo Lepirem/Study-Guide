@@ -13,20 +13,33 @@
 <h1>Studijní hub</h1>
 <p class="lead">Studijní materiály ke zkouškám. Vyberte předmět a pokračujte k průvodci, otázkám, řešeným příkladům a tahákům.</p>
 
-<div class="cards">
-  <a class="card f4" href="4sa313/index.html">
-    <span class="code">4SA313</span>
-    <strong>Bezpečnost informačních systémů (4BIS)</strong>
-    Ústní zkouška – 22 otázek, kryptografie, PKI, autentizace, síťová bezpečnost.
-    <span class="meta">Průvodce · otázky zvlášť · řešené příklady · tahák · NIA</span>
-    <span class="meta">Aktualizováno: <!--updated:4sa313-->22.12.2026<!--/updated--></span>
-  </a>
+<div class="hub-tools" id="hub-tools" hidden>
+  <input type="search" id="h-hledat" placeholder="Hledat kód nebo název" aria-label="Hledat předmět">
+  <div id="h-fakulty" role="group" aria-label="Fakulta"></div>
+  <label class="h-view"><input type="checkbox" id="h-kody"> Jen kódy</label>
+</div>
+
+<div class="cards" id="predmety">
   <a class="card f3" href="3mi204/index.html">
     <span class="code">3MI204</span>
     <strong>Makroekonomie 1</strong>
-    Závěrečný test – 13 témat, grafy, výpočty. Hodí se i na 5EN107 Základy makroekonomie.
+    <span class="desc">Závěrečný test – 13 témat, grafy, výpočty. Hodí se i na 5EN107 Základy makroekonomie.</span>
     <span class="meta">Průvodce · témata zvlášť · řešené příklady · kvíz · tahák</span>
     <span class="meta">Aktualizováno: <!--updated:3mi204-->22.12.2026<!--/updated--></span>
+  </a>
+  <a class="card f4" href="4iz238/index.html">
+    <span class="code">4IZ238</span>
+    <strong>XML: teorie a praxe značkovacích jazyků</strong>
+    <span class="desc">Závěrečný test – 13 témat, schémata, XPath, XSLT, XSL-FO, XQuery.</span>
+    <span class="meta">Průvodce · témata zvlášť · řešené příklady · kvíz · tahák</span>
+    <span class="meta">Aktualizováno: <!--updated:4iz238-->22.12.2026<!--/updated--></span>
+  </a>
+  <a class="card f4" href="4sa313/index.html">
+    <span class="code">4SA313</span>
+    <strong>Bezpečnost informačních systémů (4BIS)</strong>
+    <span class="desc">Ústní zkouška – 22 otázek, kryptografie, PKI, autentizace, síťová bezpečnost.</span>
+    <span class="meta">Průvodce · otázky zvlášť · řešené příklady · kvíz · tahák · NIA</span>
+    <span class="meta">Aktualizováno: <!--updated:4sa313-->22.12.2026<!--/updated--></span>
   </a>
   <div class="card placeholder">
     <strong style="color:inherit">Další předmět</strong>
@@ -34,10 +47,13 @@
   </div>
 </div>
 
+<p id="h-nic" role="status" hidden>Žádný předmět neodpovídá filtru.</p>
+
 <p class="fac-legend">Barva předmětu = fakulta, kterou udává první číslice kódu: <span class="f3">3 – FPH</span> <span class="f4">4 – FIS</span></p>
 
 <p class="note">Neoficiální studentské materiály – nejde o oficiální podklady předmětů. V případě rozporu mají přednost přednášky a materiály vyučujících.</p>
-<p class="updated">Poslední aktualizace: <!--updated:hub-->22.12.2026<!--/updated--> · <!--version--><a href="https://github.com/Lepirem/Study-Guide/releases/tag/v2.1.1" rel="noopener">verze 2.1.1</a><!--/version--> · <a href="https://github.com/Lepirem/Study-Guide/commits/main" rel="noopener">historie změn</a> · <a href="https://github.com/Lepirem/Study-Guide/issues/new?template=zpetna-vazba.yml&amp;title=%5BStudijn%C3%AD+hub%5D+&amp;stranka=https%3A%2F%2Flepirem.github.io%2FStudy-Guide%2F" target="_blank" rel="noopener">💬 zpětná vazba</a></p>
+<p class="updated">Poslední aktualizace: <!--updated:hub-->22.12.2026<!--/updated--> · <!--version--><a href="https://github.com/Lepirem/Study-Guide/releases/tag/v2.2.0" rel="noopener">verze 2.2.0</a><!--/version--> · <a href="https://github.com/Lepirem/Study-Guide/commits/main" rel="noopener">historie změn</a> · <a href="https://github.com/Lepirem/Study-Guide/issues/new?template=zpetna-vazba.yml&amp;title=%5BStudijn%C3%AD+hub%5D+&amp;stranka=https%3A%2F%2Flepirem.github.io%2FStudy-Guide%2F" target="_blank" rel="noopener"><!--icon:message-circle--><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg><!--/icon--> zpětná vazba</a></p>
 </main>
+<script src="assets/hub.js"></script>
 </body>
 </html>

@@ -47,6 +47,11 @@ Podle počtu sektorů se jmenují i modely v tématu 3.
 - **Ekonomický koloběh:** domácnosti prodají firmám práci => dostanou důchod => utratí ho za zboží firem => firmy mají na mzdy. Výdaje jedněch jsou vždy příjmy druhých.
 - Část peněz z koloběhu **odtéká** (úspory, daně, import) a část do něj **přitéká** (investice, vládní nákupy, export).
 
+### Jak se hospodářství dělí na sektory
+- **Podle účastníků modelu:** dvousektorová (domácnosti, firmy), třísektorová (+ vláda) a čtyřsektorová ekonomika (+ zahraničí).
+- **Podle vlastníka:** soukromý a veřejný sektor. Statistika k tomu používá klasifikaci institucionálních sektorů.
+- **Podle činnosti:** **primární** (zemědělství, těžba), **sekundární** (průmysl, stavebnictví), **terciární** (obchod, doprava), **kvartérní** (finance, telekomunikace, vzdělávání, zdravotnictví) a **kvintérní** (věda, výzkum, vrcholové řízení). Podrobné členění odvětví se jmenuje **NACE**.
+
 ### Co makroekonomie sleduje
 Čtyři hlavní ukazatele tvoří **magický čtyřúhelník**. „Magický“ proto, že splnit všechny cíle najednou se skoro nedaří:
 - **růst produktu** (tempo růstu reálného HDP),
@@ -74,11 +79,14 @@ Podle počtu sektorů se jmenují i modely v tématu 3.
 ### Co je HDP
 - **HDP** = tržní hodnota všech **finálních** statků a služeb vyrobených na **území** státu za dané **období**.
 - **Finální** = kupuje je konečný uživatel. **Meziprodukt** (mouka pro pekárnu) se nepočítá, jeho cena už je v ceně rohlíku.
-- **Nepočítá se:** transfery (důchody, dávky), nákup akcií, prodej starého auta, domácí práce, stínová ekonomika. Nic nového se nevyrobilo, nebo to nejde změřit.
+- **Nepočítá se:** transfery (důchody, dávky), nákup akcií, prodej starého auta nebo bytu, práce pro vlastní domácnost. Buď se nic nového nevyrobilo, nebo to neprošlo trhem.
+- **Počítá se odhadem:** nezjištěná ekonomika, tedy nelegální výroba a obchod (drogy, pašování) i neformální činnosti (stavba domu svépomocí, vlastní zemědělské produkty).
+- Oceňuje se **tržními cenami**, které platí kupující, tedy i s DPH a spotřebními daněmi.
 
 ### Tři metody, jeden výsledek
 - **Výdajová:** HDP = **C + I + G + NX**
   - I jsou **hrubé** investice: stroje, stavby i změna zásob. Nákup akcií investicí v tomto smyslu není.
+  - Jsou-li zadané **čisté** investice, přičti k nim odpisy: hrubé I = čisté I + odpisy.
 - **Důchodová:** HDP = **mzdy + renty + čisté úroky + zisky + odpisy + (nepřímé daně − dotace)**
   - Prvním čtyřem položkám dohromady se říká **čistý domácí důchod**.
 - **Výrobní:** HDP = **součet přidaných hodnot** (+ daně z produktů − dotace)
@@ -89,7 +97,8 @@ Podle počtu sektorů se jmenují i modely v tématu 3.
 - **Čisté investice** = hrubé investice − odpisy. Jsou-li záporné, země svůj kapitál „projídá“.
 - **HND (hrubý národní důchod)** = HDP + saldo prvotních důchodů ze zahraničí.
   - HDP se ptá, **kde** se vyrobilo. HND se ptá, **komu** důchod patří.
-  - Česko má HND nižší než HDP, protože zisky zahraničních firem odtékají jejich vlastníkům.
+  - Česko má HND nižší než HDP, protože zisky zahraničních firem odtékají jejich vlastníkům. Extrémní příklad je Irsko.
+  - Starší název je **HNP** (hrubý národní produkt). **Čistý národní produkt** = HNP − odpisy.
 - **Disponibilní důchod (YD)** = důchod − daně + transfery. Domácnost ho spotřebuje, nebo uspoří: **YD = C + S**.
 
 ### Nominální a reálný HDP
@@ -107,7 +116,9 @@ Příklad: nominální HDP je 2 400 a deflátor 120 => reálný HDP = 2 400 / 12
 ### Mezinárodní srovnání
 - Srovnává se **HDP na obyvatele**, jinak by velké země vypadaly bohatě jen díky počtu lidí.
 - Přepočet podle **parity kupní síly (PPP)** je lepší než podle tržního kurzu, protože zohlední, že v chudších zemích je levněji.
-- **Meze HDP:** neměří volný čas, životní prostředí, nerovnost ani neplacenou práci. Doplňuje ho třeba **HDI** (důchod + délka života + vzdělání).
+- **Meze HDP:** neměří volný čas, životní prostředí, nerovnost ani neplacenou práci. Doplňují ho:
+  - **HDI** (index lidského rozvoje) = délka života, vzdělání a životní úroveň spojené do čísla od 0 do 1,
+  - **NEW** (čistý ekonomický blahobyt) = HDP + práce pro sebe + kladné externality − záporné externality. Špatně se měří, hodně položek se jen odhaduje.
 
 ### Časté chyby
 - Započítat **transfery** do G. Stát za ně nic nekupuje, projeví se až ve spotřebě příjemců.
@@ -126,6 +137,9 @@ Příklad: nominální HDP je 2 400 a deflátor 120 => reálný HDP = 2 400 / 12
   - **c** = **mezní sklon ke spotřebě**: kolik z každé další koruny utratíš, c = ΔC / ΔYD.
   - **s** = mezní sklon k úsporám. Platí **c + s = 1**.
 - **Průměrný sklon ke spotřebě** = C / YD. S rostoucím důchodem klesá, mezní sklon zůstává stejný.
+- Jiné značení: autonomní úspory se píšou i jako **−Sa**, číselně Sa = Ca. Část **c·YD** je **indukovaná** spotřeba (vyvolaná důchodem).
+- **Na čem spotřeba závisí:** podle Keynese hlavně na **důchodu**, podle klasiků hlavně na **úrokové míře** (vyšší úrok => víc úspor => nižší C). Dál na bohatství a očekávání.
+- **Teorie životního cyklu:** lidé chtějí spotřebu stabilní => v mládí si půjčují, v produktivním věku spoří, ve stáří úspory čerpají.
 
 {{graf:spotreba-uspory}}
 
@@ -134,6 +148,10 @@ Příklad: nominální HDP je 2 400 a deflátor 120 => reálný HDP = 2 400 / 12
 ### Rovnovážný produkt
 - Předpoklad modelu: **ceny jsou pevné** a firmy vyrobí tolik, kolik se poptává. O produktu rozhodují výdaje.
 - **Rovnováha: Y = AE**, tedy produkt se rovná plánovaným výdajům C + I + G + NX. Neplánovaná změna zásob je nulová.
+- **Skutečné investice = plánované + neplánované.** Neplánované jsou změna zásob:
+  - Y > AE => prodá se méně => zásoby rostou, neplánované investice jsou kladné, S > I,
+  - Y < AE => prodá se víc => zásoby klesají, neplánované investice jsou záporné, S < I.
+- Na některých grafech se plánované výdaje značí **AD** místo AE. Je to táž křivka výdajů, ne AD z modelu AD-AS.
 
 {{graf:model45}}
 
@@ -149,6 +167,7 @@ Příklad: nominální HDP je 2 400 a deflátor 120 => reálný HDP = 2 400 / 12
 
 - **t** = sazba důchodové daně, **m** = mezní sklon k importu, **Ta** = autonomní daně.
 - Daně a import multiplikátor **snižují**: část každé koruny odteče, než se znovu utratí.
+- **Dva účinky investic:** **důchodotvorný** (už během stavby rostou důchody a poptávka, AD) a **kapacitotvorný** (po dokončení vzroste výrobní kapacita, AS).
 
 ### Změna produktu
 - **ΔY = α · ΔA**. Stačí určit, o kolik se změnily autonomní výdaje:
@@ -179,6 +198,9 @@ Příklad: c = 0,75; t = 0,2; m = 0,1 => α = 1 / (1 − 0,75 · 0,8 + 0,1) = 1 
   - **prostředek směny** – nemusíš hledat někoho, kdo chce přesně to, co nabízíš (barter),
   - **zúčtovací jednotka** – v penězích se vyjadřují ceny,
   - **uchovatel hodnoty** – kupní sílu lze odložit na později; inflace tuhle funkci ničí.
+- **Vývoj:** barter => komoditní peníze (dobytek, plátno) => drahé kovy (trvanlivé, dělitelné, snadno přenosné) => mince a bankovky => bezhotovostní peníze.
+- **Zlatý standard** = hodnota měny je pevně navázaná na zlato. Opustil se (1971), protože svazoval vládu i centrální banku v krizi a zvýhodňoval země, které zlato těží. Dnes peníze stojí na **důvěře** ve stát a centrální banku.
+- **Likvidita** = jak snadno a bez ztráty se aktivum změní v peníze. Čím vyšší agregát, tím nižší likvidita.
 - **Peněžní agregáty** (řadí se podle likvidity):
   - **M1** = oběživo + vklady na běžných účtech,
   - **M2** = M1 + termínované vklady a vklady s výpovědní lhůtou,
@@ -195,7 +217,13 @@ Příklad: c = 0,75; t = 0,2; m = 0,1 => α = 1 / (1 − 0,75 · 0,8 + 0,1) = 1 
 
 Příklad: nákup za 8 mld., PMR 4 % => ΔM = 8 / 0,04 = **200 mld.**, ΔR = **8 mld.**
 
-- **Zajímavost:** v praxi banka úvěrem vklad přímo vytvoří a rezervy si dohledá potom. Omezuje ji hlavně úroková sazba, kapitál a zájem o úvěry. Do příkladů se ale počítá s multiplikátorem.
+- **Exogenní** pohled: množství peněz určuje někdo zvenku (kdysi nálezy zlata, dnes centrální banka). **Endogenní** pohled: peníze vznikají uvnitř ekonomiky, když banka poskytne úvěr a zapíše ho klientovi na účet.
+  - Endogenní tvorbu omezuje poptávka po úvěrech, kapitálová pravidla (Basel), riziko nesplacení, likvidita a sazby centrální banky. V příkladech se počítá s multiplikátorem.
+
+| Rozvaha | Aktiva (co má) | Pasiva (co dluží) |
+|---|---|---|
+| **centrální banka** | cenné papíry, úvěry bankám, devizové rezervy | oběživo, rezervy bank, vklady státu |
+| **komerční banka** | rezervy, úvěry klientům, cenné papíry, hotovost | vklady klientů, vlastní kapitál |
 
 ### Poptávka po penězích (MD)
 Proč lidé drží peníze, i když nenesou (skoro) žádný úrok:
@@ -239,11 +267,18 @@ Proč lidé drží peníze, i když nenesou (skoro) žádný úrok:
 {{graf:adas}}
 
 - **AD (agregátní poptávka)** = kolik reálného produktu chtějí všichni koupit při různých cenových hladinách. Klesá ze tří důvodů. Když ceny klesnou:
-  - **efekt bohatství** – za stejné peníze koupíš víc => C roste,
-  - **efekt úrokové míry** – stačí méně peněz => MD klesá => i klesá => I a C rostou,
-  - **efekt čistého exportu** – domácí zboží je levnější než zahraniční => NX roste.
+  - **efekt bohatství (Pigouův)** – za stejné peníze koupíš víc => C roste,
+  - **efekt úrokové míry (Keynesův)** – reálná zásoba peněz M/P vzroste => i klesá => I a C rostou,
+  - **zahraniční efekt (čistého exportu)** – domácí zboží je levnější než zahraniční => NX roste.
 - **SAS (krátkodobá agregátní nabídka)** = kolik firmy vyrobí, když jsou mzdy a ceny vstupů dané. Roste: vyšší ceny výrobků při stejných nákladech => vyšší zisk => víc výroby.
 - **LAS (dlouhodobá agregátní nabídka)** = svislá na úrovni Y\*. V dlouhém období se mzdy přizpůsobí cenám a produkt závisí jen na zdrojích a technologiích.
+
+### Tři pohledy na krátkodobou nabídku
+{{graf:as-pojeti}}
+
+- **Klasikové:** mzdy a ceny jsou pružné => SAS splývá s LAS. Rada: nezasahovat.
+- **Keynes:** mzdy jsou strnulé (kolektivní smlouvy) => pod potenciálem je SAS plochá, u Y\* prudce stoupá. Ekonomika může zůstat v rovnováze i s vysokou nezaměstnaností. Rada: podpořit AD.
+- **Monetaristé:** mzdy jsou pružné, ale lidé mají **peněžní iluzi**: růst nominální mzdy považují za růst reálné a pracují víc. Jakmile iluze opadne, produkt se vrátí na Y\*.
 
 ### Co kterou křivku posune
 {{graf:adas-posuny}}
@@ -267,6 +302,8 @@ Postup je pokaždé stejný:
 {{graf:sok-ad-minus}}
 
 {{graf:sok-sas-minus}}
+
+- **Nominální** nabídkový šok = mění se mzdy, ceny surovin nebo kurz (posun SAS). **Reálný** = mění se produktivita, kapitál, počet lidí nebo technologie (posun SAS i LAS).
 
 | Šok | KO: produkt | KO: ceny | DO proti výchozímu stavu |
 |---|---|---|---|
@@ -299,6 +336,8 @@ Postup je pokaždé stejný:
 - **Přírodní zdroje (N)**.
 - **Technologie (A)** – jak dobře umíme zdroje zkombinovat.
 
+- **Extenzivní růst** = víc stejných zdrojů (víc lidí, víc strojů). **Intenzivní růst** = lepší kvalita zdrojů (kvalifikace, technologie).
+
 Kapitál má **klesající mezní výnosy**: první počítač pracovníkovi pomůže hodně, třetí skoro vůbec. Trvalý růst na obyvatele proto stojí hlavně na **technologickém pokroku**. Ze stejného důvodu chudší země často rostou rychleji a bohaté dohánějí (**konvergence**).
 
 ### Růstové účetnictví
@@ -310,13 +349,20 @@ Kapitál má **klesající mezní výnosy**: první počítač pracovníkovi pom
 Příklad: kapitál +4 %, práce +1 %, technologie +2 %, podíl práce 70 %. g<sub>Y</sub> = 2 + 0,3 · 4 + 0,7 · 1 = **3,9 %**. Roste-li obyvatelstvo stejně jako práce, na obyvatele je to 3,9 − 1 = **2,9 %**.
 
 - **Pravidlo 70:** při růstu o g % ročně se produkt zdvojnásobí asi za 70 / g let.
+- **Růst bez inflace** nastane, když se AD i nabídka (LAS a SAS) posouvají doprava stejně. Častější je růst s rostoucími cenami, protože poptávka roste rychleji.
+- **Co může udělat stát:** hlavně podpořit nabídku (vzdělání, výzkum, infrastruktura, konkurence, méně zbytečné regulace). Měnová politika má růst jen nepřehřívat a fiskální ho nemá rozkolísat.
 
 ### Fáze cyklu
 - **Expanze** => **vrchol** => **recese** => **dno** => znovu expanze.
 - **Produkční mezera** = Y − Y\*:
-  - **kladná** (Y nad potenciálem): nízká nezaměstnanost, tlak na růst cen a mezd,
-  - **záporná** (Y pod potenciálem): vysoká nezaměstnanost, nevyužité kapacity.
+  - **kladná = inflační** (Y nad potenciálem): nízká nezaměstnanost, tlak na růst cen a mezd,
+  - **záporná = recesní** (Y pod potenciálem): vysoká nezaměstnanost, nevyužité kapacity.
+
+{{graf:mezery}}
+
 - **Technická recese** = pokles reálného HDP dvě čtvrtletí po sobě (mezičtvrtletně).
+- **Stagnace** = HDP se nemění. **Deprese** = dlouhá nebo hluboká recese.
+- Potenciál **nejde změřit**, jen odhadnout, například jako dlouhodobý trend skutečného HDP. Různé metody dají různá čísla.
 - Nejvíc kolísají **investice**, spotřeba je mnohem stabilnější.
 
 | | Expanze | Recese |
@@ -345,6 +391,7 @@ Příklad: kapitál +4 %, práce +1 %, technologie +2 %, podíl práce 70 %. g<s
 ### Kdo je nezaměstnaný
 - **Zaměstnaní (L)** = pracují za mzdu nebo podnikají.
 - **Nezaměstnaní (U)** = nemají práci, **aktivně ji hledají** a mohou brzy nastoupit. Musí platit všechno zároveň.
+  - Přesněji: je jim aspoň 15 let, mohou nastoupit do 14 dnů, a pokud už práci našli, nastoupí do 3 měsíců.
 - **Ekonomicky aktivní (pracovní síla)** = L + U.
 - **Ekonomicky neaktivní** = ostatní: studenti, důchodci, rodiče na rodičovské, ti, kdo hledat přestali.
 
@@ -352,7 +399,7 @@ Příklad: kapitál +4 %, práce +1 %, technologie +2 %, podíl práce 70 %. g<s
 
 Příklad: 10 mil. obyvatel, 4,75 mil. zaměstnaných, pracovní síla 5 mil. => U = 0,25 mil., **u = 5 %**, neaktivních je 5 mil.
 
-- V Česku se používají dvě čísla: **obecná míra** (ČSÚ, výběrové šetření, mezinárodně srovnatelná) a **podíl nezaměstnaných osob** (úřady práce, podíl uchazečů na obyvatelích 15–64 let).
+- V Česku se používají dvě čísla: **obecná míra** (ČSÚ, výběrové šetření, mezinárodně srovnatelná) a **podíl nezaměstnaných osob** (úřady práce, podíl uchazečů na obyvatelích 15–64 let). Ten v roce 2013 nahradil **míru registrované nezaměstnanosti**, která dělila uchazeče pracovní silou, a vycházela proto vyšší.
 - Míra neukáže lidi, kteří hledat vzdali, ani ty, kdo mají jen částečný úvazek nedobrovolně. Skutečný problém tak může podhodnotit.
 
 ### Druhy podle příčiny
@@ -365,6 +412,8 @@ Příklad: 10 mil. obyvatel, 4,75 mil. zaměstnaných, pracovní síla 5 mil. =>
 | **sezonní** | roční období (zemědělství, lyžařská střediska) | – |
 
 - **Přirozená míra (u\*)** = frikční + strukturální. Existuje i v době, kdy je produkt na potenciálu.
+  - Zvyšují ji silné ročníky absolventů, příliš štědré podpory a velké změny ve struktuře odvětví.
+- Sezonní nezaměstnanost se někdy řadí pod frikční. Nejzávažnější je **cyklická**: zasáhne všechna odvětví a volná místa nejsou ani jinde.
 - Skutečná míra − přirozená míra = **cyklická** nezaměstnanost. V silné expanzi je záporná.
 
 ### Dobrovolná a nedobrovolná
@@ -377,11 +426,17 @@ Příklad: 10 mil. obyvatel, 4,75 mil. zaměstnaných, pracovní síla 5 mil. =>
 
 ### Důsledky
 - **Ekonomické:** ztracený produkt, nižší daně, vyšší výdaje na dávky.
-- **Sociální:** ztráta příjmu, dovedností a sebevědomí. Dlouhodobě nezaměstnaní se vracejí nejhůř.
+- **Sociální:** ztráta příjmu, pracovních návyků a sebevědomí, víc kriminality a závislostí. Nejhorší je **dlouhodobá** nezaměstnanost (delší než 1 rok).
+
+### Politika zaměstnanosti
+- **Pasivní** = jen tlumí dopady: podpora v nezaměstnanosti.
+- **Aktivní** = pomáhá najít práci: rekvalifikace, veřejně prospěšné práce, příspěvky na nová místa, chráněné dílny, lepší informace a dopravní obslužnost.
+- Bránit se dovozu cly strukturální nezaměstnanost jen odloží: ostatní země odpoví stejně a klesne export.
 
 ### Okunův zákon
 - Když je nezaměstnanost o **1 procentní bod nad přirozenou mírou**, produkt je zhruba o **2 % pod potenciálem**.
-- **Y = Y\* · (1 − 0,02 · (u − u\*))**, u a u\* v procentech. Koeficient 2 je odhad, může být zadaný jinak.
+- **Y = Y\* · (1 − 0,02 · (u − u\*))**, u a u\* v procentech. Koeficient 2 je odhad (uvádí se 2–3), použij ten ze zadání.
+- Stejný vzorec jinak zapsaný: **(Y\* − Y) / Y\* = c · (u − u\*)**, kde c je tady Okunův koeficient, ne sklon ke spotřebě.
 
 Příklad: Y\* = 5 000, u\* = 4 %, u = 7 % => mezera 3 body => Y = 5 000 · (1 − 0,06) = **4 700**.
 
@@ -399,8 +454,8 @@ Příklad: Y\* = 5 000, u\* = 4 %, u = 7 % => mezera 3 body => Y = 5 000 · (1 �
 ### Základní pojmy
 - **Inflace** = růst **všeobecné** cenové hladiny, ne zdražení jedné věci.
 - **Dezinflace** = inflace zpomaluje (5 % => 3 %), ceny pořád rostou. **Deflace** = ceny klesají.
-- **Stagflace** = inflace a zároveň pokles nebo stagnace produktu.
-- Podle síly: **mírná** (jednotky procent), **pádivá** (desítky až stovky), **hyperinflace** (tisíce a víc, lidé opouštějí měnu).
+- **Stagflace** = inflace a zároveň stagnace produktu. Když produkt přímo klesá, říká se tomu i **slumpflace**.
+- Podle síly: **mírná** (jednotky procent), **pádivá** (desítky procent), **hyperinflace** (stovky procent a víc, lidé opouštějí měnu). Hranice se v učebnicích trochu liší.
 
 ### Měření
 - **CPI (index spotřebitelských cen)** = cena **pevného koše** domácnosti proti základnímu roku.
@@ -411,6 +466,7 @@ Příklad: Y\* = 5 000, u\* = 4 %, u = 7 % => mezera 3 body => Y = 5 000 · (1 �
 Příklad: potraviny (váha 40 %) zdražily z 50 na 55, bydlení (60 %) ze 100 na 104 => CPI = (0,4 · 1,10 + 0,6 · 1,04) × 100 = **106,4** => inflace 6,4 %.
 
 - CPI inflaci spíš **nadhodnocuje**: lidé přecházejí na levnější náhrady a kvalita zboží roste, pevný koš to nezachytí.
+- **Meziroční** inflace srovnává měsíc se stejným měsícem loni. **Průměrná roční** srovnává průměr 12 měsíců s průměrem předchozích 12.
 
 ### Příčiny
 {{graf:inflace-typy}}
@@ -423,9 +479,16 @@ Příklad: potraviny (váha 40 %) zdražily z 50 na 55, bydlení (60 %) ze 100 n
 - **Fisherova rovnice: reálná úroková míra ≈ nominální − inflace** (r = i − π).
 - **Neočekávaná** inflace přerozděluje: vydělá **dlužník** (vrací znehodnocené peníze), tratí **věřitel**, střadatel a lidé s pevným příjmem.
 - I **očekávaná** inflace něco stojí: přepisování ceníků, častější převody peněz, nejistota při plánování.
+- **Reálná mzda** klesne, když mzda roste pomaleji než ceny. **Taxflace** = kvůli inflaci vzroste nominální mzda a člověk spadne do vyššího daňového pásma, i když reálně nevydělává víc.
 - **Proč vadí i deflace:** lidé odkládají nákupy, reálná hodnota dluhů roste, firmám klesají tržby => hrozí recese.
 
+### Jak se proti inflaci bojuje
+- **Měnová a fiskální restrikce** srazí poptávku (téma 11, téma 12). **Důvěryhodná politika** srazí očekávání, a tím setrvačnou inflaci.
+- **Zmrazení cen a mezd** je krajní řešení: problém jen odloží a ceny přestanou ukazovat, čeho je málo.
+- **Vlna po roce 2020** měla víc příčin najednou: narušené dodávky, drahé energie po ruské invazi na Ukrajinu, odložená spotřeba z covidu, štědré státní podpory a dlouho nízké sazby.
+
 ### Phillipsova křivka
+- **Původní (mzdová):** nižší nezaměstnanost => firmy musí nabízet vyšší mzdy. **Upravená (cenová):** místo růstu mezd je na ose inflace, protože **cenová inflace = růst mezd − růst produktivity práce**.
 - **Krátkodobá (SPC)** klesá: nižší nezaměstnanost => vyšší mzdy => vyšší ceny.
 - **Dlouhodobá (LPC)** je svislá na přirozené míře. Trvale si nižší nezaměstnanost za inflaci koupit nejde.
 
@@ -555,6 +618,9 @@ Mluví-li se o „nerovnováze platební bilance“, myslí se dílčí saldo, n
 ### Centrální banka
 - **ČNB** je nezávislá na vládě. Hlavním cílem je **cenová stabilita**.
 - Další úlohy: vydává bankovky, dohlíží na banky, vede účty bankám i státu, spravuje devizové rezervy.
+  - Je i **věřitel poslední instance**: půjčí bance, které jinde nepůjčí.
+- Řídí ji sedmičlenná **bankovní rada** (guvernér, 2 viceguvernéři, 4 členové). Jmenuje ji prezident na 6 let, nejvýš dvakrát.
+- **Cíle:** nástroje působí na **zprostředkující** cíle (peněžní zásoba, úroková míra, kurz) a přes ně na **konečné** (ceny, růst, zaměstnanost). Splnit všechny konečné najednou nejde.
 - **Proč nezávislá:** vláda by před volbami ráda levné peníze, inflace přijde až po nich.
 - **Cílování inflace:** ČNB veřejně míří na inflaci **2 %** s tolerancí ±1 procentní bod. Důvěryhodný cíl ukotví **očekávání**, a tím krotí setrvačnou inflaci.
 - Sazby působí se zpožděním zhruba 12–18 měsíců, proto se rozhoduje podle **prognózy**, ne podle dnešní inflace.
@@ -562,6 +628,7 @@ Mluví-li se o „nerovnováze platební bilance“, myslí se dílčí saldo, n
 ### Nástroje
 - **Operace na volném trhu** – hlavní nástroj. ČNB si od bank na dva týdny bere přebytečné peníze a platí za ně **dvoutýdenní repo sazbu (2T repo)**. Ta táhne ostatní úroky v ekonomice.
 - **Diskontní sazba** – za tu si banky u ČNB ukládají peníze přes noc (spodní hranice). **Lombardní sazba** – za tu si přes noc půjčují proti zástavě (horní hranice).
+  - Učebnice často říkají „diskontní sazba“ úroku, za který centrální banka bankám **půjčuje**. Směr je stejný: nižší sazba = expanze.
 - **Povinné minimální rezervy** – vyšší sazba PMR => nižší peněžní multiplikátor.
 - **Devizové intervence** – prodej korun za eura oslabí korunu, nákup korun ji posílí.
 - **Kvantitativní uvolňování** – nákup dluhopisů ve velkém, když už sazby nejde snížit.
@@ -580,11 +647,14 @@ Mluví-li se o „nerovnováze platební bilance“, myslí se dílčí saldo, n
 
 - **Dlouhé období:** je-li ekonomika už na potenciálu, expanze zvýší produkt jen dočasně. Mzdy se přizpůsobí, SAS se posune doleva a zůstanou vyšší ceny. Peníze jsou dlouhodobě **neutrální**.
 - **Kanál kurzu:** vyšší sazby => příliv kapitálu => silnější koruna => levnější dovoz a slabší export => nižší inflace.
+- **Co se na trhu peněz vrátí zpět:** po expanzi vzroste M, reálná zásoba **M/P** se zvýší a úroková míra klesne. Dlouhodobě vzroste i P => M/P se vrátí na původní hodnotu a úroková míra s ní.
 
 ### Kdy nefunguje
 - **Past na likviditu:** sazby jsou u nuly a lidé peníze jen drží. „Provázkem lze táhnout, ale ne tlačit.“
 - **Nabídkový šok:** sazby umí krotit poptávku, ropu nezlevní. Boj s nabídkovou inflací proto prohloubí pokles produktu.
 - **Pevný kurz a volný kapitál:** nižší sazby => odliv kapitálu => banka musí měnu vykupovat a expanzi tím zruší.
+- **Necitlivé investice:** když jsou firmy pesimistické, neinvestují ani za nízký úrok.
+- **Zpoždění:** data jsou stará a opatření působí za měsíce. Pomoc proti recesi může přijít až v expanzi a jen zvednout ceny.
 
 ### Současnost
 - ČNB v listopadu 2026 zvýšila 2T repo sazbu na **4,00 %** a v prosinci ji tam jednomyslně ponechala; diskontní sazba je 3,00 %, lombardní 5,00 %. [[https://www.cnb.cz/cs/menova-politika/]]
@@ -605,10 +675,17 @@ Mluví-li se o „nerovnováze platební bilance“, myslí se dílčí saldo, n
 - **Fiskální politika** = vláda a parlament ovlivňují ekonomiku pomocí **příjmů a výdajů** rozpočtu.
 - **Příjmy:** pojistné na sociální zabezpečení, DPH a spotřební daně, daně z příjmů.
   - **Přímé daně** platí ten, komu jsou uloženy (daň z příjmů). **Nepřímé** jsou schované v ceně (DPH).
-- **Výdaje:** transfery (nejvíc důchody), vládní nákupy G, investice, úroky z dluhu.
+- **Výdaje:** transfery (nejvíc důchody), vládní nákupy G, investice, dotace, úroky z dluhu.
+  - **Mandatorní** výdaje musí stát platit ze zákona (důchody, dávky, úroky). Tvoří velkou většinu rozpočtu, takže rychle ušetřit jde jen na malé části.
 - **Saldo: BS = Ta + t·Y − TR − G.** Kladné = přebytek, záporné = schodek (deficit).
 
 {{graf:saldo}}
+
+### Daně
+{{graf:laffer}}
+
+- **Progresivní daň** = s vyšším příjmem roste i sazba. **Rovná daň** = všichni stejné procento. **Daň z hlavy** = všichni stejnou částku: levně se vybírá a neodrazuje od práce, ale nejvíc zatíží chudé, takže je politicky neprůchodná.
+- **Nezdanitelná částka** a **odpočty** (úroky z hypotéky, penzijní spoření) daň snižují, u nízkých příjmů někdy až pod nulu.
 
 ### Skutečné, strukturální a cyklické saldo
 Skutečné saldo klame: v recesi se zhorší samo, i když vláda nic neudělala.
@@ -631,11 +708,20 @@ Příklad: Y = 4 800, Y\* = 5 000, t = 0,25, Ta = 300, TR = 600, G = 1 000.
 - **Multiplikátor:** růst G zvedne poptávku o víc než ΔG. Snížení daní působí slaběji (téma 3).
 - **Vytěsňovací efekt:** vyšší G => vyšší důchod => vyšší poptávka po penězích => vyšší úroková míra => **klesnou soukromé investice**. Část účinku se ztratí. V hluboké recesi je slabý, na potenciálu silný.
 - **Dlouhé období:** na potenciálu expanze zvýší jen ceny (stejný graf jako kladný poptávkový šok v tématu 5).
+- **Kombinace s měnovou politikou:**
+  - obě expanzivní => silný účinek, vytěsňování se potlačí, ale hrozí inflace,
+  - fiskální restrikce + měnová expanze => nižší úroky => víc soukromých investic,
+  - fiskální expanze (transfery) + měnová restrikce => víc spotřeby, méně investic.
 
 ### Dluh
 - **Státní dluh** = součet minulých schodků (zjednodušeně). **Veřejný dluh** přidává kraje, obce a zdravotní pojišťovny.
+- **Kdo dluhopisy koupí:**
+  - domácí banky a firmy => domácí dluh, ale chybí peníze na soukromé investice,
+  - cizinci => zahraniční dluh, v cizí měně tlačí na devizové rezervy,
+  - centrální banka => **monetizace dluhu**, jako by stát tiskl peníze. Vede k inflaci; ČNB nesmí kupovat dluhopisy přímo od státu.
 - Důležitější než částka je **podíl dluhu na HDP**. Klesá, když nominální HDP roste rychleji než dluh.
 - **Maastrichtská kritéria:** schodek veřejných rozpočtů do **3 % HDP**, veřejný dluh do **60 % HDP**.
+- **Dluhová brzda** (česká pojistka): když dluh překročí **55 % HDP**, vláda musí předložit úsporný rozpočet, omezit výdaje a zmrazit platy politiků; přísněji hospodaří i kraje a obce. Na pravidla dohlíží Národní rozpočtová rada.
 - Rizika: rostoucí úroky ubírají z jiných výdajů, investoři chtějí vyšší výnos, splácí i příští generace. Dluh na investice, které zvýší potenciál, je méně problematický.
 
 ### Současnost
@@ -699,6 +785,8 @@ Celý spor se točí kolem jediné otázky: **vrátí se ekonomika na potenciál
 | Deflátor HDP | nominální / reálný × 100 |
 | Spotřeba, úspory | C = Ca + c·YD; S = −Ca + s·YD; c + s = 1 |
 | Disponibilní důchod | YD = Y − Ta − t·Y + TR |
+| Skutečné investice | plánované + neplánované (změna zásob) |
+| Hrubé investice | čisté investice + odpisy |
 | Multiplikátor (4 sektory) | α = 1 / (1 − c(1 − t) + m) |
 | Autonomní výdaje | A = Ca + I + G + c·TR − c·Ta + Xa − Ma |
 | Rovnovážný produkt | Y = α · A; ΔY = α · ΔA |
@@ -709,6 +797,7 @@ Celý spor se točí kolem jediné otázky: **vrátí se ekonomika na potenciál
 | Míra nezaměstnanosti | U / (L + U) × 100 |
 | Okunův zákon | Y = Y\* · (1 − 0,02 · (u − u\*)) |
 | CPI z vah | Σ váha · (nová cena / základní cena) × 100 |
+| Cenová inflace (Phillips) | růst mezd − růst produktivity práce |
 | Míra inflace | (CPI letos − CPI loni) / CPI loni × 100 |
 | Reálná úroková míra | r ≈ i − π |
 | PPP absolutní / relativní | E = P<sub>d</sub> / P<sub>z</sub>; %ΔE ≈ π<sub>d</sub> − π<sub>z</sub> |

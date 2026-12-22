@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3. Schémata a schémové jazyky – 4IZ238</title>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body class="f4">
+<header class="topbar">
+<a href="../../index.html">Studijní hub</a> › <a href="../index.html">4IZ238</a> › <span>Téma 3</span>
+<span class="spacer"></span>
+<a class="btn fb" href="https://github.com/Lepirem/Study-Guide/issues/new?template=zpetna-vazba.yml&amp;title=%5B3.+Sch%C3%A9mata+a+sch%C3%A9mov%C3%A9+jazyky+%E2%80%93+4IZ238%5D+&amp;stranka=https%3A%2F%2Flepirem.github.io%2FStudy-Guide%2F4iz238%2Ftemata%2F03-schemata-a-schemove-jazyky.html" target="_blank" rel="noopener" title="Nahlásit chybu, navrhnout zlepšení nebo poslat materiál k revizi (otevře GitHub)"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg> Zpětná vazba</a>
+<button class="pdf" type="button" onclick="window.print()" title="Otevře tisk – jako tiskárnu zvolte „Uložit jako PDF“"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg> Uložit jako PDF</button>
+</header>
+<main>
+<h2 id="tema-3"><a class="toc-back" href="../index.html#temata" title="Zpět na seznam témat">3. Schémata a schémové jazyky</a></h2>
+<blockquote>
+<p>K čemu je schéma, čím se liší DTD, XML Schema, RELAX NG a Schematron a kdy se kombinují.</p>
+</blockquote>
+<h3 id="k-cemu-je-schema">K čemu je schéma</h3>
+<ul>
+<li><strong>Schéma</strong> = formální popis, jak smí dokument vypadat: povolené elementy a atributy, jejich pořadí a počet, datové typy, další omezení. Podobá se schématu databáze. <sup class="src"><a href="#zdroj-1" title="http://www.kosek.cz/vyuka/4iz238/slidy/xsd.pdf">1</a></sup></li>
+<li><strong>Validace</strong> = ověření, že dokument schématu odpovídá.</li>
+<li>Přínosy: aplikace nemusí vstup kontrolovat sama, editor napovídá, ze schématu jde vygenerovat dokumentace nebo třídy (data-binding) a jazyky jako XQuery z něj znají datové typy.</li>
+</ul>
+<h3 id="ctyri-jazyky-vedle-sebe">Čtyři jazyky vedle sebe</h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>DTD</th>
+<th>XML Schema (XSD)</th>
+<th>RELAX NG</th>
+<th>Schematron</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Princip</td>
+<td>gramatika</td>
+<td>gramatika</td>
+<td>gramatika</td>
+<td><strong>pravidla v XPathu</strong></td>
+</tr>
+<tr>
+<td>Zápis</td>
+<td>vlastní, ne XML</td>
+<td>XML</td>
+<td>XML i kompaktní</td>
+<td>XML</td>
+</tr>
+<tr>
+<td>Jmenné prostory</td>
+<td>ne</td>
+<td>ano</td>
+<td>ano</td>
+<td>ano</td>
+</tr>
+<tr>
+<td>Datové typy</td>
+<td>ne</td>
+<td><strong>ano, vlastní</strong></td>
+<td>ano, půjčuje si je z XSD</td>
+<td>jen přes XPath</td>
+</tr>
+<tr>
+<td>Hodí se na</td>
+<td>jednoduché dokumenty</td>
+<td>výměnu dat, komerční nástroje</td>
+<td>čitelná schémata</td>
+<td>vztahy mezi hodnotami</td>
+</tr>
+</tbody></table>
+<p><strong>Jak vybrat:</strong> stačí ti struktura bez typů a prostorů =&gt; DTD. Potřebuješ typy a prostory =&gt; RELAX NG, a pokud to vyžadují nástroje velkých firem, XML Schema. Kontroluješ souvislosti =&gt; přidej Schematron.</p>
+<h3 id="dtd">DTD</h3>
+<pre><code class="language-dtd">&lt;!ELEMENT pujcovna (hra+)&gt;
+&lt;!ELEMENT hra (nazev, zanr?, cena)&gt;
+&lt;!ELEMENT nazev (#PCDATA)&gt;
+&lt;!ELEMENT zanr (#PCDATA)&gt;
+&lt;!ELEMENT cena (#PCDATA)&gt;
+&lt;!ATTLIST hra id ID #REQUIRED&gt;
+&lt;!ATTLIST cena mena CDATA #IMPLIED&gt;
+</code></pre>
+<ul>
+<li>Počet opakování: nic = právě jednou, <code>?</code> = 0–1, <code>*</code> = 0 a víc, <code>+</code> = 1 a víc. Čárka = v tomto pořadí, <code>|</code> = nebo.</li>
+<li><code>#PCDATA</code> = text. <code>#REQUIRED</code> = povinný atribut, <code>#IMPLIED</code> = nepovinný.</li>
+<li>K dokumentu se připojí přes <code>&lt;!DOCTYPE pujcovna SYSTEM &quot;pujcovna.dtd&quot;&gt;</code>.</li>
+</ul>
+<h3 id="relax-ng-kompaktni-zapis">RELAX NG (kompaktní zápis)</h3>
+<pre><code class="language-rnc">element pujcovna {
+  element hra {
+    attribute id { xsd:ID },
+    element nazev { text },
+    element zanr { text }?,
+    element cena { attribute mena { &quot;CZK&quot; | &quot;EUR&quot; }, xsd:decimal }
+  }+
+}
+</code></pre>
+<p>V XML zápisu odpovídají znakům <code>?</code>, <code>*</code>, <code>+</code> elementy <code>optional</code>, <code>zeroOrMore</code>, <code>oneOrMore</code>.</p>
+<h3 id="schematron">Schematron</h3>
+<p>Gramatika neumí říct „součet musí být menší než…“ nebo „když je tohle, musí být i tamto“. Schematron ano, protože je to sada podmínek v XPathu:</p>
+<pre><code class="language-xml">&lt;schema xmlns=&quot;http://purl.oclc.org/dsdl/schematron&quot;&gt;
+  &lt;pattern&gt;
+    &lt;rule context=&quot;hra&quot;&gt;
+      &lt;assert test=&quot;cena &amp;gt; 0&quot;&gt;Hra musí mít kladnou cenu.&lt;/assert&gt;
+      &lt;report test=&quot;cena/@mena = &#39;EUR&#39;&quot;&gt;Hra &lt;value-of select=&quot;nazev&quot;/&gt; má cenu v eurech.&lt;/report&gt;
+    &lt;/rule&gt;
+  &lt;/pattern&gt;
+&lt;/schema&gt;
+</code></pre>
+<ul>
+<li><code>rule context</code> = pro které uzly se pravidlo kontroluje.</li>
+<li><strong><code>assert</code></strong> = co <strong>má platit</strong>; hlášení se vypíše, když podmínka <strong>neplatí</strong>.</li>
+<li><strong><code>report</code></strong> = opačně; hlášení se vypíše, když podmínka <strong>platí</strong>.</li>
+<li>Bez vlastního nástroje jde schéma převést na XSLT styl a spustit ho nad dokumentem.</li>
+</ul>
+<h3 id="kombinovani">Kombinování</h3>
+<ul>
+<li>Každý jazyk umí něco jiného, proto se spojují: <strong>XSD + Schematron</strong> (Schematron se vloží do <code>xs:appinfo</code>) nebo <strong>RELAX NG + Schematron</strong>.</li>
+<li><strong>NVDL</strong> rozdělí složený dokument podle jmenných prostorů a každou část pošle jejímu schématu (XHTML do <code>xhtml.xsd</code>, SVG do <code>svg.rng</code>).</li>
+</ul>
+<h3 id="caste-chyby">Časté chyby</h3>
+<ul>
+<li>Splést si <code>assert</code> a <code>report</code>.</li>
+<li>Tvrdit, že DTD hlídá číslo nebo datum. V DTD je obsah jen text.</li>
+</ul>
+<p class="no-print"><a href="../kviz.html#tema-3">Procvičit téma 3 v kvízu</a></p>
+
+<section class="sources" id="zdroje">
+<h2>Zdroje</h2>
+<p>Čísla v textu odkazují na tento seznam.</p>
+<ol>
+<li id="zdroj-1"><a href="http://www.kosek.cz/vyuka/4iz238/slidy/xsd.pdf" rel="noopener">http://www.kosek.cz/vyuka/4iz238/slidy/xsd.pdf</a></li>
+</ol>
+</section>
+<nav class="pager"><a class="prev" href="02-jmenne-prostory.html"><small>← Předchozí</small>2. Jmenné prostory</a><a class="next" href="04-xml-schema-datove-typy-a-obsah-elementu.html"><small>Další →</small>4. XML Schema: datové typy a obsah elementů</a></nav>
+</main>
+<script>
+addEventListener('beforeprint',function(){document.querySelectorAll('details').forEach(function(d){if(!d.open){d.setAttribute('data-was-closed','');d.open=true}})});
+addEventListener('afterprint',function(){document.querySelectorAll('details[data-was-closed]').forEach(function(d){d.open=false;d.removeAttribute('data-was-closed')})});
+</script>
+</body>
+</html>

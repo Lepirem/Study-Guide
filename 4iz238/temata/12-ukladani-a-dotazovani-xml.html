@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>12. Ukládání a dotazování XML – 4IZ238</title>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body class="f4">
+<header class="topbar">
+<a href="../../index.html">Studijní hub</a> › <a href="../index.html">4IZ238</a> › <span>Téma 12</span>
+<span class="spacer"></span>
+<a class="btn fb" href="https://github.com/Lepirem/Study-Guide/issues/new?template=zpetna-vazba.yml&amp;title=%5B12.+Ukl%C3%A1d%C3%A1n%C3%AD+a+dotazov%C3%A1n%C3%AD+XML+%E2%80%93+4IZ238%5D+&amp;stranka=https%3A%2F%2Flepirem.github.io%2FStudy-Guide%2F4iz238%2Ftemata%2F12-ukladani-a-dotazovani-xml.html" target="_blank" rel="noopener" title="Nahlásit chybu, navrhnout zlepšení nebo poslat materiál k revizi (otevře GitHub)"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg> Zpětná vazba</a>
+<button class="pdf" type="button" onclick="window.print()" title="Otevře tisk – jako tiskárnu zvolte „Uložit jako PDF“"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg> Uložit jako PDF</button>
+</header>
+<main>
+<h2 id="tema-12"><a class="toc-back" href="../index.html#temata" title="Zpět na seznam témat">12. Ukládání a dotazování XML</a></h2>
+<blockquote>
+<p>Soubory, nativní XML databáze, relační databáze a dotazovací jazyky XPath, XSLT, XQuery a SQL/XML.</p>
+</blockquote>
+<h3 id="kam-xml-ulozit">Kam XML uložit</h3>
+<table>
+<thead>
+<tr>
+<th>Způsob</th>
+<th>Plus</th>
+<th>Minus</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Soubory</strong></td>
+<td>nic speciálního nepotřebuješ</td>
+<td>pracuje se s celým dokumentem, nejde indexovat ani rozumně hledat</td>
+</tr>
+<tr>
+<td><strong>Nativní XML databáze</strong> (BaseX, eXist, MarkLogic)</td>
+<td>kolekce dokumentů, práce s částmi, indexy, XQuery</td>
+<td>další systém navíc</td>
+</tr>
+<tr>
+<td><strong>Relační databáze</strong></td>
+<td>firma ji už má</td>
+<td>záleží na způsobu uložení, viz níže</td>
+</tr>
+</tbody></table>
+<p>V nativní databázi dokumenty v jedné kolekci <strong>nemusí</strong> mít společné schéma. <sup class="src"><a href="#zdroj-1" title="http://www.kosek.cz/vyuka/4iz238/slidy/ql.pdf">1</a></sup></p>
+<h3 id="xml-v-relacni-databazi">XML v relační databázi</h3>
+<ul>
+<li><strong>Jako CLOB/BLOB</strong> (jeden velký text) =&gt; jednoduché, ale dokument se čte celý a hledá se v něm špatně.</li>
+<li><strong>Rozložení do tabulek</strong> =&gt; rychlé obyčejné SQL dotazy, ale hierarchie se do tabulek převádí těžko a skládání zpět je pomalé. Mapování se popisuje anotacemi ve schématu.</li>
+<li><strong>Objektově-relační mapování</strong> =&gt; pracuje se po částech, databáze musí hlídat pořadí dětí.</li>
+<li><strong>Nativní typ XML</strong> ve sloupci =&gt; databáze XML rozumí, umí ho indexovat i dotazovat. Nejpohodlnější.</li>
+</ul>
+<h3 id="cim-se-ptat">Čím se ptát</h3>
+<table>
+<thead>
+<tr>
+<th>Jazyk</th>
+<th>Síla</th>
+<th>Omezení</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>XPath</strong></td>
+<td>rychlý výběr, součty a počty</td>
+<td>nevytvoří novou strukturu</td>
+</tr>
+<tr>
+<td><strong>XSLT</strong></td>
+<td>umí všechno</td>
+<td>upovídané, hůř se optimalizuje</td>
+</tr>
+<tr>
+<td><strong>XQuery</strong></td>
+<td>navržený na dotazy nad XML</td>
+<td>další jazyk</td>
+</tr>
+<tr>
+<td><strong>SQL/XML</strong></td>
+<td>spojí tabulky a XML</td>
+<td>syntaxe se mezi databázemi liší</td>
+</tr>
+</tbody></table>
+<h3 id="xquery">XQuery</h3>
+<p><strong>XQuery = XPath + výrazy FLWOR + vytváření elementů + vlastní funkce.</strong></p>
+<p><strong>FLWOR</strong> (čti „flower“) je obdoba příkazu SELECT:</p>
+<table>
+<thead>
+<tr>
+<th>Klauzule</th>
+<th>Co dělá</th>
+<th>V SQL</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>for</code></td>
+<td>postupně bere prvky posloupnosti</td>
+<td>FROM</td>
+</tr>
+<tr>
+<td><code>let</code></td>
+<td>uloží hodnotu do proměnné</td>
+<td>–</td>
+</tr>
+<tr>
+<td><code>where</code></td>
+<td>filtruje</td>
+<td>WHERE</td>
+</tr>
+<tr>
+<td><code>group by</code></td>
+<td>seskupí</td>
+<td>GROUP BY</td>
+</tr>
+<tr>
+<td><code>order by</code></td>
+<td>seřadí</td>
+<td>ORDER BY</td>
+</tr>
+<tr>
+<td><code>return</code></td>
+<td>co vypsat pro každý výsledek</td>
+<td>SELECT</td>
+</tr>
+</tbody></table>
+<pre><code class="language-xquery">&lt;drahe&gt;{
+  for $h in doc(&quot;pujcovna.xml&quot;)//hra
+  let $c := xs:decimal($h/cena)
+  where $c &gt; 300
+  order by $c descending
+  return &lt;hra cena=&quot;{$c}&quot;&gt;{ $h/nazev/text() }&lt;/hra&gt;
+}&lt;/drahe&gt;
+</code></pre>
+<p>Výsledek:</p>
+<pre><code class="language-xml">&lt;drahe&gt;&lt;hra cena=&quot;1290&quot;&gt;Karavana&lt;/hra&gt;&lt;hra cena=&quot;890&quot;&gt;Ostrovy&lt;/hra&gt;&lt;hra cena=&quot;350&quot;&gt;Hádej slovo&lt;/hra&gt;&lt;/drahe&gt;
+</code></pre>
+<ul>
+<li>Složené závorky <code>{ }</code> = „teď zase počítej“. Bez nich by se výraz opsal jako text.</li>
+<li><strong>Spojení dvou dokumentů</strong> = dva <code>for</code> a podmínka ve <code>where</code>.</li>
+<li>Seskupení:</li>
+</ul>
+<pre><code class="language-xquery">for $h in doc(&quot;pujcovna.xml&quot;)//hra
+group by $z := $h/zanr
+order by $z
+return &lt;zanr nazev=&quot;{$z}&quot; pocet=&quot;{count($h)}&quot;/&gt;
+</code></pre>
+<p>Po <code>group by</code> obsahuje <code>$h</code> <strong>všechny</strong> hry skupiny, ne jednu.</p>
+<h3 id="sql-a-xml">SQL a XML</h3>
+<ul>
+<li><strong>SQL/XML</strong> = rozšíření standardu SQL. Funkce <code>XMLELEMENT</code> vyrobí z řádků tabulky XML, <code>XMLQUERY</code> spustí XQuery nad sloupcem s XML.</li>
+<li>Kromě standardu mají databáze i vlastní zápisy, třeba <code>FOR XML</code> v MS SQL Serveru.</li>
+</ul>
+<h3 id="caste-chyby">Časté chyby</h3>
+<ul>
+<li>Zapomenout <code>{ }</code> kolem výrazu uvnitř elementu.</li>
+<li>V <code>let</code> psát <code>=</code> místo <code>:=</code>.</li>
+<li>Řadit nebo porovnávat text místo čísla. Bez schématu jsou data netypovaná =&gt; <code>xs:decimal(…)</code> nebo <code>number(…)</code>.</li>
+</ul>
+<p class="no-print"><a href="../kviz.html#tema-12">Procvičit téma 12 v kvízu</a></p>
+
+<section class="sources" id="zdroje">
+<h2>Zdroje</h2>
+<p>Čísla v textu odkazují na tento seznam.</p>
+<ol>
+<li id="zdroj-1"><a href="http://www.kosek.cz/vyuka/4iz238/slidy/ql.pdf" rel="noopener">http://www.kosek.cz/vyuka/4iz238/slidy/ql.pdf</a></li>
+</ol>
+</section>
+<nav class="pager"><a class="prev" href="11-css-print.html"><small>← Předchozí</small>11. CSS Print</a><a class="next" href="13-dalsi-xml-technologie.html"><small>Další →</small>13. Další XML technologie</a></nav>
+</main>
+<script>
+addEventListener('beforeprint',function(){document.querySelectorAll('details').forEach(function(d){if(!d.open){d.setAttribute('data-was-closed','');d.open=true}})});
+addEventListener('afterprint',function(){document.querySelectorAll('details[data-was-closed]').forEach(function(d){d.open=false;d.removeAttribute('data-was-closed')})});
+</script>
+</body>
+</html>

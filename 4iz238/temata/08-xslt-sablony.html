@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>8. XSLT: šablony – 4IZ238</title>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body class="f4">
+<header class="topbar">
+<a href="../../index.html">Studijní hub</a> › <a href="../index.html">4IZ238</a> › <span>Téma 8</span>
+<span class="spacer"></span>
+<a class="btn fb" href="https://github.com/Lepirem/Study-Guide/issues/new?template=zpetna-vazba.yml&amp;title=%5B8.+XSLT%3A+%C5%A1ablony+%E2%80%93+4IZ238%5D+&amp;stranka=https%3A%2F%2Flepirem.github.io%2FStudy-Guide%2F4iz238%2Ftemata%2F08-xslt-sablony.html" target="_blank" rel="noopener" title="Nahlásit chybu, navrhnout zlepšení nebo poslat materiál k revizi (otevře GitHub)"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg> Zpětná vazba</a>
+<button class="pdf" type="button" onclick="window.print()" title="Otevře tisk – jako tiskárnu zvolte „Uložit jako PDF“"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg> Uložit jako PDF</button>
+</header>
+<main>
+<h2 id="tema-8"><a class="toc-back" href="../index.html#temata" title="Zpět na seznam témat">8. XSLT: šablony</a></h2>
+<blockquote>
+<p>Princip transformace, šablony a jejich volání, zabudované šablony, režimy, priority a dva přístupy k psaní stylu.</p>
+</blockquote>
+<h3 id="co-je-xslt">Co je XSLT</h3>
+<ul>
+<li><strong>XSLT</strong> = jazyk pro převod XML na <strong>XML, HTML, XHTML nebo text</strong>. Spolu s XSL-FO (<a href="10-xsl-fo.html">téma 10</a>) tvoří <strong>XSL</strong>. <sup class="src"><a href="#zdroj-1" title="http://www.kosek.cz/vyuka/4iz238/slidy/xslt2.pdf">1</a></sup></li>
+<li>Styl je sám dokument XML. Míchají se v něm <strong>instrukce</strong> (jmenný prostor XSLT, prefix <code>xsl:</code>) a <strong>značky výstupu</strong>, které se opíšou.</li>
+<li><strong>Procesor</strong> (třeba Saxon) vezme vstup a styl, prochází strom vstupu a skládá strom výstupu. Teprve nakonec ho zapíše jako text (serializace).</li>
+<li>Prohlížeče se dostaly jen k XSLT 1.0, na novější verze je potřeba samostatný procesor. Verze 2.0 přidala seskupování, vlastní funkce, výstup do více souborů a regulární výrazy.</li>
+</ul>
+<h3 id="zakladni-styl">Základní styl</h3>
+<pre><code class="language-xml">&lt;xsl:stylesheet xmlns:xsl=&quot;http://www.w3.org/1999/XSL/Transform&quot; version=&quot;2.0&quot;&gt;
+  &lt;xsl:output method=&quot;html&quot; encoding=&quot;UTF-8&quot;/&gt;
+
+  &lt;xsl:template match=&quot;/&quot;&gt;
+    &lt;html&gt;
+      &lt;head&gt;&lt;title&gt;Půjčovna&lt;/title&gt;&lt;/head&gt;
+      &lt;body&gt;
+        &lt;h1&gt;Hry&lt;/h1&gt;
+        &lt;ul&gt;&lt;xsl:apply-templates select=&quot;pujcovna/hra&quot;/&gt;&lt;/ul&gt;
+      &lt;/body&gt;
+    &lt;/html&gt;
+  &lt;/xsl:template&gt;
+
+  &lt;xsl:template match=&quot;hra&quot;&gt;
+    &lt;li&gt;&lt;xsl:value-of select=&quot;nazev&quot;/&gt;: &lt;xsl:apply-templates select=&quot;cena&quot;/&gt;&lt;/li&gt;
+  &lt;/xsl:template&gt;
+
+  &lt;xsl:template match=&quot;cena&quot;&gt;
+    &lt;b&gt;&lt;xsl:value-of select=&quot;.&quot;/&gt;&lt;/b&gt;
+  &lt;/xsl:template&gt;
+&lt;/xsl:stylesheet&gt;
+</code></pre>
+<p>Krok za krokem:</p>
+<ol>
+<li>Procesor začne u uzlu dokumentu a najde šablonu <code>match=&quot;/&quot;</code>. Ta vypíše kostru HTML.</li>
+<li><code>xsl:apply-templates select=&quot;pujcovna/hra&quot;</code> vybere čtyři hry a pro <strong>každou</strong> hledá šablonu.</li>
+<li>Vyhoví <code>match=&quot;hra&quot;</code>. Aktuálním uzlem je teď konkrétní hra, takže <code>nazev</code> je její název.</li>
+<li>Pro <code>cena</code> se zavolá poslední šablona a obalí číslo do <code>&lt;b&gt;</code>.</li>
+</ol>
+<h3 id="tri-klicove-instrukce">Tři klíčové instrukce</h3>
+<table>
+<thead>
+<tr>
+<th>Instrukce</th>
+<th>Co dělá</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>xsl:template match=&quot;vzor&quot;</code></td>
+<td>říká, co udělat s uzlem, který odpovídá vzoru</td>
+</tr>
+<tr>
+<td><code>xsl:apply-templates</code></td>
+<td>vybere uzly a <strong>předá je šablonám</strong>; bez <code>select</code> všechny děti (ne atributy)</td>
+</tr>
+<tr>
+<td><code>xsl:value-of select=&quot;…&quot;</code></td>
+<td>vypíše <strong>text</strong>, další šablony nevolá</td>
+</tr>
+</tbody></table>
+<ul>
+<li>Ve verzi 1.0 vypsalo <code>value-of</code> jen první uzel. Od 2.0 vypíše celou posloupnost, oddělenou mezerou (jde změnit atributem <code>separator</code>).</li>
+<li>V <code>match</code> smí být jen <strong>vzor</strong>, tedy zjednodušený XPath: osy <code>child</code>, <code>attribute</code> a <code>//</code>. Ostatní osy jen v predikátu.</li>
+</ul>
+<h3 id="zabudovane-sablony">Zabudované šablony</h3>
+<p>Když pro uzel žádná šablona není, použije se zabudovaná:</p>
+<ul>
+<li><strong>dokument a element</strong> =&gt; nic nevypíše, pokračuje na děti,</li>
+<li><strong>text a atribut</strong> =&gt; vypíše hodnotu,</li>
+<li><strong>komentář a instrukce pro zpracování</strong> =&gt; nic.</li>
+</ul>
+<p>Co z toho plyne:</p>
+<table>
+<thead>
+<tr>
+<th>Styl nad <code>&lt;hra&gt;Ostrovy&lt;/hra&gt;</code></th>
+<th>Výsledek</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>žádná šablona</td>
+<td><code>Ostrovy</code> (jen text)</td>
+</tr>
+<tr>
+<td><code>&lt;xsl:template match=&quot;hra&quot;/&gt;</code></td>
+<td><strong>nic</strong>, prázdná šablona element zahodí</td>
+</tr>
+<tr>
+<td><code>&lt;xsl:template match=&quot;hra&quot;&gt;&lt;p/&gt;&lt;/xsl:template&gt;</code></td>
+<td><code>&lt;p/&gt;</code>, text se ztratí, chybí <code>apply-templates</code></td>
+</tr>
+<tr>
+<td><code>&lt;xsl:template match=&quot;hra&quot;&gt;&lt;p&gt;&lt;xsl:apply-templates/&gt;&lt;/p&gt;&lt;/xsl:template&gt;</code></td>
+<td><code>&lt;p&gt;Ostrovy&lt;/p&gt;</code></td>
+</tr>
+</tbody></table>
+<p>Prázdná šablona je proto běžný způsob, jak něco z výstupu <strong>vynechat</strong>.</p>
+<h3 id="rezimy">Režimy</h3>
+<p>Stejný uzel jde zpracovat víckrát pokaždé jinak, třeba jednou do obsahu a jednou do textu:</p>
+<pre><code class="language-xml">&lt;xsl:stylesheet xmlns:xsl=&quot;http://www.w3.org/1999/XSL/Transform&quot; version=&quot;2.0&quot;&gt;
+  &lt;xsl:template match=&quot;/&quot;&gt;
+    &lt;div&gt;
+      &lt;ol&gt;&lt;xsl:apply-templates select=&quot;//hra&quot; mode=&quot;obsah&quot;/&gt;&lt;/ol&gt;
+      &lt;xsl:apply-templates select=&quot;//hra&quot;/&gt;
+    &lt;/div&gt;
+  &lt;/xsl:template&gt;
+  &lt;xsl:template match=&quot;hra&quot; mode=&quot;obsah&quot;&gt;&lt;li&gt;&lt;xsl:value-of select=&quot;nazev&quot;/&gt;&lt;/li&gt;&lt;/xsl:template&gt;
+  &lt;xsl:template match=&quot;hra&quot;&gt;&lt;h2&gt;&lt;xsl:value-of select=&quot;nazev&quot;/&gt;&lt;/h2&gt;&lt;/xsl:template&gt;
+&lt;/xsl:stylesheet&gt;
+</code></pre>
+<p>Zvláštní hodnoty: <code>#all</code> (všechny režimy), <code>#default</code> (bez režimu), <code>#current</code> (ten, ve kterém právě jsem).</p>
+<h3 id="konflikt-sablon">Konflikt šablon</h3>
+<p>Vyhoví-li uzlu víc šablon, vyhraje ta s vyšší <strong>prioritou</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Vzor</th>
+<th>Výchozí priorita</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>obecný: <code>*</code>, <code>text()</code>, <code>node()</code></td>
+<td>−0,5</td>
+</tr>
+<tr>
+<td>jméno: <code>hra</code>, <code>@id</code></td>
+<td>0</td>
+</tr>
+<tr>
+<td>cokoli přesnějšího: <code>pujcovna/hra</code>, <code>hra[@id]</code></td>
+<td>0,5</td>
+</tr>
+</tbody></table>
+<ul>
+<li>Ručně: <code>priority=&quot;10&quot;</code>. Při shodě se obvykle použije <strong>poslední</strong> šablona ve stylu.</li>
+</ul>
+<h3 id="sablony-nebo-cyklus">Šablony, nebo cyklus</h3>
+<table>
+<thead>
+<tr>
+<th><code>xsl:apply-templates</code></th>
+<th><code>xsl:for-each</code></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>procesor sám hledá šablonu pro každý uzel</td>
+<td>uzly vybírám a zpracuju na místě</td>
+</tr>
+<tr>
+<td>hodí se, když je výstup stavěný podobně jako vstup, a na smíšený obsah</td>
+<td>hodí se na tabulky a výstup s jinou stavbou</td>
+</tr>
+</tbody></table>
+<p>V těle <code>for-each</code> se aktuální uzel mění, <code>position()</code> vrací pořadí a <code>last()</code> počet průchodů. Oba přístupy jde kombinovat.</p>
+<h3 id="caste-chyby">Časté chyby</h3>
+<ul>
+<li>Ve výstupu se objeví <strong>text navíc</strong>. Přidaly ho zabudované šablony =&gt; napiš <code>select</code> nebo prázdnou šablonu.</li>
+<li>V těle šablony cesta od kořene: <code>/pujcovna/hra/nazev</code> vypíše <strong>všechny</strong> názvy, správně je <code>nazev</code>.</li>
+<li><code>&lt;xsl:value-of select=&quot;.&quot;/&gt;</code> u smíšeného obsahu zahodí vnořené značky, potřebuješ <code>apply-templates</code>.</li>
+</ul>
+<p class="no-print"><a href="../kviz.html#tema-8">Procvičit téma 8 v kvízu</a></p>
+
+<section class="sources" id="zdroje">
+<h2>Zdroje</h2>
+<p>Čísla v textu odkazují na tento seznam.</p>
+<ol>
+<li id="zdroj-1"><a href="http://www.kosek.cz/vyuka/4iz238/slidy/xslt2.pdf" rel="noopener">http://www.kosek.cz/vyuka/4iz238/slidy/xslt2.pdf</a></li>
+</ol>
+</section>
+<nav class="pager"><a class="prev" href="07-xpath.html"><small>← Předchozí</small>7. XPath</a><a class="next" href="09-xslt-podminky-razeni-vystup-a-funkce.html"><small>Další →</small>9. XSLT: podmínky, řazení, výstup a funkce</a></nav>
+</main>
+<script>
+addEventListener('beforeprint',function(){document.querySelectorAll('details').forEach(function(d){if(!d.open){d.setAttribute('data-was-closed','');d.open=true}})});
+addEventListener('afterprint',function(){document.querySelectorAll('details[data-was-closed]').forEach(function(d){d.open=false;d.removeAttribute('data-was-closed')})});
+</script>
+</body>
+</html>

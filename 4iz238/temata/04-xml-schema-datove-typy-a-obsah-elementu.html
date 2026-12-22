@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4. XML Schema: datové typy a obsah elementů – 4IZ238</title>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body class="f4">
+<header class="topbar">
+<a href="../../index.html">Studijní hub</a> › <a href="../index.html">4IZ238</a> › <span>Téma 4</span>
+<span class="spacer"></span>
+<a class="btn fb" href="https://github.com/Lepirem/Study-Guide/issues/new?template=zpetna-vazba.yml&amp;title=%5B4.+XML+Schema%3A+datov%C3%A9+typy+a+obsah+element%C5%AF+%E2%80%93+4IZ238%5D+&amp;stranka=https%3A%2F%2Flepirem.github.io%2FStudy-Guide%2F4iz238%2Ftemata%2F04-xml-schema-datove-typy-a-obsah-elementu.html" target="_blank" rel="noopener" title="Nahlásit chybu, navrhnout zlepšení nebo poslat materiál k revizi (otevře GitHub)"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg> Zpětná vazba</a>
+<button class="pdf" type="button" onclick="window.print()" title="Otevře tisk – jako tiskárnu zvolte „Uložit jako PDF“"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg> Uložit jako PDF</button>
+</header>
+<main>
+<h2 id="tema-4"><a class="toc-back" href="../index.html#temata" title="Zpět na seznam témat">4. XML Schema: datové typy a obsah elementů</a></h2>
+<blockquote>
+<p>Jednoduché a komplexní typy, odvozování, omezení, sequence / choice / all, smíšený obsah a atributy.</p>
+</blockquote>
+<h3 id="jednoduchy-a-komplexni-typ">Jednoduchý a komplexní typ</h3>
+<ul>
+<li><strong>Jednoduchý typ</strong> (<code>simpleType</code>) = jen jedna hodnota: text, číslo, datum. Mají ho <strong>všechny atributy</strong> a elementy, které obsahují jen text.</li>
+<li><strong>Komplexní typ</strong> (<code>complexType</code>) = element má <strong>podelementy nebo atributy</strong>. <sup class="src"><a href="#zdroj-1" title="http://www.kosek.cz/vyuka/4iz238/slidy/xsd.pdf">1</a></sup></li>
+<li>Časté vestavěné typy: <code>xs:string</code>, <code>xs:integer</code>, <code>xs:decimal</code>, <code>xs:boolean</code>, <code>xs:date</code> (RRRR-MM-DD), <code>xs:dateTime</code>, <code>xs:anyURI</code>, <code>xs:base64Binary</code>.</li>
+</ul>
+<h3 id="vlastni-jednoduchy-typ">Vlastní jednoduchý typ</h3>
+<p>Vznikne třemi způsoby: <strong>restrikcí</strong> (zúžení), <strong>seznamem</strong> (<code>xs:list</code>) nebo <strong>sjednocením</strong> (<code>xs:union</code>).</p>
+<pre><code class="language-xml">&lt;xs:schema xmlns:xs=&quot;http://www.w3.org/2001/XMLSchema&quot;&gt;
+
+  &lt;xs:simpleType name=&quot;castkaTyp&quot;&gt;
+    &lt;xs:restriction base=&quot;xs:decimal&quot;&gt;
+      &lt;xs:minInclusive value=&quot;0&quot;/&gt;
+      &lt;xs:fractionDigits value=&quot;2&quot;/&gt;
+    &lt;/xs:restriction&gt;
+  &lt;/xs:simpleType&gt;
+
+  &lt;xs:simpleType name=&quot;menaTyp&quot;&gt;
+    &lt;xs:restriction base=&quot;xs:string&quot;&gt;
+      &lt;xs:enumeration value=&quot;CZK&quot;/&gt;
+      &lt;xs:enumeration value=&quot;EUR&quot;/&gt;
+    &lt;/xs:restriction&gt;
+  &lt;/xs:simpleType&gt;
+
+  &lt;!-- číslo + atribut: rozšíření jednoduchého obsahu --&gt;
+  &lt;xs:element name=&quot;cena&quot;&gt;
+    &lt;xs:complexType&gt;
+      &lt;xs:simpleContent&gt;
+        &lt;xs:extension base=&quot;castkaTyp&quot;&gt;
+          &lt;xs:attribute name=&quot;mena&quot; type=&quot;menaTyp&quot; use=&quot;required&quot;/&gt;
+        &lt;/xs:extension&gt;
+      &lt;/xs:simpleContent&gt;
+    &lt;/xs:complexType&gt;
+  &lt;/xs:element&gt;
+&lt;/xs:schema&gt;
+</code></pre>
+<p>Omezení (facety):</p>
+<ul>
+<li><strong>text:</strong> <code>length</code>, <code>minLength</code>, <code>maxLength</code>, <code>pattern</code>, <code>enumeration</code>, <code>whiteSpace</code></li>
+<li><strong>čísla:</strong> <code>minInclusive</code>, <code>maxInclusive</code>, <code>minExclusive</code>, <code>maxExclusive</code>, <code>totalDigits</code>, <code>fractionDigits</code></li>
+</ul>
+<p><strong>Zapamatuj si vzor z ukázky:</strong> element s textem <strong>a</strong> atributem je komplexní typ =&gt; <code>complexType</code> / <code>simpleContent</code> / <code>extension</code>.</p>
+<h3 id="lexikalni-a-hodnotovy-prostor">Lexikální a hodnotový prostor</h3>
+<ul>
+<li><strong>Lexikální prostor</strong> = znaky, jak jsou zapsané. <strong>Hodnotový prostor</strong> = co znamenají.</li>
+<li><code>3.5</code> a <code>3.500</code> jsou jako <code>xs:decimal</code> <strong>stejná hodnota</strong>, jako <code>xs:string</code> dvě různé.</li>
+<li>Většina omezení pracuje s hodnotou, <strong><code>pattern</code> se zapsaným textem</strong>. Vzor pro PSČ: <code>[0-9]{3} [0-9]{2}</code>. Musí odpovídat celá hodnota.</li>
+<li>Před kontrolou se bílé znaky sloučí a okraje oříznou. Neplatí to pro <code>xs:string</code> a <code>xs:normalizedString</code>.</li>
+</ul>
+<h3 id="obsah-komplexniho-typu">Obsah komplexního typu</h3>
+<table>
+<thead>
+<tr>
+<th>Zápis</th>
+<th>Význam</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>xs:sequence</code></td>
+<td>všechny elementy <strong>v daném pořadí</strong></td>
+</tr>
+<tr>
+<td><code>xs:choice</code></td>
+<td><strong>jeden</strong> z uvedených</td>
+</tr>
+<tr>
+<td><code>xs:all</code></td>
+<td>všechny v <strong>libovolném pořadí</strong>, každý nejvýš jednou</td>
+</tr>
+</tbody></table>
+<ul>
+<li>Počet: <code>minOccurs</code> a <code>maxOccurs</code>, <strong>výchozí hodnota obou je 1</strong>. Neomezeně = <code>maxOccurs=&quot;unbounded&quot;</code>. Nepovinný = <code>minOccurs=&quot;0&quot;</code>.</li>
+<li>Skládají se do sebe. <code>xs:choice</code> s <code>maxOccurs=&quot;unbounded&quot;</code> = libovolná směs uvedených elementů.</li>
+</ul>
+<pre><code class="language-xml">&lt;xs:schema xmlns:xs=&quot;http://www.w3.org/2001/XMLSchema&quot;&gt;
+  &lt;xs:element name=&quot;hra&quot;&gt;
+    &lt;xs:complexType&gt;
+      &lt;xs:sequence&gt;
+        &lt;xs:element name=&quot;nazev&quot; type=&quot;xs:string&quot;/&gt;
+        &lt;xs:element name=&quot;autor&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; maxOccurs=&quot;unbounded&quot;/&gt;
+        &lt;xs:choice&gt;
+          &lt;xs:element name=&quot;cena&quot; type=&quot;xs:decimal&quot;/&gt;
+          &lt;xs:element name=&quot;zdarma&quot; type=&quot;xs:boolean&quot;/&gt;
+        &lt;/xs:choice&gt;
+      &lt;/xs:sequence&gt;
+      &lt;xs:attribute name=&quot;id&quot; type=&quot;xs:ID&quot; use=&quot;required&quot;/&gt;
+    &lt;/xs:complexType&gt;
+  &lt;/xs:element&gt;
+&lt;/xs:schema&gt;
+</code></pre>
+<h3 id="dalsi-druhy-obsahu">Další druhy obsahu</h3>
+<ul>
+<li><strong>Prázdný element</strong> = <code>complexType</code> jen s atributy, bez <code>sequence</code>.</li>
+<li><strong>Smíšený obsah</strong> = <code>&lt;xs:complexType mixed=&quot;true&quot;&gt;</code>. Text smí být mezi podelementy, ty ale pořád musí odpovídat definici.</li>
+</ul>
+<h3 id="atributy">Atributy</h3>
+<ul>
+<li>Zapisují se <strong>až za</strong> <code>sequence</code> / <code>choice</code> / <code>all</code>.</li>
+<li><code>use=&quot;required&quot;</code> = povinný, <code>optional</code> = nepovinný (<strong>výchozí</strong>), <code>prohibited</code> = zakázaný.</li>
+<li><code>default=&quot;…&quot;</code> = hodnota, která se doplní, když atribut chybí.</li>
+</ul>
+<h3 id="caste-chyby">Časté chyby</h3>
+<ul>
+<li>Zapomenout, že bez <code>minOccurs=&quot;0&quot;</code> je element povinný.</li>
+<li>Dát atribut před <code>xs:sequence</code>.</li>
+<li>Číst <code>xs:choice</code> jako „libovolné z uvedených“. Bez opakování je to právě jeden.</li>
+</ul>
+<p class="no-print"><a href="../kviz.html#tema-4">Procvičit téma 4 v kvízu</a></p>
+
+<section class="sources" id="zdroje">
+<h2>Zdroje</h2>
+<p>Čísla v textu odkazují na tento seznam.</p>
+<ol>
+<li id="zdroj-1"><a href="http://www.kosek.cz/vyuka/4iz238/slidy/xsd.pdf" rel="noopener">http://www.kosek.cz/vyuka/4iz238/slidy/xsd.pdf</a></li>
+</ol>
+</section>
+<nav class="pager"><a class="prev" href="03-schemata-a-schemove-jazyky.html"><small>← Předchozí</small>3. Schémata a schémové jazyky</a><a class="next" href="05-xml-schema-stavba-schematu-klice-a-navrh-dokumentu.html"><small>Další →</small>5. XML Schema: stavba schématu, klíče a návrh dokumentu</a></nav>
+</main>
+<script>
+addEventListener('beforeprint',function(){document.querySelectorAll('details').forEach(function(d){if(!d.open){d.setAttribute('data-was-closed','');d.open=true}})});
+addEventListener('afterprint',function(){document.querySelectorAll('details[data-was-closed]').forEach(function(d){d.open=false;d.removeAttribute('data-was-closed')})});
+</script>
+</body>
+</html>

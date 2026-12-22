@@ -27,15 +27,22 @@ assets/style.css      shared styles (cards, Vysvětlivky boxes, print CSS)
   src/pruvodce.md     SOURCE of the main (short) guide – edit this
   src/pruvodce-podrobny.md  frozen original long guide – fix real errors only, don't extend
   src/priklady.md     SOURCE of the examples page
+  src/kviz.js         SOURCE of the quiz (t = exam question number; plain text, `…` = code); facts must match pruvodce.md
 3mi204/               subject 3MI204 – Makroekonomie 1, also usable for the simpler 5EN107 Základy makroekonomie (written test; topics instead of questions, ordered by the 5EN107 syllabus)
   src/pruvodce.md     SOURCE of the guide: topics `## N. Title` + `## Příloha A` (cheat sheet)
   src/priklady.md     SOURCE of the solved problems (own numbers, never copied from school tests)
   src/kviz.js         SOURCE of the quiz (multiple choice, calculations, drawing tasks; format described at the top)
   temata/, *.html     generated
+4iz238/               subject 4IZ238 – XML (handwritten test; 13 topics following the lectures)
+  src/pruvodce.md     SOURCE of the guide; src/priklady.md = handwriting tasks with collapsible solutions; src/kviz.js = quiz
+                      Code fences with a second word (```xml name.xsl) are complete runnable examples: extract and run them after every change
 assets/kviz.js        quiz engine (progress in localStorage), subject-independent
+assets/hub.js         hub page: sorts cards by code, search, faculty filter, codes-only view (remembered in localStorage)
 assets/favicon.svg    favicon of all pages
 tools/build.js        generator (Node + marked v12)
-tools/makro.js        3MI204 generator, called from build.js with the shared helpers
+tools/predmet.js      shared generator for subjects with topics + quiz, called from build.js with the shared helpers
+tools/kviz-stranka.js shared generator of kviz.html, called from predmet.js and build.js (4SA313)
+tools/makro.js, xml.js  settings of 3MI204 and 4IZ238 (names, cards, literature)
 tools/grafy-makro.js  graphs as inline SVG; `{{graf:name}}` on its own line in Markdown. Equilibria are computed as intersections
 tools/zkratky.js      fills the Zkratky lines and the list in Příloha B from tools/zkratky.tsv
 tools/score.js        measures a guide (PDF pages via Edge/Chrome headless, bullets, glossary…): npm run score [-- file.md] [--no-pdf]
@@ -59,11 +66,14 @@ Markdown conventions that the build relies on:
   </details>
   ```
 - Abbreviations: the last line of each Vysvětlivky block is `**Zkratky:** **AES** Advanced Encryption Standard (…) · …`, and Příloha B ends with the full list in `<div class="abbr-list">`. Both are generated: add a new abbreviation to `tools/zkratky.tsv`, then run `npm run zkratky` (rewrites both, safe to rerun) and `npm run build`. The score counts them as explained; they do not count toward the page limit (the Zkratky line is in a collapsible block).
-- The text "otázka 16" (and its declined forms) becomes a link automatically; in 3MI204 "téma 5" does.
+- The text "otázka 16" (and its declined forms) becomes a link automatically; in 3MI204 and 4IZ238 "téma 5" does.
 - Source marks: `[[P5]]` = lecture 5, `[[C1]]` = seminar 1, `[[P]]` / `[[C]]` = unnumbered (prefer a number), `[[P5: slide 12]]` = with a note, `[[https://…]]` = a URL, `[[any text]]` = free text. Identical marks share one number. On question pages the list is at the end of the page; in the full guide it is at the very end of the file.
-- Every page has a "💬 Zpětná vazba" button that opens a pre-filled GitHub issue (form: `.github/ISSUE_TEMPLATE/zpetna-vazba.yml`, field `stranka` gets the page URL). The root `index.html` is hand-written; the build only fills the `<!--updated:…-->` markers in it.
+- Every page has a "Zpětná vazba" button that opens a pre-filled GitHub issue (form: `.github/ISSUE_TEMPLATE/zpetna-vazba.yml`, field `stranka` gets the page URL). The root `index.html` is hand-written; the build only fills the `<!--updated:…-->` markers in it.
+
+## Icons
+No emojis. The build inlines Lucide icons (`lucide-static`, licence in `assets/LICENSE-lucide.txt`): `icon('name')` in `build.js`, `{{ikona:name}}` in subject cards, `<!--icon:name--><!--/icon-->` in the hand-written `index.html`.
 
 ## Adding a subject
-Colours: the first digit of the course code is the faculty (1 FFÚ, 2 FMV, 3 FPH, 4 FIS, 5 NF, 6 FM). Subject pages get the class `f<digit>` automatically; on the hub card add it by hand (`class="card f4"`) and extend the legend line. Colours are defined in `assets/style.css`. Graph colours stay the same in every subject.
+Colours: the first digit of the course code is the faculty (1 FFÚ, 2 FMV, 3 FPH, 4 FIS, 5 NF, 6 FM). Subject pages get the class `f<digit>` automatically; on the hub card add it by hand (`class="card f4"`) (card text goes in `<span class="desc">`) and extend the legend line; sorting and the faculty filter pick the card up automatically. Colours are defined in `assets/style.css`. Graph colours stay the same in every subject.
 
-Create a folder named after the course code (e.g. `4it101/`) with the same structure. Extend `tools/build.js` or add a similar generator, and add a card to the root `index.html`. Use relative links only.
+Create a folder named after the course code (e.g. `4it101/`) with the same structure. For topics + quiz add a settings file like `tools/xml.js` and call `buildPredmet` in `tools/build.js` (plus the `<!--updated:…-->` marker), and add a card to the root `index.html`. Use relative links only.

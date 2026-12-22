@@ -151,3 +151,32 @@ figure.graf figcaption{font-size:.92rem;color:#333;margin-top:.45rem}
 a.card[class*=" f"]{border-top:5px solid var(--fac)}
 .fac-legend{font-size:.9rem;color:var(--muted)}
 .fac-legend span{display:inline-block;margin-left:.6rem;padding-left:.5rem;border-left:.8rem solid var(--fac)}
+
+/* kvíz: víc správných odpovědí, kód v otázce */
+.k-hint{font-size:.92rem;color:var(--muted);margin:0}
+label.k-opt{display:flex;gap:.6rem;align-items:baseline}
+label.k-opt.good::after,label.k-opt.bad::after{margin-left:auto}
+label.k-opt.missed::after{content:" ✓ chybělo"}
+form.k-opts>button{justify-self:start;margin-top:.3rem}
+.k-card pre{background:#fff;border:1px solid var(--line)}
+@media print{pre{white-space:pre-wrap}}
+
+/* ikony (build je vkládá z lucide-static) */
+.icon{width:1.1em;height:1.1em;vertical-align:-.17em;flex:none}
+.card strong .icon{margin-right:.15rem}
+
+/* úvodní stránka: hledání, filtr fakult, zobrazení jen s kódy (assets/hub.js) */
+.hub-tools{display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center;margin:1.5rem 0 0}
+.hub-tools[hidden],#predmety>[hidden]{display:none}
+.hub-tools input[type=search]{font:inherit;flex:1 1 200px;min-width:0;padding:.35rem .6rem;border:1px solid var(--line);border-radius:5px;background:#fff;color:inherit}
+#h-fakulty{display:flex;flex-wrap:wrap;gap:.4rem}
+.h-fac{font:inherit;font-size:.92rem;cursor:pointer;padding:.3rem .8rem;border:1px solid var(--accent);border-radius:5px;background:transparent;color:var(--accent)}
+.h-fac:hover{background:var(--accent-soft)}
+.h-fac[aria-pressed=true]{background:var(--accent);color:#fff}
+.h-view{font-size:.92rem;cursor:pointer}
+#predmety{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+#predmety.kody{display:flex;flex-wrap:wrap;gap:1px}
+#predmety.kody a.card{padding:0;border:0;border-radius:3px;background:var(--accent)}
+#predmety.kody a.card:hover{background:var(--accent-dark)}
+#predmety.kody a.card>:not(.code){display:none}
+#predmety.kody .code{display:block;margin:0;padding:.2rem .5rem;font-size:.85rem;background:none}

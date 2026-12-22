@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>6. Stylové jazyky a CSS – 4IZ238</title>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body class="f4">
+<header class="topbar">
+<a href="../../index.html">Studijní hub</a> › <a href="../index.html">4IZ238</a> › <span>Téma 6</span>
+<span class="spacer"></span>
+<a class="btn fb" href="https://github.com/Lepirem/Study-Guide/issues/new?template=zpetna-vazba.yml&amp;title=%5B6.+Stylov%C3%A9+jazyky+a+CSS+%E2%80%93+4IZ238%5D+&amp;stranka=https%3A%2F%2Flepirem.github.io%2FStudy-Guide%2F4iz238%2Ftemata%2F06-stylove-jazyky-a-css.html" target="_blank" rel="noopener" title="Nahlásit chybu, navrhnout zlepšení nebo poslat materiál k revizi (otevře GitHub)"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg> Zpětná vazba</a>
+<button class="pdf" type="button" onclick="window.print()" title="Otevře tisk – jako tiskárnu zvolte „Uložit jako PDF“"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg> Uložit jako PDF</button>
+</header>
+<main>
+<h2 id="tema-6"><a class="toc-back" href="../index.html#temata" title="Zpět na seznam témat">6. Stylové jazyky a CSS</a></h2>
+<blockquote>
+<p>Proč oddělovat obsah od vzhledu, jak se styl připojí k dokumentu a co umí a neumí CSS.</p>
+</blockquote>
+<h3 id="oddeleni-obsahu-od-vzhledu">Oddělení obsahu od vzhledu</h3>
+<ul>
+<li><strong>Dokument XML = obsah, styl = vzhled</strong> celé třídy dokumentů. <sup class="src"><a href="#zdroj-1" title="http://www.kosek.cz/vyuka/4iz238/slidy/styly-css/frames.html">1</a></sup></li>
+<li>Výhody:<ul>
+<li>jednotný vzhled mnoha dokumentů,</li>
+<li>změna vzhledu na jednom místě,</li>
+<li>z jedné předlohy víc podob: web, tisk, mobil.</li>
+</ul>
+</li>
+</ul>
+<h3 id="dva-hlavni-jazyky">Dva hlavní jazyky</h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>CSS</th>
+<th>XSL</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Co to je</td>
+<td>pravidla „selektor + vlastnosti“</td>
+<td><strong>XSLT</strong> (transformace) + <strong>XSL-FO</strong> (popis stránky)</td>
+</tr>
+<tr>
+<td>Zápis</td>
+<td>vlastní</td>
+<td>XML</td>
+</tr>
+<tr>
+<td>Umí dokument přeskládat</td>
+<td><strong>ne</strong></td>
+<td><strong>ano</strong></td>
+</tr>
+<tr>
+<td>Typické použití</td>
+<td>vzhled HTML na webu</td>
+<td>převod XML na HTML, XML, text nebo PDF</td>
+</tr>
+</tbody></table>
+<h3 id="pripojeni-stylu">Připojení stylu</h3>
+<p>Instrukcí pro zpracování, která patří <strong>před kořenový element</strong>:</p>
+<pre><code class="language-xml">&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
+&lt;?xml-stylesheet href=&quot;obrazovka.css&quot; type=&quot;text/css&quot; media=&quot;screen&quot;?&gt;
+&lt;?xml-stylesheet href=&quot;tisk.css&quot; type=&quot;text/css&quot; media=&quot;print&quot;?&gt;
+&lt;pujcovna/&gt;
+</code></pre>
+<ul>
+<li><code>media</code> = pro jaké zařízení styl platí. <code>alternate=&quot;yes&quot;</code> a <code>title</code> = alternativní styly, mezi kterými si čtenář vybere.</li>
+<li>Pro XSLT se uvádí <code>type=&quot;text/xsl&quot;</code>.</li>
+</ul>
+<h3 id="css-nad-xml">CSS nad XML</h3>
+<p>CSS nezná tvoje elementy, takže u každého musíš určit, jak se zobrazí:</p>
+<pre><code class="language-css">hra    { display: block; margin: 1em; }
+nazev  { display: block; font-weight: bold; }
+cena   { display: inline; }
+cena::after { content: &quot; Kč&quot;; }
+hra[id=&quot;h1&quot;] &gt; nazev { color: green; }
+</code></pre>
+<ul>
+<li><code>display: block</code> = samostatný odstavec, <code>display: inline</code> = součást řádku.</li>
+</ul>
+<h3 id="selektory">Selektory</h3>
+<table>
+<thead>
+<tr>
+<th>Selektor</th>
+<th>Vybere</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>*</code></td>
+<td>všechny elementy</td>
+</tr>
+<tr>
+<td><code>hra nazev</code></td>
+<td><code>nazev</code> kdekoli uvnitř <code>hra</code> (potomek)</td>
+</tr>
+<tr>
+<td><code>hra &gt; nazev</code></td>
+<td><code>nazev</code> přímo v <code>hra</code> (dítě)</td>
+</tr>
+<tr>
+<td><code>nadpis + p</code></td>
+<td><code>p</code> hned za <code>nadpis</code></td>
+</tr>
+<tr>
+<td><code>p:first-child</code></td>
+<td><code>p</code>, které je prvním dítětem</td>
+</tr>
+<tr>
+<td><code>cena[mena]</code></td>
+<td><code>cena</code> s atributem <code>mena</code></td>
+</tr>
+<tr>
+<td><code>cena[mena=&quot;EUR&quot;]</code></td>
+<td><code>cena</code> s danou hodnotou atributu</td>
+</tr>
+<tr>
+<td><code>*[os~=&quot;Linux&quot;]</code></td>
+<td>atribut <code>os</code> obsahuje slovo Linux</td>
+</tr>
+<tr>
+<td><code>hra#h1</code></td>
+<td><code>hra</code> s ID <code>h1</code></td>
+</tr>
+</tbody></table>
+<h3 id="co-css-nezvladne">Co CSS nezvládne</h3>
+<ul>
+<li>Změnit pořadí údajů, seřadit je, spočítat součet nebo vytvořit obsah.</li>
+<li>Proto se v praxi XML nejdřív převede pomocí <strong>XSLT do HTML</strong> a CSS se použije až na HTML.</li>
+</ul>
+<h3 id="caste-chyby">Časté chyby</h3>
+<ul>
+<li>Zaměnit mezeru (libovolný potomek) a <code>&gt;</code> (přímé dítě).</li>
+<li>Čekat, že prohlížeč ví, že <code>nazev</code> je nadpis. Bez <code>display</code> je všechno inline.</li>
+</ul>
+<p class="no-print"><a href="../kviz.html#tema-6">Procvičit téma 6 v kvízu</a></p>
+
+<section class="sources" id="zdroje">
+<h2>Zdroje</h2>
+<p>Čísla v textu odkazují na tento seznam.</p>
+<ol>
+<li id="zdroj-1"><a href="http://www.kosek.cz/vyuka/4iz238/slidy/styly-css/frames.html" rel="noopener">http://www.kosek.cz/vyuka/4iz238/slidy/styly-css/frames.html</a></li>
+</ol>
+</section>
+<nav class="pager"><a class="prev" href="05-xml-schema-stavba-schematu-klice-a-navrh-dokumentu.html"><small>← Předchozí</small>5. XML Schema: stavba schématu, klíče a návrh dokumentu</a><a class="next" href="07-xpath.html"><small>Další →</small>7. XPath</a></nav>
+</main>
+<script>
+addEventListener('beforeprint',function(){document.querySelectorAll('details').forEach(function(d){if(!d.open){d.setAttribute('data-was-closed','');d.open=true}})});
+addEventListener('afterprint',function(){document.querySelectorAll('details[data-was-closed]').forEach(function(d){d.open=false;d.removeAttribute('data-was-closed')})});
+</script>
+</body>
+</html>

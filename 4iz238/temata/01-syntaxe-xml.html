@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1. Syntaxe XML – 4IZ238</title>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body class="f4">
+<header class="topbar">
+<a href="../../index.html">Studijní hub</a> › <a href="../index.html">4IZ238</a> › <span>Téma 1</span>
+<span class="spacer"></span>
+<a class="btn fb" href="https://github.com/Lepirem/Study-Guide/issues/new?template=zpetna-vazba.yml&amp;title=%5B1.+Syntaxe+XML+%E2%80%93+4IZ238%5D+&amp;stranka=https%3A%2F%2Flepirem.github.io%2FStudy-Guide%2F4iz238%2Ftemata%2F01-syntaxe-xml.html" target="_blank" rel="noopener" title="Nahlásit chybu, navrhnout zlepšení nebo poslat materiál k revizi (otevře GitHub)"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg> Zpětná vazba</a>
+<button class="pdf" type="button" onclick="window.print()" title="Otevře tisk – jako tiskárnu zvolte „Uložit jako PDF“"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg> Uložit jako PDF</button>
+</header>
+<main>
+<h2 id="tema-1"><a class="toc-back" href="../index.html#temata" title="Zpět na seznam témat">1. Syntaxe XML</a></h2>
+<blockquote>
+<p>Z čeho se skládá dokument XML, kdy je správně strukturovaný a jak se zapisují znaky.</p>
+</blockquote>
+<h3 id="co-je-xml">Co je XML</h3>
+<ul>
+<li><strong>XML</strong> = textový formát pro strukturovaná data a dokumenty. Pevně daná je jen syntaxe, <strong>názvy značek si určuje autor</strong>. <sup class="src"><a href="#zdroj-1" title="http://www.kosek.cz/vyuka/4iz238/slidy/xml.pdf">1</a></sup></li>
+<li>XML popisuje <strong>význam</strong> údajů, ne jejich vzhled. Vzhled dodá až styl (<a href="06-stylove-jazyky-a-css.html">téma 6</a>).</li>
+<li>Dokument si představ jako <strong>strom</strong>: nahoře uzel dokumentu, pod ním jeden kořenový element, v něm další elementy, atributy a text.</li>
+</ul>
+<h3 id="stavebni-kameny">Stavební kameny</h3>
+<table>
+<thead>
+<tr>
+<th>Co</th>
+<th>Zápis</th>
+<th>K čemu</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Element</td>
+<td><code>&lt;cena&gt;890&lt;/cena&gt;</code></td>
+<td>základní jednotka: počáteční tag, obsah, ukončovací tag</td>
+</tr>
+<tr>
+<td>Prázdný element</td>
+<td><code>&lt;foto/&gt;</code></td>
+<td>totéž co <code>&lt;foto&gt;&lt;/foto&gt;</code></td>
+</tr>
+<tr>
+<td>Atribut</td>
+<td><code>mena=&quot;CZK&quot;</code></td>
+<td>doplňující údaj v počátečním tagu</td>
+</tr>
+<tr>
+<td>Komentář</td>
+<td><code>&lt;!-- text --&gt;</code></td>
+<td>poznámka; uvnitř nesmí být <code>--</code></td>
+</tr>
+<tr>
+<td>Instrukce pro zpracování</td>
+<td><code>&lt;?cíl data?&gt;</code></td>
+<td>pokyn pro aplikaci, třeba připojení stylu</td>
+</tr>
+<tr>
+<td>Sekce CDATA</td>
+<td><code>&lt;![CDATA[ … ]]&gt;</code></td>
+<td>text, ve kterém <code>&lt;</code> a <code>&amp;</code> nemají zvláštní význam</td>
+</tr>
+<tr>
+<td>Deklarace XML</td>
+<td><code>&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;</code></td>
+<td>verze a kódování; jen na úplném začátku</td>
+</tr>
+</tbody></table>
+<ul>
+<li><strong>Smíšený obsah</strong> = text promíchaný s elementy: <code>&lt;p&gt;Hra &lt;b&gt;Ostrovy&lt;/b&gt; je půjčená.&lt;/p&gt;</code></li>
+<li><strong>Bílé znaky</strong> (mezery, konce řádků) mezi elementy jsou taky textové uzly. Parser je předá aplikaci.</li>
+</ul>
+<h3 id="well-formed-pravidla">Well-formed: pravidla</h3>
+<p>Dokument je <strong>well-formed</strong> (správně strukturovaný), když:</p>
+<ul>
+<li>má <strong>právě jeden kořenový element</strong>,</li>
+<li>každý počáteční tag má ukončovací (nebo je element prázdný),</li>
+<li>elementy se <strong>nekříží</strong>: <code>&lt;b&gt;&lt;i&gt;x&lt;/b&gt;&lt;/i&gt;</code> je chyba,</li>
+<li>hodnoty atributů jsou v uvozovkách nebo apostrofech,</li>
+<li>atribut se u jednoho elementu neopakuje,</li>
+<li>velikost písmen v názvech souhlasí: <code>&lt;Hra&gt;</code> a <code>&lt;hra&gt;</code> jsou dva různé elementy,</li>
+<li>název začíná písmenem, podtržítkem nebo dvojtečkou, <strong>ne číslicí ani pomlčkou</strong>.</li>
+</ul>
+<p>Když dokument pravidla poruší, parser skončí s chybou. Nic „neopraví“ jako prohlížeč u HTML.</p>
+<p><strong>Well-formed není validní.</strong> Well-formed = správná syntaxe. <strong>Validní</strong> = navíc odpovídá schématu (<a href="03-schemata-a-schemove-jazyky.html">téma 3</a>).</p>
+<h3 id="vyhrazene-znaky">Vyhrazené znaky</h3>
+<p>Znaky se zvláštním významem se zapisují entitami:</p>
+<table>
+<thead>
+<tr>
+<th>Znak</th>
+<th><code>&lt;</code></th>
+<th><code>&gt;</code></th>
+<th><code>&amp;</code></th>
+<th><code>&#39;</code></th>
+<th><code>&quot;</code></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Entita</td>
+<td><code>&amp;lt;</code></td>
+<td><code>&amp;gt;</code></td>
+<td><code>&amp;amp;</code></td>
+<td><code>&amp;apos;</code></td>
+<td><code>&amp;quot;</code></td>
+</tr>
+</tbody></table>
+<ul>
+<li>Libovolný znak jde zapsat jeho číslem v Unicode: <code>&amp;#65;</code> (desítkově) = <code>&amp;#x41;</code> (šestnáctkově) = A.</li>
+<li>CDATA se hodí na delší ukázky kódu. Nesmí obsahovat <code>]]&gt;</code>. Pro aplikaci je výsledek stejný jako zápis entitami:</li>
+</ul>
+<pre><code class="language-xml">&lt;ukazky&gt;
+  &lt;kod&gt;&lt;![CDATA[if (a &lt; b &amp;&amp; b &lt; c)]]&gt;&lt;/kod&gt;
+  &lt;kod&gt;if (a &amp;lt; b &amp;amp;&amp;amp; b &amp;lt; c)&lt;/kod&gt;
+&lt;/ukazky&gt;
+</code></pre>
+<h3 id="kodovani">Kódování</h3>
+<ul>
+<li>XML používá znakovou sadu <strong>Unicode</strong> (ISO 10646). Kódování říká, jak se znaky uloží do bajtů.</li>
+<li><strong>UTF-8</strong> = 1 až 4 bajty na znak, kompatibilní s ASCII. <strong>UTF-16</strong> = jedno 16bitové slovo, pro méně běžné znaky dvě (surrogates).</li>
+<li>Každá aplikace musí umět <strong>UTF-8 a UTF-16</strong>. Jiné kódování se musí uvést v deklaraci XML.</li>
+<li><code>standalone=&quot;yes&quot;</code> = ke zpracování není potřeba externí DTD. Výchozí je <code>no</code>.</li>
+</ul>
+<h3 id="verze-a-binarni-data">Verze a binární data</h3>
+<ul>
+<li>V praxi se používá XML <strong>1.0</strong>. Verze 1.1 se neujala.</li>
+<li>Binární data XML neumí. Možnosti: překódovat do textu (<strong>Base64</strong>, výsledek je větší), uložit vedle a dát do XML jen <strong>odkaz</strong>, nebo zabalit vše do jednoho <strong>archivu</strong> (tak fungují soubory Office).</li>
+</ul>
+<h3 id="uri-url-urn">URI, URL, URN</h3>
+<ul>
+<li><strong>URI</strong> = identifikátor zdroje. Dělí se na dva druhy:</li>
+<li><strong>URL</strong> říká, <strong>kde</strong> zdroj je a jak se k němu dostat (<code>https://example.org/a.xml</code>).</li>
+<li><strong>URN</strong> zdroj <strong>pojmenuje</strong> nezávisle na umístění (<code>urn:isbn:…</code>).</li>
+</ul>
+<h3 id="caste-chyby">Časté chyby</h3>
+<ul>
+<li>Mezera nebo prázdný řádek před <code>&lt;?xml …?&gt;</code> =&gt; dokument není well-formed.</li>
+<li>Zapomenuté <code>&amp;amp;</code> v textu nebo v adrese (<code>?a=1&amp;b=2</code>).</li>
+<li>Pokus vložit komentář do komentáře.</li>
+</ul>
+<p class="no-print"><a href="../kviz.html#tema-1">Procvičit téma 1 v kvízu</a></p>
+
+<section class="sources" id="zdroje">
+<h2>Zdroje</h2>
+<p>Čísla v textu odkazují na tento seznam.</p>
+<ol>
+<li id="zdroj-1"><a href="http://www.kosek.cz/vyuka/4iz238/slidy/xml.pdf" rel="noopener">http://www.kosek.cz/vyuka/4iz238/slidy/xml.pdf</a></li>
+</ol>
+</section>
+<nav class="pager"><a class="next" href="02-jmenne-prostory.html"><small>Další →</small>2. Jmenné prostory</a></nav>
+</main>
+<script>
+addEventListener('beforeprint',function(){document.querySelectorAll('details').forEach(function(d){if(!d.open){d.setAttribute('data-was-closed','');d.open=true}})});
+addEventListener('afterprint',function(){document.querySelectorAll('details[data-was-closed]').forEach(function(d){d.open=false;d.removeAttribute('data-was-closed')})});
+</script>
+</body>
+</html>

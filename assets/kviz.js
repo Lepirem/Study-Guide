@@ -34,7 +34,7 @@
   function explain(q, card, right) {
     var head = right == null ? '' : '<strong>' + (right ? 'Správně.' : 'Špatně.') + '</strong> ';
     var a = el('div', 'k-exp' + (right == null ? '' : right ? ' good' : ' bad'),
-      '<p>' + head + q.e + ' <a href="' + D.topics[q.t].href + '">Téma ' + q.t + '</a></p>');
+      '<p>' + head + q.e + ' <a href="' + D.topics[q.t].href + '">' + (D.word || 'Téma') + ' ' + q.t + '</a></p>');
     a.setAttribute('role', 'status'); card.appendChild(a); return a;
   }
 
@@ -48,6 +48,7 @@
     var q = queue[pos], card = el('div', 'k-card');
     card.appendChild(el('p', 'k-meta', 'Otázka ' + (pos + 1) + ' z ' + queue.length + ' · ' + D.topics[q.t].name));
     card.appendChild(el('p', 'k-q', q.q));
+    if (q.pre) card.appendChild(el('pre', '', '<code>' + q.pre + '</code>'));
     if (q.svg) card.appendChild(el('div', '', q.svg));
 
     if (q.k === 'volba') {
@@ -62,6 +63,27 @@
         list.appendChild(b);
       });
       card.appendChild(list);
+    } else if (q.k === 'vice') {
+      var form = el('form', 'k-opts'), send = el('button', 'pdf', 'Zkontrolovat');
+      card.appendChild(el('p', 'k-hint', 'Správných může být víc.'));
+      shuffle(q.a.map(function (x) { return { x: x, good: true }; }).concat(q.x.map(function (x) { return { x: x, good: false }; }))).forEach(function (o) {
+        var l = el('label', 'k-opt', '<input type="checkbox"> <span>' + o.x + '</span>');
+        if (o.good) l.setAttribute('data-good', '');
+        form.appendChild(l);
+      });
+      form.appendChild(send);
+      form.onsubmit = function (ev) {
+        ev.preventDefault();
+        var right = true;
+        form.querySelectorAll('label').forEach(function (l) {
+          var c = l.querySelector('input'), good = l.hasAttribute('data-good');
+          c.disabled = true;
+          if (good) l.classList.add('good'); else if (c.checked) l.classList.add('bad');
+          if (good !== c.checked) { right = false; if (good) l.classList.add('missed'); }
+        });
+        send.remove(); explain(q, card, right); finish(q, right, card);
+      };
+      card.appendChild(form);
     } else if (q.k === 'vypocet') {
       var f = el('form', 'k-num'), inp = el('input'), go = el('button', 'pdf', 'Zkontrolovat');
       inp.type = 'text'; inp.inputMode = 'text'; inp.autocomplete = 'off'; inp.setAttribute('aria-label', 'Výsledek' + (q.unit ? ' v ' + q.unit : ''));
@@ -75,7 +97,7 @@
       };
       card.appendChild(f);
     } else {
-      var rev = el('button', 'pdf', 'Mám nakresleno, ukázat řešení'); rev.type = 'button';
+      var rev = el('button', 'pdf', q.k === 'zapis' ? 'Mám napsáno, ukázat řešení' : 'Mám nakresleno, ukázat řešení'); rev.type = 'button';
       rev.onclick = function () {
         rev.remove(); explain(q, card, null).insertAdjacentHTML('beforeend', q.sol);
         var row = el('div', 'k-self');

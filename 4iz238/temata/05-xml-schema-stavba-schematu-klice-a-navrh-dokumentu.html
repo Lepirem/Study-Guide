@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5. XML Schema: stavba schématu, klíče a návrh dokumentu – 4IZ238</title>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body class="f4">
+<header class="topbar">
+<a href="../../index.html">Studijní hub</a> › <a href="../index.html">4IZ238</a> › <span>Téma 5</span>
+<span class="spacer"></span>
+<a class="btn fb" href="https://github.com/Lepirem/Study-Guide/issues/new?template=zpetna-vazba.yml&amp;title=%5B5.+XML+Schema%3A+stavba+sch%C3%A9matu%2C+kl%C3%AD%C4%8De+a+n%C3%A1vrh+dokumentu+%E2%80%93+4IZ238%5D+&amp;stranka=https%3A%2F%2Flepirem.github.io%2FStudy-Guide%2F4iz238%2Ftemata%2F05-xml-schema-stavba-schematu-klice-a-navrh-dokumentu.html" target="_blank" rel="noopener" title="Nahlásit chybu, navrhnout zlepšení nebo poslat materiál k revizi (otevře GitHub)"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg> Zpětná vazba</a>
+<button class="pdf" type="button" onclick="window.print()" title="Otevře tisk – jako tiskárnu zvolte „Uložit jako PDF“"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg> Uložit jako PDF</button>
+</header>
+<main>
+<h2 id="tema-5"><a class="toc-back" href="../index.html#temata" title="Zpět na seznam témat">5. XML Schema: stavba schématu, klíče a návrh dokumentu</a></h2>
+<blockquote>
+<p>Globální a lokální deklarace, cílový jmenný prostor, připojení schématu, tři styly návrhu, klíče, prázdné hodnoty a volba mezi elementem a atributem.</p>
+</blockquote>
+<h3 id="globalni-a-lokalni-deklarace">Globální a lokální deklarace</h3>
+<ul>
+<li><strong>Globální</strong> = přímo pod <code>xs:schema</code>. Jde na ni odkázat (<code>ref</code>, <code>type</code>), použít ji z jiného schématu a globální element může být kořenem dokumentu.</li>
+<li><strong>Lokální</strong> = uvnitř jiné deklarace, znovu použít nejde. Typ bez jména je <strong>anonymní</strong>. <sup class="src"><a href="#zdroj-1" title="http://www.kosek.cz/vyuka/4iz238/slidy/xsd.pdf">1</a></sup></li>
+</ul>
+<h3 id="cilovy-jmenny-prostor">Cílový jmenný prostor</h3>
+<ul>
+<li><code>targetNamespace</code> = do kterého prostoru patří to, co schéma definuje.</li>
+<li><strong>Standardně tam patří jen globální elementy.</strong> Lokální zůstanou bez prostoru, což skoro nikdy nechceš.</li>
+<li><code>elementFormDefault=&quot;qualified&quot;</code> =&gt; patří tam i lokální elementy. Dávej ho do každého schématu s <code>targetNamespace</code>.</li>
+</ul>
+<pre><code class="language-xml">&lt;xs:schema xmlns:xs=&quot;http://www.w3.org/2001/XMLSchema&quot;
+           targetNamespace=&quot;urn:x-hub:kniha&quot; xmlns=&quot;urn:x-hub:kniha&quot;
+           elementFormDefault=&quot;qualified&quot;&gt;
+  &lt;xs:element name=&quot;kniha&quot;&gt;
+    &lt;xs:complexType&gt;
+      &lt;xs:sequence&gt;
+        &lt;xs:element name=&quot;titul&quot; type=&quot;xs:string&quot;/&gt;
+        &lt;xs:element name=&quot;vraceno&quot; type=&quot;xs:date&quot; nillable=&quot;true&quot;/&gt;
+      &lt;/xs:sequence&gt;
+    &lt;/xs:complexType&gt;
+  &lt;/xs:element&gt;
+&lt;/xs:schema&gt;
+</code></pre>
+<h3 id="pripojeni-schematu-k-dokumentu">Připojení schématu k dokumentu</h3>
+<pre><code class="language-xml">&lt;kniha xmlns=&quot;urn:x-hub:kniha&quot;
+       xmlns:xsi=&quot;http://www.w3.org/2001/XMLSchema-instance&quot;
+       xsi:schemaLocation=&quot;urn:x-hub:kniha kniha.xsd&quot;&gt;
+  &lt;titul&gt;XML v kostce&lt;/titul&gt;
+  &lt;vraceno xsi:nil=&quot;true&quot;/&gt;
+&lt;/kniha&gt;
+</code></pre>
+<ul>
+<li><strong>S prostorem:</strong> <code>xsi:schemaLocation=&quot;prostor soubor&quot;</code>, tedy <strong>dvojice</strong> oddělené mezerou.</li>
+<li><strong>Bez prostoru:</strong> <code>xsi:noNamespaceSchemaLocation=&quot;soubor.xsd&quot;</code>.</li>
+<li>Schéma jde také vybrat ručně nebo automaticky podle jmenného prostoru.</li>
+</ul>
+<h3 id="tri-styly-navrhu">Tři styly návrhu</h3>
+<table>
+<thead>
+<tr>
+<th>Styl</th>
+<th>Co je globální</th>
+<th>Plus</th>
+<th>Minus</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Matrjoška</strong></td>
+<td>jen kořenový element</td>
+<td>krátké, kompaktní</td>
+<td>nic nejde znovu použít</td>
+</tr>
+<tr>
+<td><strong>Salámová kolečka</strong></td>
+<td>všechny elementy, skládají se přes <code>ref</code></td>
+<td>elementy jdou znovu použít</td>
+<td>kořenem může být cokoli; element má všude stejný obsah</td>
+</tr>
+<tr>
+<td><strong>Slepý Benátčan</strong> (Venetian Blind)</td>
+<td>typy, elementy jsou lokální</td>
+<td>znovupoužití i volnost</td>
+<td>nejdelší zápis</td>
+</tr>
+</tbody></table>
+<h3 id="prazdna-hodnota">Prázdná hodnota</h3>
+<ul>
+<li><code>&lt;vraceno/&gt;</code> typu <code>xs:date</code> je chyba, prázdný text není datum.</li>
+<li>Řešení: v schématu <code>nillable=&quot;true&quot;</code>, v dokumentu <code>xsi:nil=&quot;true&quot;</code>. Element pak musí být prázdný. Funguje jen pro elementy, ne pro atributy.</li>
+</ul>
+<h3 id="klice">Klíče</h3>
+<pre><code class="language-xml">&lt;xs:schema xmlns:xs=&quot;http://www.w3.org/2001/XMLSchema&quot;&gt;
+  &lt;xs:element name=&quot;firma&quot;&gt;
+    &lt;xs:complexType&gt;
+      &lt;xs:sequence&gt;
+        &lt;xs:element name=&quot;osoba&quot; maxOccurs=&quot;unbounded&quot;&gt;
+          &lt;xs:complexType&gt;
+            &lt;xs:attribute name=&quot;cislo&quot; type=&quot;xs:integer&quot;/&gt;
+            &lt;xs:attribute name=&quot;sef&quot; type=&quot;xs:integer&quot;/&gt;
+          &lt;/xs:complexType&gt;
+        &lt;/xs:element&gt;
+      &lt;/xs:sequence&gt;
+    &lt;/xs:complexType&gt;
+    &lt;xs:key name=&quot;osobaKlic&quot;&gt;
+      &lt;xs:selector xpath=&quot;osoba&quot;/&gt;
+      &lt;xs:field xpath=&quot;@cislo&quot;/&gt;
+    &lt;/xs:key&gt;
+    &lt;xs:keyref name=&quot;sefExistuje&quot; refer=&quot;osobaKlic&quot;&gt;
+      &lt;xs:selector xpath=&quot;osoba&quot;/&gt;
+      &lt;xs:field xpath=&quot;@sef&quot;/&gt;
+    &lt;/xs:keyref&gt;
+  &lt;/xs:element&gt;
+&lt;/xs:schema&gt;
+</code></pre>
+<ul>
+<li><code>selector</code> = <strong>které uzly</strong> se hlídají, <code>field</code> = <strong>která hodnota</strong> v nich je klíčem.</li>
+<li><strong><code>xs:unique</code></strong> = hodnoty se neopakují, ale mohou chybět. <strong><code>xs:key</code></strong> = neopakují se a <strong>musí být uvedené</strong>. <strong><code>xs:keyref</code></strong> = cizí klíč, hodnota musí existovat v odkazovaném klíči (nebo v <code>unique</code>).</li>
+<li>Zapisují se do deklarace společného předka, až za jeho typ.</li>
+</ul>
+<h3 id="objektove-rysy">Objektové rysy</h3>
+<p>Typy se dají <strong>dědit</strong> (rozšíření, restrikce), existují <strong>abstraktní typy</strong> (nejdou použít přímo v dokumentu) a <strong>substituční skupiny</strong> (element smí nahradit jiný). Další dědění jde zakázat.</p>
+<h3 id="element-nebo-atribut">Element, nebo atribut?</h3>
+<ul>
+<li><strong>Element</strong>, když se údaj opakuje, může se v budoucnu dál členit, nebo je to text v přirozeném jazyce.</li>
+<li><strong>Atribut</strong> se hodí na krátké údaje, které se neopakují, nečlení a mají známý obor hodnot: měna, datum, kód.</li>
+<li>Když váháš, zvol element. Tím nic nepokazíš.</li>
+<li><strong>Jemnost značkování:</strong> označuj jen to, co opravdu využiješ. Rozdělit ulici na typ, název a číslo většinou jen zdražuje pořízení dat.</li>
+<li><strong>Vztah 1:N</strong> vyjádři nejpřirozeněji <strong>zanořením</strong> (faktura obsahuje položky), jinak klíčem a odkazem jako v databázi.</li>
+</ul>
+<h3 id="caste-chyby">Časté chyby</h3>
+<ul>
+<li>Zapomenuté <code>elementFormDefault=&quot;qualified&quot;</code> =&gt; dokument s výchozím prostorem neprojde.</li>
+<li><code>xsi:schemaLocation</code> jen se jménem souboru, bez jmenného prostoru.</li>
+</ul>
+<p class="no-print"><a href="../kviz.html#tema-5">Procvičit téma 5 v kvízu</a></p>
+
+<section class="sources" id="zdroje">
+<h2>Zdroje</h2>
+<p>Čísla v textu odkazují na tento seznam.</p>
+<ol>
+<li id="zdroj-1"><a href="http://www.kosek.cz/vyuka/4iz238/slidy/xsd.pdf" rel="noopener">http://www.kosek.cz/vyuka/4iz238/slidy/xsd.pdf</a></li>
+</ol>
+</section>
+<nav class="pager"><a class="prev" href="04-xml-schema-datove-typy-a-obsah-elementu.html"><small>← Předchozí</small>4. XML Schema: datové typy a obsah elementů</a><a class="next" href="06-stylove-jazyky-a-css.html"><small>Další →</small>6. Stylové jazyky a CSS</a></nav>
+</main>
+<script>
+addEventListener('beforeprint',function(){document.querySelectorAll('details').forEach(function(d){if(!d.open){d.setAttribute('data-was-closed','');d.open=true}})});
+addEventListener('afterprint',function(){document.querySelectorAll('details[data-was-closed]').forEach(function(d){d.open=false;d.removeAttribute('data-was-closed')})});
+</script>
+</body>
+</html>

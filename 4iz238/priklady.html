@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Řešené příklady – 4IZ238</title>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="f4">
+<header class="topbar">
+<a href="../index.html">Studijní hub</a> › <a href="index.html">4IZ238</a> › <span>Řešené příklady</span>
+<span class="spacer"></span>
+<a class="btn fb" href="https://github.com/Lepirem/Study-Guide/issues/new?template=zpetna-vazba.yml&amp;title=%5B%C5%98e%C5%A1en%C3%A9+p%C5%99%C3%ADklady+%E2%80%93+4IZ238%5D+&amp;stranka=https%3A%2F%2Flepirem.github.io%2FStudy-Guide%2F4iz238%2Fpriklady.html" target="_blank" rel="noopener" title="Nahlásit chybu, navrhnout zlepšení nebo poslat materiál k revizi (otevře GitHub)"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg> Zpětná vazba</a>
+<button class="pdf" type="button" onclick="window.print()" title="Otevře tisk – jako tiskárnu zvolte „Uložit jako PDF“"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg> Uložit jako PDF</button>
+</header>
+<main>
+<h1 id="resene-priklady-4iz238-xml">Řešené příklady – 4IZ238 XML</h1>
+<p>Test se píše rukou, tak si ke každé úloze vezmi papír a teprve potom rozbal řešení. Všechna řešení jsou ověřená skutečným parserem, validátorem nebo procesorem.</p>
+<p>Není-li řečeno jinak, vstupem je půjčovna her z úvodu průvodce:</p>
+<pre><code class="language-xml">&lt;pujcovna&gt;
+  &lt;hra id=&quot;h1&quot;&gt;&lt;nazev&gt;Ostrovy&lt;/nazev&gt;&lt;zanr&gt;strategie&lt;/zanr&gt;&lt;cena mena=&quot;CZK&quot;&gt;890&lt;/cena&gt;&lt;/hra&gt;
+  &lt;hra id=&quot;h2&quot;&gt;&lt;nazev&gt;Hádej slovo&lt;/nazev&gt;&lt;zanr&gt;párty&lt;/zanr&gt;&lt;cena mena=&quot;CZK&quot;&gt;350&lt;/cena&gt;&lt;/hra&gt;
+  &lt;hra id=&quot;h3&quot;&gt;&lt;nazev&gt;Karavana&lt;/nazev&gt;&lt;zanr&gt;strategie&lt;/zanr&gt;&lt;cena mena=&quot;CZK&quot;&gt;1290&lt;/cena&gt;&lt;/hra&gt;
+  &lt;hra id=&quot;h4&quot;&gt;&lt;nazev&gt;Věže&lt;/nazev&gt;&lt;zanr&gt;párty&lt;/zanr&gt;&lt;cena mena=&quot;EUR&quot;&gt;90&lt;/cena&gt;&lt;/hra&gt;
+&lt;/pujcovna&gt;
+</code></pre>
+<h2 id="1-najdi-chyby-v-syntaxi">1. Najdi chyby v syntaxi</h2>
+<p>Proč není dokument well-formed? Najdi pět chyb. (<a href="temata/01-syntaxe-xml.html">téma 1</a>)</p>
+<pre><code>&lt;Obchod&gt;
+  &lt;zbozi kod=12&gt;Káva &amp; čaj&lt;/zbozi&gt;
+  &lt;2druh&gt;Kakao&lt;/2druh&gt;
+  &lt;popis&gt;&lt;b&gt;Akce&lt;i&gt;dnes&lt;/b&gt;&lt;/i&gt;&lt;/popis&gt;
+&lt;/obchod&gt;
+</code></pre>
+<details><summary>Řešení</summary>
+
+<ol>
+<li><code>kod=12</code> – hodnota atributu musí být v uvozovkách.</li>
+<li><code>&amp;</code> v textu – musí být <code>&amp;amp;</code>.</li>
+<li><code>&lt;2druh&gt;</code> – název nesmí začínat číslicí.</li>
+<li><code>&lt;b&gt;…&lt;i&gt;…&lt;/b&gt;&lt;/i&gt;</code> – elementy se kříží.</li>
+<li><code>&lt;Obchod&gt;</code> a <code>&lt;/obchod&gt;</code> – velikost písmen nesouhlasí.</li>
+</ol>
+<pre><code class="language-xml">&lt;obchod&gt;
+  &lt;zbozi kod=&quot;12&quot;&gt;Káva &amp;amp; čaj&lt;/zbozi&gt;
+  &lt;druh2&gt;Kakao&lt;/druh2&gt;
+  &lt;popis&gt;&lt;b&gt;Akce&lt;i&gt;dnes&lt;/i&gt;&lt;/b&gt;&lt;/popis&gt;
+&lt;/obchod&gt;
+</code></pre>
+</details>
+
+<h2 id="2-kdo-patri-do-ktereho-jmenneho-prostoru">2. Kdo patří do kterého jmenného prostoru</h2>
+<p>Urči jmenný prostor elementů <code>a</code>, <code>b</code>, <code>c</code> a atributů <code>x</code>, <code>y</code>. (<a href="temata/02-jmenne-prostory.html">téma 2</a>)</p>
+<pre><code class="language-xml">&lt;a xmlns=&quot;urn:jedna&quot; xmlns:d=&quot;urn:dva&quot; x=&quot;1&quot;&gt;
+  &lt;d:b d:y=&quot;2&quot;/&gt;
+  &lt;c xmlns=&quot;&quot;/&gt;
+&lt;/a&gt;
+</code></pre>
+<details><summary>Řešení</summary>
+
+<table>
+<thead>
+<tr>
+<th>Uzel</th>
+<th>Jmenný prostor</th>
+<th>Proč</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>a</code></td>
+<td><code>urn:jedna</code></td>
+<td>bez prefixu =&gt; výchozí prostor</td>
+</tr>
+<tr>
+<td><code>x</code></td>
+<td>žádný</td>
+<td>atribut bez prefixu výchozí prostor nepřebírá</td>
+</tr>
+<tr>
+<td><code>b</code></td>
+<td><code>urn:dva</code></td>
+<td>prefix <code>d</code></td>
+</tr>
+<tr>
+<td><code>y</code></td>
+<td><code>urn:dva</code></td>
+<td>prefix <code>d</code></td>
+</tr>
+<tr>
+<td><code>c</code></td>
+<td>žádný</td>
+<td><code>xmlns=&quot;&quot;</code> výchozí prostor zrušilo</td>
+</tr>
+</tbody></table>
+</details>
+
+<h2 id="3-napis-dtd">3. Napiš DTD</h2>
+<p>Recept má název, volitelný popis, jednu nebo víc surovin a aspoň jeden krok. Surovina má povinný atribut <code>mnozstvi</code>. (<a href="temata/03-schemata-a-schemove-jazyky.html">téma 3</a>)</p>
+<details><summary>Řešení</summary>
+
+<pre><code class="language-dtd">&lt;!ELEMENT recept (nazev, popis?, surovina+, krok+)&gt;
+&lt;!ELEMENT nazev (#PCDATA)&gt;
+&lt;!ELEMENT popis (#PCDATA)&gt;
+&lt;!ELEMENT surovina (#PCDATA)&gt;
+&lt;!ELEMENT krok (#PCDATA)&gt;
+&lt;!ATTLIST surovina mnozstvi CDATA #REQUIRED&gt;
+</code></pre>
+</details>
+
+<h2 id="4-napis-xml-schema">4. Napiš XML Schema</h2>
+<p>Napiš schéma pro tento dokument. <code>mesto</code> je povinné, <code>mereni</code> je jedno nebo víc, <code>teplota</code> je desetinné číslo od −60 do 60, atribut <code>den</code> je povinné datum. (<a href="temata/04-xml-schema-datove-typy-a-obsah-elementu.html">téma 4</a>)</p>
+<pre><code class="language-xml">&lt;pocasi&gt;
+  &lt;mesto&gt;Praha&lt;/mesto&gt;
+  &lt;mereni den=&quot;2026-12-20&quot;&gt;&lt;teplota&gt;-3.5&lt;/teplota&gt;&lt;/mereni&gt;
+  &lt;mereni den=&quot;2026-12-21&quot;&gt;&lt;teplota&gt;1&lt;/teplota&gt;&lt;/mereni&gt;
+&lt;/pocasi&gt;
+</code></pre>
+<details><summary>Řešení</summary>
+
+<pre><code class="language-xml">&lt;xs:schema xmlns:xs=&quot;http://www.w3.org/2001/XMLSchema&quot;&gt;
+  &lt;xs:simpleType name=&quot;teplotaTyp&quot;&gt;
+    &lt;xs:restriction base=&quot;xs:decimal&quot;&gt;
+      &lt;xs:minInclusive value=&quot;-60&quot;/&gt;
+      &lt;xs:maxInclusive value=&quot;60&quot;/&gt;
+    &lt;/xs:restriction&gt;
+  &lt;/xs:simpleType&gt;
+
+  &lt;xs:element name=&quot;pocasi&quot;&gt;
+    &lt;xs:complexType&gt;
+      &lt;xs:sequence&gt;
+        &lt;xs:element name=&quot;mesto&quot; type=&quot;xs:string&quot;/&gt;
+        &lt;xs:element name=&quot;mereni&quot; maxOccurs=&quot;unbounded&quot;&gt;
+          &lt;xs:complexType&gt;
+            &lt;xs:sequence&gt;
+              &lt;xs:element name=&quot;teplota&quot; type=&quot;teplotaTyp&quot;/&gt;
+            &lt;/xs:sequence&gt;
+            &lt;xs:attribute name=&quot;den&quot; type=&quot;xs:date&quot; use=&quot;required&quot;/&gt;
+          &lt;/xs:complexType&gt;
+        &lt;/xs:element&gt;
+      &lt;/xs:sequence&gt;
+    &lt;/xs:complexType&gt;
+  &lt;/xs:element&gt;
+&lt;/xs:schema&gt;
+</code></pre>
+<p>Postup: <code>complexType</code> všude, kde je podelement nebo atribut. <code>minOccurs</code> psát nemusíš, výchozí je 1. Atribut patří až za <code>sequence</code>.</p>
+</details>
+
+<h2 id="5-element-s-textem-i-atributem">5. Element s textem i atributem</h2>
+<p>Napiš deklaraci elementu <code>&lt;delka jednotka=&quot;cm&quot;&gt;120&lt;/delka&gt;</code>. Hodnota je kladné celé číslo, jednotka jen <code>cm</code> nebo <code>m</code>. (<a href="temata/04-xml-schema-datove-typy-a-obsah-elementu.html">téma 4</a>)</p>
+<details><summary>Řešení</summary>
+
+<pre><code class="language-xml">&lt;xs:schema xmlns:xs=&quot;http://www.w3.org/2001/XMLSchema&quot;&gt;
+  &lt;xs:element name=&quot;delka&quot;&gt;
+    &lt;xs:complexType&gt;
+      &lt;xs:simpleContent&gt;
+        &lt;xs:extension base=&quot;xs:positiveInteger&quot;&gt;
+          &lt;xs:attribute name=&quot;jednotka&quot; use=&quot;required&quot;&gt;
+            &lt;xs:simpleType&gt;
+              &lt;xs:restriction base=&quot;xs:string&quot;&gt;
+                &lt;xs:enumeration value=&quot;cm&quot;/&gt;
+                &lt;xs:enumeration value=&quot;m&quot;/&gt;
+              &lt;/xs:restriction&gt;
+            &lt;/xs:simpleType&gt;
+          &lt;/xs:attribute&gt;
+        &lt;/xs:extension&gt;
+      &lt;/xs:simpleContent&gt;
+    &lt;/xs:complexType&gt;
+  &lt;/xs:element&gt;
+&lt;/xs:schema&gt;
+</code></pre>
+<p>Atribut =&gt; typ musí být komplexní. Uvnitř je ale jen text =&gt; <code>simpleContent</code> a <code>extension</code>.</p>
+</details>
+
+<h2 id="6-klic-a-cizi-klic">6. Klíč a cizí klíč</h2>
+<p>Každá kniha má jedinečné <code>isbn</code>, výpůjčka na ni odkazuje atributem <code>kniha</code>. Doplň do deklarace elementu <code>knihovna</code> omezení, která to ohlídají. (<a href="temata/05-xml-schema-stavba-schematu-klice-a-navrh-dokumentu.html">téma 5</a>)</p>
+<pre><code class="language-xml">&lt;knihovna&gt;
+  &lt;kniha isbn=&quot;111&quot;/&gt;
+  &lt;kniha isbn=&quot;222&quot;/&gt;
+  &lt;vypujcka kniha=&quot;222&quot;/&gt;
+&lt;/knihovna&gt;
+</code></pre>
+<details><summary>Řešení</summary>
+
+<pre><code class="language-xml">&lt;xs:schema xmlns:xs=&quot;http://www.w3.org/2001/XMLSchema&quot;&gt;
+  &lt;xs:element name=&quot;knihovna&quot;&gt;
+    &lt;xs:complexType&gt;
+      &lt;xs:sequence&gt;
+        &lt;xs:element name=&quot;kniha&quot; maxOccurs=&quot;unbounded&quot;&gt;
+          &lt;xs:complexType&gt;&lt;xs:attribute name=&quot;isbn&quot; type=&quot;xs:string&quot;/&gt;&lt;/xs:complexType&gt;
+        &lt;/xs:element&gt;
+        &lt;xs:element name=&quot;vypujcka&quot; minOccurs=&quot;0&quot; maxOccurs=&quot;unbounded&quot;&gt;
+          &lt;xs:complexType&gt;&lt;xs:attribute name=&quot;kniha&quot; type=&quot;xs:string&quot;/&gt;&lt;/xs:complexType&gt;
+        &lt;/xs:element&gt;
+      &lt;/xs:sequence&gt;
+    &lt;/xs:complexType&gt;
+
+    &lt;!-- tohle je odpověď --&gt;
+    &lt;xs:key name=&quot;isbnKlic&quot;&gt;
+      &lt;xs:selector xpath=&quot;kniha&quot;/&gt;
+      &lt;xs:field xpath=&quot;@isbn&quot;/&gt;
+    &lt;/xs:key&gt;
+    &lt;xs:keyref name=&quot;knihaExistuje&quot; refer=&quot;isbnKlic&quot;&gt;
+      &lt;xs:selector xpath=&quot;vypujcka&quot;/&gt;
+      &lt;xs:field xpath=&quot;@kniha&quot;/&gt;
+    &lt;/xs:keyref&gt;
+  &lt;/xs:element&gt;
+&lt;/xs:schema&gt;
+</code></pre>
+</details>
+
+<h2 id="7-pravidla-ve-schematronu">7. Pravidla ve Schematronu</h2>
+<p>Napiš pravidla: rezervace musí mít <code>od</code> dřív než <code>do</code> a nesmí mít víc než 6 osob. (<a href="temata/03-schemata-a-schemove-jazyky.html">téma 3</a>)</p>
+<pre><code class="language-xml">&lt;rezervace osob=&quot;8&quot;&gt;&lt;od&gt;2027-01-10&lt;/od&gt;&lt;do&gt;2027-01-08&lt;/do&gt;&lt;/rezervace&gt;
+</code></pre>
+<details><summary>Řešení</summary>
+
+<pre><code class="language-xml">&lt;schema xmlns=&quot;http://purl.oclc.org/dsdl/schematron&quot; queryBinding=&quot;xslt2&quot;&gt;
+  &lt;ns prefix=&quot;xs&quot; uri=&quot;http://www.w3.org/2001/XMLSchema&quot;/&gt;
+  &lt;pattern&gt;
+    &lt;rule context=&quot;rezervace&quot;&gt;
+      &lt;assert test=&quot;xs:date(od) &amp;lt; xs:date(do)&quot;&gt;Začátek musí být před koncem.&lt;/assert&gt;
+      &lt;report test=&quot;@osob &amp;gt; 6&quot;&gt;Víc než 6 osob nejde rezervovat.&lt;/report&gt;
+    &lt;/rule&gt;
+  &lt;/pattern&gt;
+&lt;/schema&gt;
+</code></pre>
+<p>Ukázkový dokument poruší obojí: <code>assert</code> se ohlásí, protože podmínka neplatí, <code>report</code>, protože platí.</p>
+</details>
+
+<h2 id="8-precti-xpath">8. Přečti XPath</h2>
+<p>Co vrátí výrazy nad půjčovnou? (<a href="temata/07-xpath.html">téma 7</a>)</p>
+<ol>
+<li><code>/pujcovna/hra[2]/nazev</code></li>
+<li><code>//hra[cena/@mena=&#39;EUR&#39;]/@id</code></li>
+<li><code>count(//hra[zanr=&#39;párty&#39;])</code></li>
+<li><code>//hra[cena &gt; 1000 or zanr=&#39;párty&#39;]/nazev</code></li>
+<li><code>/hra</code></li>
+<li><code>//zanr[1]</code></li>
+<li><code>(//zanr)[1]</code></li>
+<li><code>//hra[@id=&#39;h3&#39;]/preceding-sibling::hra[1]/@id</code></li>
+</ol>
+<details><summary>Řešení</summary>
+
+<ol>
+<li>Hádej slovo</li>
+<li>h4</li>
+<li>2</li>
+<li>Hádej slovo, Karavana, Věže</li>
+<li><strong>nic</strong> – pod uzlem dokumentu je jen <code>pujcovna</code></li>
+<li><strong>čtyři</strong> elementy <code>zanr</code>, první v každé hře</li>
+<li>jeden element <code>zanr</code> s textem strategie</li>
+<li>h2 – zpětná osa čísluje od aktuálního uzlu</li>
+</ol>
+</details>
+
+<h2 id="9-napis-xpath">9. Napiš XPath</h2>
+<p>Napiš výraz pro půjčovnu. (<a href="temata/07-xpath.html">téma 7</a>)</p>
+<ol>
+<li>Názvy strategií levnějších než 1000.</li>
+<li>Průměrná cena her v korunách.</li>
+<li>Poslední hra v dokumentu.</li>
+<li>Hry, které mají v názvu mezeru.</li>
+<li>Id všech her kromě první.</li>
+</ol>
+<details><summary>Řešení</summary>
+
+<ol>
+<li><code>//hra[zanr=&#39;strategie&#39; and cena &lt; 1000]/nazev</code> =&gt; Ostrovy</li>
+<li><code>avg(//cena[@mena=&#39;CZK&#39;])</code> =&gt; 843,33…</li>
+<li><code>/pujcovna/hra[last()]</code> =&gt; h4</li>
+<li><code>//hra[contains(nazev, &#39; &#39;)]</code> =&gt; h2</li>
+<li><code>/pujcovna/hra[position() &gt; 1]/@id</code> =&gt; h2, h3, h4</li>
+</ol>
+</details>
+
+<h2 id="10-co-vypise-styl">10. Co vypíše styl</h2>
+<p>Vstup je <code>&lt;osoba&gt;&lt;jmeno&gt;Eva&lt;/jmeno&gt;&lt;vek&gt;30&lt;/vek&gt;&lt;/osoba&gt;</code>. Co vypíše styl, když obsahuje jen uvedené šablony? (<a href="temata/08-xslt-sablony.html">téma 8</a>)</p>
+<ul>
+<li><strong>A:</strong> žádná šablona</li>
+<li><strong>B:</strong> <code>&lt;xsl:template match=&quot;vek&quot;/&gt;</code></li>
+<li><strong>C:</strong> <code>&lt;xsl:template match=&quot;osoba&quot;&gt;&lt;p&gt;&lt;xsl:value-of select=&quot;jmeno&quot;/&gt;&lt;/p&gt;&lt;/xsl:template&gt;</code></li>
+<li><strong>D:</strong> <code>&lt;xsl:template match=&quot;jmeno&quot;&gt;&lt;b&gt;&lt;xsl:apply-templates/&gt;&lt;/b&gt;&lt;/xsl:template&gt;</code></li>
+</ul>
+<details><summary>Řešení</summary>
+
+<ul>
+<li><strong>A:</strong> <code>Eva30</code> – zabudované šablony projdou strom a vypíšou texty.</li>
+<li><strong>B:</strong> <code>Eva</code> – prázdná šablona věk zahodí.</li>
+<li><strong>C:</strong> <code>&lt;p&gt;Eva&lt;/p&gt;</code> – na děti už se nepokračuje, <code>value-of</code> vypsal jen jméno.</li>
+<li><strong>D:</strong> <code>&lt;b&gt;Eva&lt;/b&gt;30</code> – věk vypsala zabudovaná šablona.</li>
+</ul>
+</details>
+
+<h2 id="11-napis-styl-tabulka">11. Napiš styl: tabulka</h2>
+<p>Převeď půjčovnu na HTML tabulku s názvem a cenou i s měnou, od nejdražší. Id hry dej do atributu <code>id</code> řádku. (<a href="temata/09-xslt-podminky-razeni-vystup-a-funkce.html">téma 9</a>)</p>
+<details><summary>Řešení</summary>
+
+<pre><code class="language-xml">&lt;xsl:stylesheet xmlns:xsl=&quot;http://www.w3.org/1999/XSL/Transform&quot; version=&quot;2.0&quot;&gt;
+  &lt;xsl:output method=&quot;html&quot; encoding=&quot;UTF-8&quot;/&gt;
+
+  &lt;xsl:template match=&quot;/&quot;&gt;
+    &lt;html&gt;
+      &lt;head&gt;&lt;title&gt;Ceník&lt;/title&gt;&lt;/head&gt;
+      &lt;body&gt;
+        &lt;table&gt;
+          &lt;xsl:apply-templates select=&quot;pujcovna/hra&quot;&gt;
+            &lt;xsl:sort select=&quot;cena&quot; data-type=&quot;number&quot; order=&quot;descending&quot;/&gt;
+          &lt;/xsl:apply-templates&gt;
+        &lt;/table&gt;
+      &lt;/body&gt;
+    &lt;/html&gt;
+  &lt;/xsl:template&gt;
+
+  &lt;xsl:template match=&quot;hra&quot;&gt;
+    &lt;tr id=&quot;{@id}&quot;&gt;
+      &lt;td&gt;&lt;xsl:value-of select=&quot;nazev&quot;/&gt;&lt;/td&gt;
+      &lt;td&gt;&lt;xsl:value-of select=&quot;cena, cena/@mena&quot;/&gt;&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/xsl:template&gt;
+&lt;/xsl:stylesheet&gt;
+</code></pre>
+<p>Bez <code>data-type=&quot;number&quot;</code> by byla první hra za 90 a poslední za 1290, protože by se porovnával text.</p>
+</details>
+
+<h2 id="12-napis-styl-seskupeni">12. Napiš styl: seskupení</h2>
+<p>Vypiš každý žánr jako nadpis <code>h2</code> a pod ním seznam her. Žánry i hry seřaď podle abecedy. (<a href="temata/09-xslt-podminky-razeni-vystup-a-funkce.html">téma 9</a>)</p>
+<details><summary>Řešení</summary>
+
+<pre><code class="language-xml">&lt;xsl:stylesheet xmlns:xsl=&quot;http://www.w3.org/1999/XSL/Transform&quot; version=&quot;2.0&quot;&gt;
+  &lt;xsl:template match=&quot;/pujcovna&quot;&gt;
+    &lt;div&gt;
+      &lt;xsl:for-each-group select=&quot;hra&quot; group-by=&quot;zanr&quot;&gt;
+        &lt;xsl:sort select=&quot;current-grouping-key()&quot; lang=&quot;cs&quot;/&gt;
+        &lt;h2&gt;&lt;xsl:value-of select=&quot;current-grouping-key()&quot;/&gt;&lt;/h2&gt;
+        &lt;ul&gt;
+          &lt;xsl:for-each select=&quot;current-group()&quot;&gt;
+            &lt;xsl:sort select=&quot;nazev&quot; lang=&quot;cs&quot;/&gt;
+            &lt;li&gt;&lt;xsl:value-of select=&quot;nazev&quot;/&gt;&lt;/li&gt;
+          &lt;/xsl:for-each&gt;
+        &lt;/ul&gt;
+      &lt;/xsl:for-each-group&gt;
+    &lt;/div&gt;
+  &lt;/xsl:template&gt;
+&lt;/xsl:stylesheet&gt;
+</code></pre>
+</details>
+
+<h2 id="13-napis-xsl-fo">13. Napiš XSL-FO</h2>
+<p>Napiš nejmenší dokument FO, který na stránku A5 vypíše tučný nadpis „Faktura“ a pod něj odstavec „Děkujeme.“ (<a href="temata/10-xsl-fo.html">téma 10</a>)</p>
+<details><summary>Řešení</summary>
+
+<pre><code class="language-xml">&lt;fo:root xmlns:fo=&quot;http://www.w3.org/1999/XSL/Format&quot;&gt;
+  &lt;fo:layout-master-set&gt;
+    &lt;fo:simple-page-master master-name=&quot;A5&quot; page-width=&quot;14.8cm&quot; page-height=&quot;21cm&quot; margin=&quot;1.5cm&quot;&gt;
+      &lt;fo:region-body/&gt;
+    &lt;/fo:simple-page-master&gt;
+  &lt;/fo:layout-master-set&gt;
+  &lt;fo:page-sequence master-reference=&quot;A5&quot;&gt;
+    &lt;fo:flow flow-name=&quot;xsl-region-body&quot;&gt;
+      &lt;fo:block font-weight=&quot;bold&quot;&gt;Faktura&lt;/fo:block&gt;
+      &lt;fo:block&gt;Děkujeme.&lt;/fo:block&gt;
+    &lt;/fo:flow&gt;
+  &lt;/fo:page-sequence&gt;
+&lt;/fo:root&gt;
+</code></pre>
+<p>Pořadí je vždy stejné: šablona stránky =&gt; posloupnost stránek =&gt; <code>flow</code> =&gt; <code>block</code>.</p>
+</details>
+
+<h2 id="14-tiskove-css">14. Tiskové CSS</h2>
+<p>Stránky A4 s okrajem 2 cm, dole uprostřed číslo strany a každý <code>h1</code> na nové stránce. (<a href="temata/11-css-print.html">téma 11</a>)</p>
+<details><summary>Řešení</summary>
+
+<pre><code class="language-css">@page {
+  size: A4;
+  margin: 2cm;
+  @bottom-center { content: counter(page); }
+}
+h1 { page-break-before: always; }
+</code></pre>
+</details>
+
+<h2 id="15-napis-xquery">15. Napiš XQuery</h2>
+<p>Pro každý žánr vypiš <code>&lt;zanr nazev=&quot;…&quot; prumer=&quot;…&quot;/&gt;</code> s průměrnou cenou, od nejdražšího žánru. (<a href="temata/12-ukladani-a-dotazovani-xml.html">téma 12</a>)</p>
+<details><summary>Řešení</summary>
+
+<pre><code class="language-xquery">for $h in doc(&quot;pujcovna.xml&quot;)//hra
+group by $z := $h/zanr
+let $p := avg($h/cena)
+order by $p descending
+return &lt;zanr nazev=&quot;{$z}&quot; prumer=&quot;{$p}&quot;/&gt;
+</code></pre>
+<p>Výsledek: strategie 1090, párty 220. (Měny se tu pro jednoduchost míchají.)</p>
+</details>
+
+<h2 id="16-vyber-technologii">16. Vyber technologii</h2>
+<p>Co použiješ a proč? (<a href="temata/13-dalsi-xml-technologie.html">téma 13</a>)</p>
+<ol>
+<li>Kniha je rozdělená do deseti souborů a chceš z ní jeden dokument.</li>
+<li>Příjemce si musí ověřit, že objednávku nikdo nezměnil.</li>
+<li>V objednávce má být nečitelné jen číslo karty.</li>
+<li>Poznámka má ukazovat na třetí odstavec cizího dokumentu.</li>
+<li>Dva dokumenty se liší jen pořadím atributů a chceš poznat, že jsou stejné.</li>
+</ol>
+<details><summary>Řešení</summary>
+
+<ol>
+<li><strong>XInclude</strong> – vloží obsah souborů.</li>
+<li><strong>XML Signature</strong> – podpis dokazuje původ a neporušenost.</li>
+<li><strong>XML Encryption</strong> – zašifruje jen vybraný element nebo jeho obsah.</li>
+<li><strong>XLink + XPointer</strong> – odkaz na část dokumentu.</li>
+<li><strong>Kanonické XML</strong> – porovnají se kanonické podoby.</li>
+</ol>
+</details>
+
+</main>
+<script>
+addEventListener('beforeprint',function(){document.querySelectorAll('details').forEach(function(d){if(!d.open){d.setAttribute('data-was-closed','');d.open=true}})});
+addEventListener('afterprint',function(){document.querySelectorAll('details[data-was-closed]').forEach(function(d){d.open=false;d.removeAttribute('data-was-closed')})});
+</script>
+</body>
+</html>

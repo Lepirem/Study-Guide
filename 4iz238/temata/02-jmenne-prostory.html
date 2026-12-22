@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2. Jmenné prostory – 4IZ238</title>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body class="f4">
+<header class="topbar">
+<a href="../../index.html">Studijní hub</a> › <a href="../index.html">4IZ238</a> › <span>Téma 2</span>
+<span class="spacer"></span>
+<a class="btn fb" href="https://github.com/Lepirem/Study-Guide/issues/new?template=zpetna-vazba.yml&amp;title=%5B2.+Jmenn%C3%A9+prostory+%E2%80%93+4IZ238%5D+&amp;stranka=https%3A%2F%2Flepirem.github.io%2FStudy-Guide%2F4iz238%2Ftemata%2F02-jmenne-prostory.html" target="_blank" rel="noopener" title="Nahlásit chybu, navrhnout zlepšení nebo poslat materiál k revizi (otevře GitHub)"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg> Zpětná vazba</a>
+<button class="pdf" type="button" onclick="window.print()" title="Otevře tisk – jako tiskárnu zvolte „Uložit jako PDF“"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg> Uložit jako PDF</button>
+</header>
+<main>
+<h2 id="tema-2"><a class="toc-back" href="../index.html#temata" title="Zpět na seznam témat">2. Jmenné prostory</a></h2>
+<blockquote>
+<p>Jak odlišit stejně pojmenované elementy z různých jazyků a jak se jmenné prostory zapisují.</p>
+</blockquote>
+<h3 id="proc-existuji">Proč existují</h3>
+<ul>
+<li>V jednom dokumentu se často míchá víc „sad značek“: HTML s obrázkem SVG, XSLT styl s HTML kódem. Element <code>title</code> pak může znamenat dvě různé věci.</li>
+<li><strong>Jmenný prostor</strong> = skupina názvů označená adresou <strong>URI</strong>. Úplné jméno elementu tvoří <strong>jmenný prostor + lokální název</strong>. <sup class="src"><a href="#zdroj-1" title="http://www.kosek.cz/vyuka/4iz238/slidy/xml.pdf">1</a></sup></li>
+<li>URI je tu <strong>jen identifikátor</strong>. Na adrese nemusí nic být a parser ji nestahuje.</li>
+</ul>
+<h3 id="zapis">Zápis</h3>
+<p><strong>S prefixem.</strong> Prefix je zkratka, platí v elementu s deklarací a ve všem uvnitř:</p>
+<pre><code class="language-xml">&lt;p:pujcovna xmlns:p=&quot;urn:x-hub:pujcovna&quot;&gt;
+  &lt;p:hra p:stav=&quot;volna&quot;&gt;Ostrovy&lt;/p:hra&gt;
+&lt;/p:pujcovna&gt;
+</code></pre>
+<p><strong>Výchozí (implicitní) jmenný prostor.</strong> Platí pro elementy bez prefixu:</p>
+<pre><code class="language-xml">&lt;pujcovna xmlns=&quot;urn:x-hub:pujcovna&quot;&gt;
+  &lt;hra stav=&quot;volna&quot;&gt;Ostrovy&lt;/hra&gt;
+&lt;/pujcovna&gt;
+</code></pre>
+<ul>
+<li>V obou ukázkách jsou elementy <code>pujcovna</code> a <code>hra</code> pro aplikaci <strong>stejné</strong>. Na zvoleném prefixu nezáleží, rozhoduje URI.</li>
+<li>Vnitřní deklarace překryje vnější. <code>xmlns=&quot;&quot;</code> výchozí prostor zruší.</li>
+<li><strong>QName</strong> (kvalifikované jméno) = prefix + lokální název, třeba <code>p:hra</code>.</li>
+</ul>
+<h3 id="atributy-jsou-vyjimka">Atributy jsou výjimka</h3>
+<ul>
+<li><strong>Atribut bez prefixu nepatří do žádného jmenného prostoru</strong>, ani když jeho element leží ve výchozím. Ve druhé ukázce je <code>hra</code> v prostoru <code>urn:x-hub:pujcovna</code>, ale <code>stav</code> ne.</li>
+<li>K elementu ale pořád patří. Do prostoru ho dostaneš jen prefixem (<code>p:stav</code> v první ukázce).</li>
+</ul>
+<h3 id="jmenny-prostor-a-schema">Jmenný prostor a schéma</h3>
+<ul>
+<li>Jmenný prostor <strong>není schéma</strong>. Neříká, jaké elementy v něm jsou ani jak se skládají. K většině prostorů ale někdo schéma napsal.</li>
+<li><strong>DTD jmenné prostory nezná</strong>, XML Schema a RELAX NG ano (<a href="03-schemata-a-schemove-jazyky.html">téma 3</a>).</li>
+</ul>
+<h3 id="prostory-ktere-je-dobre-poznat">Prostory, které je dobré poznat</h3>
+<table>
+<thead>
+<tr>
+<th>Jazyk</th>
+<th>URI</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>XHTML</td>
+<td><code>http://www.w3.org/1999/xhtml</code></td>
+</tr>
+<tr>
+<td>SVG</td>
+<td><code>http://www.w3.org/2000/svg</code></td>
+</tr>
+<tr>
+<td>XML Schema</td>
+<td><code>http://www.w3.org/2001/XMLSchema</code></td>
+</tr>
+<tr>
+<td>XSLT</td>
+<td><code>http://www.w3.org/1999/XSL/Transform</code></td>
+</tr>
+<tr>
+<td>XSL-FO</td>
+<td><code>http://www.w3.org/1999/XSL/Format</code></td>
+</tr>
+</tbody></table>
+<h3 id="caste-chyby">Časté chyby</h3>
+<ul>
+<li>Myslet si, že dva dokumenty s různými prefixy jsou různé. Porovnávají se URI.</li>
+<li>XPath <code>/pujcovna/hra</code> nad dokumentem s výchozím prostorem <strong>nic nenajde</strong>. Dotaz potřebuje prefix nebo <code>xpath-default-namespace</code> (<a href="09-xslt-podminky-razeni-vystup-a-funkce.html">téma 9</a>).</li>
+<li>Rozdíl v jediném znaku URI (lomítko na konci, <code>http</code> a <code>https</code>) = jiný jmenný prostor.</li>
+</ul>
+<p class="no-print"><a href="../kviz.html#tema-2">Procvičit téma 2 v kvízu</a></p>
+
+<section class="sources" id="zdroje">
+<h2>Zdroje</h2>
+<p>Čísla v textu odkazují na tento seznam.</p>
+<ol>
+<li id="zdroj-1"><a href="http://www.kosek.cz/vyuka/4iz238/slidy/xml.pdf" rel="noopener">http://www.kosek.cz/vyuka/4iz238/slidy/xml.pdf</a></li>
+</ol>
+</section>
+<nav class="pager"><a class="prev" href="01-syntaxe-xml.html"><small>← Předchozí</small>1. Syntaxe XML</a><a class="next" href="03-schemata-a-schemove-jazyky.html"><small>Další →</small>3. Schémata a schémové jazyky</a></nav>
+</main>
+<script>
+addEventListener('beforeprint',function(){document.querySelectorAll('details').forEach(function(d){if(!d.open){d.setAttribute('data-was-closed','');d.open=true}})});
+addEventListener('afterprint',function(){document.querySelectorAll('details[data-was-closed]').forEach(function(d){d.open=false;d.removeAttribute('data-was-closed')})});
+</script>
+</body>
+</html>
