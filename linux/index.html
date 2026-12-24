@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linux a zabezpečení serveru</title>
+<meta name="description" content="Studijní materiály k dovednosti Linux a zabezpečení serveru: lekce o správě a zabezpečení linuxového serveru, cvičení s výpisy, kvíz a tahák.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="skill">
+<header class="topbar">
+<a href="../index.html">Studijní hub</a> › <span>Linux</span>
+<span class="spacer"></span>
+<a class="btn fb" href="https://github.com/Lepirem/Study-Guide/issues/new?template=zpetna-vazba.yml&amp;title=%5BLinux+a+zabezpe%C4%8Den%C3%AD+serveru%5D+&amp;stranka=https%3A%2F%2Flepirem.github.io%2FStudy-Guide%2Flinux%2Findex.html" target="_blank" rel="noopener" title="Nahlásit chybu, navrhnout zlepšení nebo poslat materiál k revizi (otevře GitHub)"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg> Zpětná vazba</a>
+<button class="pdf" type="button" onclick="window.print()" title="Otevře tisk – jako tiskárnu zvolte „Uložit jako PDF“"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg> Uložit jako PDF</button>
+</header>
+<main>
+<h1>Linux a zabezpečení serveru</h1>
+<p class="lead">Lekce pro ty, kdo na serveru zatím hlavně opisují příkazy z návodu. Každá lekce vysvětlí, co příkaz dělá, proč na tom záleží a jak ověřit, že to zabralo.</p>
+<p class="note"><strong>Pro koho:</strong> hodí se ke 4SA313 a ke každému předmětu, kde spravuješ vlastní server. Příklady jsou pro Debian a Ubuntu (správce balíčků <code>apt</code>).</p>
+
+<div class="cards">
+  <a class="card" href="pruvodce.html"><strong><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v16"/><path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg> Průvodce</strong>Všechny lekce na jedné stránce.<span class="meta">Vhodné pro tisk / uložení do PDF</span></a>
+  <a class="card" href="priklady.html"><strong><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19h8"/><path d="m4 17 6-6-6-6"/></svg> Cvičení s výpisy</strong>Co ti server vypsal a co s tím udělat. Řešení k rozbalení.</a>
+  <a class="card" href="kviz.html"><strong><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 5h8"/><path d="M13 12h8"/><path d="M13 19h8"/><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/></svg> Kvíz</strong>Porozumění příkazům a výpisům. Pamatuje si, co zopakovat.</a>
+  <a class="card" href="temata/A-tahak.html"><strong><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg> Tahák</strong>Příkazy z lekcí na jednom místě.</a>
+</div>
+
+<h2 id="temata">Témata</h2>
+<div class="cards small">
+  <a class="card" href="temata/01-orientace-na-serveru-shell-sudo-sluzby.html"><strong>1.</strong>Orientace na serveru: shell, sudo, služby</a>
+  <a class="card" href="temata/02-aktualizace-systemu-a-restart.html"><strong>2.</strong>Aktualizace systému a restart</a>
+  <a class="card" href="temata/03-automaticke-bezpecnostni-aktualizace.html"><strong>3.</strong>Automatické bezpečnostní aktualizace</a>
+</div>
+
+<h2>Literatura</h2>
+<ul>
+<li><a href="https://help.ubuntu.com/community/AutomaticSecurityUpdates" rel="noopener">Ubuntu: Automatic Security Updates</a></li>
+<li><a href="https://wiki.debian.org/UnattendedUpgrades" rel="noopener">Debian Wiki: UnattendedUpgrades</a></li>
+<li>Manuálové stránky přímo na serveru: <code>man apt</code>, <code>man sudo</code>, <code>man systemctl</code></li>
+</ul>
+
+<p class="note">Studentský materiál nezávislý na předmětech. Příkazy si nejdřív vyzkoušej na cvičném serveru a ověř v dokumentaci své distribuce.</p>
+<p class="updated">Poslední aktualizace: 24.12.2026 · <a href="https://github.com/Lepirem/Study-Guide/releases/tag/v2.3.0" rel="noopener">verze 2.3.0</a> · <a href="https://github.com/Lepirem/Study-Guide/commits/main/linux" rel="noopener">historie změn</a> · <a href="https://github.com/Lepirem/Study-Guide/issues" rel="noopener">hlášení a návrhy</a></p>
+</main>
+<script>
+addEventListener('beforeprint',function(){document.querySelectorAll('details').forEach(function(d){if(!d.open){d.setAttribute('data-was-closed','');d.open=true}})});
+addEventListener('afterprint',function(){document.querySelectorAll('details[data-was-closed]').forEach(function(d){d.open=false;d.removeAttribute('data-was-closed')})});
+</script>
+</body>
+</html>

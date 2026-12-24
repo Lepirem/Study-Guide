@@ -7,6 +7,8 @@ const buildKviz = require('./kviz-stranka.js');
 
 module.exports = function buildPredmet(h, c) {
   const { CODE, DIR, NAME } = c;
+  // c.dovednost: stránka mimo předměty (sekce Dovednosti na hubu), texty bez „předmětu“ a „testu“
+  const kus = c.dovednost ? 'dovednosti' : 'předmětu';
   const graf = c.graf || (n => { throw new Error(CODE + ': předmět nemá grafy (' + n + ')'); });
   const SRC = path.join(h.ROOT, DIR, 'src');
   const read = f => fs.readFileSync(path.join(SRC, f), 'utf8').replace(/\r\n/g, '\n');
@@ -50,7 +52,7 @@ module.exports = function buildPredmet(h, c) {
     const md = lines.slice(0, ob.start).join('\n') + '\n' + obMd + '\n---\n\n' + lines.slice(ob.end).join('\n');
     const st = h.newSources();
     out('pruvodce.html', {
-      title: `${CODE} – průvodce k testu`, desc: `Studijní průvodce k předmětu ${CODE} ${NAME}${c.pruvodceDesc}`, depth: 1,
+      title: c.dovednost ? `${NAME} – průvodce` : `${CODE} – průvodce k testu`, desc: `Studijní průvodce k ${kus} ${c.dovednost ? NAME : CODE + ' ' + NAME}${c.pruvodceDesc}`, depth: 1,
       nav: crumbs(1, 'Průvodce') + ' · <a href="#obsah">Obsah</a>',
       body: render(md, p => '#' + p.id, { sections, h2Back: '#obsah', h2BackTitle: 'Zpět na obsah' }, st) + sources(st)
     });
@@ -80,9 +82,9 @@ module.exports = function buildPredmet(h, c) {
 
   // ---------- rozcestník ----------
   out('index.html', {
-    title: `${CODE} – ${NAME}`, desc: `Studijní materiály k předmětu ${CODE} ${NAME}: ${c.desc}`, depth: 1,
+    title: c.dovednost ? NAME : `${CODE} – ${NAME}`, desc: `Studijní materiály k ${kus} ${c.dovednost ? NAME : CODE + ' ' + NAME}: ${c.desc}`, depth: 1,
     nav: `<a href="../index.html">Studijní hub</a> › <span>${CODE}</span>`,
-    body: `<h1>${CODE} – ${NAME}</h1>
+    body: `<h1>${c.dovednost ? NAME : CODE + ' – ' + NAME}</h1>
 ${c.uvod}
 
 <div class="cards">
@@ -97,7 +99,7 @@ ${pages.filter(p => p.num).map(p => `  <a class="card" href="temata/${p.file}"><
 <h2>Literatura</h2>
 ${c.literatura}
 
-<p class="note">Neoficiální studentský materiál – nejde o oficiální podklady předmětu. V případě rozporu mají přednost přednášky a materiály vyučujících.</p>
+${c.dovednost ? '<p class="note">Studentský materiál nezávislý na předmětech. Příkazy si nejdřív vyzkoušej na cvičném serveru a ověř v dokumentaci své distribuce.</p>' : '<p class="note">Neoficiální studentský materiál – nejde o oficiální podklady předmětu. V případě rozporu mají přednost přednášky a materiály vyučujících.</p>'}
 <p class="updated">Poslední aktualizace: ${updated} · ${h.VERSION_HTML} · <a href="${h.REPO}/commits/main/${DIR}" rel="noopener">historie změn</a> · <a href="${h.REPO}/issues" rel="noopener">hlášení a návrhy</a></p>`
   });
   return updated;

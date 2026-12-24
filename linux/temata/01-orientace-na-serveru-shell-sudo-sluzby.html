@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1. Orientace na serveru: shell, sudo, služby – Linux</title>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body class="skill">
+<header class="topbar">
+<a href="../../index.html">Studijní hub</a> › <a href="../index.html">Linux</a> › <span>Téma 1</span>
+<span class="spacer"></span>
+<a class="btn fb" href="https://github.com/Lepirem/Study-Guide/issues/new?template=zpetna-vazba.yml&amp;title=%5B1.+Orientace+na+serveru%3A+shell%2C+sudo%2C+slu%C5%BEby+%E2%80%93+Linux%5D+&amp;stranka=https%3A%2F%2Flepirem.github.io%2FStudy-Guide%2Flinux%2Ftemata%2F01-orientace-na-serveru-shell-sudo-sluzby.html" target="_blank" rel="noopener" title="Nahlásit chybu, navrhnout zlepšení nebo poslat materiál k revizi (otevře GitHub)"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg> Zpětná vazba</a>
+<button class="pdf" type="button" onclick="window.print()" title="Otevře tisk – jako tiskárnu zvolte „Uložit jako PDF“"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg> Uložit jako PDF</button>
+</header>
+<main>
+<h2 id="tema-1"><a class="toc-back" href="../index.html#temata" title="Zpět na seznam témat">1. Orientace na serveru: shell, sudo, služby</a></h2>
+<blockquote>
+<p>Co se vlastně děje, když se přihlásíš na server a píšeš příkazy.</p>
+</blockquote>
+<details class="terms"><summary>Vysvětlivky – pojmy a zkratky</summary>
+
+<ul>
+<li><strong>terminál</strong> – okno, ve kterém shell běží; přes SSH je to okno na tvém počítači napojené na shell serveru</li>
+<li><strong>PID</strong> – číslo běžícího procesu, podle něj ho najdeš v <code>ps</code> nebo <code>top</code></li>
+</ul>
+<p><strong>Zkratky:</strong> <strong>SSH</strong> Secure Shell (šifrované vzdálené přihlášení) · <strong>PID</strong> Process ID</p>
+</details>
+
+<h3 id="shell-a-prikaz">Shell a příkaz</h3>
+<ul>
+<li><strong>Shell</strong> (obvykle <code>bash</code>) = program, který čte, co napíšeš, a spouští podle toho další programy. Po přihlášení přes SSH běží shell na serveru, ty jen vidíš jeho výstup.</li>
+<li>Příkaz má tvar <code>program přepínače argumenty</code>, například <code>ls -l /etc</code>:<ul>
+<li><code>ls</code> = program (vypiš obsah adresáře),</li>
+<li><code>-l</code> = přepínač (dlouhý výpis s právy a velikostí),</li>
+<li><code>/etc</code> = argument (který adresář).</li>
+</ul>
+</li>
+<li>Nápovědu má skoro každý program: <code>man ls</code> (manuál, <code>q</code> ukončí) nebo <code>ls --help</code>.</li>
+<li><strong>Návratový kód:</strong> každý program po skončení vrátí číslo, <code>0</code> = úspěch, cokoli jiného = chyba. Proto <code>a &amp;&amp; b</code> spustí <code>b</code> jen tehdy, když <code>a</code> uspěl.</li>
+</ul>
+<h3 id="uzivatele-root-a-sudo">Uživatelé, root a sudo</h3>
+<ul>
+<li><strong>root</strong> = správce systému, smí všechno. Běžný uživatel smí měnit jen své soubory.</li>
+<li><strong>sudo</strong> = spustí <em>jeden</em> příkaz s právy roota: <code>sudo apt upgrade</code>.<ul>
+<li>Ptá se na <em>tvoje</em> heslo, ne na heslo roota. Tím dokazuješ, že u klávesnice opravdu sedíš ty.</li>
+<li>Kdo smí sudo používat, určuje soubor <code>/etc/sudoers</code> (na Ubuntu stačí být ve skupině <code>sudo</code>).</li>
+<li>Každé použití se zapisuje do logu <sup class="src"><a href="#zdroj-1" title="https://manpages.debian.org/sudo">1</a></sup> =&gt; je dohledatelné, kdo co udělal.</li>
+</ul>
+</li>
+<li><strong>Proč ne rovnou pracovat jako root:</strong> překlep jako root (<code>rm -rf / tmp</code> místo <code>rm -rf /tmp</code>) smaže systém. S <code>sudo</code> je oprávnění jen tam, kde ho opravdu chceš.</li>
+</ul>
+<h3 id="soubory-a-prava">Soubory a práva</h3>
+<ul>
+<li>Všechno nastavení je v textových souborech, většinou v <code>/etc</code> (např. <code>/etc/ssh/sshd_config</code>). Logy jsou ve <code>/var/log</code>.</li>
+<li>Výpis <code>ls -l</code> ukazuje práva, např. <code>-rw-r----- root adm syslog</code>:<ul>
+<li>první trojice <code>rw-</code> = vlastník (root) smí číst a zapisovat,</li>
+<li>druhá <code>r--</code> = skupina (adm) smí číst,</li>
+<li>třetí <code>---</code> = ostatní nesmí nic.</li>
+</ul>
+</li>
+<li>Proto běžný uživatel některé logy nepřečte bez <code>sudo</code> – a to je dobře, logy obsahují citlivé údaje.</li>
+</ul>
+<h3 id="sluzby-a-systemd">Služby a systemd</h3>
+<ul>
+<li><strong>Služba (daemon)</strong> = program, který běží na pozadí trvale: webový server, SSH, databáze.</li>
+<li>Spouští a hlídá je <strong>systemd</strong> <sup class="src"><a href="#zdroj-2" title="https://manpages.debian.org/systemctl">2</a></sup>. Ovládá se příkazem <code>systemctl</code>:<ul>
+<li><code>systemctl status apache2</code> = běží? od kdy? posledních pár řádků logu,</li>
+<li><code>sudo systemctl restart apache2</code> = zastav a spusť znovu (načte nové nastavení),</li>
+<li><code>sudo systemctl enable apache2</code> = spouštěj automaticky po startu serveru.</li>
+</ul>
+</li>
+<li>Log služby: <code>journalctl -u apache2</code> (<code>-e</code> skočí na konec, <code>-f</code> sleduje nové řádky).</li>
+<li>Typický postup po změně nastavení: uprav soubor =&gt; zkontroluj syntaxi (např. <code>sudo apachectl configtest</code>) =&gt; <code>restart</code> =&gt; <code>status</code>. Když syntaxi nezkontroluješ a je v ní chyba, služba po restartu nenaběhne a web nejde.</li>
+</ul>
+<h3 id="jak-poznat-ze-prikaz-udelal-co-mel">Jak poznat, že příkaz udělal, co měl</h3>
+<ul>
+<li>Číst výstup, ne ho přeskočit. Řádky <code>E:</code> / <code>error</code> / <code>failed</code> znamenají, že se něco nepovedlo, i když se objeví znovu výzva.</li>
+<li>Ověřit výsledek jiným příkazem: po instalaci <code>apt policy balík</code>, po restartu služby <code>systemctl status</code>.</li>
+</ul>
+<h3 id="osnova-odpovedi">Osnova odpovědi</h3>
+<p>shell spouští programy → tvar příkazu, man → root × sudo a proč → práva v <code>ls -l</code> → služby přes systemctl a journalctl → ověření výsledku.</p>
+<h3 id="doplnujici-otazky">Doplňující otázky</h3>
+<ul>
+<li><em>Proč se sudo ptá na moje heslo, a ne na rootovo?</em> Ověřuje, že jsi to ty; root přitom heslo vůbec mít nemusí.</li>
+<li><em>Jaký je rozdíl mezi <code>restart</code> a <code>enable</code>?</em> <code>restart</code> působí hned, <code>enable</code> až při dalším startu serveru.</li>
+<li><em>Kde hledat, proč služba nenaběhla?</em> <code>systemctl status</code> a <code>journalctl -u služba</code>.</li>
+</ul>
+<p class="no-print"><a href="../kviz.html#tema-1">Procvičit téma 1 v kvízu</a></p>
+
+<section class="sources" id="zdroje">
+<h2>Zdroje</h2>
+<p>Čísla v textu odkazují na tento seznam.</p>
+<ol>
+<li id="zdroj-1"><a href="https://manpages.debian.org/sudo" rel="noopener">https://manpages.debian.org/sudo</a></li>
+<li id="zdroj-2"><a href="https://manpages.debian.org/systemctl" rel="noopener">https://manpages.debian.org/systemctl</a></li>
+</ol>
+</section>
+<nav class="pager"><a class="next" href="02-aktualizace-systemu-a-restart.html"><small>Další →</small>2. Aktualizace systému a restart</a></nav>
+</main>
+<script>
+addEventListener('beforeprint',function(){document.querySelectorAll('details').forEach(function(d){if(!d.open){d.setAttribute('data-was-closed','');d.open=true}})});
+addEventListener('afterprint',function(){document.querySelectorAll('details[data-was-closed]').forEach(function(d){d.open=false;d.removeAttribute('data-was-closed')})});
+</script>
+</body>
+</html>

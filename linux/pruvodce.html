@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linux a zabezpečení serveru – průvodce</title>
+<meta name="description" content="Studijní průvodce k dovednosti Linux a zabezpečení serveru: co dělají běžné příkazy na serveru a proč.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="skill">
+<header class="topbar">
+<a href="../index.html">Studijní hub</a> › <a href="index.html">Linux</a> › <span>Průvodce</span> · <a href="#obsah">Obsah</a>
+<span class="spacer"></span>
+<a class="btn fb" href="https://github.com/Lepirem/Study-Guide/issues/new?template=zpetna-vazba.yml&amp;title=%5BLinux+a+zabezpe%C4%8Den%C3%AD+serveru+%E2%80%93+pr%C5%AFvodce%5D+&amp;stranka=https%3A%2F%2Flepirem.github.io%2FStudy-Guide%2Flinux%2Fpruvodce.html" target="_blank" rel="noopener" title="Nahlásit chybu, navrhnout zlepšení nebo poslat materiál k revizi (otevře GitHub)"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg> Zpětná vazba</a>
+<button class="pdf" type="button" onclick="window.print()" title="Otevře tisk – jako tiskárnu zvolte „Uložit jako PDF“"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg> Uložit jako PDF</button>
+</header>
+<main>
+<h1 id="linux-a-zabezpeceni-serveru-lekce">Linux a zabezpečení serveru – lekce</h1>
+<p>Lekce pro ty, kdo na serveru zatím hlavně opisují příkazy z návodu. Každá lekce má stejnou stavbu: co to je =&gt; jak to technicky funguje =&gt; příkaz rozebraný po částech =&gt; jak ověřit, že to zabralo =&gt; na co si dát pozor.</p>
+<p><strong>Na čem to platí:</strong> Debian a Ubuntu, tedy distribuce se správcem balíčků <code>apt</code>. Na jiných distribucích (Fedora, Rocky) jsou principy stejné, příkazy jiné.</p>
+<h2 id="obsah">Obsah</h2>
+<ol>
+<li><a href="#tema-1">Orientace na serveru: shell, sudo, služby</a></li>
+<li><a href="#tema-2">Aktualizace systému a restart</a></li>
+<li><a href="#tema-3">Automatické bezpečnostní aktualizace</a></li>
+</ol>
+<ul>
+<li><a href="#priloha-a">Příloha A: Tahák – příkazy z lekcí</a></li>
+</ul>
+<hr>
+<h2 id="tema-1"><a class="toc-back" href="#obsah" title="Zpět na obsah">1. Orientace na serveru: shell, sudo, služby</a></h2>
+<blockquote>
+<p>Co se vlastně děje, když se přihlásíš na server a píšeš příkazy.</p>
+</blockquote>
+<details class="terms"><summary>Vysvětlivky – pojmy a zkratky</summary>
+
+<ul>
+<li><strong>terminál</strong> – okno, ve kterém shell běží; přes SSH je to okno na tvém počítači napojené na shell serveru</li>
+<li><strong>PID</strong> – číslo běžícího procesu, podle něj ho najdeš v <code>ps</code> nebo <code>top</code></li>
+</ul>
+<p><strong>Zkratky:</strong> <strong>SSH</strong> Secure Shell (šifrované vzdálené přihlášení) · <strong>PID</strong> Process ID</p>
+</details>
+
+<h3 id="shell-a-prikaz">Shell a příkaz</h3>
+<ul>
+<li><strong>Shell</strong> (obvykle <code>bash</code>) = program, který čte, co napíšeš, a spouští podle toho další programy. Po přihlášení přes SSH běží shell na serveru, ty jen vidíš jeho výstup.</li>
+<li>Příkaz má tvar <code>program přepínače argumenty</code>, například <code>ls -l /etc</code>:<ul>
+<li><code>ls</code> = program (vypiš obsah adresáře),</li>
+<li><code>-l</code> = přepínač (dlouhý výpis s právy a velikostí),</li>
+<li><code>/etc</code> = argument (který adresář).</li>
+</ul>
+</li>
+<li>Nápovědu má skoro každý program: <code>man ls</code> (manuál, <code>q</code> ukončí) nebo <code>ls --help</code>.</li>
+<li><strong>Návratový kód:</strong> každý program po skončení vrátí číslo, <code>0</code> = úspěch, cokoli jiného = chyba. Proto <code>a &amp;&amp; b</code> spustí <code>b</code> jen tehdy, když <code>a</code> uspěl.</li>
+</ul>
+<h3 id="uzivatele-root-a-sudo">Uživatelé, root a sudo</h3>
+<ul>
+<li><strong>root</strong> = správce systému, smí všechno. Běžný uživatel smí měnit jen své soubory.</li>
+<li><strong>sudo</strong> = spustí <em>jeden</em> příkaz s právy roota: <code>sudo apt upgrade</code>.<ul>
+<li>Ptá se na <em>tvoje</em> heslo, ne na heslo roota. Tím dokazuješ, že u klávesnice opravdu sedíš ty.</li>
+<li>Kdo smí sudo používat, určuje soubor <code>/etc/sudoers</code> (na Ubuntu stačí být ve skupině <code>sudo</code>).</li>
+<li>Každé použití se zapisuje do logu <sup class="src"><a href="#zdroj-1" title="https://manpages.debian.org/sudo">1</a></sup> =&gt; je dohledatelné, kdo co udělal.</li>
+</ul>
+</li>
+<li><strong>Proč ne rovnou pracovat jako root:</strong> překlep jako root (<code>rm -rf / tmp</code> místo <code>rm -rf /tmp</code>) smaže systém. S <code>sudo</code> je oprávnění jen tam, kde ho opravdu chceš.</li>
+</ul>
+<h3 id="soubory-a-prava">Soubory a práva</h3>
+<ul>
+<li>Všechno nastavení je v textových souborech, většinou v <code>/etc</code> (např. <code>/etc/ssh/sshd_config</code>). Logy jsou ve <code>/var/log</code>.</li>
+<li>Výpis <code>ls -l</code> ukazuje práva, např. <code>-rw-r----- root adm syslog</code>:<ul>
+<li>první trojice <code>rw-</code> = vlastník (root) smí číst a zapisovat,</li>
+<li>druhá <code>r--</code> = skupina (adm) smí číst,</li>
+<li>třetí <code>---</code> = ostatní nesmí nic.</li>
+</ul>
+</li>
+<li>Proto běžný uživatel některé logy nepřečte bez <code>sudo</code> – a to je dobře, logy obsahují citlivé údaje.</li>
+</ul>
+<h3 id="sluzby-a-systemd">Služby a systemd</h3>
+<ul>
+<li><strong>Služba (daemon)</strong> = program, který běží na pozadí trvale: webový server, SSH, databáze.</li>
+<li>Spouští a hlídá je <strong>systemd</strong> <sup class="src"><a href="#zdroj-2" title="https://manpages.debian.org/systemctl">2</a></sup>. Ovládá se příkazem <code>systemctl</code>:<ul>
+<li><code>systemctl status apache2</code> = běží? od kdy? posledních pár řádků logu,</li>
+<li><code>sudo systemctl restart apache2</code> = zastav a spusť znovu (načte nové nastavení),</li>
+<li><code>sudo systemctl enable apache2</code> = spouštěj automaticky po startu serveru.</li>
+</ul>
+</li>
+<li>Log služby: <code>journalctl -u apache2</code> (<code>-e</code> skočí na konec, <code>-f</code> sleduje nové řádky).</li>
+<li>Typický postup po změně nastavení: uprav soubor =&gt; zkontroluj syntaxi (např. <code>sudo apachectl configtest</code>) =&gt; <code>restart</code> =&gt; <code>status</code>. Když syntaxi nezkontroluješ a je v ní chyba, služba po restartu nenaběhne a web nejde.</li>
+</ul>
+<h3 id="jak-poznat-ze-prikaz-udelal-co-mel">Jak poznat, že příkaz udělal, co měl</h3>
+<ul>
+<li>Číst výstup, ne ho přeskočit. Řádky <code>E:</code> / <code>error</code> / <code>failed</code> znamenají, že se něco nepovedlo, i když se objeví znovu výzva.</li>
+<li>Ověřit výsledek jiným příkazem: po instalaci <code>apt policy balík</code>, po restartu služby <code>systemctl status</code>.</li>
+</ul>
+<h3 id="osnova-odpovedi">Osnova odpovědi</h3>
+<p>shell spouští programy → tvar příkazu, man → root × sudo a proč → práva v <code>ls -l</code> → služby přes systemctl a journalctl → ověření výsledku.</p>
+<h3 id="doplnujici-otazky">Doplňující otázky</h3>
+<ul>
+<li><em>Proč se sudo ptá na moje heslo, a ne na rootovo?</em> Ověřuje, že jsi to ty; root přitom heslo vůbec mít nemusí.</li>
+<li><em>Jaký je rozdíl mezi <code>restart</code> a <code>enable</code>?</em> <code>restart</code> působí hned, <code>enable</code> až při dalším startu serveru.</li>
+<li><em>Kde hledat, proč služba nenaběhla?</em> <code>systemctl status</code> a <code>journalctl -u služba</code>.</li>
+</ul>
+<hr>
+<h2 id="tema-2"><a class="toc-back" href="#obsah" title="Zpět na obsah">2. Aktualizace systému a restart</a></h2>
+<blockquote>
+<p>Co dělá <code>apt update</code> a <code>apt upgrade</code>, proč jsou bezpečnostní aktualizace nejdůležitější úkol správce a proč po nich často musí přijít restart.</p>
+</blockquote>
+<details class="terms"><summary>Vysvětlivky – pojmy a zkratky</summary>
+
+<ul>
+<li><strong>dpkg</strong> – nižší vrstva pod <code>apt</code>: instaluje jednotlivé soubory <code>.deb</code>, ale neřeší závislosti ani stahování</li>
+<li><strong>LTS</strong> – verze distribuce s dlouhou podporou; dostává bezpečnostní opravy roky</li>
+</ul>
+<p><strong>Zkratky:</strong> <strong>CVE</strong> Common Vulnerabilities and Exposures (katalog zranitelností) · <strong>LTS</strong> Long Term Support</p>
+</details>
+
+<h3 id="balicky-a-repozitare">Balíčky a repozitáře</h3>
+<ul>
+<li><strong>Balíček</strong> = program nebo knihovna připravená k instalaci (soubor <code>.deb</code>) + informace, na čem závisí.</li>
+<li><strong>Repozitář</strong> = server distribuce, ze kterého se balíčky stahují. Seznam je v <code>/etc/apt/sources.list</code> a <code>/etc/apt/sources.list.d/</code>.</li>
+<li>Bezpečnostní opravy jdou ze <strong>samostatného repozitáře</strong> (Ubuntu <code>…-security</code>, Debian <code>…-security</code>) =&gt; dají se instalovat zvlášť a automaticky (<a href="#tema-3">téma 3</a>).</li>
+<li>Balíčky jsou <strong>digitálně podepsané</strong> klíčem distribuce =&gt; <code>apt</code> odmítne balíček, který někdo cestou podvrhl. <sup class="src"><a href="#zdroj-3" title="https://debian-handbook.info/browse/stable/sect.apt-get.html">3</a></sup></li>
+</ul>
+<h3 id="jak-aktualizace-probiha">Jak aktualizace probíhá</h3>
+<ol>
+<li><code>sudo apt update</code> = stáhne <strong>seznamy</strong> balíčků z repozitářů. Nic neinstaluje, jen zjistí, co je nového.</li>
+<li><code>apt list --upgradable</code> = ukáže, které balíčky mají novější verzi.</li>
+<li><code>sudo apt upgrade</code> = stáhne a nainstaluje nové verze. Nikdy nic neodebere.<ul>
+<li><code>sudo apt full-upgrade</code> smí kvůli změně závislostí i balíček odebrat nebo přidat nový (typicky u nového jádra).</li>
+</ul>
+</li>
+<li>Zkontrolovat, jestli je potřeba restart (níže).</li>
+</ol>
+<ul>
+<li>Po <code>apt update</code> na Ubuntu uvidíš řádek typu <code>43 updates can be applied immediately. 43 of these updates are standard security updates.</code> =&gt; tolik oprav čeká.</li>
+<li>Pořadí je důležité: <code>upgrade</code> bez předchozího <code>update</code> pracuje se starým seznamem a novější verze nenajde.</li>
+</ul>
+<h3 id="proc-na-tom-tolik-zalezi">Proč na tom tolik záleží</h3>
+<ul>
+<li>Chyby v softwaru se hledají neustále. Když se chyba zveřejní (dostane číslo <strong>CVE</strong>), objeví se oprava – ale také návod, jak chybu zneužít.</li>
+<li>Útočníci automaticky skenují internet a hledají servery se známou neopravenou chybou =&gt; <strong>server bez aktualizací je snadný cíl</strong>, i když na něm nic zajímavého není.</li>
+<li>Většina úspěšných útoků nevyužívá neznámé chyby, ale známé chyby, na které existuje oprava, jen nebyla nainstalována.</li>
+</ul>
+<h3 id="proc-restart">Proč restart</h3>
+<ul>
+<li>Aktualizace přepíše soubory na disku. <strong>Běžící programy ale mají v paměti starou verzi</strong> =&gt; chyba je opravená na disku, ale ne v běžícím procesu.</li>
+<li><strong>Služby</strong> stačí restartovat (<code>sudo systemctl restart …</code>). Pomocník <code>needrestart</code> <sup class="src"><a href="#zdroj-4" title="https://manpages.debian.org/needrestart">4</a></sup> po upgradu sám ukáže, které služby používají staré knihovny, a nabídne restart.</li>
+<li><strong>Jádro (kernel)</strong> se načítá při startu počítače =&gt; nové jádro začne platit až po <strong>restartu serveru</strong>.<ul>
+<li>Ubuntu a Debian vytvoří soubor <code>/var/run/reboot-required</code>, když je restart potřeba; <code>/var/run/reboot-required.pkgs</code> říká, kvůli kterým balíčkům.</li>
+<li><code>uname -r</code> = verze jádra, které <strong>běží</strong>. Pokud je nainstalované novější, server ještě nebyl restartován.</li>
+</ul>
+</li>
+<li>Restart serveru = výpadek služeb na minutu nebo dvě =&gt; naplánovat na dobu, kdy server nikdo nepotřebuje, a dát vědět uživatelům.</li>
+</ul>
+<h3 id="na-co-si-dat-pozor">Na co si dát pozor</h3>
+<ul>
+<li>Před větší aktualizací záloha nebo snapshot (u virtuálního serveru jedním kliknutím) =&gt; když se něco rozbije, je kam se vrátit.</li>
+<li>Číst, co <code>apt</code> chce udělat: když navrhuje <strong>odebrat</strong> balíčky, zastav se a zjisti proč.</li>
+<li>Při upgradu se může objevit dotaz, zda přepsat upravený konfigurační soubor novou verzí. Výchozí volba (ponechat tvůj) je obvykle správná; pak si porovnej rozdíly.</li>
+<li>Po restartu zkontrolovat, že důležité služby naběhly (<code>systemctl status</code>, <code>systemctl --failed</code>).</li>
+</ul>
+<h3 id="osnova-odpovedi-2">Osnova odpovědi</h3>
+<p>balíček, repozitář, podpis → update × upgrade × full-upgrade → proč bezpečnostní opravy (CVE, skenování) → proč restart (stará verze v paměti, jádro) → reboot-required, uname -r → záloha a kontrola po restartu.</p>
+<h3 id="doplnujici-otazky-2">Doplňující otázky</h3>
+<ul>
+<li><em>Proč <code>apt update</code> sám nic neopraví?</em> Stahuje jen seznamy; instaluje až <code>upgrade</code>.</li>
+<li><em>Server má nové jádro nainstalované, ale <code>uname -r</code> ukazuje staré. Je chráněný?</em> Není, běží pořád staré jádro, je potřeba restart.</li>
+<li><em>Proč nestačí aktualizovat jen „důležité“ programy?</em> Chyba v knihovně (třeba OpenSSL) zasáhne všechny programy, které ji používají.</li>
+</ul>
+<hr>
+<h2 id="tema-3"><a class="toc-back" href="#obsah" title="Zpět na obsah">3. Automatické bezpečnostní aktualizace</a></h2>
+<blockquote>
+<p>Jak nastavit, aby se bezpečnostní opravy instalovaly samy, a jak ověřit, že to opravdu funguje.</p>
+</blockquote>
+<details class="terms"><summary>Vysvětlivky – pojmy a zkratky</summary>
+
+<ul>
+<li><strong>časovač systemd (timer)</strong> – moderní náhrada cronu: spustí službu v daný čas a pamatuje si, kdy běžela naposledy</li>
+<li><strong>livepatch</strong> – technika, která opraví běžící jádro bez restartu; nabízí ji např. Ubuntu Pro</li>
+</ul>
+<p><strong>Zkratky:</strong> <strong>NEXT</strong> sloupec výpisu <code>list-timers</code> (kdy časovač poběží příště), není to zkratka</p>
+</details>
+
+<h3 id="proc-automaticky">Proč automaticky</h3>
+<ul>
+<li>Ruční aktualizace závisí na tom, že si na ně správce vzpomene. Studentský nebo malý server se snadno měsíce neaktualizuje =&gt; hromadí se známé chyby (<a href="#tema-2">téma 2</a>).</li>
+<li>Bezpečnostní opravy z repozitáře <code>-security</code> mění jen chybu, ne chování programu =&gt; riziko, že něco rozbijí, je malé. Proto se automatizují právě ony, ne všechny aktualizace.</li>
+</ul>
+<h3 id="jak-to-funguje-technicky">Jak to funguje technicky</h3>
+<p>Na Debianu a Ubuntu to dělá balíček <strong>unattended-upgrades</strong> spolu se systemd časovači:</p>
+<ol>
+<li><strong><code>apt-daily.timer</code></strong> jednou denně spustí <code>apt update</code> (stažení seznamů).</li>
+<li><strong><code>apt-daily-upgrade.timer</code></strong> potom spustí <code>unattended-upgrade</code>, který vybere balíčky z povolených zdrojů a nainstaluje je. <sup class="src"><a href="#zdroj-5" title="https://wiki.debian.org/UnattendedUpgrades">5</a></sup></li>
+<li>Výsledek zapíše do logu <code>/var/log/unattended-upgrades/unattended-upgrades.log</code>.</li>
+</ol>
+<p>Řídí to dva konfigurační soubory v <code>/etc/apt/apt.conf.d/</code>:</p>
+<ul>
+<li><strong><code>20auto-upgrades</code></strong> = vypínač, zda se to má dělat:<pre><code>APT::Periodic::Update-Package-Lists &quot;1&quot;;
+APT::Periodic::Unattended-Upgrade &quot;1&quot;;
+</code></pre>
+<code>&quot;1&quot;</code> = každý den, <code>&quot;0&quot;</code> = vypnuto. Když tu je <code>&quot;0&quot;</code> nebo soubor chybí, automatické aktualizace <strong>neběží</strong>, i když je balíček nainstalovaný.</li>
+<li><strong><code>50unattended-upgrades</code></strong> = co a jak:<ul>
+<li><code>Unattended-Upgrade::Allowed-Origins</code> (Ubuntu) / <code>Origins-Pattern</code> (Debian) = ze kterých repozitářů smí instalovat; ve výchozím stavu jen bezpečnostní, <sup class="src"><a href="#zdroj-6" title="https://help.ubuntu.com/community/AutomaticSecurityUpdates">6</a></sup></li>
+<li><code>Unattended-Upgrade::Automatic-Reboot &quot;false&quot;;</code> = zda smí server sám restartovat, když to oprava vyžaduje (<a href="#tema-2">téma 2</a>),</li>
+<li><code>Unattended-Upgrade::Automatic-Reboot-Time &quot;03:00&quot;;</code> = kdy, pokud ano.</li>
+</ul>
+</li>
+</ul>
+<h3 id="zapnuti">Zapnutí</h3>
+<ul>
+<li><code>sudo apt install unattended-upgrades</code> (na Ubuntu bývá nainstalovaný),</li>
+<li><code>sudo dpkg-reconfigure -plow unattended-upgrades</code> =&gt; odpověz <em>Ano</em> =&gt; příkaz sám zapíše <code>20auto-upgrades</code> s hodnotami <code>&quot;1&quot;</code>.<ul>
+<li><code>dpkg-reconfigure</code> = znovu spusť nastavovací otázky balíčku, <code>-plow</code> = ukaž i méně důležité otázky.</li>
+</ul>
+</li>
+</ul>
+<h3 id="overeni-ze-to-opravdu-bezi">Ověření, že to opravdu běží</h3>
+<ul>
+<li><code>cat /etc/apt/apt.conf.d/20auto-upgrades</code> =&gt; obě hodnoty <code>&quot;1&quot;</code>.</li>
+<li><code>systemctl list-timers &#39;apt-daily*&#39;</code> =&gt; oba časovače mají naplánovaný další běh (sloupec NEXT).</li>
+<li><code>sudo unattended-upgrade --dry-run --debug</code> =&gt; zkušební běh: vypíše, které zdroje povoluje a co by nainstaloval, ale nic nezmění.</li>
+<li>Za den nebo dva: v logu <code>/var/log/unattended-upgrades/unattended-upgrades.log</code> přibývají záznamy.</li>
+</ul>
+<h3 id="restart-automaticky-nebo-rucne">Restart: automaticky, nebo ručně?</h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th><code>Automatic-Reboot &quot;true&quot;</code></th>
+<th><code>&quot;false&quot;</code> (výchozí)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Výhoda</td>
+<td>nové jádro začne platit bez zásahu</td>
+<td>server se nikdy nerestartuje nečekaně</td>
+</tr>
+<tr>
+<td>Nevýhoda</td>
+<td>krátký výpadek v noci</td>
+<td>opravy jádra čekají, až si správce všimne</td>
+</tr>
+<tr>
+<td>Hodí se</td>
+<td>malý server, kde noční výpadek nevadí</td>
+<td>server, kde je výpadek potřeba ohlásit</td>
+</tr>
+</tbody></table>
+<ul>
+<li>Ať zvolíš cokoli, kontroluj <code>/var/run/reboot-required</code> – třeba ho nech vypsat po přihlášení (Ubuntu to dělá samo v uvítací zprávě: <code>*** System restart required ***</code>).</li>
+</ul>
+<h3 id="na-co-si-dat-pozor-2">Na co si dát pozor</h3>
+<ul>
+<li>Automatika nenahrazuje kontrolu: jednou za čas se podívej do logu, jestli neselhává (plný disk, zamčený <code>apt</code>, chybný repozitář).</li>
+<li>Do povolených zdrojů nepřidávej všechny aktualizace jen proto, že to jde. Velké změny verzí mají projít člověkem.</li>
+<li><code>apt</code> běží vždy jen jednou: když automatika zrovna instaluje, ruční <code>apt</code> napíše, že čeká na zámek (<code>Could not get lock</code>). Počkej, nepřerušuj ho.</li>
+</ul>
+<h3 id="osnova-odpovedi-3">Osnova odpovědi</h3>
+<p>proč automatizovat jen bezpečnostní opravy → časovače apt-daily → 20auto-upgrades (vypínač) a 50unattended-upgrades (co, restart) → dpkg-reconfigure → ověření: soubor, list-timers, dry-run, log → restart automaticky × ručně.</p>
+<h3 id="doplnujici-otazky-3">Doplňující otázky</h3>
+<ul>
+<li><em>Balíček unattended-upgrades je nainstalovaný, ale nic se neaktualizuje. Kde hledat?</em> V <code>20auto-upgrades</code> (hodnoty <code>&quot;0&quot;</code>) a v <code>systemctl list-timers</code>.</li>
+<li><em>Proč se ve výchozím stavu instalují jen bezpečnostní opravy?</em> Mění jen chybu, ne funkce, takže riziko rozbití je malé.</li>
+<li><em>Jak ověřit nastavení bez čekání na další den?</em> <code>sudo unattended-upgrade --dry-run --debug</code>.</li>
+</ul>
+<hr>
+<h2 id="priloha-a"><a class="toc-back" href="#obsah" title="Zpět na obsah">Příloha A: Tahák – příkazy z lekcí</a></h2>
+<h3 id="orientace">Orientace</h3>
+<pre><code>man příkaz                        nápověda (q = konec)
+sudo příkaz                       spusť jeden příkaz jako root
+ls -l /cesta                      obsah adresáře s právy
+systemctl status služba           běží? posledních pár řádků logu
+sudo systemctl restart služba     zastav a spusť (nové nastavení)
+sudo systemctl enable služba      spouštěj po startu serveru
+systemctl --failed                které služby selhaly
+journalctl -u služba -e           log služby, skok na konec
+</code></pre>
+<h3 id="aktualizace">Aktualizace</h3>
+<pre><code>sudo apt update                   stáhni seznamy balíčků (nic neinstaluje)
+apt list --upgradable             co se dá aktualizovat
+sudo apt upgrade                  nainstaluj nové verze (nic neodebere)
+sudo apt full-upgrade             i se změnou závislostí (nové jádro)
+uname -r                          jádro, které právě běží
+cat /var/run/reboot-required.pkgs kvůli čemu je potřeba restart
+</code></pre>
+<h3 id="automaticke-aktualizace">Automatické aktualizace</h3>
+<pre><code>sudo dpkg-reconfigure -plow unattended-upgrades   zapnout
+cat /etc/apt/apt.conf.d/20auto-upgrades           oba řádky &quot;1&quot; = zapnuto
+systemctl list-timers &#39;apt-daily*&#39;                kdy poběží příště
+sudo unattended-upgrade --dry-run --debug         zkušební běh
+/var/log/unattended-upgrades/                     log
+</code></pre>
+<h3 id="dvojice-ktere-se-pletou">Dvojice, které se pletou</h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>apt update</code></td>
+<td>stáhne seznamy</td>
+<td><code>apt upgrade</code> instaluje</td>
+</tr>
+<tr>
+<td><code>upgrade</code></td>
+<td>nic neodebere</td>
+<td><code>full-upgrade</code> smí odebrat</td>
+</tr>
+<tr>
+<td><code>restart</code></td>
+<td>hned</td>
+<td><code>enable</code> při dalším startu</td>
+</tr>
+<tr>
+<td>restart služby</td>
+<td>stačí pro knihovny</td>
+<td>restart serveru nutný pro jádro</td>
+</tr>
+</tbody></table>
+
+<section class="sources" id="zdroje">
+<h2>Zdroje</h2>
+<p>Čísla v textu odkazují na tento seznam.</p>
+<ol>
+<li id="zdroj-1"><a href="https://manpages.debian.org/sudo" rel="noopener">https://manpages.debian.org/sudo</a></li>
+<li id="zdroj-2"><a href="https://manpages.debian.org/systemctl" rel="noopener">https://manpages.debian.org/systemctl</a></li>
+<li id="zdroj-3"><a href="https://debian-handbook.info/browse/stable/sect.apt-get.html" rel="noopener">https://debian-handbook.info/browse/stable/sect.apt-get.html</a></li>
+<li id="zdroj-4"><a href="https://manpages.debian.org/needrestart" rel="noopener">https://manpages.debian.org/needrestart</a></li>
+<li id="zdroj-5"><a href="https://wiki.debian.org/UnattendedUpgrades" rel="noopener">https://wiki.debian.org/UnattendedUpgrades</a></li>
+<li id="zdroj-6"><a href="https://help.ubuntu.com/community/AutomaticSecurityUpdates" rel="noopener">https://help.ubuntu.com/community/AutomaticSecurityUpdates</a></li>
+</ol>
+</section>
+
+</main>
+<script>
+addEventListener('beforeprint',function(){document.querySelectorAll('details').forEach(function(d){if(!d.open){d.setAttribute('data-was-closed','');d.open=true}})});
+addEventListener('afterprint',function(){document.querySelectorAll('details[data-was-closed]').forEach(function(d){d.open=false;d.removeAttribute('data-was-closed')})});
+</script>
+</body>
+</html>

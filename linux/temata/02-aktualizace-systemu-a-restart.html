@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2. Aktualizace systému a restart – Linux</title>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body class="skill">
+<header class="topbar">
+<a href="../../index.html">Studijní hub</a> › <a href="../index.html">Linux</a> › <span>Téma 2</span>
+<span class="spacer"></span>
+<a class="btn fb" href="https://github.com/Lepirem/Study-Guide/issues/new?template=zpetna-vazba.yml&amp;title=%5B2.+Aktualizace+syst%C3%A9mu+a+restart+%E2%80%93+Linux%5D+&amp;stranka=https%3A%2F%2Flepirem.github.io%2FStudy-Guide%2Flinux%2Ftemata%2F02-aktualizace-systemu-a-restart.html" target="_blank" rel="noopener" title="Nahlásit chybu, navrhnout zlepšení nebo poslat materiál k revizi (otevře GitHub)"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg> Zpětná vazba</a>
+<button class="pdf" type="button" onclick="window.print()" title="Otevře tisk – jako tiskárnu zvolte „Uložit jako PDF“"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg> Uložit jako PDF</button>
+</header>
+<main>
+<h2 id="tema-2"><a class="toc-back" href="../index.html#temata" title="Zpět na seznam témat">2. Aktualizace systému a restart</a></h2>
+<blockquote>
+<p>Co dělá <code>apt update</code> a <code>apt upgrade</code>, proč jsou bezpečnostní aktualizace nejdůležitější úkol správce a proč po nich často musí přijít restart.</p>
+</blockquote>
+<details class="terms"><summary>Vysvětlivky – pojmy a zkratky</summary>
+
+<ul>
+<li><strong>dpkg</strong> – nižší vrstva pod <code>apt</code>: instaluje jednotlivé soubory <code>.deb</code>, ale neřeší závislosti ani stahování</li>
+<li><strong>LTS</strong> – verze distribuce s dlouhou podporou; dostává bezpečnostní opravy roky</li>
+</ul>
+<p><strong>Zkratky:</strong> <strong>CVE</strong> Common Vulnerabilities and Exposures (katalog zranitelností) · <strong>LTS</strong> Long Term Support</p>
+</details>
+
+<h3 id="balicky-a-repozitare">Balíčky a repozitáře</h3>
+<ul>
+<li><strong>Balíček</strong> = program nebo knihovna připravená k instalaci (soubor <code>.deb</code>) + informace, na čem závisí.</li>
+<li><strong>Repozitář</strong> = server distribuce, ze kterého se balíčky stahují. Seznam je v <code>/etc/apt/sources.list</code> a <code>/etc/apt/sources.list.d/</code>.</li>
+<li>Bezpečnostní opravy jdou ze <strong>samostatného repozitáře</strong> (Ubuntu <code>…-security</code>, Debian <code>…-security</code>) =&gt; dají se instalovat zvlášť a automaticky (<a href="03-automaticke-bezpecnostni-aktualizace.html">téma 3</a>).</li>
+<li>Balíčky jsou <strong>digitálně podepsané</strong> klíčem distribuce =&gt; <code>apt</code> odmítne balíček, který někdo cestou podvrhl. <sup class="src"><a href="#zdroj-1" title="https://debian-handbook.info/browse/stable/sect.apt-get.html">1</a></sup></li>
+</ul>
+<h3 id="jak-aktualizace-probiha">Jak aktualizace probíhá</h3>
+<ol>
+<li><code>sudo apt update</code> = stáhne <strong>seznamy</strong> balíčků z repozitářů. Nic neinstaluje, jen zjistí, co je nového.</li>
+<li><code>apt list --upgradable</code> = ukáže, které balíčky mají novější verzi.</li>
+<li><code>sudo apt upgrade</code> = stáhne a nainstaluje nové verze. Nikdy nic neodebere.<ul>
+<li><code>sudo apt full-upgrade</code> smí kvůli změně závislostí i balíček odebrat nebo přidat nový (typicky u nového jádra).</li>
+</ul>
+</li>
+<li>Zkontrolovat, jestli je potřeba restart (níže).</li>
+</ol>
+<ul>
+<li>Po <code>apt update</code> na Ubuntu uvidíš řádek typu <code>43 updates can be applied immediately. 43 of these updates are standard security updates.</code> =&gt; tolik oprav čeká.</li>
+<li>Pořadí je důležité: <code>upgrade</code> bez předchozího <code>update</code> pracuje se starým seznamem a novější verze nenajde.</li>
+</ul>
+<h3 id="proc-na-tom-tolik-zalezi">Proč na tom tolik záleží</h3>
+<ul>
+<li>Chyby v softwaru se hledají neustále. Když se chyba zveřejní (dostane číslo <strong>CVE</strong>), objeví se oprava – ale také návod, jak chybu zneužít.</li>
+<li>Útočníci automaticky skenují internet a hledají servery se známou neopravenou chybou =&gt; <strong>server bez aktualizací je snadný cíl</strong>, i když na něm nic zajímavého není.</li>
+<li>Většina úspěšných útoků nevyužívá neznámé chyby, ale známé chyby, na které existuje oprava, jen nebyla nainstalována.</li>
+</ul>
+<h3 id="proc-restart">Proč restart</h3>
+<ul>
+<li>Aktualizace přepíše soubory na disku. <strong>Běžící programy ale mají v paměti starou verzi</strong> =&gt; chyba je opravená na disku, ale ne v běžícím procesu.</li>
+<li><strong>Služby</strong> stačí restartovat (<code>sudo systemctl restart …</code>). Pomocník <code>needrestart</code> <sup class="src"><a href="#zdroj-2" title="https://manpages.debian.org/needrestart">2</a></sup> po upgradu sám ukáže, které služby používají staré knihovny, a nabídne restart.</li>
+<li><strong>Jádro (kernel)</strong> se načítá při startu počítače =&gt; nové jádro začne platit až po <strong>restartu serveru</strong>.<ul>
+<li>Ubuntu a Debian vytvoří soubor <code>/var/run/reboot-required</code>, když je restart potřeba; <code>/var/run/reboot-required.pkgs</code> říká, kvůli kterým balíčkům.</li>
+<li><code>uname -r</code> = verze jádra, které <strong>běží</strong>. Pokud je nainstalované novější, server ještě nebyl restartován.</li>
+</ul>
+</li>
+<li>Restart serveru = výpadek služeb na minutu nebo dvě =&gt; naplánovat na dobu, kdy server nikdo nepotřebuje, a dát vědět uživatelům.</li>
+</ul>
+<h3 id="na-co-si-dat-pozor">Na co si dát pozor</h3>
+<ul>
+<li>Před větší aktualizací záloha nebo snapshot (u virtuálního serveru jedním kliknutím) =&gt; když se něco rozbije, je kam se vrátit.</li>
+<li>Číst, co <code>apt</code> chce udělat: když navrhuje <strong>odebrat</strong> balíčky, zastav se a zjisti proč.</li>
+<li>Při upgradu se může objevit dotaz, zda přepsat upravený konfigurační soubor novou verzí. Výchozí volba (ponechat tvůj) je obvykle správná; pak si porovnej rozdíly.</li>
+<li>Po restartu zkontrolovat, že důležité služby naběhly (<code>systemctl status</code>, <code>systemctl --failed</code>).</li>
+</ul>
+<h3 id="osnova-odpovedi">Osnova odpovědi</h3>
+<p>balíček, repozitář, podpis → update × upgrade × full-upgrade → proč bezpečnostní opravy (CVE, skenování) → proč restart (stará verze v paměti, jádro) → reboot-required, uname -r → záloha a kontrola po restartu.</p>
+<h3 id="doplnujici-otazky">Doplňující otázky</h3>
+<ul>
+<li><em>Proč <code>apt update</code> sám nic neopraví?</em> Stahuje jen seznamy; instaluje až <code>upgrade</code>.</li>
+<li><em>Server má nové jádro nainstalované, ale <code>uname -r</code> ukazuje staré. Je chráněný?</em> Není, běží pořád staré jádro, je potřeba restart.</li>
+<li><em>Proč nestačí aktualizovat jen „důležité“ programy?</em> Chyba v knihovně (třeba OpenSSL) zasáhne všechny programy, které ji používají.</li>
+</ul>
+<p class="no-print"><a href="../kviz.html#tema-2">Procvičit téma 2 v kvízu</a></p>
+
+<section class="sources" id="zdroje">
+<h2>Zdroje</h2>
+<p>Čísla v textu odkazují na tento seznam.</p>
+<ol>
+<li id="zdroj-1"><a href="https://debian-handbook.info/browse/stable/sect.apt-get.html" rel="noopener">https://debian-handbook.info/browse/stable/sect.apt-get.html</a></li>
+<li id="zdroj-2"><a href="https://manpages.debian.org/needrestart" rel="noopener">https://manpages.debian.org/needrestart</a></li>
+</ol>
+</section>
+<nav class="pager"><a class="prev" href="01-orientace-na-serveru-shell-sudo-sluzby.html"><small>← Předchozí</small>1. Orientace na serveru: shell, sudo, služby</a><a class="next" href="03-automaticke-bezpecnostni-aktualizace.html"><small>Další →</small>3. Automatické bezpečnostní aktualizace</a></nav>
+</main>
+<script>
+addEventListener('beforeprint',function(){document.querySelectorAll('details').forEach(function(d){if(!d.open){d.setAttribute('data-was-closed','');d.open=true}})});
+addEventListener('afterprint',function(){document.querySelectorAll('details[data-was-closed]').forEach(function(d){d.open=false;d.removeAttribute('data-was-closed')})});
+</script>
+</body>
+</html>

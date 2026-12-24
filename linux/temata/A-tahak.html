@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Příloha A: Tahák: příkazy – Linux</title>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body class="skill">
+<header class="topbar">
+<a href="../../index.html">Studijní hub</a> › <a href="../index.html">Linux</a> › <span>Tahák</span>
+<span class="spacer"></span>
+<a class="btn fb" href="https://github.com/Lepirem/Study-Guide/issues/new?template=zpetna-vazba.yml&amp;title=%5BP%C5%99%C3%ADloha+A%3A+Tah%C3%A1k%3A+p%C5%99%C3%ADkazy+%E2%80%93+Linux%5D+&amp;stranka=https%3A%2F%2Flepirem.github.io%2FStudy-Guide%2Flinux%2Ftemata%2FA-tahak.html" target="_blank" rel="noopener" title="Nahlásit chybu, navrhnout zlepšení nebo poslat materiál k revizi (otevře GitHub)"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg> Zpětná vazba</a>
+<button class="pdf" type="button" onclick="window.print()" title="Otevře tisk – jako tiskárnu zvolte „Uložit jako PDF“"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg> Uložit jako PDF</button>
+</header>
+<main>
+<h2 id="priloha-a"><a class="toc-back" href="../index.html#temata" title="Zpět na seznam témat">Příloha A: Tahák – příkazy z lekcí</a></h2>
+<h3 id="orientace">Orientace</h3>
+<pre><code>man příkaz                        nápověda (q = konec)
+sudo příkaz                       spusť jeden příkaz jako root
+ls -l /cesta                      obsah adresáře s právy
+systemctl status služba           běží? posledních pár řádků logu
+sudo systemctl restart služba     zastav a spusť (nové nastavení)
+sudo systemctl enable služba      spouštěj po startu serveru
+systemctl --failed                které služby selhaly
+journalctl -u služba -e           log služby, skok na konec
+</code></pre>
+<h3 id="aktualizace">Aktualizace</h3>
+<pre><code>sudo apt update                   stáhni seznamy balíčků (nic neinstaluje)
+apt list --upgradable             co se dá aktualizovat
+sudo apt upgrade                  nainstaluj nové verze (nic neodebere)
+sudo apt full-upgrade             i se změnou závislostí (nové jádro)
+uname -r                          jádro, které právě běží
+cat /var/run/reboot-required.pkgs kvůli čemu je potřeba restart
+</code></pre>
+<h3 id="automaticke-aktualizace">Automatické aktualizace</h3>
+<pre><code>sudo dpkg-reconfigure -plow unattended-upgrades   zapnout
+cat /etc/apt/apt.conf.d/20auto-upgrades           oba řádky &quot;1&quot; = zapnuto
+systemctl list-timers &#39;apt-daily*&#39;                kdy poběží příště
+sudo unattended-upgrade --dry-run --debug         zkušební běh
+/var/log/unattended-upgrades/                     log
+</code></pre>
+<h3 id="dvojice-ktere-se-pletou">Dvojice, které se pletou</h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>apt update</code></td>
+<td>stáhne seznamy</td>
+<td><code>apt upgrade</code> instaluje</td>
+</tr>
+<tr>
+<td><code>upgrade</code></td>
+<td>nic neodebere</td>
+<td><code>full-upgrade</code> smí odebrat</td>
+</tr>
+<tr>
+<td><code>restart</code></td>
+<td>hned</td>
+<td><code>enable</code> při dalším startu</td>
+</tr>
+<tr>
+<td>restart služby</td>
+<td>stačí pro knihovny</td>
+<td>restart serveru nutný pro jádro</td>
+</tr>
+</tbody></table>
+<nav class="pager"><a class="prev" href="03-automaticke-bezpecnostni-aktualizace.html"><small>← Předchozí</small>3. Automatické bezpečnostní aktualizace</a></nav>
+</main>
+<script>
+addEventListener('beforeprint',function(){document.querySelectorAll('details').forEach(function(d){if(!d.open){d.setAttribute('data-was-closed','');d.open=true}})});
+addEventListener('afterprint',function(){document.querySelectorAll('details[data-was-closed]').forEach(function(d){d.open=false;d.removeAttribute('data-was-closed')})});
+</script>
+</body>
+</html>

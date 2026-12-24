@@ -148,6 +148,7 @@ figure.graf figcaption{font-size:.92rem;color:#333;margin-top:.45rem}
 .f4{--fac:#00957d;--accent:#006f5d;--accent-soft:#e9f6f3;--accent-dark:#005446}
 .f5{--fac:#85d0f0;--accent:#00658a;--accent-soft:#edf8fd;--accent-dark:#004c68}
 .f6{--fac:#e2007a;--accent:#c4006a;--accent-soft:#fdeef6;--accent-dark:#980052}
+.skill{--fac:#5a6270;--accent:#3f4652;--accent-soft:#f0f1f4;--accent-dark:#2c3139}
 a.card[class*=" f"]{border-top:5px solid var(--fac)}
 .fac-legend{font-size:.9rem;color:var(--muted)}
 .fac-legend span{display:inline-block;margin-left:.6rem;padding-left:.5rem;border-left:.8rem solid var(--fac)}

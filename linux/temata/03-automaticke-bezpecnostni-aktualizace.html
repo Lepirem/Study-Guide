@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3. Automatické bezpečnostní aktualizace – Linux</title>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body class="skill">
+<header class="topbar">
+<a href="../../index.html">Studijní hub</a> › <a href="../index.html">Linux</a> › <span>Téma 3</span>
+<span class="spacer"></span>
+<a class="btn fb" href="https://github.com/Lepirem/Study-Guide/issues/new?template=zpetna-vazba.yml&amp;title=%5B3.+Automatick%C3%A9+bezpe%C4%8Dnostn%C3%AD+aktualizace+%E2%80%93+Linux%5D+&amp;stranka=https%3A%2F%2Flepirem.github.io%2FStudy-Guide%2Flinux%2Ftemata%2F03-automaticke-bezpecnostni-aktualizace.html" target="_blank" rel="noopener" title="Nahlásit chybu, navrhnout zlepšení nebo poslat materiál k revizi (otevře GitHub)"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg> Zpětná vazba</a>
+<button class="pdf" type="button" onclick="window.print()" title="Otevře tisk – jako tiskárnu zvolte „Uložit jako PDF“"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg> Uložit jako PDF</button>
+</header>
+<main>
+<h2 id="tema-3"><a class="toc-back" href="../index.html#temata" title="Zpět na seznam témat">3. Automatické bezpečnostní aktualizace</a></h2>
+<blockquote>
+<p>Jak nastavit, aby se bezpečnostní opravy instalovaly samy, a jak ověřit, že to opravdu funguje.</p>
+</blockquote>
+<details class="terms"><summary>Vysvětlivky – pojmy a zkratky</summary>
+
+<ul>
+<li><strong>časovač systemd (timer)</strong> – moderní náhrada cronu: spustí službu v daný čas a pamatuje si, kdy běžela naposledy</li>
+<li><strong>livepatch</strong> – technika, která opraví běžící jádro bez restartu; nabízí ji např. Ubuntu Pro</li>
+</ul>
+<p><strong>Zkratky:</strong> <strong>NEXT</strong> sloupec výpisu <code>list-timers</code> (kdy časovač poběží příště), není to zkratka</p>
+</details>
+
+<h3 id="proc-automaticky">Proč automaticky</h3>
+<ul>
+<li>Ruční aktualizace závisí na tom, že si na ně správce vzpomene. Studentský nebo malý server se snadno měsíce neaktualizuje =&gt; hromadí se známé chyby (<a href="02-aktualizace-systemu-a-restart.html">téma 2</a>).</li>
+<li>Bezpečnostní opravy z repozitáře <code>-security</code> mění jen chybu, ne chování programu =&gt; riziko, že něco rozbijí, je malé. Proto se automatizují právě ony, ne všechny aktualizace.</li>
+</ul>
+<h3 id="jak-to-funguje-technicky">Jak to funguje technicky</h3>
+<p>Na Debianu a Ubuntu to dělá balíček <strong>unattended-upgrades</strong> spolu se systemd časovači:</p>
+<ol>
+<li><strong><code>apt-daily.timer</code></strong> jednou denně spustí <code>apt update</code> (stažení seznamů).</li>
+<li><strong><code>apt-daily-upgrade.timer</code></strong> potom spustí <code>unattended-upgrade</code>, který vybere balíčky z povolených zdrojů a nainstaluje je. <sup class="src"><a href="#zdroj-1" title="https://wiki.debian.org/UnattendedUpgrades">1</a></sup></li>
+<li>Výsledek zapíše do logu <code>/var/log/unattended-upgrades/unattended-upgrades.log</code>.</li>
+</ol>
+<p>Řídí to dva konfigurační soubory v <code>/etc/apt/apt.conf.d/</code>:</p>
+<ul>
+<li><strong><code>20auto-upgrades</code></strong> = vypínač, zda se to má dělat:<pre><code>APT::Periodic::Update-Package-Lists &quot;1&quot;;
+APT::Periodic::Unattended-Upgrade &quot;1&quot;;
+</code></pre>
+<code>&quot;1&quot;</code> = každý den, <code>&quot;0&quot;</code> = vypnuto. Když tu je <code>&quot;0&quot;</code> nebo soubor chybí, automatické aktualizace <strong>neběží</strong>, i když je balíček nainstalovaný.</li>
+<li><strong><code>50unattended-upgrades</code></strong> = co a jak:<ul>
+<li><code>Unattended-Upgrade::Allowed-Origins</code> (Ubuntu) / <code>Origins-Pattern</code> (Debian) = ze kterých repozitářů smí instalovat; ve výchozím stavu jen bezpečnostní, <sup class="src"><a href="#zdroj-2" title="https://help.ubuntu.com/community/AutomaticSecurityUpdates">2</a></sup></li>
+<li><code>Unattended-Upgrade::Automatic-Reboot &quot;false&quot;;</code> = zda smí server sám restartovat, když to oprava vyžaduje (<a href="02-aktualizace-systemu-a-restart.html">téma 2</a>),</li>
+<li><code>Unattended-Upgrade::Automatic-Reboot-Time &quot;03:00&quot;;</code> = kdy, pokud ano.</li>
+</ul>
+</li>
+</ul>
+<h3 id="zapnuti">Zapnutí</h3>
+<ul>
+<li><code>sudo apt install unattended-upgrades</code> (na Ubuntu bývá nainstalovaný),</li>
+<li><code>sudo dpkg-reconfigure -plow unattended-upgrades</code> =&gt; odpověz <em>Ano</em> =&gt; příkaz sám zapíše <code>20auto-upgrades</code> s hodnotami <code>&quot;1&quot;</code>.<ul>
+<li><code>dpkg-reconfigure</code> = znovu spusť nastavovací otázky balíčku, <code>-plow</code> = ukaž i méně důležité otázky.</li>
+</ul>
+</li>
+</ul>
+<h3 id="overeni-ze-to-opravdu-bezi">Ověření, že to opravdu běží</h3>
+<ul>
+<li><code>cat /etc/apt/apt.conf.d/20auto-upgrades</code> =&gt; obě hodnoty <code>&quot;1&quot;</code>.</li>
+<li><code>systemctl list-timers &#39;apt-daily*&#39;</code> =&gt; oba časovače mají naplánovaný další běh (sloupec NEXT).</li>
+<li><code>sudo unattended-upgrade --dry-run --debug</code> =&gt; zkušební běh: vypíše, které zdroje povoluje a co by nainstaloval, ale nic nezmění.</li>
+<li>Za den nebo dva: v logu <code>/var/log/unattended-upgrades/unattended-upgrades.log</code> přibývají záznamy.</li>
+</ul>
+<h3 id="restart-automaticky-nebo-rucne">Restart: automaticky, nebo ručně?</h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th><code>Automatic-Reboot &quot;true&quot;</code></th>
+<th><code>&quot;false&quot;</code> (výchozí)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Výhoda</td>
+<td>nové jádro začne platit bez zásahu</td>
+<td>server se nikdy nerestartuje nečekaně</td>
+</tr>
+<tr>
+<td>Nevýhoda</td>
+<td>krátký výpadek v noci</td>
+<td>opravy jádra čekají, až si správce všimne</td>
+</tr>
+<tr>
+<td>Hodí se</td>
+<td>malý server, kde noční výpadek nevadí</td>
+<td>server, kde je výpadek potřeba ohlásit</td>
+</tr>
+</tbody></table>
+<ul>
+<li>Ať zvolíš cokoli, kontroluj <code>/var/run/reboot-required</code> – třeba ho nech vypsat po přihlášení (Ubuntu to dělá samo v uvítací zprávě: <code>*** System restart required ***</code>).</li>
+</ul>
+<h3 id="na-co-si-dat-pozor">Na co si dát pozor</h3>
+<ul>
+<li>Automatika nenahrazuje kontrolu: jednou za čas se podívej do logu, jestli neselhává (plný disk, zamčený <code>apt</code>, chybný repozitář).</li>
+<li>Do povolených zdrojů nepřidávej všechny aktualizace jen proto, že to jde. Velké změny verzí mají projít člověkem.</li>
+<li><code>apt</code> běží vždy jen jednou: když automatika zrovna instaluje, ruční <code>apt</code> napíše, že čeká na zámek (<code>Could not get lock</code>). Počkej, nepřerušuj ho.</li>
+</ul>
+<h3 id="osnova-odpovedi">Osnova odpovědi</h3>
+<p>proč automatizovat jen bezpečnostní opravy → časovače apt-daily → 20auto-upgrades (vypínač) a 50unattended-upgrades (co, restart) → dpkg-reconfigure → ověření: soubor, list-timers, dry-run, log → restart automaticky × ručně.</p>
+<h3 id="doplnujici-otazky">Doplňující otázky</h3>
+<ul>
+<li><em>Balíček unattended-upgrades je nainstalovaný, ale nic se neaktualizuje. Kde hledat?</em> V <code>20auto-upgrades</code> (hodnoty <code>&quot;0&quot;</code>) a v <code>systemctl list-timers</code>.</li>
+<li><em>Proč se ve výchozím stavu instalují jen bezpečnostní opravy?</em> Mění jen chybu, ne funkce, takže riziko rozbití je malé.</li>
+<li><em>Jak ověřit nastavení bez čekání na další den?</em> <code>sudo unattended-upgrade --dry-run --debug</code>.</li>
+</ul>
+<p class="no-print"><a href="../kviz.html#tema-3">Procvičit téma 3 v kvízu</a></p>
+
+<section class="sources" id="zdroje">
+<h2>Zdroje</h2>
+<p>Čísla v textu odkazují na tento seznam.</p>
+<ol>
+<li id="zdroj-1"><a href="https://wiki.debian.org/UnattendedUpgrades" rel="noopener">https://wiki.debian.org/UnattendedUpgrades</a></li>
+<li id="zdroj-2"><a href="https://help.ubuntu.com/community/AutomaticSecurityUpdates" rel="noopener">https://help.ubuntu.com/community/AutomaticSecurityUpdates</a></li>
+</ol>
+</section>
+<nav class="pager"><a class="prev" href="02-aktualizace-systemu-a-restart.html"><small>← Předchozí</small>2. Aktualizace systému a restart</a><a class="next" href="A-tahak.html"><small>Další →</small>Příloha A: Tahák: příkazy</a></nav>
+</main>
+<script>
+addEventListener('beforeprint',function(){document.querySelectorAll('details').forEach(function(d){if(!d.open){d.setAttribute('data-was-closed','');d.open=true}})});
+addEventListener('afterprint',function(){document.querySelectorAll('details[data-was-closed]').forEach(function(d){d.open=false;d.removeAttribute('data-was-closed')})});
+</script>
+</body>
+</html>

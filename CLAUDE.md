@@ -36,6 +36,9 @@ assets/style.css      shared styles (cards, Vysvětlivky boxes, print CSS)
 4iz238/               subject 4IZ238 – XML (handwritten test; 13 topics following the lectures)
   src/pruvodce.md     SOURCE of the guide; src/priklady.md = handwriting tasks with collapsible solutions; src/kviz.js = quiz
                       Code fences with a second word (```xml name.xsl) are complete runnable examples: extract and run them after every change
+linux/                skill path "Linux a zabezpečení serveru" (section Dovednosti on the hub, not a course; settings tools/linux.js with dovednost: true)
+  src/pruvodce.md     lessons `## N. Title` + Příloha A; src/priklady.md = exercises with command output; src/kviz.js = quiz
+                      Generic only: never describe a real server, its name or its weaknesses
 assets/kviz.js        quiz engine (progress in localStorage), subject-independent
 assets/hub.js         hub page: sorts cards by code, search, faculty filter, codes-only view (remembered in localStorage)
 assets/favicon.svg    favicon of all pages
@@ -69,6 +72,9 @@ Markdown conventions that the build relies on:
 - The text "otázka 16" (and its declined forms) becomes a link automatically; in 3MI204 and 4IZ238 "téma 5" does.
 - Source marks: `[[P5]]` = lecture 5, `[[C1]]` = seminar 1, `[[P]]` / `[[C]]` = unnumbered (prefer a number), `[[P5: slide 12]]` = with a note, `[[https://…]]` = a URL, `[[any text]]` = free text. Identical marks share one number. On question pages the list is at the end of the page; in the full guide it is at the very end of the file.
 - Every page has a "Zpětná vazba" button that opens a pre-filled GitHub issue (form: `.github/ISSUE_TEMPLATE/zpetna-vazba.yml`, field `stranka` gets the page URL). The root `index.html` is hand-written; the build only fills the `<!--updated:…-->` markers in it.
+
+## Skills (Dovednosti)
+Practical topics outside courses go in the hub's Dovednosti section (own `.cards` block below the subjects, not in `#predmety`, so the faculty filter ignores them). They use `buildPredmet` with `dovednost: true` (wording without "předmět"/"test") and the neutral `.skill` colour; `facultyClass` in build.js maps the folder to it.
 
 ## Icons
 No emojis. The build inlines Lucide icons (`lucide-static`, licence in `assets/LICENSE-lucide.txt`): `icon('name')` in `build.js`, `{{ikona:name}}` in subject cards, `<!--icon:name--><!--/icon-->` in the hand-written `index.html`.

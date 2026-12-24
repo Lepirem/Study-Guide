@@ -128,7 +128,7 @@ function feedbackUrl(title, rel) {
 }
 
 // barva předmětu podle fakulty = první číslice kódu (4sa313 → f4 = FIS); barvy jsou v assets/style.css
-const facultyClass = rel => { const m = rel.match(/^([1-6])[a-z]{2}\d{3}\//); return m ? ` class="f${m[1]}"` : ''; };
+const facultyClass = rel => { const m = rel.match(/^([1-6])[a-z]{2}\d{3}\//); return m ? ` class="f${m[1]}"` : /^linux\//.test(rel) ? ' class="skill"' : ''; };
 
 // ikona Lucide (lucide-static, licence v assets/LICENSE-lucide.txt) vložená přímo do stránky
 const icon = name => fs.readFileSync(path.join(ROOT, 'node_modules/lucide-static/icons', name + '.svg'), 'utf8')
@@ -343,6 +343,7 @@ require('./kviz-stranka.js')(HELPERS, {
 
 // ---------- 4c) 4IZ238 XML ----------
 const XML_UPDATED = buildPredmet(HELPERS, require('./xml.js'));
+const LINUX_UPDATED = buildPredmet(HELPERS, require('./linux.js'));
 
 // ---------- 5) hlavní stránka hubu: data aktualizace (ručně psaný index.html, značky <!--updated:…-->) ----------
 {
@@ -352,7 +353,8 @@ const XML_UPDATED = buildPredmet(HELPERS, require('./xml.js'));
   html = html.replace(/<!--updated:4sa313-->[\s\S]*?<!--\/updated-->/, `<!--updated:4sa313-->${SUBJ_UPDATED}<!--/updated-->`)
              .replace(/<!--updated:3mi204-->[\s\S]*?<!--\/updated-->/, `<!--updated:3mi204-->${MAKRO_UPDATED}<!--/updated-->`)
              .replace(/<!--updated:4iz238-->[\s\S]*?<!--\/updated-->/, `<!--updated:4iz238-->${XML_UPDATED}<!--/updated-->`)
-             .replace(/<!--updated:hub-->[\s\S]*?<!--\/updated-->/, `<!--updated:hub-->${lastUpdated(['4sa313/src', '3mi204/src', '4iz238/src', 'assets'])}<!--/updated-->`)
+             .replace(/<!--updated:linux-->[\s\S]*?<!--\/updated-->/, `<!--updated:linux-->${LINUX_UPDATED}<!--/updated-->`)
+             .replace(/<!--updated:hub-->[\s\S]*?<!--\/updated-->/, `<!--updated:hub-->${lastUpdated(['4sa313/src', '3mi204/src', '4iz238/src', 'linux/src', 'assets'])}<!--/updated-->`)
              .replace(/<!--version-->[\s\S]*?<!--\/version-->/, `<!--version-->${VERSION_HTML}<!--/version-->`);
   write(f, html);
 }

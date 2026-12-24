@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Řešené příklady – Linux</title>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="skill">
+<header class="topbar">
+<a href="../index.html">Studijní hub</a> › <a href="index.html">Linux</a> › <span>Řešené příklady</span>
+<span class="spacer"></span>
+<a class="btn fb" href="https://github.com/Lepirem/Study-Guide/issues/new?template=zpetna-vazba.yml&amp;title=%5B%C5%98e%C5%A1en%C3%A9+p%C5%99%C3%ADklady+%E2%80%93+Linux%5D+&amp;stranka=https%3A%2F%2Flepirem.github.io%2FStudy-Guide%2Flinux%2Fpriklady.html" target="_blank" rel="noopener" title="Nahlásit chybu, navrhnout zlepšení nebo poslat materiál k revizi (otevře GitHub)"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg> Zpětná vazba</a>
+<button class="pdf" type="button" onclick="window.print()" title="Otevře tisk – jako tiskárnu zvolte „Uložit jako PDF“"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg> Uložit jako PDF</button>
+</header>
+<main>
+<h1 id="cviceni-s-vypisy-linux-a-zabezpeceni-serveru">Cvičení s výpisy – Linux a zabezpečení serveru</h1>
+<p>Server ti něco vypsal. Zkus nejdřív sama nebo sám říct, co to znamená a co uděláš, a teprve potom rozbal řešení. Výpisy jsou vymyšlené, ale vypadají jako skutečné.</p>
+<h2 id="1-uvitaci-zprava-po-prihlaseni">1. Uvítací zpráva po přihlášení</h2>
+<p>Přihlásíš se přes SSH a uvidíš:</p>
+<pre><code>43 updates can be applied immediately.
+43 of these updates are standard security updates.
+To see these additional updates run: apt list --upgradable
+
+*** System restart required ***
+</code></pre>
+<p>Co to říká o serveru a co uděláš, v jakém pořadí? (<a href="temata/02-aktualizace-systemu-a-restart.html">téma 2</a>)</p>
+<details><summary>Řešení</summary>
+
+<ul>
+<li>Čeká 43 bezpečnostních oprav =&gt; server má známé neopravené chyby.</li>
+<li>Navíc už dřív byla nainstalovaná oprava, která potřebuje restart (nejčastěji nové jádro), a restart neproběhl.</li>
+<li>Postup:<ol>
+<li><code>sudo apt update</code> – čerstvé seznamy,</li>
+<li><code>sudo apt upgrade</code> – nainstalovat opravy, číst, jestli něco neodebírá,</li>
+<li><code>cat /var/run/reboot-required.pkgs</code> – kvůli čemu restart,</li>
+<li>ohlásit krátký výpadek a <code>sudo reboot</code>,</li>
+<li>po startu <code>systemctl --failed</code> a kontrola webu.</li>
+</ol>
+</li>
+<li>A protože se opravy nahromadily, je čas zapnout automatické aktualizace (<a href="temata/03-automaticke-bezpecnostni-aktualizace.html">téma 3</a>).</li>
+</ul>
+</details>
+
+<h2 id="2-jadro-po-aktualizaci">2. Jádro po aktualizaci</h2>
+<pre><code>$ uname -r
+6.8.0-45-generic
+$ ls /boot | grep vmlinuz
+vmlinuz-6.8.0-45-generic
+vmlinuz-6.8.0-51-generic
+</code></pre>
+<p>Je server chráněný opravami v novém jádře? (<a href="temata/02-aktualizace-systemu-a-restart.html">téma 2</a>)</p>
+<details><summary>Řešení</summary>
+
+<p>Není. Nainstalované je jádro 6.8.0-51, ale <code>uname -r</code> ukazuje, že <strong>běží</strong> 6.8.0-45. Nové jádro se načte až při startu =&gt; je potřeba restart serveru.</p>
+</details>
+
+<h2 id="3-automaticke-aktualizace-nefunguji">3. Automatické aktualizace „nefungují“</h2>
+<p>Kolega tvrdí, že má automatické aktualizace, protože je balíček nainstalovaný. Ty zjistíš:</p>
+<pre><code>$ cat /etc/apt/apt.conf.d/20auto-upgrades
+APT::Periodic::Update-Package-Lists &quot;0&quot;;
+APT::Periodic::Unattended-Upgrade &quot;0&quot;;
+$ ls /var/log/unattended-upgrades/
+$
+</code></pre>
+<p>Co je špatně a jak to opravíš a ověříš? (<a href="temata/03-automaticke-bezpecnostni-aktualizace.html">téma 3</a>)</p>
+<details><summary>Řešení</summary>
+
+<ul>
+<li>Hodnoty <code>&quot;0&quot;</code> = vypnuto. Balíček je nainstalovaný, ale nikdy se nespustí; prázdný log to potvrzuje.</li>
+<li>Oprava: <code>sudo dpkg-reconfigure -plow unattended-upgrades</code> a odpovědět <em>Ano</em> (nebo přepsat obě hodnoty na <code>&quot;1&quot;</code>).</li>
+<li>Ověření:<ul>
+<li><code>cat /etc/apt/apt.conf.d/20auto-upgrades</code> =&gt; obě <code>&quot;1&quot;</code>,</li>
+<li><code>sudo unattended-upgrade --dry-run --debug</code> =&gt; vypíše povolené zdroje a co by instaloval,</li>
+<li>za den: v <code>/var/log/unattended-upgrades/</code> přibude log.</li>
+</ul>
+</li>
+</ul>
+</details>
+
+<h2 id="4-sluzba-po-zmene-nastaveni-nenabehla">4. Služba po změně nastavení nenaběhla</h2>
+<p>Upravíš nastavení Apache a spustíš restart:</p>
+<pre><code>$ sudo systemctl restart apache2
+Job for apache2.service failed because the control process exited with error code.
+See &quot;systemctl status apache2.service&quot; and &quot;journalctl -xeu apache2.service&quot; for details.
+</code></pre>
+<p>Co uděláš? Jak se tomu příště vyhnout? (<a href="temata/01-orientace-na-serveru-shell-sudo-sluzby.html">téma 1</a>)</p>
+<details><summary>Řešení</summary>
+
+<ul>
+<li>Web teď neběží. Hledat příčinu: <code>systemctl status apache2</code> a <code>journalctl -xeu apache2</code> – v logu bude řádek s chybou a číslem řádku v konfiguraci.</li>
+<li>Rychle ověřit syntaxi: <code>sudo apachectl configtest</code> =&gt; ukáže soubor a řádek chyby. Opravit, znovu <code>configtest</code>, pak <code>restart</code> a <code>status</code>.</li>
+<li>Příště: <strong>nejdřív <code>configtest</code>, potom <code>restart</code></strong>. Případně <code>reload</code>, který při chybné konfiguraci nechá běžet starou verzi.</li>
+</ul>
+</details>
+
+<h2 id="5-zamek-apt">5. Zámek apt</h2>
+<pre><code>$ sudo apt upgrade
+Waiting for cache lock: Could not get lock /var/lib/dpkg/lock-frontend.
+It is held by process 1234 (unattended-upgr)
+</code></pre>
+<p>Co se děje a co uděláš? (<a href="temata/03-automaticke-bezpecnostni-aktualizace.html">téma 3</a>)</p>
+<details><summary>Řešení</summary>
+
+<p>Automatické aktualizace právě instalují balíčky a <code>apt</code> smí běžet jen jednou. Počkat, až doběhnou (případně sledovat <code>/var/log/unattended-upgrades/</code>). Proces nezabíjet a zámek ručně nemazat – přerušená instalace může nechat balíčky rozbité.</p>
+</details>
+
+</main>
+<script>
+addEventListener('beforeprint',function(){document.querySelectorAll('details').forEach(function(d){if(!d.open){d.setAttribute('data-was-closed','');d.open=true}})});
+addEventListener('afterprint',function(){document.querySelectorAll('details[data-was-closed]').forEach(function(d){d.open=false;d.removeAttribute('data-was-closed')})});
+</script>
+</body>
+</html>
