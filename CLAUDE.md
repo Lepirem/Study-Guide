@@ -36,6 +36,8 @@ assets/style.css      shared styles (cards, Vysvětlivky boxes, print CSS)
 4iz238/               subject 4IZ238 – XML (handwritten test; 13 topics following the lectures)
   src/pruvodce.md     SOURCE of the guide; src/priklady.md = handwriting tasks with collapsible solutions; src/kviz.js = quiz
                       Code fences with a second word (```xml name.xsl) are complete runnable examples: extract and run them after every change
+3sg201/               subject 3SG201 – Strategická analýza (13 topics in syllabus order; settings tools/strategie.js, graphs tools/grafy-strategie.js)
+  src/                the usual three sources; quiz questions are our own wording, never copied from circulating test sets
 linux/                skill path "Linux a zabezpečení serveru" (section Dovednosti on the hub, not a course; settings tools/linux.js with dovednost: true)
   src/pruvodce.md     lessons `## N. Title` + Příloha A; src/priklady.md = exercises with command output; src/kviz.js = quiz
                       Generic only: never describe a real server, its name or its weaknesses

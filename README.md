@@ -8,6 +8,7 @@ Neoficiální studijní materiály ke zkouškám, publikované přes GitHub Page
 |---|---|---|
 | 4SA313 | Bezpečnost informačních systémů (4BIS) | [`4sa313/`](4sa313/) |
 | 3MI204 | Makroekonomie 1 (hodí se i na 5EN107 Základy makroekonomie) | [`3mi204/`](3mi204/) |
+| 3SG201 | Strategická analýza | [`3sg201/`](3sg201/) |
 | 4IZ238 | XML – teorie a praxe značkovacích jazyků | [`4iz238/`](4iz238/) |
 
 ### 4SA313 – obsah
