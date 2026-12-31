@@ -181,3 +181,5 @@ form.k-opts>button{justify-self:start;margin-top:.3rem}
 #predmety.kody a.card:hover{background:var(--accent-dark)}
 #predmety.kody a.card>:not(.code){display:none}
 #predmety.kody .code{display:block;margin:0;padding:.2rem .5rem;font-size:.85rem;background:none}
+.sources li{overflow-wrap:anywhere}
+.k-filter select{max-width:100%}.k-filter label{min-width:0;max-width:100%}

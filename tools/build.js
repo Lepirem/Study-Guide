@@ -343,6 +343,7 @@ require('./kviz-stranka.js')(HELPERS, {
 
 // ---------- 4c) 4IZ238 XML ----------
 const XML_UPDATED = buildPredmet(HELPERS, require('./xml.js'));
+const VZTAHY_UPDATED = buildPredmet(HELPERS, require('./vztahy.js'));
 // ---------- 4e) 3SG201 Strategická analýza ----------
 const STRATEGIE_UPDATED = buildPredmet(HELPERS, require('./strategie.js'));
 const LINUX_UPDATED = buildPredmet(HELPERS, require('./linux.js'));
@@ -355,9 +356,10 @@ const LINUX_UPDATED = buildPredmet(HELPERS, require('./linux.js'));
   html = html.replace(/<!--updated:4sa313-->[\s\S]*?<!--\/updated-->/, `<!--updated:4sa313-->${SUBJ_UPDATED}<!--/updated-->`)
              .replace(/<!--updated:3mi204-->[\s\S]*?<!--\/updated-->/, `<!--updated:3mi204-->${MAKRO_UPDATED}<!--/updated-->`)
              .replace(/<!--updated:4iz238-->[\s\S]*?<!--\/updated-->/, `<!--updated:4iz238-->${XML_UPDATED}<!--/updated-->`)
+             .replace(/<!--updated:2sm101-->[\s\S]*?<!--\/updated-->/, `<!--updated:2sm101-->${VZTAHY_UPDATED}<!--/updated-->`)
              .replace(/<!--updated:3sg201-->[\s\S]*?<!--\/updated-->/, `<!--updated:3sg201-->${STRATEGIE_UPDATED}<!--/updated-->`)
              .replace(/<!--updated:linux-->[\s\S]*?<!--\/updated-->/, `<!--updated:linux-->${LINUX_UPDATED}<!--/updated-->`)
-             .replace(/<!--updated:hub-->[\s\S]*?<!--\/updated-->/, `<!--updated:hub-->${lastUpdated(['4sa313/src', '3mi204/src', '4iz238/src', '3sg201/src', 'linux/src', 'assets'])}<!--/updated-->`)
+             .replace(/<!--updated:hub-->[\s\S]*?<!--\/updated-->/, `<!--updated:hub-->${lastUpdated(['4sa313/src', '3mi204/src', '4iz238/src', '2sm101/src', '3sg201/src', 'linux/src', 'assets'])}<!--/updated-->`)
              .replace(/<!--version-->[\s\S]*?<!--\/version-->/, `<!--version-->${VERSION_HTML}<!--/version-->`);
   write(f, html);
 }

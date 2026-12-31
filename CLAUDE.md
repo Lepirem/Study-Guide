@@ -33,6 +33,7 @@ assets/style.css      shared styles (cards, Vysvětlivky boxes, print CSS)
   src/priklady.md     SOURCE of the solved problems (own numbers, never copied from school tests)
   src/kviz.js         SOURCE of the quiz (multiple choice, calculations, drawing tasks; format described at the top)
   temata/, *.html     generated
+2sm101/               subject 2SM101 – Úvod do mezinárodních studií a diplomacie (test; 14 topics from the public syllabus; settings tools/vztahy.js). Written without lectures or the textbook: check against them when available
 4iz238/               subject 4IZ238 – XML (handwritten test; 13 topics following the lectures)
   src/pruvodce.md     SOURCE of the guide; src/priklady.md = handwriting tasks with collapsible solutions; src/kviz.js = quiz
                       Code fences with a second word (```xml name.xsl) are complete runnable examples: extract and run them after every change
